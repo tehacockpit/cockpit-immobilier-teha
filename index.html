@@ -3,45 +3,46 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEHA™ · Cockpit Immobilier — Poste de Pilotage Unifié v2</title>
+  <title>TEHA™ · Cockpit Immobilier — Instrumentation Haute Finition v3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@200;300;400;500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #05070c;
+      --bg-page: #030509;
       --gold-led: #f4d58d;
       --gold-warm: #d4af37;
       --gold-light: #f3d078;
-      --abyss-blue: #030814;
+      --abyss-blue: #02060e;
       --oled-black: #000000;
-      --engraved-silver: #c5ccd6;
+      --engraved-silver: #b8c2d1;
       --text-main: #f1f5f9;
       --text-muted: #8b9bb4;
       --emerald: #34d399;
       --ruby: #ef4444;
-      --amber: #f59e0b;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
-      background: radial-gradient(120% 80% at 50% 0%, #0d1320 0%, #05070c 60%, #020306 100%);
+      background: radial-gradient(120% 80% at 50% 0%, #0a0f1a 0%, #030509 62%, #010204 100%);
       color: var(--text-main);
       font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
     }
 
     .elec-num {
       font-family: "JetBrains Mono", monospace;
+      font-weight: 300;
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
     }
 
     /* =====================================================================
-       BARRE D'OUTILS SUPÉRIEURE (SAUVEGARDE, BACKUP, TÉLÉCHARGEMENT & STRIPE)
+       BARRE D'OUTILS SUPÉRIEURE (DISCRÈTE, HAUTE PRÉCISION)
     ===================================================================== */
     .master-toolbar {
       position: sticky;
@@ -52,9 +53,9 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 18px;
-      background: rgba(6, 9, 16, 0.96);
-      border-bottom: 1px solid rgba(244, 213, 141, 0.25);
+      padding: 9px 18px;
+      background: rgba(3, 5, 10, 0.96);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
       backdrop-filter: blur(12px);
     }
 
@@ -66,144 +67,162 @@
       gap: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(244, 213, 141, 0.1);
-      border: 1px solid rgba(244, 213, 141, 0.35);
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.32);
       color: var(--gold-led);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
     }
 
     .master-badge-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: #4ade80; box-shadow: 0 0 8px #4ade80;
+      width: 5px; height: 5px; border-radius: 50%;
+      background: #34d399; box-shadow: 0 0 8px #34d399;
     }
 
-    .master-title { font-size: 13px; font-weight: 800; letter-spacing: 0.05em; color: #f8fafc; }
-    .master-subtitle { font-size: 10.5px; color: var(--text-muted); }
+    .master-title { font-size: 12px; font-weight: 400; letter-spacing: 0.12em; color: #f8fafc; }
+    .master-subtitle { font-size: 10px; font-weight: 300; color: var(--text-muted); letter-spacing: 0.04em; }
 
     .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 
     .t-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 7px 12px; border-radius: 9px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: linear-gradient(180deg, #1b2232 0%, #0f141f 100%);
-      color: #e2e8f0; font-family: inherit; font-size: 11.5px; font-weight: 600;
-      cursor: pointer; transition: all 0.16s ease;
+      padding: 6px 11px; border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(180deg, #131926 0%, #090d14 100%);
+      color: #cbd5e1; font-family: inherit; font-size: 11px; font-weight: 400;
+      letter-spacing: 0.03em; cursor: pointer; transition: all 0.16s ease;
     }
-    .t-btn:hover { border-color: rgba(244, 213, 141, 0.55); color: #ffffff; transform: translateY(-1px); }
+    .t-btn:hover { border-color: rgba(244, 213, 141, 0.5); color: #ffffff; }
     .t-btn--gold {
-      border-color: rgba(244, 213, 141, 0.78);
-      background: linear-gradient(180deg, #f0d391 0%, #c6963d 100%);
-      color: #090c12; font-weight: 800;
+      border-color: rgba(244, 213, 141, 0.72);
+      background: linear-gradient(180deg, #ecd08c 0%, #bd8d35 100%);
+      color: #07090e; font-weight: 500;
     }
-    .t-btn--gold:hover { filter: brightness(1.06); color: #040609; }
-    .t-btn--emerald { border-color: rgba(52, 211, 153, 0.5); background: rgba(52, 211, 153, 0.12); color: #6ee7b7; }
+    .t-btn--emerald { border-color: rgba(52, 211, 153, 0.45); background: rgba(16, 185, 129, 0.1); color: #6ee7b7; }
 
     .status-pill {
-      font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: #6ee7b7;
-      padding: 4px 9px; border-radius: 6px; background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.3); display: none;
+      font-family: "JetBrains Mono", monospace; font-size: 10px; color: #6ee7b7;
+      padding: 4px 8px; border-radius: 6px; background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.28); display: none;
     }
 
     /* =====================================================================
        CHÂSSIS MÉTALLIQUE TEHA™ UNIFIÉ (ZÉRO CHANGEMENT DE PAGE)
     ===================================================================== */
     .workspace-container {
-      max-width: 1460px; margin: 0 auto; padding: 18px 18px 56px;
+      max-width: 1480px; margin: 0 auto; padding: 16px 18px 54px;
     }
 
     .teha-outer-bezel {
-      position: relative; width: 100%; border-radius: 26px; padding: 6px;
-      background: linear-gradient(160deg, #161a22 0%, #090b10 50%, #12161f 100%);
-      border: 1.5px solid rgba(244, 213, 141, 0.44);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.92), 0 0 0 1px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+      position: relative; width: 100%; border-radius: 24px; padding: 5px;
+      background: linear-gradient(160deg, #141820 0%, #07090e 50%, #10141c 100%);
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.12);
     }
 
     .teha-inner-chassis {
-      position: relative; width: 100%; border-radius: 20px; display: flex; flex-direction: column;
-      overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.1);
-      background: linear-gradient(180deg, #151921 0%, #0d1016 48%, #090b10 100%);
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.14), inset 0 -2px 8px rgba(0, 0, 0, 0.9);
+      position: relative; width: 100%; border-radius: 19px; display: flex; flex-direction: column;
+      overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, #12161e 0%, #0a0d13 48%, #06080d 100%);
     }
 
-    /* TRANCHE 1 : Bandeau gravé + Genèse & Contact */
+    /* TRANCHE 1 : Bandeau gravé */
     .top-engraved-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 10px; padding: 13px 18px 10px;
+      gap: 10px; padding: 11px 18px 9px;
     }
 
     .engraved-text {
-      font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--engraved-silver); text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.98), 0 1px 0 rgba(255, 255, 255, 0.16);
+      font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--engraved-silver); text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.98);
     }
 
-    /* TRANCHE 2 : Cavité supérieure titre */
+    /* CAVITÉ VITRÉE ÉLECTRONIQUE (EFFET VERRE SAPHIR TRAMÉ BLEU ABYSSE) */
+    .cavity-glass-blue {
+      position: relative;
+      overflow: hidden;
+      background-color: #02060f;
+      background-image:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.0) 48%),
+        linear-gradient(rgba(56, 189, 248, 0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.028) 1px, transparent 1px);
+      background-size: 100% 100%, 4px 4px, 4px 4px;
+      border-top: 2px solid #000000;
+      border-left: 1.5px solid #000000;
+      border-right: 1px solid #0d1b36;
+      border-bottom: 1px solid #13264a;
+      box-shadow:
+        inset 0 3px 6px rgba(0, 0, 0, 0.98),
+        inset 0 0 14px rgba(14, 116, 144, 0.14),
+        0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
     .recessed-cavity {
-      position: relative; width: 100%; border-radius: 12px; background: var(--abyss-blue);
+      position: relative; width: 100%; border-radius: 12px; background: #02060e;
       border-top: 1px solid #000000; border-left: 1px solid #010205; border-right: 1px solid #010205;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.96), inset 0 -3px 8px rgba(0, 0, 0, 0.88), 0 1px 0 rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.96), inset 0 -3px 8px rgba(0, 0, 0, 0.88);
       overflow: hidden;
     }
 
     .recessed-cavity::before {
-      content: ""; position: absolute; top: 0; left: 10px; right: 10px; height: 1.2px;
-      background: linear-gradient(90deg, transparent 0%, rgba(244, 213, 141, 0.45) 12%, rgba(255, 244, 214, 0.95) 50%, rgba(244, 213, 141, 0.45) 88%, transparent 100%);
+      content: ""; position: absolute; top: 0; left: 10px; right: 10px; height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(244, 213, 141, 0.38) 15%, rgba(255, 244, 214, 0.85) 50%, rgba(244, 213, 141, 0.38) 85%, transparent 100%);
       pointer-events: none; z-index: 2;
     }
 
     .top-title-cavity {
       width: 100%; border-radius: 0; border-left: none; border-right: none;
-      padding: 13px 18px; display: flex; flex-wrap: wrap; align-items: center;
+      padding: 12px 18px; display: flex; flex-wrap: wrap; align-items: center;
       justify-content: space-between; gap: 12px;
     }
     .top-title-cavity::before { left: 0; right: 0; }
 
     .digital-panel-title {
-      position: relative; z-index: 3; font-size: 12.5px; font-weight: 600;
-      letter-spacing: 0.14em; text-transform: uppercase; color: #eef6ff;
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.95), 0 0 8px rgba(130, 195, 255, 0.34);
+      position: relative; z-index: 3; font-size: 12px; font-weight: 400;
+      letter-spacing: 0.16em; text-transform: uppercase; color: #eef6ff;
+      text-shadow: 0 0 10px rgba(130, 195, 255, 0.32);
     }
 
     .top-pills-row { position: relative; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px; }
 
     .understand-pill-btn {
-      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
-      border: 1px solid rgba(110, 178, 255, 0.42); background: #060d1c; color: #cfe6ff;
-      font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      border: 1px solid rgba(110, 178, 255, 0.35); background: #050b18; color: #cfe6ff;
+      font-size: 9.5px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase;
       cursor: pointer; transition: all 0.16s ease;
     }
     .understand-pill-btn:hover, .understand-pill-btn.is-active {
-      border-color: rgba(244, 213, 141, 0.9); color: var(--gold-led);
+      border-color: rgba(244, 213, 141, 0.85); color: var(--gold-led);
     }
 
-    /* TRANCHE 3 : Corps inférieur */
-    .teha-lower-body { padding: 15px 18px 18px; display: flex; flex-direction: column; gap: 14px; }
+    .teha-lower-body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 13px; }
 
-    /* LES 4 TOUCHES MATÉRIELLES DU COCKPIT FIXE */
+    /* =====================================================================
+       LES 5 TOUCHES MATÉRIELLES PERMANENTES DU COCKPIT FIXE
+    ===================================================================== */
     .cockpit-main-keys {
-      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; width: 100%;
     }
 
     .hw-btn {
       position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 2px; min-height: 46px; padding: 7px 10px; border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: linear-gradient(180deg, #19202d 0%, #0e121b 100%);
-      color: #a3b3c9; font-family: inherit; cursor: pointer;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      gap: 2px; min-height: 44px; padding: 6px 8px; border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: linear-gradient(180deg, #151b26 0%, #0b0e15 100%);
+      color: #94a3b8; font-family: inherit; cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       transition: all 0.16s ease;
     }
-    .hw-btn:hover { color: #f8fafc; border-color: rgba(244, 213, 141, 0.48); }
-    .hw-btn-top { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
-    .hw-btn-sub { font-size: 9.5px; color: #64748b; }
-    .hw-btn .hw-dot { width: 6px; height: 6px; border-radius: 50%; background: #475569; }
+    .hw-btn:hover { color: #f8fafc; border-color: rgba(244, 213, 141, 0.42); }
+    .hw-btn-top { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+    .hw-btn-sub { font-size: 9px; font-weight: 300; color: #64748b; letter-spacing: 0.03em; }
+    .hw-btn .hw-dot { width: 5px; height: 5px; border-radius: 50%; background: #475569; }
     .hw-btn.is-active {
-      color: #fff8e6; border-color: rgba(244, 213, 141, 0.88);
-      background: linear-gradient(180deg, #272115 0%, #14110b 100%);
-      box-shadow: 0 0 15px rgba(244, 213, 141, 0.24), inset 0 1px 0 rgba(255, 243, 209, 0.3);
+      color: #fff8e6; border-color: rgba(244, 213, 141, 0.85);
+      background: linear-gradient(180deg, #241e12 0%, #110e09 100%);
+      box-shadow: 0 0 16px rgba(244, 213, 141, 0.2), inset 0 1px 0 rgba(255, 243, 209, 0.25);
     }
     .hw-btn.is-active .hw-dot { background: var(--gold-led); box-shadow: 0 0 8px var(--gold-led); }
     .hw-btn.is-active .hw-btn-sub { color: #d4af37; }
@@ -213,228 +232,292 @@
     ===================================================================== */
     .oled-screen {
       position: relative; width: 100%; border-radius: 14px; background: var(--oled-black);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 1), 0 8px 20px rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 1), 0 8px 22px rgba(0, 0, 0, 0.85);
       overflow: hidden;
     }
 
     .oled-subbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 9px 16px; background: #05070c; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 8px 16px; background: #04060b; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
-    .oled-subbar-title { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-led); }
+    .oled-subbar-title { font-size: 10px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-led); }
 
     .sub-switch-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .sub-pill {
-      padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(244, 213, 141, 0.35);
-      background: rgba(244, 213, 141, 0.07); color: #cbd5e1; font-size: 10px; font-weight: 600; cursor: pointer;
+      padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(244, 213, 141, 0.32);
+      background: rgba(244, 213, 141, 0.06); color: #cbd5e1; font-size: 9.5px; font-weight: 400; letter-spacing: 0.06em; cursor: pointer;
     }
     .sub-pill.is-active {
-      background: linear-gradient(180deg, #f3d28e 0%, #c8963e 100%); color: #05070c; font-weight: 800; border-color: #fff3d1;
+      background: linear-gradient(180deg, #f3d28e 0%, #c8963e 100%); color: #05070c; font-weight: 500; border-color: #fff3d1;
     }
 
     /* =====================================================================
-       MODE 1 : QUADRANTS (MIROIR BÂTIMENT vs 5 CAM + BATTERIES MEP)
+       TOUCHE 1 : BÂTIMENT TROPHÉE (DÉCLIC D'OUVERTURE EXACT DE VOTRE VISUEL)
     ===================================================================== */
     .locked-cockpit-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr); background: #020408;
+      display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.08fr); background: #010307;
     }
     .center-groove {
-      width: 2px; background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.36) 50%, rgba(212, 175, 55, 0.12) 100%);
+      width: 1px; background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.4) 50%, rgba(212, 175, 55, 0.12) 100%);
     }
-    .cockpit-col { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
-    .col-header { padding-bottom: 9px; border-bottom: 1px solid rgba(30, 41, 59, 0.8); display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .col-main-title { font-size: 15.5px; font-weight: 500; letter-spacing: 0.09em; text-transform: uppercase; color: #f8fafc; }
-    .col-sub-title { font-size: 10px; font-weight: 600; letter-spacing: 0.13em; text-transform: uppercase; color: var(--gold-warm); margin-top: 2px; display: flex; align-items: center; gap: 6px; }
+    .cockpit-col { padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .col-header { padding-bottom: 10px; border-bottom: 1px solid rgba(30, 41, 59, 0.7); display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .col-main-title { font-size: 16.5px; font-weight: 300; letter-spacing: 0.11em; text-transform: uppercase; color: #f8fafc; }
+    .col-sub-title { font-size: 9.5px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-warm); margin-top: 3px; display: flex; align-items: center; gap: 6px; }
 
     .gold-info-btn {
-      width: 16px; height: 16px; border-radius: 9999px; background-color: #070a12;
-      border: 1px solid rgba(212, 175, 55, 0.55); color: var(--gold-light);
-      font-family: Georgia, serif; font-style: italic; font-size: 10px;
+      width: 15px; height: 15px; border-radius: 9999px; background-color: #060912;
+      border: 1px solid rgba(212, 175, 55, 0.5); color: var(--gold-light);
+      font-family: Georgia, serif; font-style: italic; font-size: 9.5px;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
     .gold-info-btn:hover { background: var(--gold-warm); color: #020408; }
 
-    .cavity-flat-blue {
-      position: relative; overflow: hidden; background-color: #02060e;
-      background-image: linear-gradient(rgba(56, 189, 248, 0.022) 1px, transparent 1px), linear-gradient(90deg, rgba(56, 189, 248, 0.022) 1px, transparent 1px);
-      background-size: 4px 4px; border-top: 2px solid #000000; border-left: 1.5px solid #000000;
-      border-right: 1px solid #0b162c; border-bottom: 1px solid #101f3d; box-shadow: inset 0 2px 3px #000000;
-    }
-
     /* Bâtiment gauche */
-    .building-wrap { width: 100%; max-width: 436px; margin: 0 auto; }
-    .building-body { width: calc(100% - 16px); margin: 0 auto; border-left: 1px solid #222b3c; border-right: 1px solid #222b3c; background: #04070f; }
+    .building-wrap { width: 100%; max-width: 440px; margin: 0 auto; }
+    .building-body { width: calc(100% - 16px); margin: 0 auto; border-left: 1px solid #1e2636; border-right: 1px solid #1e2636; background: #03060d; }
     .building-floor-row {
       height: 48px; padding: 0 10px 0 12px; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; border-bottom: 1px solid #172030; background: #050811; cursor: pointer;
+      gap: 8px; border-bottom: 1px solid #141c2b; background: #04070f; cursor: pointer; transition: background 0.15s ease;
     }
-    .building-floor-row:hover { background: #080e1c; }
+    .building-floor-row:hover { background: #070d1a; }
     .floor-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .floor-icon-box { width: 23px; height: 23px; border-radius: 5px; background: #080c16; border: 1px solid #1e2738; color: var(--gold-warm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .floor-label { font-size: 11px; color: #f1f5f9; text-transform: uppercase; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-    .floor-amount-box { width: 112px; height: 28px; border-radius: 6px; padding: 0 10px; display: flex; align-items: center; justify-content: flex-end; font-size: 11.5px; color: #f8fafc; }
-    .building-base { height: 13px; background: linear-gradient(180deg, #0d1320 0%, #060911 100%); border: 1px solid #222b3c; border-top: none; border-radius: 0 0 3px 3px; }
+    .floor-icon-box { width: 22px; height: 22px; border-radius: 5px; background: #070b14; border: 1px solid #1c2434; color: var(--gold-warm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; }
+    .floor-label { font-size: 10.5px; font-weight: 400; letter-spacing: 0.06em; color: #e2e8f0; text-transform: uppercase; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .floor-amount-box { width: 118px; height: 28px; border-radius: 6px; padding: 0 10px; display: flex; align-items: center; justify-content: flex-end; font-size: 11.5px; color: #f8fafc; text-shadow: 0 0 8px rgba(125, 211, 252, 0.35); }
+    .building-base { height: 12px; background: linear-gradient(180deg, #0c121e 0%, #05080f 100%); border: 1px solid #1e2636; border-top: none; border-radius: 0 0 3px 3px; }
 
-    .left-bottom-grid { width: 100%; max-width: 436px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .left-bottom-grid { width: 100%; max-width: 440px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .bottom-flat-box {
-      height: 82px; border-radius: 8px; background-color: #02060e;
-      border-top: 2px solid #000000; border-left: 1.5px solid #000000; border-right: 1px solid #0b162c; border-bottom: 1px solid #101f3d;
+      height: 82px; border-radius: 9px;
       display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px;
     }
 
-    /* Liste des 5 CAM à droite */
-    .cam-list { display: flex; flex-direction: column; gap: 7px; }
-    .cam-row {
+    /* Profils P.I.C. & M.E.D.H. à droite (identiques à votre capture) */
+    .profile-group-title {
+      font-size: 10.5px; font-weight: 400; color: #f3d078; letter-spacing: 0.04em;
+      display: flex; align-items: center; gap: 6px; margin-bottom: 5px;
+    }
+    .profile-row {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 5px 6px; border-radius: 8px; border: 1px solid transparent; cursor: pointer;
+      padding: 3.5px 4px; border-radius: 7px; cursor: pointer;
     }
-    .cam-row:hover { background: rgba(15, 23, 42, 0.55); border-color: rgba(244, 213, 141, 0.35); }
-    .cam-name-line { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: #f8fafc; text-transform: uppercase; }
-    .cam-initial { color: var(--gold-warm); font-weight: 800; }
-    .cam-sub-line { font-size: 10px; color: #94a3b8; }
-    .cam-cavity-box { width: 284px; height: 32px; border-radius: 6px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; }
-
-    /* Jauge VICAM Saison */
-    .vicam-season-card { padding: 9px 11px; border-radius: 8px; background: #040812; border: 1px solid rgba(212, 175, 55, 0.28); display: flex; flex-direction: column; gap: 6px; }
-    .vicam-milestones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .vicam-step-btn {
-      padding: 4px 5px; border-radius: 5px; border: 1px solid rgba(148, 163, 184, 0.22); background: #060b16;
-      color: #94a3b8; font-family: "JetBrains Mono", monospace; font-size: 9px; text-align: center; cursor: pointer;
+    .profile-row:hover { background: rgba(15, 23, 42, 0.45); }
+    .profile-label { font-size: 10.5px; font-weight: 400; color: #e2e8f0; letter-spacing: 0.04em; white-space: nowrap; }
+    .profile-initial { color: var(--gold-warm); font-weight: 500; }
+    .profile-sub { font-size: 9.5px; font-weight: 300; color: #7c8da6; }
+    .profile-cavity-box {
+      width: 288px; height: 27px; border-radius: 6px; padding: 0 9px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0;
     }
-    .vicam-step-btn.is-reached { border-color: rgba(52, 211, 153, 0.6); background: rgba(52, 211, 153, 0.14); color: #34d399; }
-    .vicam-step-btn.is-trophy { border-color: rgba(244, 213, 141, 0.8); background: rgba(244, 213, 141, 0.18); color: var(--gold-led); }
-    .vicam-bar-track { width: 100%; height: 6px; border-radius: 999px; background: #0b1220; overflow: hidden; }
-    .vicam-bar-fill { height: 100%; background: linear-gradient(90deg, #34d399 0%, #f4d58d 100%); transition: width 0.3s ease; }
 
     .right-bottom-3cols {
-      height: 82px; border-radius: 8px; background-color: #02060e;
-      border-top: 2px solid #000000; border-left: 1.5px solid #000000; border-right: 1px solid #0b162c; border-bottom: 1px solid #101f3d;
+      height: 82px; border-radius: 9px;
       display: grid; grid-template-columns: repeat(3, 1fr);
     }
     .rb-col { padding: 7px 6px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; border-right: 1px solid rgba(56, 189, 248, 0.1); }
-    .rb-col:last-child { border-right: none; background: rgba(8, 47, 73, 0.16); }
+    .rb-col:last-child { border-right: none; background: rgba(8, 47, 73, 0.18); }
+
+    .toggle-pill-mini {
+      padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55);
+      background: rgba(212, 175, 55, 0.12); color: #f3d078; font-size: 9px; font-weight: 400; cursor: pointer;
+    }
+    .toggle-pill-mini.is-class-a { border-color: rgba(52, 211, 153, 0.65); background: rgba(16, 185, 129, 0.14); color: #34d399; }
 
     /* =====================================================================
-       MODE 1B : QUADRANT DÉCISIONNEL — APPLICATION DES 6 BATTERIES MEP
+       TOUCHE 2 : QUADRANTS TEHA™ (VRAI RADAR 2D DE POSITIONNEMENT + BATTERIES MEP)
     ===================================================================== */
-    .mep-container { padding: 18px; background: #020408; display: flex; flex-direction: column; gap: 14px; }
-    .mep-top-banner {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 10px 14px; border-radius: 10px; background: #050914; border: 1px solid rgba(244, 213, 141, 0.35);
+    .quadrant-2d-layout {
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; padding: 18px; background: #010307;
     }
-    .batteries-6-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .radar-matrix {
+      position: relative; width: 100%; aspect-ratio: 1.25 / 1; min-height: 330px;
+      border-radius: 12px; background: #02060f; border: 1px solid rgba(212, 175, 55, 0.28);
+      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; overflow: hidden;
+    }
+    .quad-cell {
+      padding: 14px; border: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .quad-axis-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(244, 213, 141, 0.35); }
+    .quad-axis-h { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(244, 213, 141, 0.35); }
+    .quad-reticle {
+      position: absolute; width: 22px; height: 22px; border-radius: 50%;
+      border: 1.5px solid #f4d58d; background: rgba(244, 213, 141, 0.22);
+      box-shadow: 0 0 18px #f4d58d; transform: translate(-50%, -50%); transition: all 0.35s ease;
+    }
+
+    /* =====================================================================
+       TOUCHE 3 : LES 5 CAM — CADRAN 360° DES 7 TCV + RAMPE ASCENDANTE 6 ALTITUDES
+       (ESCALIER LUMINEUX ROUGE -> ÉMERAUDE -> OR COMME VOTRE IMAGE DE RÉFÉRENCE)
+    ===================================================================== */
+    .cam-workspace { padding: 18px; background: #010307; display: flex; flex-direction: column; gap: 16px; }
+
+    .cam-top-split {
+      display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: center;
+    }
+
+    /* Cadran circulaire 360° des 7 TCV */
+    .radar-360-box {
+      position: relative; width: 280px; height: 280px; margin: 0 auto; border-radius: 50%;
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      background: radial-gradient(circle, #060d1c 0%, #02040a 72%);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.95), 0 0 20px rgba(212, 175, 55, 0.08);
+    }
+    .radar-ring-inner {
+      position: absolute; inset: 46px; border-radius: 50%; border: 1px dashed rgba(244, 213, 141, 0.22);
+    }
+    .radar-center-hub {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 82px; height: 82px; border-radius: 50%; border: 1px solid rgba(244, 213, 141, 0.6);
+      background: #030711; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .tcv-node-btn {
+      position: absolute; width: 52px; height: 34px; border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14); background: #050a15; color: #cbd5e1;
+      font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 400;
+      display: flex; align-items: center; justify-content: center; text-align: center;
+      transform: translate(-50%, -50%); cursor: pointer; transition: all 0.16s ease;
+    }
+    .tcv-node-btn.is-active {
+      border-color: #f4d58d; background: rgba(244, 213, 141, 0.18); color: #f4d58d;
+      box-shadow: 0 0 12px rgba(244, 213, 141, 0.35);
+    }
+
+    /* RAMPE ASCENDANTE DES 6 ALTITUDES (ESCALIER F -> A) */
+    .altitude-staircase {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      min-height: 315px;
+      padding: 14px 12px 26px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(90deg,
+        rgba(95, 12, 12, 0.55) 0%,
+        rgba(75, 10, 10, 0.45) 49.5%,
+        rgba(6, 68, 42, 0.48) 50.5%,
+        rgba(5, 58, 36, 0.45) 82.5%,
+        rgba(125, 82, 14, 0.52) 83.5%,
+        rgba(145, 95, 16, 0.55) 100%);
+      align-items: end;
+    }
+
+    .stair-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      padding: 10px 6px;
+      border-radius: 11px;
+      background: rgba(3, 5, 10, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .stair-step:hover { border-color: rgba(244, 213, 141, 0.55); transform: translateY(-3px); }
+    .stair-step.is-selected {
+      border-color: #f4d58d;
+      background: rgba(8, 11, 18, 0.92);
+      box-shadow: 0 0 22px rgba(244, 213, 141, 0.3);
+    }
+
+    .pilot-halo {
+      width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle, #0e131f 0%, #020408 100%);
+    }
+    .halo-red { border: 1.5px solid #ef4444; box-shadow: 0 0 16px rgba(239, 68, 68, 0.55); color: #fca5a5; }
+    .halo-green { border: 1.5px solid #10b981; box-shadow: 0 0 16px rgba(16, 185, 129, 0.55); color: #6ee7b7; }
+    .halo-gold { border: 1.5px solid #f4d58d; box-shadow: 0 0 20px rgba(244, 213, 141, 0.65); color: #f4d58d; }
+
+    .perf-model-pill {
+      padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(244, 213, 141, 0.45);
+      background: #060912; color: #f3d078; font-size: 8.5px; font-weight: 400; letter-spacing: 0.04em;
+    }
+
+    .flow-chip {
+      width: 100%; padding: 4px 4px; border-radius: 4px;
+      font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 400;
+    }
+    .chip-picam { background: #b91c1c; color: #ffffff; }
+    .chip-dicam { background: #475569; color: #f1f5f9; }
+    .chip-gicam { background: #15803d; color: #ffffff; }
+    .chip-vicam { background: #ca8a04; color: #ffffff; }
+
+    .stair-zone-labels {
+      position: absolute; bottom: 6px; left: 12px; right: 12px;
+      display: grid; grid-template-columns: 3fr 2fr 1fr; text-align: center;
+      font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    }
+
+    /* =====================================================================
+       BATTERIES MEP
+    ===================================================================== */
+    .batteries-6-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
     .battery-card {
-      padding: 10px 8px; border-radius: 10px; background: #040812; border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex; flex-direction: column; align-items: center; gap: 6px; cursor: pointer; transition: all 0.16s ease;
+      padding: 9px 6px; border-radius: 9px; background: #03060e; border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;
     }
-    .battery-card.is-selected { border-color: #f4d58d; box-shadow: 0 0 16px rgba(244, 213, 141, 0.25); background: #0b0f1c; }
-    .battery-cells { display: flex; flex-direction: column-reverse; gap: 3px; width: 46px; padding: 5px; border-radius: 6px; border: 1px solid #334155; background: #020408; }
-    .b-cell { height: 9px; border-radius: 2px; background: #1e293b; }
+    .battery-card.is-selected { border-color: #f4d58d; box-shadow: 0 0 14px rgba(244, 213, 141, 0.22); }
+    .battery-cells { display: flex; flex-direction: column-reverse; gap: 3px; width: 42px; padding: 4px; border-radius: 5px; border: 1px solid #283447; background: #010307; }
+    .b-cell { height: 8px; border-radius: 2px; background: #161f2e; }
     .b-cell.lit-red { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
     .b-cell.lit-amber { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
     .b-cell.lit-green { background: #10b981; box-shadow: 0 0 6px #10b981; }
     .b-cell.lit-gold { background: #f4d58d; box-shadow: 0 0 8px #f4d58d; }
 
-    .mep-regimes-grid { display: grid; grid-template-columns: 3fr 2fr 1fr; gap: 10px; }
-    .regime-box { padding: 10px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: #040812; display: flex; flex-direction: column; gap: 8px; }
-    .regime-header { padding: 6px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; text-align: center; letter-spacing: 0.08em; }
-    .regime-pompier { background: linear-gradient(90deg, #7f1d1d, #991b1b); color: #fecaca; }
-    .regime-architecte { background: linear-gradient(90deg, #065f46, #047857); color: #a7f3d0; }
-    .regime-champion { background: linear-gradient(90deg, #b45309, #d97706); color: #fef3c7; }
-
-    .attitudes-row { display: grid; gap: 6px; }
-    .attitude-btn {
-      padding: 8px 6px; border-radius: 8px; border: 1px solid #1e293b; background: #070c18; color: #cbd5e1;
-      text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px;
-    }
-    .attitude-btn.is-active { border-color: #f4d58d; background: #16130b; box-shadow: 0 0 12px rgba(244, 213, 141, 0.25); }
-
     /* =====================================================================
-       MODE 2 : LES 5 CAM + DISQUE 360° DES 7 TCV + ÉCHELLE DES 6 ALTITUDES (F -> A)
+       BANDEAU INFÉRIEUR "PILOT & COFFEE"
     ===================================================================== */
-    .cam-workspace { padding: 18px; background: #020408; display: flex; flex-direction: column; gap: 14px; }
-    .tcv-7-bar { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
-    .tcv-pill {
-      padding: 7px 6px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.1);
-      background: #060a14; color: #94a3b8; font-size: 9.5px; font-weight: 600; text-align: center; cursor: pointer;
-    }
-    .tcv-pill.is-active { border-color: #f4d58d; background: rgba(244, 213, 141, 0.14); color: #f4d58d; }
-
-    /* Échelle des 6 Altitudes F -> A (Bâtiment ou Pilote selon l'Univers) */
-    .altitudes-6-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-    .altitude-card {
-      padding: 10px 8px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1);
-      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
-      cursor: pointer; transition: all 0.18s ease;
-    }
-    .alt-low { background: linear-gradient(180deg, rgba(127, 29, 29, 0.35) 0%, #05070c 100%); border-color: rgba(239, 68, 68, 0.35); }
-    .alt-mid { background: linear-gradient(180deg, rgba(6, 95, 70, 0.35) 0%, #05070c 100%); border-color: rgba(16, 185, 129, 0.35); }
-    .alt-high { background: linear-gradient(180deg, rgba(180, 83, 9, 0.42) 0%, #05070c 100%); border-color: rgba(244, 213, 141, 0.55); }
-    .altitude-card.is-selected { transform: translateY(-3px); border-width: 1.5px; border-color: #f4d58d; box-shadow: 0 0 18px rgba(244, 213, 141, 0.28); }
-
-    .alt-badge { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; }
-    .alt-entity-visual {
-      width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(244, 213, 141, 0.35);
-      background: #03060d; display: flex; align-items: center; justify-content: center; color: #f4d58d;
-    }
-    .alt-flow-tag { width: 100%; padding: 3px 5px; border-radius: 4px; font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 600; }
-    .tag-picam { background: rgba(220, 38, 38, 0.25); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
-    .tag-dicam { background: rgba(71, 85, 105, 0.3); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); }
-    .tag-gicam { background: rgba(16, 185, 129, 0.22); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.4); }
-    .tag-vicam { background: rgba(212, 175, 55, 0.25); color: #f4d58d; border: 1px solid rgba(244, 213, 141, 0.5); }
-
-    /* =====================================================================
-       BANDEAU INFÉRIEUR "PILOT & COFFEE" + MÉDAILLON VIDÉO + 2 PILULES
-    ===================================================================== */
-    .bottom-pilot-cavity { padding: 12px 16px; }
+    .bottom-pilot-cavity { padding: 11px 16px; }
     .bottom-pilot-row { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
-    .bottom-pilot-left { display: flex; align-items: center; gap: 13px; flex: 1; min-width: 260px; }
+    .bottom-pilot-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 260px; }
 
     .coffee-badge-emblem {
-      width: 60px; height: 56px; border-radius: 12px; border: 1px solid rgba(244, 213, 141, 0.35);
-      background: radial-gradient(circle at 50% 35%, #1c1912 0%, #060912 100%);
+      width: 56px; height: 52px; border-radius: 11px; border: 1px solid rgba(244, 213, 141, 0.32);
+      background: radial-gradient(circle at 50% 35%, #18150f 0%, #050811 100%);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--gold-led); flex-shrink: 0;
     }
 
     .play-square-btn {
-      width: 44px; height: 44px; flex-shrink: 0; border-radius: 11px; border: 1px solid rgba(244, 213, 141, 0.42);
-      background: linear-gradient(180deg, #192235 0%, #090e1a 100%); color: var(--gold-led);
+      width: 42px; height: 42px; flex-shrink: 0; border-radius: 10px; border: 1px solid rgba(244, 213, 141, 0.38);
+      background: linear-gradient(180deg, #161e2e 0%, #080c16 100%); color: var(--gold-led);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-    .play-square-btn:hover, .play-square-btn.is-active { border-color: #f4d58d; box-shadow: 0 0 16px rgba(244, 213, 141, 0.34); }
 
     .oval-action-btn {
-      padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(244, 213, 141, 0.48);
-      background: linear-gradient(180deg, #212938 0%, #0f141f 60%, #090c14 100%);
-      color: #f8fafc; font-family: inherit; font-size: 9.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(244, 213, 141, 0.45);
+      background: linear-gradient(180deg, #1c2330 0%, #0c1018 100%);
+      color: #f8fafc; font-family: inherit; font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
     }
-    .oval-action-btn.is-gold { border-color: #fff3d1; background: linear-gradient(180deg, #f3d28e 0%, #c8963e 100%); color: #080b11; }
+    .oval-action-btn.is-gold { border-color: #fff3d1; background: linear-gradient(180deg, #f0cf88 0%, #c29038 100%); color: #07090e; }
 
-    /* MODALES */
+    /* MODALE */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(4px);
+      position: fixed; inset: 0; z-index: 80; background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(5px);
       display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.is-open { display: flex; }
     .modal-card {
-      width: 100%; max-width: 600px; border-radius: 16px; background: #050811;
-      border: 1px solid rgba(244, 213, 141, 0.45); padding: 20px; display: flex; flex-direction: column; gap: 14px;
+      width: 100%; max-width: 580px; border-radius: 15px; background: #04070f;
+      border: 1px solid rgba(244, 213, 141, 0.42); padding: 20px; display: flex; flex-direction: column; gap: 13px;
     }
 
-    @media (max-width: 1100px) {
-      .locked-cockpit-grid { grid-template-columns: 1fr; }
-      .center-groove { width: 100%; height: 2px; }
+    @media (max-width: 1120px) {
+      .locked-cockpit-grid, .quadrant-2d-layout, .cam-top-split { grid-template-columns: 1fr; }
+      .center-groove { width: 100%; height: 1px; }
       .cockpit-main-keys { grid-template-columns: repeat(2, 1fr); }
-      .batteries-6-grid, .altitudes-6-grid { grid-template-columns: repeat(3, 1fr); }
-      .mep-regimes-grid { grid-template-columns: 1fr; }
-      .tcv-7-bar { grid-template-columns: repeat(2, 1fr); }
+      .altitude-staircase { grid-template-columns: repeat(2, 1fr); align-items: stretch; }
+      .batteries-6-grid { grid-template-columns: repeat(3, 1fr); }
     }
   </style>
 </head>
 <body>
 
-  <!-- BARRE SUPÉRIEURE DE SAUVEGARDE, TÉLÉCHARGEMENT & ACTIVATION -->
   <header class="master-toolbar">
     <div class="master-brand">
       <span class="master-badge"><span class="master-badge-dot"></span> COCKPIT IMMOBILIER TEHA™</span>
@@ -457,16 +540,14 @@
     <div class="teha-outer-bezel">
       <article class="teha-inner-chassis">
 
-        <!-- TRANCHE 1 : Bandeau gravé -->
         <div class="top-engraved-header">
           <span class="engraved-text">COCKPIT IMMOBILIER TEHA™ · LANGAGE UNIVERSEL</span>
-          <span class="engraved-text">CHÂSSIS CENTRAL UNIFIÉ · 6 ALTITUDES (F → A)</span>
+          <span class="engraved-text">INSTRUMENTATION FIXE · 6 ALTITUDES (CLASSE F → CLASSE A)</span>
         </div>
 
-        <!-- TRANCHE 2 : Cavité titre + Déclic PEB + Genèse Fondateur -->
         <div class="recessed-cavity top-title-cavity">
           <h1 class="digital-panel-title" id="panelMainHeading">
-            1. QUADRANTS — POSITION DU PATRIMOINE SUR LE MARCHÉ &amp; ÉNERGIE DÉCISIONNELLE
+            1. BÂTIMENT TROPHÉE — DU BÂTIMENT CHARGE AU PATRIMOINE AUTOFINANCÉ
           </h1>
           <div class="top-pills-row">
             <button type="button" class="understand-pill-btn" id="btnUnderstand" onclick="setCockpitMode('understand')">
@@ -478,26 +559,29 @@
           </div>
         </div>
 
-        <!-- TRANCHE 3 : Corps inférieur -->
         <div class="teha-lower-body">
 
-          <!-- LES 4 TOUCHES MATÉRIELLES PERMANENTES DU COCKPIT FIXE -->
+          <!-- LES 5 TOUCHES MATÉRIELLES PERMANENTES DU COCKPIT -->
           <div class="cockpit-main-keys">
-            <button type="button" class="hw-btn is-active" data-mode="quadrants" onclick="setCockpitMode('quadrants')">
-              <span class="hw-btn-top"><span class="hw-dot"></span><span>1. QUADRANTS</span></span>
-              <span class="hw-btn-sub">Marché, VICAM &amp; Batteries MEP</span>
+            <button type="button" class="hw-btn is-active" data-mode="trophy" onclick="setCockpitMode('trophy')">
+              <span class="hw-btn-top"><span class="hw-dot"></span><span>1. BÂTIMENT TROPHÉE</span></span>
+              <span class="hw-btn-sub">Déclic Charge → Autofinancement</span>
+            </button>
+            <button type="button" class="hw-btn" data-mode="quadrants" onclick="setCockpitMode('quadrants')">
+              <span class="hw-btn-top"><span class="hw-dot"></span><span>2. QUADRANTS TEHA™</span></span>
+              <span class="hw-btn-sub">Radar Marché &amp; Batteries MEP</span>
             </button>
             <button type="button" class="hw-btn" data-mode="cams" onclick="setCockpitMode('cams')">
-              <span class="hw-btn-top"><span class="hw-dot"></span><span>2. LES 5 CAM (7 TCV)</span></span>
-              <span class="hw-btn-sub">Maîtrise Patrimoine &amp; 6 Altitudes</span>
+              <span class="hw-btn-top"><span class="hw-dot"></span><span>3. LES 5 CAM (7 TCV)</span></span>
+              <span class="hw-btn-sub">Cadran 360° &amp; Rampe 6 Altitudes</span>
             </button>
             <button type="button" class="hw-btn" data-mode="babel" onclick="setCockpitMode('babel')">
-              <span class="hw-btn-top"><span class="hw-dot"></span><span>3. TOUR DE BABEL</span></span>
+              <span class="hw-btn-top"><span class="hw-dot"></span><span>4. TOUR DE BABEL</span></span>
               <span class="hw-btn-sub">Tickets Précodés &amp; Experts</span>
             </button>
             <button type="button" class="hw-btn" data-mode="genesis" onclick="setCockpitMode('genesis')">
-              <span class="hw-btn-top"><span class="hw-dot"></span><span>4. GENÈSE &amp; CONTACT</span></span>
-              <span class="hw-btn-sub">Ingénierie · Football · Aéronautique</span>
+              <span class="hw-btn-top"><span class="hw-dot"></span><span>5. GENÈSE &amp; CONTACT</span></span>
+              <span class="hw-btn-sub">Ingénierie · Football · Airbus</span>
             </button>
           </div>
 
@@ -509,25 +593,25 @@
             <div class="bottom-pilot-row">
               <div class="bottom-pilot-left">
                 <div class="coffee-badge-emblem">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
                     <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
                     <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
                     <line x1="6" y1="1" x2="6" y2="4" /><line x1="10" y1="1" x2="10" y2="4" /><line x1="14" y1="1" x2="14" y2="4" />
                   </svg>
-                  <span style="font-size:8px; font-weight:800;">15 MIN</span>
+                  <span style="font-size:7.5px; letter-spacing:0.08em;">15 MIN</span>
                 </div>
 
                 <button type="button" class="play-square-btn" id="btnPlaySquare" onclick="setCockpitMode('video')" title="Voir la capsule vidéo de Tom">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;">
                     <path d="M8 5.2v13.6l11.5-6.8L8 5.2z" />
                   </svg>
                 </button>
 
                 <div>
-                  <div style="font-size:11px; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; color:#f8fafc;">
+                  <div style="font-size:10.5px; font-weight:400; letter-spacing:0.1em; text-transform:uppercase; color:#f8fafc;">
                     PILOTEZ VOTRE PATRIMOINE LE TEMPS D'UN CAFÉ
                   </div>
-                  <div style="font-size:10.5px; color:#94a3b8; margin-top:2px;">
+                  <div style="font-size:10px; font-weight:300; color:#8b9bb4; margin-top:2px;">
                     Allier la rigueur de l'ingénierie et l'élégance du café · Allier le savoir-faire et le savoir-vivre.
                   </div>
                 </div>
@@ -537,7 +621,7 @@
                 <button type="button" class="oval-action-btn" id="btnPillVideo" onclick="setCockpitMode('video')">
                   ▶ VOIR LA VIDÉO (TOM)
                 </button>
-                <button type="button" class="oval-action-btn is-gold" id="btnCalcAngleMort" onclick="openAngleMortForCurrentCam()">
+                <button type="button" class="oval-action-btn is-gold" id="btnCalcAngleMort" onclick="setCockpitMode('cams')">
                   ◈ CALCULATEUR D'ANGLE MORT
                 </button>
               </div>
@@ -549,22 +633,22 @@
     </div>
   </main>
 
-  <!-- MODALE TICKETS PRÉCODÉS & STRIPE -->
   <div class="modal-backdrop" id="infoModal" onclick="if(event.target===this) closeModal()">
     <div class="modal-card" id="modalCardContent"></div>
   </div>
 
-  <script id="teha-v2-state" type="application/json">null</script>
+  <script id="teha-v3-state" type="application/json">null</script>
   <script>
-    const BACKUP_KEY = "TEHA_COCKPIT_UNIFIE_V2_BACKUP";
+    const BACKUP_KEY = "TEHA_COCKPIT_UNIFIE_V3_BACKUP";
 
+    // LES 6 ALTITUDES EN ESCALIER ASCENDANT (F -> A)
     const ALTITUDES_6 = [
-      { code: "CLASSE F", level: 1, tier: "low", posture: "INERTIE", buildingType: "Bâtiment gouffre", picam: -14800, dicam: -8900, gicam: 0, vicam: 0, zone: "BASSE ALTITUDE" },
-      { code: "CLASSE E", level: 2, tier: "low", posture: "RÉACTION", buildingType: "Bâtiment brasier", picam: -11200, dicam: -6400, gicam: 0, vicam: 0, zone: "BASSE ALTITUDE" },
-      { code: "CLASSE D", level: 3, tier: "low", posture: "DISPERSION", buildingType: "Bâtiment mirage", picam: -7400, dicam: -4200, gicam: 0, vicam: 0, zone: "BASSE ALTITUDE" },
-      { code: "CLASSE C", level: 4, tier: "mid", posture: "TENSION", buildingType: "Bâtiment parasite", picam: 0, dicam: -2100, gicam: 8500, vicam: 4000, zone: "TRANSITION" },
-      { code: "CLASSE B", level: 5, tier: "mid", posture: "FLEXIBILITÉ", buildingType: "Bâtiment système", picam: 0, dicam: -600, gicam: 18400, vicam: 12000, zone: "TRANSITION" },
-      { code: "CLASSE A", level: 6, tier: "high", posture: "TRIPLE CONQUÊTE", buildingType: "Bâtiment trophée", picam: 0, dicam: 0, gicam: 28000, vicam: 41500, zone: "HAUTE ALTITUDE" }
+      { code: "CLASSE F", level: 1, tier: "red", posture: "INERTIE", buildingType: "Bâtiment gouffre", picam: -500, dicam: -600, gicam: 0, vicam: 0, marginBottom: 0, zone: "BASSE ALTITUDE" },
+      { code: "CLASSE E", level: 2, tier: "red", posture: "RÉACTION", buildingType: "Bâtiment brasier", picam: -500, dicam: -600, gicam: 0, vicam: 0, marginBottom: 26, zone: "BASSE ALTITUDE" },
+      { code: "CLASSE D", level: 3, tier: "red", posture: "DISPERSION", buildingType: "Bâtiment mirage", picam: -500, dicam: -600, gicam: 0, vicam: 0, marginBottom: 52, zone: "BASSE ALTITUDE" },
+      { code: "CLASSE C", level: 4, tier: "green", posture: "TENSION", buildingType: "Bâtiment parasite", picam: 0, dicam: -600, gicam: 500, vicam: 0, marginBottom: 80, zone: "TRANSITION" },
+      { code: "CLASSE B", level: 5, tier: "green", posture: "FLEXIBILITÉ", buildingType: "Bâtiment système", picam: 0, dicam: -600, gicam: 500, vicam: 0, marginBottom: 108, zone: "TRANSITION" },
+      { code: "CLASSE A", level: 6, tier: "gold", posture: "TRIPLE CONQUÊTE", buildingType: "Bâtiment trophée", picam: 0, dicam: 0, gicam: 500, vicam: 600, marginBottom: 136, zone: "HAUTE ALTITUDE" }
     ];
 
     const BATTERIES_MEP = [
@@ -577,52 +661,42 @@
     ];
 
     let appState = {
-      cockpitMode: "quadrants",
-      quadrantSubView: "marche",
+      cockpitMode: "trophy", // 'trophy' | 'quadrants' | 'cams' | 'babel' | 'genesis' | 'understand' | 'video'
+      classTarget: "today", // 'today' | 'classA'
       selectedCamId: "energie",
       selectedTcvIdx: 0,
-      selectedAltitudeIdx: 1,
+      selectedAltitudeIdx: 1, // Classe E par défaut
       selectedBatteryId: "serenite",
-      vicamStage: 0,
       videoUrl: "",
       stripeUrl: "",
-      tickets: [
-        { code: "TEHA-ENERGIE-TCV2-24K", univers: "CAM ÉNERGIE", tcv: "TCV 2 · Régulation & Pompes Chauffage", loss: 24000, altitude: "Classe E → Classe A", status: "Prêt pour matching" },
-        { code: "TEHA-PEB-TCV4-28K", univers: "CAM PEB", tcv: "TCV 4 · Indexation Loyers & Score PEB", loss: 28000, altitude: "Classe F → Classe A", status: "Prêt pour matching" }
-      ],
       envelopes: [
-        { id: "env-5", num: "5", name: "EXPANSION", amount: 36000, camLink: "lead" },
-        { id: "env-4", num: "4", name: "TRAVAUX ÉNERGIE / PEB", amount: 14000, camLink: "peb" },
-        { id: "env-3", num: "3", name: "TRAVAUX BRIQUES", amount: 15000, camLink: "brique" },
-        { id: "env-2", num: "2", name: "CHARGES", amount: 10000, camLink: "energie" },
-        { id: "env-1", num: "1", name: "PRÊT HYPOTHÉCAIRE", amount: 5000, camLink: "home" }
+        { num: "5", name: "EXPANSION", amount: 36000, camLink: "lead" },
+        { num: "4", name: "TRAVAUX ÉNERGIE / PEB", amount: 14000, camLink: "peb" },
+        { num: "3", name: "TRAVAUX BRIQUES", amount: 15000, camLink: "brique" },
+        { num: "2", name: "CHARGES", amount: 10000, camLink: "energie" },
+        { num: "1", name: "PRÊT HYPOTHÉCAIRE", amount: 5000, camLink: "home" }
+      ],
+      picProfiles: [
+        { initial: "P", rest: "ROPRIÉTAIRE", sub: "(patrimoine & structure)", minDay: 1200, maxDay: 14800, cls: "F / E", camLink: "brique" },
+        { initial: "I", rest: "NVESTISSEUR", sub: "(rendement & valorisation)", minDay: 2400, maxDay: 19500, cls: "F / E", camLink: "peb" },
+        { initial: "C", rest: "ONSOMMATEUR", sub: "(énergie & usage réel)", minDay: 900, maxDay: 6400, cls: "E", camLink: "energie" }
+      ],
+      medhProfiles: [
+        { initial: "M", rest: "ANAGER", sub: "(coordination & flux)", minDay: 1800, maxDay: 12600, cls: "E", camLink: "energie" },
+        { initial: "E", rest: "NTREPRENEUR", sub: "(création & développement)", minDay: 1100, maxDay: 9400, cls: "F / E", camLink: "lead" },
+        { initial: "D", rest: "IRIGEANT", sub: "(arbitrage & décision)", minDay: 2200, maxDay: 16300, cls: "F / E", camLink: "lead" },
+        { initial: "H", rest: "ABITANT", sub: "(énergie & qualité de vie)", minDay: 500, maxDay: 4200, cls: "E / D", camLink: "home" }
+      ],
+      tickets: [
+        { code: "TEHA-ENERGIE-TCV2-ALT2", univers: "CAM ÉNERGIE", tcv: "TCV 2 · Pompes & Régulation", loss: "PICAM -500 € | DICAM -600 €", altitude: "Classe E → Classe A" },
+        { code: "TEHA-PEB-TCV4-ALT1", univers: "CAM PEB", tcv: "TCV 4 · Indexation Loyers & PEB", loss: "PICAM -500 € | DICAM -600 €", altitude: "Classe F → Classe A" }
       ],
       cams: {
-        brique: {
-          id: "brique", initial: "B", rest: "RIQUE", entityMode: "building",
-          subtitle: "structure, gros œuvre & valorisation bâti", lossYear: 30000,
-          tcvs: ["TCV 1 · Enveloppe & Façades", "TCV 2 · Toiture & Étanchéité", "TCV 3 · Phasage Chantiers", "TCV 4 · Qualité & Malfaçons", "TCV 5 · Valeur Vénale", "TCV 6 · Entretien Préventif", "TCV 7 · Réemploi Matériaux"]
-        },
-        energie: {
-          id: "energie", initial: "É", rest: "NERGIE", entityMode: "building",
-          subtitle: "chauffage, ventilation, pompes & compteurs", lossYear: 24000,
-          tcvs: ["TCV 1 · Ventilation & Air", "TCV 2 · Pompes & Régulation", "TCV 3 · Contrats & Compteurs", "TCV 4 · Eau Chaude Sanitaire", "TCV 5 · Éclairage & Auxiliaires", "TCV 6 · Pilotage Horaires", "TCV 7 · Autoconsommation"]
-        },
-        peb: {
-          id: "peb", initial: "P", rest: "EB", entityMode: "building",
-          subtitle: "performance énergétique & trajectoire Classe A", lossYear: 28000,
-          tcvs: ["TCV 1 · Score PEB Initial", "TCV 2 · Isolation Parois", "TCV 3 · Châssis & Ponts", "TCV 4 · Indexation Loyers", "TCV 5 · Primes & Subsides", "TCV 6 · Valeur Verte Revente", "TCV 7 · Certification Classe A"]
-        },
-        lead: {
-          id: "lead", initial: "L", rest: "EAD", entityMode: "pilot",
-          subtitle: "arbitrage, décisions & altitude dirigeant", lossYear: 35000,
-          tcvs: ["TCV 1 · Clarté Données", "TCV 2 · Vitesse Arbitrage", "TCV 3 · Matching Experts", "TCV 4 · Allocation Capital", "TCV 5 · Veille Réglementaire", "TCV 6 · Négociation Banques", "TCV 7 · Gouvernance"]
-        },
-        home: {
-          id: "home", initial: "H", rest: "OME", entityMode: "pilot",
-          subtitle: "usage réel, occupation & qualité de vie", lossYear: 18000,
-          tcvs: ["TCV 1 · Confort Thermique", "TCV 2 · Qualité de l'Air", "TCV 3 · Taux d'Occupation", "TCV 4 · Fidélisation Locataires", "TCV 5 · Ergonomie Espaces", "TCV 6 · Charges Récupérables", "TCV 7 · Sérénité & Vitalité"]
-        }
+        brique: { id: "brique", initial: "B", rest: "RIQUE", entityMode: "building", subtitle: "structure, gros œuvre & valorisation bâti", tcvs: ["TCV 1 · Enveloppe", "TCV 2 · Toiture", "TCV 3 · Phasage", "TCV 4 · Qualité", "TCV 5 · Vénale", "TCV 6 · Entretien", "TCV 7 · Réemploi"] },
+        energie: { id: "energie", initial: "É", rest: "NERGIE", entityMode: "building", subtitle: "chauffage, ventilation, pompes & compteurs", tcvs: ["TCV 1 · Ventilation", "TCV 2 · Pompes", "TCV 3 · Compteurs", "TCV 4 · Eau Chaude", "TCV 5 · Éclairage", "TCV 6 · Horaires", "TCV 7 · Solaire"] },
+        peb: { id: "peb", initial: "P", rest: "EB", entityMode: "building", subtitle: "performance énergétique & trajectoire Classe A", tcvs: ["TCV 1 · Score PEB", "TCV 2 · Isolation", "TCV 3 · Châssis", "TCV 4 · Loyers", "TCV 5 · Primes", "TCV 6 · Valeur Verte", "TCV 7 · Classe A"] },
+        lead: { id: "lead", initial: "L", rest: "EAD", entityMode: "pilot", subtitle: "arbitrage, décisions & altitude dirigeant", tcvs: ["TCV 1 · Clarté", "TCV 2 · Arbitrage", "TCV 3 · Experts", "TCV 4 · Capital", "TCV 5 · Veille", "TCV 6 · Banques", "TCV 7 · Gouvernance"] },
+        home: { id: "home", initial: "H", rest: "OME", entityMode: "pilot", subtitle: "usage réel, occupation & qualité de vie", tcvs: ["TCV 1 · Confort", "TCV 2 · Air Pur", "TCV 3 · Occupation", "TCV 4 · Locataires", "TCV 5 · Ergonomie", "TCV 6 · Charges", "TCV 7 · Vitalité"] }
       }
     };
 
@@ -630,11 +704,6 @@
 
     function setCockpitMode(mode) {
       appState.cockpitMode = mode;
-      renderCockpit();
-    }
-
-    function openAngleMortForCurrentCam() {
-      appState.cockpitMode = "cams";
       renderCockpit();
     }
 
@@ -654,133 +723,63 @@
 
       calcBtn.textContent = `◈ CALCULATEUR D'ANGLE MORT · CAM ${activeCam.initial}${activeCam.rest}`;
 
-      const bYear = appState.envelopes.reduce((s, e) => s + e.amount, 0);
-      const bDay = Math.round(bYear / 365);
-      const cYear = Object.values(appState.cams).reduce((s, c) => s + c.lossYear, 0);
-      const cDay = Math.round(cYear / 365);
-      const vicamYear = Math.round((bYear * appState.vicamStage) / 100);
+      // -------------------------------------------------------------------
+      // 1. BÂTIMENT TROPHÉE (DÉCLIC D'OUVERTURE EXACT DE VOTRE VISUEL)
+      // -------------------------------------------------------------------
+      if (appState.cockpitMode === "trophy") {
+        heading.textContent = "1. BÂTIMENT TROPHÉE — QUAND VOTRE BÂTIMENT CESSE D'ÊTRE UNE CHARGE";
+        const isA = appState.classTarget === "classA";
+        const bYear = appState.envelopes.reduce((s, e) => s + e.amount, 0);
+        const bDay = Math.round(bYear / 365);
 
-      if (appState.cockpitMode === "quadrants") {
-        heading.textContent = "1. QUADRANTS — POSITION DU PATRIMOINE SUR LE MARCHÉ & ÉNERGIE DÉCISIONNELLE";
-
-        if (appState.quadrantSubView === "batteries") {
-          const selBat = BATTERIES_MEP.find(b => b.id === appState.selectedBatteryId) || BATTERIES_MEP[2];
-          const lvl = selBat.level;
-          const picamVal = lvl <= 3 ? "-12 400 €" : "0 €";
-          const dicamVal = lvl <= 3 ? "-8 900 €" : lvl <= 5 ? "-1 200 €" : "0 €";
-          const gicamVal = lvl <= 3 ? "0 €" : lvl === 4 ? "+15 600 €" : lvl === 5 ? "+22 000 €" : "+28 000 €";
-          const vicamVal = lvl === 6 ? "+41 500 €" : lvl === 5 ? "+14 000 €" : "0 €";
-
-          screen.innerHTML = `
-            <div class="oled-subbar">
-              <span class="oled-subbar-title">◈ QUADRANT DÉCISIONNEL · LES 6 BATTERIES MEP (ON PERD OU ON GAGNE AVANT D'AGIR)</span>
-              <div class="sub-switch-group">
-                <button type="button" class="sub-pill" onclick="appState.quadrantSubView='marche'; renderCockpit();">Position Patrimoine &amp; VICAM</button>
-                <button type="button" class="sub-pill is-active" onclick="appState.quadrantSubView='batteries'; renderCockpit();">Batteries MEP (Énergie Décisionnelle)</button>
-              </div>
+        const renderProfileRow = (p) => `
+          <div class="profile-row" onclick="appState.selectedCamId='${p.camLink}'; setCockpitMode('cams');">
+            <div class="profile-label">
+              <span class="profile-initial">${p.initial}</span>${p.rest} <span class="profile-sub">${p.sub}</span>
             </div>
-            <div class="mep-container">
-              <div class="mep-top-banner">
-                <div>
-                  <div style="font-size:15px; font-weight:700; color:#f4d58d;">ON PERD OU ON GAGNE AVANT D'AGIR</div>
-                  <div style="font-size:11px; color:#94a3b8;">Sélectionnez une batterie MEP puis ajustez son niveau de charge (1 à 6) :</div>
-                </div>
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <span style="font-size:11px; color:#cbd5e1;">Batterie active : <strong style="color:#f4d58d;">${selBat.name}</strong> (Niveau ${lvl}/6)</span>
-                  <input type="range" min="1" max="6" value="${lvl}" style="accent-color:#f4d58d; cursor:pointer;" oninput="updateBatteryLevel('${selBat.id}', this.value)" />
-                </div>
-              </div>
-
-              <div class="batteries-6-grid">
-                ${BATTERIES_MEP.map(b => {
-                  const cells = [1, 2, 3, 4, 5, 6].map(n => {
-                    let cls = "";
-                    if (n <= b.level) {
-                      cls = b.level <= 2 ? "lit-red" : b.level === 3 ? "lit-amber" : b.level <= 5 ? "lit-green" : "lit-gold";
-                    }
-                    return `<div class="b-cell ${cls}"></div>`;
-                  }).join("");
-                  return `
-                    <div class="battery-card ${b.id === selBat.id ? 'is-selected' : ''}" onclick="appState.selectedBatteryId='${b.id}'; renderCockpit();">
-                      <span style="font-size:9px; color:#f4d58d; font-weight:700; letter-spacing:0.08em;">${b.group}</span>
-                      <span style="font-size:11.5px; font-weight:700; color:#f8fafc;">${b.name}</span>
-                      <span style="font-size:9.5px; color:#94a3b8;">${b.sub}</span>
-                      <div class="battery-cells">${cells}</div>
-                      <span class="elec-num" style="font-size:10px; color:#f3d078;">NIVEAU ${b.level} / 6</span>
-                    </div>
-                  `;
-                }).join("")}
-              </div>
-
-              <div class="mep-regimes-grid">
-                <div class="regime-box">
-                  <div class="regime-header regime-pompier">MODÈLE POMPIER · PERTES (NIVEAUX 1–3)</div>
-                  <div class="attitudes-row" style="grid-template-columns:repeat(3,1fr);">
-                    <div class="attitude-btn ${lvl===1?'is-active':''}" onclick="updateBatteryLevel('${selBat.id}', 1)"><strong>1</strong><span style="font-size:9.5px; color:#f87171;">EFFONDREMENT</span></div>
-                    <div class="attitude-btn ${lvl===2?'is-active':''}" onclick="updateBatteryLevel('${selBat.id}', 2)"><strong>2</strong><span style="font-size:9.5px; color:#fb7185;">DÉSENGAGEMENT</span></div>
-                    <div class="attitude-btn ${lvl===3?'is-active':''}" onclick="updateBatteryLevel('${selBat.id}', 3)"><strong>3</strong><span style="font-size:9.5px; color:#fbbf24;">INSTABILITÉ</span></div>
-                  </div>
-                </div>
-                <div class="regime-box">
-                  <div class="regime-header regime-architecte">MODÈLE ARCHITECTE · GAINS (NIVEAUX 4–5)</div>
-                  <div class="attitudes-row" style="grid-template-columns:repeat(2,1fr);">
-                    <div class="attitude-btn ${lvl===4?'is-active':''}" onclick="updateBatteryLevel('${selBat.id}', 4)"><strong>4</strong><span style="font-size:9.5px; color:#34d399;">STABILITÉ</span></div>
-                    <div class="attitude-btn ${lvl===5?'is-active':''}" onclick="updateBatteryLevel('${selBat.id}', 5)"><strong>5</strong><span style="font-size:9.5px; color:#4ade80;">PROGRESSION</span></div>
-                  </div>
-                </div>
-                <div class="regime-box">
-                  <div class="regime-header regime-champion">CHAMPION (6)</div>
-                  <div class="attitudes-row" style="grid-template-columns:1fr;">
-                    <div class="attitude-btn ${lvl===6?'is-active':''}" onclick="updateBatteryLevel('${selBat.id}', 6)"><strong>6</strong><span style="font-size:9.5px; color:#f4d58d;">CONQUÊTE</span></div>
-                  </div>
-                </div>
-              </div>
-
-              <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; padding:12px; border-radius:10px; background:#040812; border:1px solid rgba(244,213,141,0.3);">
-                <div class="alt-flow-tag tag-picam" style="padding:8px; text-align:center;">PICAM (Pertes) : <strong>${picamVal}</strong></div>
-                <div class="alt-flow-tag tag-dicam" style="padding:8px; text-align:center;">DICAM (Dormances) : <strong>${dicamVal}</strong></div>
-                <div class="alt-flow-tag tag-gicam" style="padding:8px; text-align:center;">GICAM (Gains) : <strong>${gicamVal}</strong></div>
-                <div class="alt-flow-tag tag-vicam" style="padding:8px; text-align:center;">VICAM (Victoires) : <strong>${vicamVal}</strong></div>
-              </div>
-            </div>
-          `;
-          return;
-        }
-
-        screen.innerHTML = `
-          <div class="oled-subbar">
-            <span class="oled-subbar-title">◈ QUADRANT PATRIMOINE &amp; SAISON VICAM · POSITION SUR LE MARCHÉ</span>
-            <div class="sub-switch-group">
-              <button type="button" class="sub-pill is-active" onclick="appState.quadrantSubView='marche'; renderCockpit();">Position Patrimoine &amp; VICAM</button>
-              <button type="button" class="sub-pill" onclick="appState.quadrantSubView='batteries'; renderCockpit();">Batteries MEP (Énergie Décisionnelle)</button>
+            <div class="cavity-glass-blue profile-cavity-box">
+              <span class="elec-num" style="font-size:10.5px; color:${isA ? '#34d399' : '#f8fafc'};">
+                ${isA ? `+${fmt(p.minDay)} € à +${fmt(p.maxDay)} €/jour` : `${fmt(p.minDay)} € à ${fmt(p.maxDay)} €/jour`}
+              </span>
+              <span style="font-size:9px; color:${isA ? '#34d399' : '#94a3b8'};">
+                Classe <span style="color:${isA ? '#34d399' : '#f87171'};">${isA ? 'A' : p.cls}</span>
+              </span>
+              <span class="gold-info-btn">i</span>
             </div>
           </div>
+        `;
+
+        screen.innerHTML = `
           <div class="locked-cockpit-grid">
+            <!-- GAUCHE : LE BÂTIMENT DE TOM -->
             <section class="cockpit-col">
               <div>
                 <div class="col-header">
                   <div>
                     <h2 class="col-main-title">LE BÂTIMENT DE TOM</h2>
-                    <div class="col-sub-title"><span>5 ENVELOPPES ANNUELLES CONNUES</span></div>
+                    <div class="col-sub-title"><span>MODÉLISATION TEHA</span> <span class="gold-info-btn">i</span></div>
                   </div>
-                  <span style="font-size:10px; color:#94a3b8; text-align:right;">Position Marché<br/>Charges connues</span>
                 </div>
 
-                <div class="building-wrap" style="margin-top:10px;">
-                  <svg viewBox="0 0 436 54" style="width:100%; height:auto; display:block;" preserveAspectRatio="none">
-                    <rect x="78" y="3" width="16" height="14" fill="#0B0F19" stroke="#263042" stroke-width="0.9" />
-                    <rect x="50" y="9" width="336" height="2" rx="1" fill="#D4AF37" fill-opacity="0.6" />
-                    <polygon points="52,11 384,11 436,49 0,49" fill="#0D121D" stroke="#263042" stroke-width="1" />
-                    <rect x="0" y="49" width="436" height="4" fill="#141A27" stroke="#2B3548" stroke-width="0.75" />
+                <div class="building-wrap" style="margin-top:14px;">
+                  <svg viewBox="0 0 440 54" style="width:100%; height:auto; display:block;" preserveAspectRatio="none">
+                    <rect x="78" y="3" width="16" height="14" fill="#080c15" stroke="#222b3d" stroke-width="0.9" />
+                    <rect x="50" y="9" width="340" height="2" rx="1" fill="#D4AF37" fill-opacity="0.65" />
+                    <polygon points="52,11 388,11 440,49 0,49" fill="#0b101b" stroke="#222b3d" stroke-width="1" />
+                    <rect x="0" y="49" width="440" height="4" fill="#121826" stroke="#273145" stroke-width="0.75" />
                   </svg>
                   <div class="building-body">
                     ${appState.envelopes.map(env => `
                       <div class="building-floor-row" onclick="appState.selectedCamId='${env.camLink}'; setCockpitMode('cams');">
                         <div class="floor-left">
                           <div class="floor-icon-box">✉</div>
-                          <div class="floor-label"><span class="elec-num" style="color:#f3d078;">${env.num}</span><span>${env.name}</span></div>
+                          <div class="floor-label">
+                            <span class="elec-num" style="color:#f3d078;">${env.num}</span>
+                            <span>${env.name}</span>
+                            <span class="gold-info-btn">i</span>
+                          </div>
                         </div>
-                        <div class="cavity-flat-blue floor-amount-box elec-num">${fmt(env.amount)} €/an</div>
+                        <div class="cavity-glass-blue floor-amount-box elec-num">${fmt(env.amount)} €/an</div>
                       </div>
                     `).join("")}
                   </div>
@@ -789,73 +788,57 @@
               </div>
 
               <div class="left-bottom-grid">
-                <div class="bottom-flat-box">
-                  <span style="font-size:10px; color:#94a3b8;">Coût annuel du bâtiment</span>
-                  <div class="elec-num" style="font-size:16px; color:#f3d078; margin-top:4px;">${fmt(bYear)} €/an</div>
+                <div class="cavity-glass-blue bottom-flat-box">
+                  <span style="font-size:10px; color:#94a3b8;">Coût du bâtiment de Tom</span>
+                  <div class="elec-num" style="font-size:17px; color:#f3d078; margin-top:5px;">${fmt(bYear)} €/an</div>
                 </div>
-                <div class="bottom-flat-box">
-                  <span style="font-size:10px; color:#94a3b8;">Coût quotidien du bâtiment</span>
-                  <div class="elec-num" style="font-size:16px; color:#f3d078; margin-top:4px;">${fmt(bDay)} €/jour</div>
+                <div class="cavity-glass-blue bottom-flat-box">
+                  <span style="font-size:10px; color:#94a3b8;">Coût du bâtiment de Tom</span>
+                  <div class="elec-num" style="font-size:17px; color:#f3d078; margin-top:5px;">${fmt(bDay)} €/jour</div>
                 </div>
               </div>
             </section>
 
             <div class="center-groove"></div>
 
+            <!-- DROITE : LES PERTES DES ANGLES MORTS DE TOM (P.I.C. & M.E.D.H.) -->
             <section class="cockpit-col">
               <div>
                 <div class="col-header">
                   <div>
-                    <h2 class="col-main-title">MAÎTRISE DE L'INSTALLATION (5 CAM)</h2>
-                    <div class="col-sub-title"><span>CLIQUEZ SUR UN CAM POUR OUVRIR SES 7 TCV &amp; 6 ALTITUDES</span></div>
+                    <h2 class="col-main-title">${isA ? "GAINS DES JOURNÉES ÉLEVÉES EN CLASSE A" : "LES PERTES DES ANGLES MORTS DE TOM"}</h2>
+                    <div class="col-sub-title"><span>MODÉLISATION TEHA</span> <span class="gold-info-btn">i</span></div>
                   </div>
                 </div>
 
-                <div class="cam-list" style="margin-top:8px;">
-                  ${Object.values(appState.cams).map(cam => `
-                    <div class="cam-row" onclick="appState.selectedCamId='${cam.id}'; setCockpitMode('cams');">
-                      <div>
-                        <div class="cam-name-line"><span><span class="cam-initial">CAM ${cam.initial}</span>${cam.rest}</span> <span style="font-size:9.5px; color:#64748b;">(7 TCV)</span></div>
-                        <div class="cam-sub-line">${cam.subtitle}</div>
-                      </div>
-                      <div class="cavity-flat-blue cam-cavity-box">
-                        <span style="font-size:9.5px; color:#f3d078; font-weight:700;">Ouvrir →</span>
-                        <span class="elec-num" style="font-size:11px; color:#f8fafc;">${fmt(cam.lossYear)} €/an · ${fmt(Math.round(cam.lossYear/365))} €/j</span>
-                      </div>
-                    </div>
-                  `).join("")}
+                <div style="margin-top:10px;">
+                  <div class="profile-group-title">Tom pilote ses bâtiments à travers les trois profils P.I.C. <span class="gold-info-btn">i</span></div>
+                  ${appState.picProfiles.map(renderProfileRow).join("")}
+                </div>
+
+                <div style="margin-top:10px;">
+                  <div class="profile-group-title">Tom pilote ses journées à travers quatre profils M.E.D.H. <span class="gold-info-btn">i</span></div>
+                  ${appState.medhProfiles.map(renderProfileRow).join("")}
                 </div>
               </div>
 
-              <div class="vicam-season-card">
-                <div style="display:flex; justify-content:space-between; font-size:10.5px;">
-                  <span style="color:#f3d078; font-weight:600;">ENVELOPPE VICAM (Saison) : <span class="elec-num" style="color:#34d399;">${fmt(vicamYear)} €/an</span></span>
-                  <span style="color:#34d399;">${appState.vicamStage >= 100 ? "🏆 TROPHÉE PATRIMONIAL" : appState.vicamStage >= 50 ? "⚡ TROPHÉE ÉNERGIE" : "Objectif 100%"}</span>
-                </div>
-                <div class="vicam-bar-track"><div class="vicam-bar-fill" style="width:${appState.vicamStage}%;"></div></div>
-                <div class="vicam-milestones">
-                  <button type="button" class="vicam-step-btn ${appState.vicamStage>=0?'is-reached':''}" onclick="appState.vicamStage=0; renderCockpit();">VICAM 0%<br/>Départ</button>
-                  <button type="button" class="vicam-step-btn ${appState.vicamStage>=25?'is-reached':''}" onclick="appState.vicamStage=25; renderCockpit();">VICAM 25%<br/>20 000 €</button>
-                  <button type="button" class="vicam-step-btn ${appState.vicamStage>=50?'is-reached':''}" onclick="appState.vicamStage=50; renderCockpit();">VICAM 50%<br/>⚡ Énergie</button>
-                  <button type="button" class="vicam-step-btn ${appState.vicamStage>=100?'is-trophy':''}" onclick="appState.vicamStage=100; renderCockpit();">VICAM 100%<br/>🏆 Trophée</button>
-                </div>
-              </div>
-
-              <div class="right-bottom-3cols">
+              <div class="cavity-glass-blue right-bottom-3cols">
                 <div class="rb-col">
-                  <span style="font-size:9.5px; color:#94a3b8;">Pertes angles morts / jour</span>
-                  <span class="elec-num" style="font-size:11.5px; color:#f87171;">${fmt(cDay)} €/jour</span>
-                  <span style="font-size:9px; color:#64748b;">vs ${fmt(bDay)} €/j bâtiment</span>
+                  <span style="font-size:9px; color:#94a3b8;">Les journées de Tom aujourd'hui :</span>
+                  <span style="font-size:9.5px; color:#cbd5e1;">Classe <span style="color:#f87171;">F / E / D</span></span>
+                  <button type="button" class="toggle-pill-mini" onclick="appState.classTarget='today'; renderCockpit();">Aujourd'hui</button>
                 </div>
                 <div class="rb-col">
-                  <span style="font-size:9.5px; color:#94a3b8;">Accès Cockpit TEHA™</span>
-                  <span class="elec-num" style="font-size:11.5px; color:#f3d078;">13,70 €/jour</span>
-                  <span style="font-size:9px; color:#34d399;">Soit ${Math.max(1, Math.round((13.7/cDay)*100))}% des pertes</span>
+                  <span style="font-size:9px; color:#94a3b8;">Les journées de Tom</span>
+                  <span style="font-size:9.5px; color:#34d399;">élevées vers Classe A</span>
+                  <button type="button" class="toggle-pill-mini is-class-a" onclick="appState.classTarget=isA?'today':'classA'; renderCockpit();">
+                    ${isA ? "✓ Mode Classe A" : "Classe A"}
+                  </button>
                 </div>
                 <div class="rb-col">
-                  <span style="font-size:9.5px; color:#94a3b8;">Potentiel récupérable / an</span>
-                  <span class="elec-num" style="font-size:11.5px; color:#34d399;">${fmt(cYear)} €/an</span>
-                  <span style="font-size:9px; color:#f3d078;">Autofinance ${Math.round((cYear/bYear)*100)}% du bien</span>
+                  <span style="font-size:9px; color:#94a3b8;">Potentiel de récupération</span>
+                  <span style="font-size:9px; color:#f3d078;">des pertes des angles morts</span>
+                  <span class="elec-num" style="font-size:10.5px; color:#34d399;">9 980 € à 82 750 €/jour</span>
                 </div>
               </div>
             </section>
@@ -864,14 +847,126 @@
         return;
       }
 
-      if (appState.cockpitMode === "cams") {
-        heading.textContent = `2. LES 5 CAM — CAM ${activeCam.initial}${activeCam.rest} (7 TCV & ÉCHELLE DES 6 ALTITUDES)`;
-        const selAlt = ALTITUDES_6[appState.selectedAltitudeIdx] || ALTITUDES_6[1];
-        const isBuilding = activeCam.entityMode === "building";
+      // -------------------------------------------------------------------
+      // 2. QUADRANTS TEHA™ (VRAI RADAR 2D MARCHÉ + 6 BATTERIES MEP)
+      // -------------------------------------------------------------------
+      if (appState.cockpitMode === "quadrants") {
+        heading.textContent = "2. QUADRANTS TEHA™ — POSITION DU PATRIMOINE SUR LE MARCHÉ & BATTERIES MEP";
+        const selBat = BATTERIES_MEP.find(b => b.id === appState.selectedBatteryId) || BATTERIES_MEP[2];
+        const alt = ALTITUDES_6[appState.selectedAltitudeIdx] || ALTITUDES_6[1];
+        const rx = 25 + alt.level * 11;
+        const ry = 85 - alt.level * 12;
 
         screen.innerHTML = `
           <div class="oled-subbar">
-            <span class="oled-subbar-title">◈ MAÎTRISE DE L'INSTALLATION · SÉLECTIONNEZ L'UNIVERS PUIS LA TCV</span>
+            <span class="oled-subbar-title">◈ RADAR 2D DE POSITIONNEMENT MARCHÉ (BRIQUE / ÉNERGIE) &amp; ÉNERGIE DÉCISIONNELLE MEP</span>
+            <button type="button" class="sub-pill is-active" onclick="setCockpitMode('cams')">Ajuster l'Altitude sur les 5 CAM →</button>
+          </div>
+
+          <div class="quadrant-2d-layout">
+            <!-- RADAR 2D ORTHOGONAL -->
+            <div>
+              <div style="font-size:11px; color:#f4d58d; letter-spacing:0.1em; margin-bottom:8px;">MATRICE DE POSITIONNEMENT PATRIMONIAL (2 DIMENSIONS)</div>
+              <div class="radar-matrix">
+                <div class="quad-axis-v"></div>
+                <div class="quad-axis-h"></div>
+                <div class="quad-cell" style="background:rgba(16,185,129,0.06);">
+                  <span style="font-size:9.5px; color:#34d399; letter-spacing:0.08em;">CADRAN II · ÉNERGIE HAUTE / BRIQUE À VALORISER</span>
+                  <span style="font-size:10px; color:#64748b;">Transition Énergétique engagée</span>
+                </div>
+                <div class="quad-cell" style="background:rgba(244,213,141,0.1);">
+                  <span style="font-size:9.5px; color:#f4d58d; letter-spacing:0.08em;">CADRAN I · BÂTIMENT TROPHÉE (CLASSE A)</span>
+                  <span style="font-size:10px; color:#f3d078;">Valeur verte maximale · Triple Conquête</span>
+                </div>
+                <div class="quad-cell" style="background:rgba(239,68,68,0.08);">
+                  <span style="font-size:9.5px; color:#f87171; letter-spacing:0.08em;">CADRAN III · BÂTIMENT GOUFFRE (CLASSE F/E)</span>
+                  <span style="font-size:10px; color:#fca5a5;">Pertes d'écart maximales · Décote bancaire</span>
+                </div>
+                <div class="quad-cell" style="background:rgba(245,158,11,0.06);">
+                  <span style="font-size:9.5px; color:#fbbf24; letter-spacing:0.08em;">CADRAN IV · BÂTIMENT MIRAGE (CLASSE D)</span>
+                  <span style="font-size:10px; color:#94a3b8;">Belle brique mais passoire énergétique</span>
+                </div>
+                <div class="quad-reticle" style="left:${rx}%; top:${ry}%;" title="Position actuelle : ${alt.code}"></div>
+              </div>
+              <div style="display:flex; justify-content:space-between; font-size:9.5px; color:#8b9bb4; margin-top:6px;">
+                <span>← Axe Horizontal : Position Marché Brique (Achat / Vente / Banque) →</span>
+                <span style="color:#f4d58d;">Position : ${alt.code} (${alt.buildingType})</span>
+              </div>
+            </div>
+
+            <!-- LES 6 BATTERIES MEP -->
+            <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+              <div>
+                <div style="font-size:11px; color:#f4d58d; letter-spacing:0.1em; margin-bottom:6px;">ÉNERGIE DÉCISIONNELLE · ON PERD OU ON GAGNE AVANT D'AGIR</div>
+                <div class="batteries-6-grid">
+                  ${BATTERIES_MEP.map(b => {
+                    const cells = [1, 2, 3, 4, 5, 6].map(n => {
+                      let cls = n <= b.level ? (b.level <= 2 ? "lit-red" : b.level === 3 ? "lit-amber" : b.level <= 5 ? "lit-green" : "lit-gold") : "";
+                      return `<div class="b-cell ${cls}"></div>`;
+                    }).join("");
+                    return `
+                      <div class="battery-card ${b.id===selBat.id?'is-selected':''}" onclick="appState.selectedBatteryId='${b.id}'; renderCockpit();">
+                        <span style="font-size:8px; color:#f4d58d;">${b.group}</span>
+                        <span style="font-size:10px; color:#f8fafc;">${b.name}</span>
+                        <div class="battery-cells">${cells}</div>
+                        <span class="elec-num" style="font-size:9px; color:#f3d078;">NIV. ${b.level}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+
+              <div class="cavity-glass-blue" style="padding:12px; border-radius:10px; display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; font-size:11px;">
+                  <span>Charge de <strong style="color:#f4d58d;">${selBat.name}</strong> : Niveau ${selBat.level}/6</span>
+                  <span style="color:${selBat.level<=3?'#f87171':selBat.level<=5?'#34d399':'#f4d58d'};">
+                    ${selBat.level<=3?'MODÈLE POMPIER (PERTES)':selBat.level<=5?'MODÈLE ARCHITECTE (GAINS)':'MODÈLE CHAMPION (VICTOIRES)'}
+                  </span>
+                </div>
+                <input type="range" min="1" max="6" value="${selBat.level}" style="width:100%; accent-color:#f4d58d; cursor:pointer;" oninput="updateBatteryLevel('${selBat.id}', this.value)" />
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
+                <div class="cavity-glass-blue" style="padding:10px; border-radius:8px; text-align:center;">
+                  <span style="font-size:9px; color:#94a3b8;">Trésorerie d'écart Pompier</span>
+                  <div class="elec-num" style="font-size:12px; color:#f87171; margin-top:3px;">PICAM -12 400 € · DICAM -8 900 €</div>
+                </div>
+                <div class="cavity-glass-blue" style="padding:10px; border-radius:8px; text-align:center;">
+                  <span style="font-size:9px; color:#94a3b8;">Trésorerie d'écart Champion</span>
+                  <div class="elec-num" style="font-size:12px; color:#34d399; margin-top:3px;">GICAM +28 000 € · VICAM +41 500 €</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      // -------------------------------------------------------------------
+      // 3. LES 5 CAM — CADRAN 360° DES 7 TCV + RAMPE ASCENDANTE 6 ALTITUDES
+      // -------------------------------------------------------------------
+      if (appState.cockpitMode === "cams") {
+        heading.textContent = `3. LES 5 CAM — CAM ${activeCam.initial}${activeCam.rest} (CADRAN 360° & RAMPE DES 6 ALTITUDES)`;
+        const selAlt = ALTITUDES_6[appState.selectedAltitudeIdx] || ALTITUDES_6[1];
+        const isBuilding = activeCam.entityMode === "building";
+
+        // Coordonnées circulaires à 360° pour les 7 TCV
+        const nodesHtml = activeCam.tcvs.map((t, i) => {
+          const angle = (-90 + i * (360 / 7)) * (Math.PI / 180);
+          const x = 50 + 39 * Math.cos(angle);
+          const y = 50 + 39 * Math.sin(angle);
+          return `
+            <button type="button" class="tcv-node-btn ${i===appState.selectedTcvIdx?'is-active':''}"
+                    style="left:${x}%; top:${y}%;"
+                    onclick="appState.selectedTcvIdx=${i}; renderCockpit();">
+              TCV ${i+1}
+            </button>
+          `;
+        }).join("");
+
+        screen.innerHTML = `
+          <div class="oled-subbar">
+            <span class="oled-subbar-title">◈ MAÎTRISE DE L'INSTALLATION · SÉLECTIONNEZ L'UNIVERS PUIS VOTRE ALTITUDE</span>
             <div class="sub-switch-group">
               ${Object.values(appState.cams).map(c => `
                 <button type="button" class="sub-pill ${c.id===activeCam.id?'is-active':''}" onclick="appState.selectedCamId='${c.id}'; renderCockpit();">
@@ -882,122 +977,116 @@
           </div>
 
           <div class="cam-workspace">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px;">
-              <div>
-                <div style="font-size:16px; font-weight:600; color:#f8fafc;">CAM ${activeCam.initial}${activeCam.rest} — <span style="color:#94a3b8; font-weight:300;">${activeCam.subtitle}</span></div>
-                <div style="font-size:10.5px; color:#f4d58d;">Disque des 7 Trajectoires de Création de Valeur (TCV) :</div>
-              </div>
-              <div style="font-size:11px; color:#cbd5e1; background:#050914; padding:6px 12px; border-radius:8px; border:1px solid rgba(244,213,141,0.3);">
-                Représentation visuelle : <strong style="color:#f4d58d;">${isBuilding ? "ÉVOLUTION DU BÂTIMENT (GOUFFRE → TROPHÉE)" : "POSTURE DU PILOTE EN COCKPIT"}</strong>
-              </div>
-            </div>
-
-            <div class="tcv-7-bar">
-              ${activeCam.tcvs.map((t, i) => `
-                <button type="button" class="tcv-pill ${i===appState.selectedTcvIdx?'is-active':''}" onclick="appState.selectedTcvIdx=${i}; renderCockpit();">
-                  ${t}
-                </button>
-              `).join("")}
-            </div>
-
-            <div class="altitudes-6-grid">
-              ${ALTITUDES_6.map((alt, idx) => {
-                const tierCls = alt.tier === "low" ? "alt-low" : alt.tier === "mid" ? "alt-mid" : "alt-high";
-                const entityTitle = isBuilding ? alt.buildingType : alt.posture;
-                const entityIcon = isBuilding
-                  ? `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`
-                  : `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>`;
-                return `
-                  <div class="altitude-card ${tierCls} ${idx===appState.selectedAltitudeIdx?'is-selected':''}" onclick="selectAltitude(${idx})">
-                    <span class="alt-badge" style="color:${alt.tier==='low'?'#fca5a5':alt.tier==='mid'?'#6ee7b7':'#f4d58d'};">${alt.code}</span>
-                    <span style="font-size:10px; font-weight:700; color:#f8fafc;">${entityTitle}</span>
-                    <div class="alt-entity-visual">${entityIcon}</div>
-                    <div style="font-size:9px; color:#94a3b8;">${alt.zone}</div>
-                    ${alt.picam !== 0 ? `<div class="alt-flow-tag tag-picam">PICAM | ${fmt(alt.picam)} €</div>` : ""}
-                    ${alt.dicam !== 0 ? `<div class="alt-flow-tag tag-dicam">DICAM | ${fmt(alt.dicam)} €</div>` : ""}
-                    ${alt.gicam !== 0 ? `<div class="alt-flow-tag tag-gicam">GICAM | +${fmt(alt.gicam)} €</div>` : ""}
-                    ${alt.vicam !== 0 ? `<div class="alt-flow-tag tag-vicam">VICAM | +${fmt(alt.vicam)} €</div>` : ""}
-                  </div>
-                `;
-              }).join("")}
-            </div>
-
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding:12px 14px; border-radius:10px; background:#050914; border:1px solid rgba(244,213,141,0.32);">
-              <div style="font-size:11.5px; color:#cbd5e1;">
-                Trajectoire sélectionnée : <strong style="color:#f4d58d;">${activeCam.tcvs[appState.selectedTcvIdx]}</strong> · Position actuelle : <strong style="color:#f8fafc;">${selAlt.code} (${isBuilding ? selAlt.buildingType : selAlt.posture})</strong>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="t-btn t-btn--gold" onclick="createTicketFromAltitude()">
-                  ◈ Générer Ticket Précodé → Tour de Babel
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-        return;
-      }
-
-      if (appState.cockpitMode === "babel") {
-        heading.textContent = "3. TOUR DE BABEL TEHA™ — TICKETS PRÉCODÉS & MATCHING D'ALTITUDE EXPERTS";
-        screen.innerHTML = `
-          <div class="oled-subbar">
-            <span class="oled-subbar-title">◈ CONSOLE TOUR DE BABEL · TRADUCTION UNIVERSELLE BRIQUE &amp; ÉNERGIE</span>
-            <button type="button" class="sub-pill is-active" onclick="setCockpitMode('cams')">+ Créer un nouveau Ticket depuis les 5 CAM</button>
-          </div>
-          <div class="cam-workspace">
-            <div style="font-size:15px; color:#f8fafc; font-weight:600;">Vos Tickets Précodés prêts pour le Matching d'Altitude</div>
-            <p style="font-size:12px; color:#94a3b8;">Chaque ticket traduit votre installation en langage TEHA™ standardisé afin que les experts certifiés interviennent à la bonne altitude, sans perte de temps ni jargon.</p>
-            <div style="display:flex; flex-direction:column; gap:9px;">
-              ${appState.tickets.map(tk => `
-                <div style="padding:12px 14px; border-radius:10px; background:#050914; border:1px solid rgba(244,213,141,0.32); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-                  <div>
-                    <div class="elec-num" style="font-size:12px; color:#f4d58d; font-weight:700;">${tk.code} · ${tk.univers}</div>
-                    <div style="font-size:11.5px; color:#f8fafc; margin-top:2px;">${tk.tcv} (${tk.altitude})</div>
-                  </div>
-                  <div style="display:flex; align-items:center; gap:10px;">
-                    <span class="elec-num" style="font-size:12px; color:#34d399;">Enjeu : ${fmt(tk.loss)} €/an</span>
-                    <button type="button" class="t-btn t-btn--gold" onclick="openStripeModal()">Activer le Matching Expert →</button>
-                  </div>
+            <div class="cam-top-split">
+              <!-- CADRAN CIRCULAIRE 360° DES 7 TCV -->
+              <div class="radar-360-box">
+                <div class="radar-ring-inner"></div>
+                <div class="radar-center-hub">
+                  <span style="font-size:11px; color:#f4d58d; letter-spacing:0.1em;">CAM ${activeCam.initial}${activeCam.rest}</span>
+                  <span style="font-size:8.5px; color:#94a3b8; margin-top:2px;">7 TCV · 360°</span>
                 </div>
-              `).join("")}
+                ${nodesHtml}
+              </div>
+
+              <!-- RAMPE ASCENDANTE DES 6 ALTITUDES (ESCALIER F -> A) -->
+              <div class="altitude-staircase">
+                ${ALTITUDES_6.map((alt, idx) => {
+                  const haloCls = alt.tier === "red" ? "halo-red" : alt.tier === "green" ? "halo-green" : "halo-gold";
+                  const titleColor = alt.tier === "red" ? "#f87171" : alt.tier === "green" ? "#4ade80" : "#f4d58d";
+                  const pilotSvg = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 4.5-6 7-6s5.5 2 7 6"/><path d="M8 7h8"/></svg>`;
+                  const bldSvg = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`;
+                  return `
+                    <div class="stair-step ${idx===appState.selectedAltitudeIdx?'is-selected':''}"
+                         style="margin-bottom:${alt.marginBottom}px;"
+                         onclick="appState.selectedAltitudeIdx=${idx}; renderCockpit();">
+                      <span style="font-size:10.5px; letter-spacing:0.08em; color:${titleColor};">${alt.code}</span>
+                      <span style="font-size:9px; color:#f8fafc; letter-spacing:0.06em;">${alt.posture}</span>
+                      <span style="font-size:8.5px; color:#94a3b8;">${alt.buildingType}</span>
+                      <div class="pilot-halo ${haloCls}">${isBuilding ? bldSvg : pilotSvg}</div>
+                      <span class="perf-model-pill">Modèles de performance</span>
+                      ${alt.picam !== 0 ? `<div class="flow-chip chip-picam">PICAM | ${alt.picam}€</div>` : ""}
+                      ${alt.dicam !== 0 ? `<div class="flow-chip chip-dicam">DICAM | ${alt.dicam}€</div>` : ""}
+                      ${alt.gicam !== 0 ? `<div class="flow-chip chip-gicam">GICAM | +${alt.gicam}€</div>` : ""}
+                      ${alt.vicam !== 0 ? `<div class="flow-chip chip-vicam">VICAM | +${alt.vicam}€</div>` : ""}
+                    </div>
+                  `;
+                }).join("")}
+
+                <div class="stair-zone-labels">
+                  <span style="color:#f87171;">— BASSE ALTITUDE (PERTES) —</span>
+                  <span style="color:#4ade80;">— TRANSITION —</span>
+                  <span style="color:#f4d58d;">— HAUTE ALTITUDE —</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cavity-glass-blue" style="padding:11px 14px; border-radius:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div style="font-size:11px; color:#cbd5e1;">
+                Trajectoire active : <span style="color:#f4d58d;">${activeCam.tcvs[appState.selectedTcvIdx]}</span> ·
+                Altitude : <span style="color:#f8fafc;">${selAlt.code} (${selAlt.posture} · ${selAlt.buildingType})</span>
+              </div>
+              <button type="button" class="t-btn t-btn--gold" onclick="createTicketFromAltitude()">
+                ◈ Générer Ticket Précodé → Tour de Babel
+              </button>
             </div>
           </div>
         `;
         return;
       }
 
-      if (appState.cockpitMode === "genesis") {
-        heading.textContent = "4. GENÈSE & CONTACT TEHA™ — UN PARCOURS UNIQUE AU MARCHÉ";
+      // -------------------------------------------------------------------
+      // 4. TOUR DE BABEL TEHA™
+      // -------------------------------------------------------------------
+      if (appState.cockpitMode === "babel") {
+        heading.textContent = "4. TOUR DE BABEL TEHA™ — TICKETS PRÉCODÉS & MATCHING D'ALTITUDE";
         screen.innerHTML = `
           <div class="oled-subbar">
-            <span class="oled-subbar-title">✦ LA SIGNATURE DU FONDATEUR · INGÉNIERIE · FOOTBALL · AÉRONAUTIQUE</span>
-            <button type="button" class="sub-pill" onclick="setCockpitMode('quadrants')">✕ Retour aux Quadrants</button>
+            <span class="oled-subbar-title">◈ CONSOLE TOUR DE BABEL · LANGAGE UNIVERSEL BRIQUE &amp; ÉNERGIE</span>
+            <button type="button" class="sub-pill is-active" onclick="setCockpitMode('cams')">+ Créer un Ticket depuis les 5 CAM</button>
           </div>
           <div class="cam-workspace">
-            <div style="font-size:17px; color:#f8fafc; font-weight:600;">Pourquoi le Cockpit Immobilier TEHA™ n'a aucun équivalent sur le marché</div>
+            ${appState.tickets.map(tk => `
+              <div class="cavity-glass-blue" style="padding:12px 14px; border-radius:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                  <div class="elec-num" style="font-size:11.5px; color:#f4d58d;">${tk.code} · ${tk.univers}</div>
+                  <div style="font-size:11px; color:#e2e8f0; margin-top:2px;">${tk.tcv} (${tk.altitude}) · <span style="color:#34d399;">${tk.loss}</span></div>
+                </div>
+                <button type="button" class="t-btn t-btn--gold" onclick="openStripeModal()">Activer le Matching Expert →</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      // -------------------------------------------------------------------
+      // 5. GENÈSE & CONTACT TEHA™
+      // -------------------------------------------------------------------
+      if (appState.cockpitMode === "genesis") {
+        heading.textContent = "5. GENÈSE & CONTACT TEHA™ — INGÉNIERIE · FOOTBALL · AÉRONAUTIQUE";
+        screen.innerHTML = `
+          <div class="oled-subbar">
+            <span class="oled-subbar-title">✦ LA SIGNATURE DU FONDATEUR · UN PROFIL UNIQUE SUR LE MARCHÉ</span>
+            <button type="button" class="sub-pill" onclick="setCockpitMode('trophy')">✕ Retour</button>
+          </div>
+          <div class="cam-workspace">
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
-              <div class="recessed-cavity" style="padding:14px;">
-                <div style="color:#f4d58d; font-size:11px; font-weight:800; margin-bottom:6px;">01 · 15 ANS D'INGÉNIERIE &amp; PIONNIER PEB</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Parmi les tout premiers conseillers en Performance Énergétique des Bâtiments (PEB) en Belgique. La maîtrise de l'écart entre la Classe F et la Classe A est au cœur de chaque calcul du Cockpit.</p>
+              <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
+                <div style="color:#f4d58d; font-size:10.5px; letter-spacing:0.1em; margin-bottom:6px;">01 · 15 ANS D'INGÉNIERIE &amp; PIONNIER PEB</div>
+                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Parmi les tout premiers conseillers en Performance Énergétique des Bâtiments (PEB) en Belgique. La mesure de l'écart entre la Classe F et la Classe A fonde chaque instrument du Cockpit.</p>
               </div>
-              <div class="recessed-cavity" style="padding:14px;">
-                <div style="color:#34d399; font-size:11px; font-weight:800; margin-bottom:6px;">02 · 10 ANS DE DESIGN DU SOULIER D'ÉBÈNE</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Créateur et livreur officiel pendant 10 ans du prestigieux Trophée du Soulier d'Ébène en Belgique : la culture de la haute performance, des batteries d'énergie et de la conquête.</p>
+              <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
+                <div style="color:#34d399; font-size:10.5px; letter-spacing:0.1em; margin-bottom:6px;">02 · 10 ANS DE DESIGN DU SOULIER D'ÉBÈNE</div>
+                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Concepteur et livreur officiel pendant 10 ans du Trophée du Soulier d'Ébène : la culture de la haute performance, de l'énergie décisionnelle et de la conquête.</p>
               </div>
-              <div class="recessed-cavity" style="padding:14px;">
-                <div style="color:#93c5fd; font-size:11px; font-weight:800; margin-bottom:6px;">03 · IMMERSION EN COCKPIT AIRBUS</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Visite des usines Airbus à Toulouse et immersion en plein vol dans le cockpit d'un avion commercial (trajet Toulouse → Châteauroux) : la naissance d'un pilotage patrimonial par panneaux et altitude de croisière.</p>
+              <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
+                <div style="color:#93c5fd; font-size:10.5px; letter-spacing:0.1em; margin-bottom:6px;">03 · IMMERSION EN COCKPIT AIRBUS</div>
+                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Visite des usines Airbus à Toulouse et immersion en plein vol dans le cockpit d'un avion commercial (trajet Toulouse → Châteauroux) : le pilotage patrimonial par altitude de croisière.</p>
               </div>
             </div>
-
-            <div style="padding:14px; border-radius:10px; background:#050914; border:1px solid rgba(244,213,141,0.35); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
-              <div>
-                <div style="font-size:12px; font-weight:700; color:#f4d58d;">CONTACTER L'ÉQUIPE TEHA™ (AUDITS, PARTENARIATS &amp; QUESTIONS)</div>
-                <div style="font-size:11.5px; color:#cbd5e1; margin-top:3px;">Ligne directe : <strong style="color:#fff;">pilote@cockpitimmobilierteha.com</strong> · Bruxelles, Belgique</div>
-              </div>
-              <a href="mailto:pilote@cockpitimmobilierteha.com?subject=Contact%20Cockpit%20Immobilier%20TEHA" class="t-btn t-btn--gold" style="text-decoration:none;">
-                ✉ Envoyer un message direct à TEHA™
-              </a>
+            <div class="cavity-glass-blue" style="padding:14px; border-radius:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+              <div style="font-size:11.5px; color:#cbd5e1;">Ligne directe TEHA™ : <span style="color:#f4d58d;">pilote@cockpitimmobilierteha.com</span></div>
+              <a href="mailto:pilote@cockpitimmobilierteha.com?subject=Contact%20Cockpit%20Immobilier%20TEHA" class="t-btn t-btn--gold" style="text-decoration:none;">✉ Contacter TEHA™</a>
             </div>
           </div>
         `;
@@ -1008,22 +1097,22 @@
         heading.textContent = "COMPRENDRE L'INTERFACE — LES 3 DÉCLICS PEB DU COCKPIT TEHA™";
         screen.innerHTML = `
           <div class="oled-subbar">
-            <span class="oled-subbar-title">ⓘ ARCHITECTURE PÉDAGOGIQUE · D'OÙ VIENT LE COCKPIT ET COMMENT IL EST CONSTRUIT</span>
-            <button type="button" class="sub-pill" onclick="setCockpitMode('quadrants')">✕ Fermer</button>
+            <span class="oled-subbar-title">ⓘ D'OÙ VIENT LE COCKPIT ET COMMENT IL EST CONSTRUIT</span>
+            <button type="button" class="sub-pill" onclick="setCockpitMode('trophy')">✕ Fermer</button>
           </div>
           <div class="cam-workspace">
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
-              <div class="recessed-cavity" style="padding:14px;">
-                <div style="color:#f4d58d; font-size:11px; font-weight:800; margin-bottom:5px;">DÉCLIC PEB N°1 · LES 5 CAM &amp; 7 TCV</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">La PEB compare tout bien à sa meilleure version (Classe A). Chaque classe inférieure fabrique une <strong>perte d'écart</strong> dans les angles morts avant d'agir.</p>
+              <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
+                <div style="color:#f4d58d; font-size:10.5px; margin-bottom:5px;">DÉCLIC PEB N°1 · LES PERTES D'ÉCART</div>
+                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">La PEB évalue tout bien face à sa meilleure version (Classe A). Chaque classe inférieure fabrique une perte d'écart dans les angles morts avant même d'agir.</p>
               </div>
-              <div class="recessed-cavity" style="padding:14px;">
-                <div style="color:#34d399; font-size:11px; font-weight:800; margin-bottom:5px;">DÉCLIC PEB N°2 · LES 2 QUADRANTS</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">L'immobilier est devenu en deux dimensions : la position du patrimoine sur le marché et l'énergie décisionnelle du pilote (les 6 Batteries MEP).</p>
+              <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
+                <div style="color:#34d399; font-size:10.5px; margin-bottom:5px;">DÉCLIC PEB N°2 · L'IMMOBILIER EN 2D</div>
+                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Le propriétaire devient un Pilote Patrimonial qui gère simultanément la position de son bien sur le marché et son énergie décisionnelle (Batteries MEP).</p>
               </div>
-              <div class="recessed-cavity" style="padding:14px;">
-                <div style="color:#93c5fd; font-size:11px; font-weight:800; margin-bottom:5px;">DÉCLIC PEB N°3 · LA TOUR DE BABEL</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Face aux jargons techniques des marchés Brique et Énergie, les Tickets Précodés assurent un matching d'altitude clair avec les experts.</p>
+              <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
+                <div style="color:#93c5fd; font-size:10.5px; margin-bottom:5px;">DÉCLIC PEB N°3 · LA TOUR DE BABEL</div>
+                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Les Tickets Précodés traduisent les jargons techniques Brique et Énergie pour dialoguer à la bonne altitude avec les experts.</p>
               </div>
             </div>
           </div>
@@ -1035,10 +1124,9 @@
         heading.textContent = "CAPSULE VIDÉO — LE DÉCLIC PEB DE TOM (LE TEMPS D'UN CAFÉ)";
         const cleanUrl = (appState.videoUrl || "").trim();
         let bodyHtml = `
-          <div style="padding:24px; border-radius:12px; border:1px dashed rgba(244,213,141,0.4); background:#040812; text-align:center;">
-            <div style="color:#f4d58d; font-size:12px; font-weight:700; margin-bottom:8px;">LECTEUR VIDÉO INTÉGRÉ · CAPSULE DE TOM</div>
-            <p style="font-size:12px; color:#cbd5e1; max-width:580px; margin:0 auto 12px;">Collez l'adresse de votre vidéo YouTube (Non répertoriée) pour la visionner directement dans cet écran OLED sans quitter le Cockpit :</p>
-            <div style="display:flex; gap:8px; justify-content:center; max-width:500px; margin:0 auto;">
+          <div class="cavity-glass-blue" style="padding:24px; border-radius:12px; text-align:center;">
+            <div style="color:#f4d58d; font-size:11.5px; letter-spacing:0.1em; margin-bottom:8px;">CAPSULE VIDÉO DE TOM · INTÉGRATION DIRECTE</div>
+            <div style="display:flex; gap:8px; justify-content:center; max-width:480px; margin:0 auto;">
               <input type="url" id="videoUrlField" placeholder="https://youtu.be/..." value="${cleanUrl}" style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid #334155; background:#020408; color:#fff; font-size:12px;" />
               <button type="button" class="t-btn t-btn--gold" onclick="appState.videoUrl=document.getElementById('videoUrlField').value; renderCockpit();">Charger</button>
             </div>
@@ -1052,7 +1140,7 @@
         screen.innerHTML = `
           <div class="oled-subbar">
             <span class="oled-subbar-title">▶ VIDÉO · LE DÉCLIC PEB DE TOM</span>
-            <button type="button" class="sub-pill" onclick="setCockpitMode('quadrants')">✕ Retour</button>
+            <button type="button" class="sub-pill" onclick="setCockpitMode('trophy')">✕ Retour</button>
           </div>
           <div class="cam-workspace">${bodyHtml}</div>
         `;
@@ -1064,16 +1152,6 @@
       if (b) { b.level = Number(lvl); renderCockpit(); }
     }
 
-    function selectAltitude(idx) {
-      appState.selectedAltitudeIdx = idx;
-      const alt = ALTITUDES_6[idx];
-      const cam = appState.cams[appState.selectedCamId];
-      if (cam && alt) {
-        cam.lossYear = Math.abs(alt.picam) + Math.abs(alt.dicam);
-      }
-      renderCockpit();
-    }
-
     function createTicketFromAltitude() {
       const cam = appState.cams[appState.selectedCamId];
       const alt = ALTITUDES_6[appState.selectedAltitudeIdx];
@@ -1081,33 +1159,29 @@
       const code = `TEHA-${cam.id.toUpperCase()}-TCV${appState.selectedTcvIdx+1}-${alt.code.replace(" ","")}`;
       appState.tickets.unshift({
         code, univers: `CAM ${cam.initial}${cam.rest}`, tcv,
-        loss: Math.abs(alt.picam) + Math.abs(alt.dicam) || 12000,
-        altitude: `${alt.code} → Classe A`, status: "Nouveau ticket précodé"
+        loss: alt.picam !== 0 ? `PICAM ${alt.picam}€ | DICAM ${alt.dicam}€` : `GICAM +${alt.gicam}€`,
+        altitude: `${alt.code} → Classe A`
       });
       appState.cockpitMode = "babel";
       renderCockpit();
-      showStatus("Ticket précodé envoyé vers la Tour de Babel !");
+      showStatus("Ticket précodé envoyé vers la Tour de Babel");
     }
 
     function openStripeModal() {
       const card = document.getElementById("modalCardContent");
       card.innerHTML = `
         <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:10px; color:#f4d58d; font-weight:800; letter-spacing:0.1em;">ACTIVATION COCKPIT IMMOBILIER TEHA™ · STRIPE</span>
+          <span style="font-size:10px; color:#f4d58d; letter-spacing:0.12em;">ACTIVATION COCKPIT IMMOBILIER TEHA™ · STRIPE</span>
           <button type="button" class="t-btn" onclick="closeModal()">✕</button>
         </div>
-        <div style="font-size:16px; color:#f8fafc; font-weight:600;">Pilotez votre patrimoine le temps d'un café</div>
-        <div class="recessed-cavity" style="padding:12px; display:flex; justify-content:space-between; align-items:center;">
+        <div class="cavity-glass-blue" style="padding:12px; border-radius:9px; display:flex; justify-content:space-between; align-items:center;">
           <div>
-            <div style="font-size:11px; color:#f3d078; font-weight:700;">ABONNEMENT PILOTE PATRIMONIAL (SAISON)</div>
-            <div style="font-size:10.5px; color:#94a3b8;">Quadrants + Batteries MEP + 5 CAM (35 TCV) + Tour de Babel + 2 vidéos/semaine</div>
+            <div style="font-size:11px; color:#f3d078;">ABONNEMENT PILOTE PATRIMONIAL (SAISON)</div>
+            <div style="font-size:10px; color:#94a3b8;">5 Instruments · 35 TCV · 6 Altitudes · Tour de Babel · 2 vidéos/semaine</div>
           </div>
-          <div class="elec-num" style="font-size:15px; color:#34d399; font-weight:700;">13,70 €/jour<br/><span style="font-size:10px; color:#94a3b8;">(411 €/mois)</span></div>
+          <div class="elec-num" style="font-size:14px; color:#34d399;">13,70 €/jour</div>
         </div>
-        <div style="display:flex; flex-direction:column; gap:6px;">
-          <label style="font-size:10px; color:#94a3b8;">Lien Stripe Payment Link (buy.stripe.com) :</label>
-          <input type="url" id="stripeLinkField" placeholder="https://buy.stripe.com/..." value="${appState.stripeUrl}" style="width:100%; padding:8px 10px; border-radius:7px; border:1px solid #334155; background:#020408; color:#fff; font-size:12px;" />
-        </div>
+        <input type="url" id="stripeLinkField" placeholder="https://buy.stripe.com/..." value="${appState.stripeUrl}" style="width:100%; padding:8px 10px; border-radius:7px; border:1px solid #334155; background:#020408; color:#fff; font-size:12px;" />
         <div style="display:flex; justify-content:flex-end; gap:8px;">
           <button type="button" class="t-btn" onclick="closeModal()">Fermer</button>
           <button type="button" class="t-btn t-btn--gold" onclick="goStripe()">Continuer vers Stripe →</button>
@@ -1119,7 +1193,7 @@
     function goStripe() {
       const val = document.getElementById("stripeLinkField").value.trim();
       if (val) { appState.stripeUrl = val; saveBackup(true); window.open(val, "_blank", "noopener,noreferrer"); }
-      else { showStatus("Collez votre lien buy.stripe.com dans le champ"); }
+      else { showStatus("Collez votre lien buy.stripe.com"); }
     }
 
     function closeModal() { document.getElementById("infoModal").classList.remove("is-open"); }
@@ -1127,7 +1201,7 @@
     function showStatus(msg) {
       const p = document.getElementById("statusPill");
       p.textContent = "✓ " + msg; p.style.display = "inline-block";
-      clearTimeout(window.__t); window.__t = setTimeout(() => p.style.display = "none", 3200);
+      clearTimeout(window.__t); window.__t = setTimeout(() => p.style.display = "none", 3000);
     }
 
     function saveBackup(silent = false) {
@@ -1151,7 +1225,7 @@
     function downloadStandaloneHTML() {
       closeModal();
       const clone = document.documentElement.cloneNode(true);
-      const st = clone.querySelector("#teha-v2-state");
+      const st = clone.querySelector("#teha-v3-state");
       if (st) st.textContent = JSON.stringify(appState).split("<").join("\\u003c");
       const sc = clone.querySelector("#oledScreen");
       if (sc) sc.innerHTML = "";
@@ -1161,12 +1235,12 @@
       a.href = url; a.download = "index.html";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showStatus("Fichier index.html téléchargé");
+      showStatus("Fichier index.html v3 téléchargé");
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       try {
-        const emb = document.getElementById("teha-v2-state");
+        const emb = document.getElementById("teha-v3-state");
         if (emb && emb.textContent && emb.textContent.trim() !== "null") appState = JSON.parse(emb.textContent);
         else if (localStorage.getItem(BACKUP_KEY)) document.getElementById("restoreBtn").style.display = "inline-flex";
       } catch (e) {}
