@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEHA™ · Cockpit Immobilier — Instrumentation Haute Finition v3</title>
+  <title>TEHA™ · Cockpit Immobilier — Instrumentation Haute Finition v5</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@200;300;400;500;600;700&family=JetBrains+Mono:wght@200;300;400;500;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg-page: #030509;
@@ -41,54 +41,29 @@
       letter-spacing: 0.04em;
     }
 
-    /* =====================================================================
-       BARRE D'OUTILS SUPÉRIEURE (DISCRÈTE, HAUTE PRÉCISION)
-    ===================================================================== */
+    /* BARRE SUPÉRIEURE */
     .master-toolbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 18px;
+      position: sticky; top: 0; z-index: 60;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 9px 18px;
       background: rgba(3, 5, 10, 0.96);
       border-bottom: 1px solid rgba(212, 175, 55, 0.22);
       backdrop-filter: blur(12px);
     }
-
     .master-brand { display: flex; align-items: center; gap: 10px; }
-
     .master-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.32);
-      color: var(--gold-led);
-      font-size: 9.5px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+      background: rgba(212, 175, 55, 0.08); border: 1px solid rgba(212, 175, 55, 0.32);
+      color: var(--gold-led); font-size: 9.5px; font-weight: 400; letter-spacing: 0.14em;
     }
-
-    .master-badge-dot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: #34d399; box-shadow: 0 0 8px #34d399;
-    }
-
+    .master-badge-dot { width: 5px; height: 5px; border-radius: 50%; background: #34d399; box-shadow: 0 0 8px #34d399; }
     .master-title { font-size: 12px; font-weight: 400; letter-spacing: 0.12em; color: #f8fafc; }
     .master-subtitle { font-size: 10px; font-weight: 300; color: var(--text-muted); letter-spacing: 0.04em; }
 
     .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
-
     .t-btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 6px 11px; border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 11px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.1);
       background: linear-gradient(180deg, #131926 0%, #090d14 100%);
       color: #cbd5e1; font-family: inherit; font-size: 11px; font-weight: 400;
       letter-spacing: 0.03em; cursor: pointer; transition: all 0.16s ease;
@@ -100,62 +75,61 @@
       color: #07090e; font-weight: 500;
     }
     .t-btn--emerald { border-color: rgba(52, 211, 153, 0.45); background: rgba(16, 185, 129, 0.1); color: #6ee7b7; }
-
     .status-pill {
       font-family: "JetBrains Mono", monospace; font-size: 10px; color: #6ee7b7;
       padding: 4px 8px; border-radius: 6px; background: rgba(16, 185, 129, 0.1);
       border: 1px solid rgba(52, 211, 153, 0.28); display: none;
     }
 
-    /* =====================================================================
-       CHÂSSIS MÉTALLIQUE TEHA™ UNIFIÉ (ZÉRO CHANGEMENT DE PAGE)
-    ===================================================================== */
-    .workspace-container {
-      max-width: 1480px; margin: 0 auto; padding: 16px 18px 54px;
-    }
-
+    /* CHÂSSIS COCKPIT UNIFIÉ */
+    .workspace-container { max-width: 1560px; margin: 0 auto; padding: 14px 16px 50px; }
     .teha-outer-bezel {
       position: relative; width: 100%; border-radius: 24px; padding: 5px;
       background: linear-gradient(160deg, #141820 0%, #07090e 50%, #10141c 100%);
       border: 1px solid rgba(212, 175, 55, 0.42);
       box-shadow: 0 30px 70px rgba(0, 0, 0, 0.95), inset 0 1px 1px rgba(255, 255, 255, 0.12);
     }
-
     .teha-inner-chassis {
       position: relative; width: 100%; border-radius: 19px; display: flex; flex-direction: column;
       overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08);
       background: linear-gradient(180deg, #12161e 0%, #0a0d13 48%, #06080d 100%);
     }
 
-    /* TRANCHE 1 : Bandeau gravé */
     .top-engraved-header {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
       gap: 10px; padding: 11px 18px 9px;
     }
-
     .engraved-text {
-      font-size: 10px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+      font-size: 10px; font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase;
       color: var(--engraved-silver); text-shadow: 0 -1px 1px rgba(0, 0, 0, 0.98);
     }
 
-    /* CAVITÉ VITRÉE ÉLECTRONIQUE (EFFET VERRE SAPHIR TRAMÉ BLEU ABYSSE) */
+    /* CAVITÉ VITRÉE ÉLECTRONIQUE LUMINEUSE (VERRE SAPHIR + HALO LED) */
     .cavity-glass-blue {
       position: relative;
       overflow: hidden;
-      background-color: #02060f;
-      background-image:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.035) 0%, rgba(255, 255, 255, 0.0) 48%),
-        linear-gradient(rgba(56, 189, 248, 0.028) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.028) 1px, transparent 1px);
-      background-size: 100% 100%, 4px 4px, 4px 4px;
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(56, 189, 248, 0.20) 0%, rgba(14, 116, 144, 0.10) 55%, rgba(2, 6, 15, 0.96) 100%);
+      background-color: #030c1d;
       border-top: 2px solid #000000;
       border-left: 1.5px solid #000000;
-      border-right: 1px solid #0d1b36;
-      border-bottom: 1px solid #13264a;
+      border-right: 1px solid rgba(125, 211, 252, 0.32);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.40);
       box-shadow:
-        inset 0 3px 6px rgba(0, 0, 0, 0.98),
-        inset 0 0 14px rgba(14, 116, 144, 0.14),
-        0 1px 0 rgba(255, 255, 255, 0.06);
+        inset 0 4px 9px rgba(0, 0, 0, 0.96),
+        inset 0 0 20px rgba(56, 189, 248, 0.22),
+        0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .cavity-glass-blue::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(125deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 34%, transparent 52%),
+        linear-gradient(rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 4px 4px, 4px 4px;
+      pointer-events: none;
     }
 
     .recessed-cavity {
@@ -165,7 +139,6 @@
       box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.96), inset 0 -3px 8px rgba(0, 0, 0, 0.88);
       overflow: hidden;
     }
-
     .recessed-cavity::before {
       content: ""; position: absolute; top: 0; left: 10px; right: 10px; height: 1px;
       background: linear-gradient(90deg, transparent 0%, rgba(244, 213, 141, 0.38) 15%, rgba(255, 244, 214, 0.85) 50%, rgba(244, 213, 141, 0.38) 85%, transparent 100%);
@@ -178,7 +151,6 @@
       justify-content: space-between; gap: 12px;
     }
     .top-title-cavity::before { left: 0; right: 0; }
-
     .digital-panel-title {
       position: relative; z-index: 3; font-size: 12px; font-weight: 400;
       letter-spacing: 0.16em; text-transform: uppercase; color: #eef6ff;
@@ -186,7 +158,6 @@
     }
 
     .top-pills-row { position: relative; z-index: 3; display: flex; flex-wrap: wrap; gap: 8px; }
-
     .understand-pill-btn {
       display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
       border: 1px solid rgba(110, 178, 255, 0.35); background: #050b18; color: #cfe6ff;
@@ -199,13 +170,8 @@
 
     .teha-lower-body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 13px; }
 
-    /* =====================================================================
-       LES 5 TOUCHES MATÉRIELLES PERMANENTES DU COCKPIT FIXE
-    ===================================================================== */
-    .cockpit-main-keys {
-      display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; width: 100%;
-    }
-
+    /* LES 5 TOUCHES MATÉRIELLES PERMANENTES DU COCKPIT */
+    .cockpit-main-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; width: 100%; }
     .hw-btn {
       position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 2px; min-height: 44px; padding: 6px 8px; border-radius: 9px;
@@ -216,7 +182,7 @@
       transition: all 0.16s ease;
     }
     .hw-btn:hover { color: #f8fafc; border-color: rgba(244, 213, 141, 0.42); }
-    .hw-btn-top { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+    .hw-btn-top { display: flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; }
     .hw-btn-sub { font-size: 9px; font-weight: 300; color: #64748b; letter-spacing: 0.03em; }
     .hw-btn .hw-dot { width: 5px; height: 5px; border-radius: 50%; background: #475569; }
     .hw-btn.is-active {
@@ -227,22 +193,18 @@
     .hw-btn.is-active .hw-dot { background: var(--gold-led); box-shadow: 0 0 8px var(--gold-led); }
     .hw-btn.is-active .hw-btn-sub { color: #d4af37; }
 
-    /* =====================================================================
-       GRAND ÉCRAN CENTRAL OLED NOIR PUR (#000000)
-    ===================================================================== */
+    /* GRAND ÉCRAN OLED */
     .oled-screen {
       position: relative; width: 100%; border-radius: 14px; background: var(--oled-black);
       border: 1px solid rgba(255, 255, 255, 0.08);
       box-shadow: inset 0 0 28px rgba(0, 0, 0, 1), 0 8px 22px rgba(0, 0, 0, 0.85);
       overflow: hidden;
     }
-
     .oled-subbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
       padding: 8px 16px; background: #04060b; border-bottom: 1px solid rgba(255, 255, 255, 0.07);
     }
     .oled-subbar-title { font-size: 10px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-led); }
-
     .sub-switch-group { display: flex; gap: 6px; flex-wrap: wrap; }
     .sub-pill {
       padding: 4px 11px; border-radius: 999px; border: 1px solid rgba(244, 213, 141, 0.32);
@@ -252,249 +214,212 @@
       background: linear-gradient(180deg, #f3d28e 0%, #c8963e 100%); color: #05070c; font-weight: 500; border-color: #fff3d1;
     }
 
-    /* =====================================================================
-       TOUCHE 1 : BÂTIMENT TROPHÉE (DÉCLIC D'OUVERTURE EXACT DE VOTRE VISUEL)
-    ===================================================================== */
-    .locked-cockpit-grid {
-      display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.08fr); background: #010307;
-    }
-    .center-groove {
-      width: 1px; background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.4) 50%, rgba(212, 175, 55, 0.12) 100%);
-    }
-    .cockpit-col { padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
-    .col-header { padding-bottom: 10px; border-bottom: 1px solid rgba(30, 41, 59, 0.7); display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
-    .col-main-title { font-size: 16.5px; font-weight: 300; letter-spacing: 0.11em; text-transform: uppercase; color: #f8fafc; }
+    /* 1. BÂTIMENT TROPHÉE (OPTIONS 250 m² / 500 m² + BÂTIMENT TOM + 5 CAM) */
+    .locked-cockpit-grid { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.15fr); background: #010307; }
+    .center-groove { width: 1px; background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.4) 50%, rgba(212, 175, 55, 0.12) 100%); }
+    .cockpit-col { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .col-header { padding-bottom: 9px; border-bottom: 1px solid rgba(30, 41, 59, 0.7); display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .col-main-title { font-size: 16px; font-weight: 300; letter-spacing: 0.11em; text-transform: uppercase; color: #f8fafc; }
     .col-sub-title { font-size: 9.5px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-warm); margin-top: 3px; display: flex; align-items: center; gap: 6px; }
 
-    .gold-info-btn {
-      width: 15px; height: 15px; border-radius: 9999px; background-color: #060912;
-      border: 1px solid rgba(212, 175, 55, 0.5); color: var(--gold-light);
-      font-family: Georgia, serif; font-style: italic; font-size: 9.5px;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
-    }
-    .gold-info-btn:hover { background: var(--gold-warm); color: #020408; }
-
-    /* Bâtiment gauche */
     .building-wrap { width: 100%; max-width: 440px; margin: 0 auto; }
     .building-body { width: calc(100% - 16px); margin: 0 auto; border-left: 1px solid #1e2636; border-right: 1px solid #1e2636; background: #03060d; }
     .building-floor-row {
       height: 48px; padding: 0 10px 0 12px; display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; border-bottom: 1px solid #141c2b; background: #04070f; cursor: pointer; transition: background 0.15s ease;
+      gap: 8px; border-bottom: 1px solid #141c2b; background: #04070f; cursor: pointer;
     }
     .building-floor-row:hover { background: #070d1a; }
-    .floor-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .floor-icon-box { width: 22px; height: 22px; border-radius: 5px; background: #070b14; border: 1px solid #1c2434; color: var(--gold-warm); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 11px; }
-    .floor-label { font-size: 10.5px; font-weight: 400; letter-spacing: 0.06em; color: #e2e8f0; text-transform: uppercase; display: flex; align-items: center; gap: 6px; white-space: nowrap; }
-    .floor-amount-box { width: 118px; height: 28px; border-radius: 6px; padding: 0 10px; display: flex; align-items: center; justify-content: flex-end; font-size: 11.5px; color: #f8fafc; text-shadow: 0 0 8px rgba(125, 211, 252, 0.35); }
+    .floor-left { display: flex; align-items: center; gap: 8px; }
+    .floor-icon-box { width: 22px; height: 22px; border-radius: 5px; background: #070b14; border: 1px solid #1c2434; color: var(--gold-warm); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+    .floor-label { font-size: 10.5px; font-weight: 400; letter-spacing: 0.06em; color: #e2e8f0; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+    .floor-amount-box { width: 122px; height: 29px; border-radius: 6px; padding: 0 10px; display: flex; align-items: center; justify-content: flex-end; font-size: 11.5px; color: #f8fafc; text-shadow: 0 0 10px rgba(125, 211, 252, 0.55); }
     .building-base { height: 12px; background: linear-gradient(180deg, #0c121e 0%, #05080f 100%); border: 1px solid #1e2636; border-top: none; border-radius: 0 0 3px 3px; }
 
     .left-bottom-grid { width: 100%; max-width: 440px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .bottom-flat-box {
-      height: 82px; border-radius: 9px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px;
-    }
+    .bottom-flat-box { height: 80px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; }
 
-    /* Profils P.I.C. & M.E.D.H. à droite (identiques à votre capture) */
-    .profile-group-title {
-      font-size: 10.5px; font-weight: 400; color: #f3d078; letter-spacing: 0.04em;
-      display: flex; align-items: center; gap: 6px; margin-bottom: 5px;
-    }
-    .profile-row {
+    .cam-row-entry {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 3.5px 4px; border-radius: 7px; cursor: pointer;
+      padding: 5px 6px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease;
     }
-    .profile-row:hover { background: rgba(15, 23, 42, 0.45); }
-    .profile-label { font-size: 10.5px; font-weight: 400; color: #e2e8f0; letter-spacing: 0.04em; white-space: nowrap; }
-    .profile-initial { color: var(--gold-warm); font-weight: 500; }
-    .profile-sub { font-size: 9.5px; font-weight: 300; color: #7c8da6; }
-    .profile-cavity-box {
-      width: 288px; height: 27px; border-radius: 6px; padding: 0 9px;
+    .cam-row-entry:hover { background: rgba(15, 23, 42, 0.5); border-color: rgba(244, 213, 141, 0.35); }
+    .cam-cavity-entry {
+      width: 315px; height: 31px; border-radius: 6px; padding: 0 10px;
       display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0;
     }
 
-    .right-bottom-3cols {
-      height: 82px; border-radius: 9px;
-      display: grid; grid-template-columns: repeat(3, 1fr);
+    .vicam-strip {
+      padding: 9px 11px; border-radius: 9px; background: #030712; border: 1px solid rgba(212, 175, 55, 0.3);
+      display: flex; flex-direction: column; gap: 6px;
     }
-    .rb-col { padding: 7px 6px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; border-right: 1px solid rgba(56, 189, 248, 0.1); }
-    .rb-col:last-child { border-right: none; background: rgba(8, 47, 73, 0.18); }
+    .vicam-btns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+    .vicam-btn {
+      padding: 4px; border-radius: 5px; border: 1px solid rgba(148, 163, 184, 0.25);
+      background: #050a15; color: #94a3b8; font-family: "JetBrains Mono", monospace; font-size: 9px; cursor: pointer;
+    }
+    .vicam-btn.is-on { border-color: rgba(52, 211, 153, 0.65); background: rgba(16, 185, 129, 0.14); color: #34d399; }
+    .vicam-btn.is-gold { border-color: rgba(244, 213, 141, 0.85); background: rgba(244, 213, 141, 0.18); color: #f4d58d; }
 
-    .toggle-pill-mini {
-      padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(212, 175, 55, 0.55);
-      background: rgba(212, 175, 55, 0.12); color: #f3d078; font-size: 9px; font-weight: 400; cursor: pointer;
-    }
-    .toggle-pill-mini.is-class-a { border-color: rgba(52, 211, 153, 0.65); background: rgba(16, 185, 129, 0.14); color: #34d399; }
+    .right-bottom-3cols { height: 80px; border-radius: 9px; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .rb-col { padding: 6px 5px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; border-right: 1px solid rgba(56, 189, 248, 0.14); }
+    .rb-col:last-child { border-right: none; }
 
-    /* =====================================================================
-       TOUCHE 2 : QUADRANTS TEHA™ (VRAI RADAR 2D DE POSITIONNEMENT + BATTERIES MEP)
-    ===================================================================== */
-    .quadrant-2d-layout {
-      display: grid; grid-template-columns: 1.15fr 1fr; gap: 18px; padding: 18px; background: #010307;
+    /* 2. QUADRANTS MIROIRS */
+    .quadrants-mirror-wrap {
+      display: grid; grid-template-columns: 1.28fr 0.92fr; gap: 14px; padding: 14px; background: #010307; align-items: start;
     }
-    .radar-matrix {
-      position: relative; width: 100%; aspect-ratio: 1.25 / 1; min-height: 330px;
-      border-radius: 12px; background: #02060f; border: 1px solid rgba(212, 175, 55, 0.28);
-      display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; overflow: hidden;
+    .teha-zones-row {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 42px repeat(3, minmax(0, 1fr));
+      gap: 2px; padding: 0 10px; width: 100%;
     }
-    .quad-cell {
-      padding: 14px; border: 1px solid rgba(255, 255, 255, 0.05);
-      display: flex; flex-direction: column; justify-content: space-between;
+    .teha-zone-text { font-weight: 400; font-size: 9.5px; text-align: center; }
+    .teha-outer-frame {
+      background-color: #070b12; border: 1.5px solid #263345; border-radius: 16px; padding: 10px;
+      position: relative; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.8);
     }
-    .quad-axis-v { position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: rgba(244, 213, 141, 0.35); }
-    .quad-axis-h { position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(244, 213, 141, 0.35); }
-    .quad-reticle {
-      position: absolute; width: 22px; height: 22px; border-radius: 50%;
-      border: 1.5px solid #f4d58d; background: rgba(244, 213, 141, 0.22);
-      box-shadow: 0 0 18px #f4d58d; transform: translate(-50%, -50%); transition: all 0.35s ease;
-    }
-
-    /* =====================================================================
-       TOUCHE 3 : LES 5 CAM — CADRAN 360° DES 7 TCV + RAMPE ASCENDANTE 6 ALTITUDES
-       (ESCALIER LUMINEUX ROUGE -> ÉMERAUDE -> OR COMME VOTRE IMAGE DE RÉFÉRENCE)
-    ===================================================================== */
-    .cam-workspace { padding: 18px; background: #010307; display: flex; flex-direction: column; gap: 16px; }
-
-    .cam-top-split {
-      display: grid; grid-template-columns: 300px 1fr; gap: 18px; align-items: center;
-    }
-
-    /* Cadran circulaire 360° des 7 TCV */
-    .radar-360-box {
-      position: relative; width: 280px; height: 280px; margin: 0 auto; border-radius: 50%;
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      background: radial-gradient(circle, #060d1c 0%, #02040a 72%);
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.95), 0 0 20px rgba(212, 175, 55, 0.08);
-    }
-    .radar-ring-inner {
-      position: absolute; inset: 46px; border-radius: 50%; border: 1px dashed rgba(244, 213, 141, 0.22);
-    }
-    .radar-center-hub {
-      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-      width: 82px; height: 82px; border-radius: 50%; border: 1px solid rgba(244, 213, 141, 0.6);
-      background: #030711; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-    }
-    .tcv-node-btn {
-      position: absolute; width: 52px; height: 34px; border-radius: 7px;
-      border: 1px solid rgba(255, 255, 255, 0.14); background: #050a15; color: #cbd5e1;
-      font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 400;
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      transform: translate(-50%, -50%); cursor: pointer; transition: all 0.16s ease;
-    }
-    .tcv-node-btn.is-active {
-      border-color: #f4d58d; background: rgba(244, 213, 141, 0.18); color: #f4d58d;
-      box-shadow: 0 0 12px rgba(244, 213, 141, 0.35);
-    }
-
-    /* RAMPE ASCENDANTE DES 6 ALTITUDES (ESCALIER F -> A) */
-    .altitude-staircase {
-      position: relative;
+    .teha-grid-7x8 {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-      min-height: 315px;
-      padding: 14px 12px 26px;
-      border-radius: 14px;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 42px repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(52px, auto)) 42px repeat(3, minmax(52px, auto));
+      gap: 2px; width: 100%; position: relative;
+    }
+    .teha-tile {
+      position: relative; border-radius: 4px; border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 3px 2px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; cursor: pointer; overflow: hidden; z-index: 10; transition: filter 0.14s ease;
+    }
+    .teha-tile:hover { filter: brightness(1.08); z-index: 20; }
+    .teha-tile.tile-active { outline: 2px solid #ffffff; z-index: 25; filter: brightness(1.1); }
+    .tile-decrochage { background: linear-gradient(145deg, #ea580c 0%, #c2410c 55%, #9a3412 100%); }
+    .tile-rentabilite { background: linear-gradient(145deg, #34d399 0%, #10b981 52%, #059669 100%); }
+    .tile-conquete-emerald { background: linear-gradient(145deg, #10b981 0%, #059669 52%, #047857 100%); }
+    .tile-trophy-gold { background: linear-gradient(135deg, #ca8a04 0%, #eab308 30%, #fef08a 50%, #eab308 70%, #a16207 100%); border-color: #fef08a; }
+    .tile-double-crash { background: linear-gradient(145deg, #ef4444 0%, #dc2626 52%, #b91c1c 100%); }
+    .tile-mirage { background: linear-gradient(145deg, #cbd5e1 0%, #94a3b8 52%, #64748b 100%); border: 1.5px solid #b91c1c; }
+
+    .tile-code { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 11px; line-height: 1; color: #09090b; }
+    .tile-brick-text { font-family: 'Oswald', sans-serif; font-size: 8.5px; color: #09090b; margin-top: 1px; white-space: nowrap; max-width: 96%; overflow: hidden; text-overflow: ellipsis; }
+    .tile-pill-conforme { margin-top: 2px; padding: 1px 4px; border-radius: 3px; background: #15803d; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 6.5px; }
+    .tile-pill-crash { margin-top: 2px; padding: 1px 4px; border-radius: 3px; background: #b91c1c; color: #fff; font-family: 'JetBrains Mono', monospace; font-size: 6.5px; }
+
+    .axis-vertical-bar {
+      grid-column: 4 / 5; grid-row: 1 / 9; margin-top: -18px;
+      background: linear-gradient(to bottom, #064e3b 0%, #065f46 56.5%, #dc2626 57%, #b91c1c 100%);
+      position: relative; z-index: 8; pointer-events: none;
+    }
+    .axis-horizontal-bar {
+      grid-column: 1 / 8; grid-row: 5 / 6; margin-right: -10px;
+      background: linear-gradient(to right, #dc2626 0%, #b91c1c 48.2%, #064e3b 48.8%, #065f46 100%);
+      z-index: 12; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 42px repeat(3, minmax(0, 1fr));
+      gap: 2px; padding-right: 10px; align-items: center;
+    }
+    .teha-core-gold-plate {
+      grid-column: 4 / 5; grid-row: 5 / 6; place-self: center;
+      width: 62px; height: 62px; border-radius: 9999px;
+      background: linear-gradient(135deg, #fef08a 0%, #facc15 40%, #eab308 75%, #ca8a04 100%);
+      border: 1.5px solid #09090b; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+
+    .batteries-6-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .battery-card {
+      padding: 7px 4px; border-radius: 8px; background: #03060e; border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .battery-card.is-selected { border-color: #f4d58d; box-shadow: 0 0 12px rgba(244, 213, 141, 0.25); }
+    .battery-cells { display: flex; flex-direction: column-reverse; gap: 2px; width: 34px; padding: 3px; border-radius: 4px; border: 1px solid #283447; background: #010307; }
+    .b-cell { height: 7px; border-radius: 2px; background: #161f2e; }
+    .b-cell.lit-red { background: #ef4444; }
+    .b-cell.lit-amber { background: #f59e0b; }
+    .b-cell.lit-green { background: #10b981; }
+    .b-cell.lit-gold { background: #f4d58d; }
+
+    /* 3. LES 5 CAM — DISQUE OFFICIEL À ANNEAUX CONCENTRIQUES (TEHA-CAM COMPLET) + RAMPE 6 ALTITUDES */
+    .cam-workspace { padding: 14px 16px; background: #010307; display: flex; flex-direction: column; gap: 12px; }
+    .cam-top-split { display: grid; grid-template-columns: 440px 1fr; gap: 16px; align-items: center; }
+
+    .disc-stage-wrap {
+      width: 100%; max-width: 430px; aspect-ratio: 1 / 1; margin: 0 auto;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sector-group { cursor: pointer; }
+    .sector-group:hover .sector-hover-overlay { opacity: 1; }
+    .sector-hover-overlay { opacity: 0; transition: opacity 0.2s ease; }
+    .point-node { cursor: pointer; }
+    .point-node:hover .pt-halo { opacity: 0.95; transform: scale(1.45); }
+    .pt-halo { transform-box: fill-box; transform-origin: center; transition: all 0.2s ease; }
+    @keyframes activePulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.38); opacity: 0.35; }
+    }
+    .pt-active-ring { transform-box: fill-box; transform-origin: center; animation: activePulse 2s infinite ease-in-out; }
+
+    .altitude-staircase {
+      position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 7px;
+      min-height: 335px; padding: 14px 10px 24px; border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.08);
-      background: linear-gradient(90deg,
-        rgba(95, 12, 12, 0.55) 0%,
-        rgba(75, 10, 10, 0.45) 49.5%,
-        rgba(6, 68, 42, 0.48) 50.5%,
-        rgba(5, 58, 36, 0.45) 82.5%,
-        rgba(125, 82, 14, 0.52) 83.5%,
-        rgba(145, 95, 16, 0.55) 100%);
+      background: linear-gradient(90deg, rgba(95, 12, 12, 0.55) 0%, rgba(75, 10, 10, 0.45) 49.5%, rgba(6, 68, 42, 0.48) 50.5%, rgba(5, 58, 36, 0.45) 82.5%, rgba(125, 82, 14, 0.52) 83.5%, rgba(145, 95, 16, 0.55) 100%);
       align-items: end;
     }
-
     .stair-step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 6px;
-      padding: 10px 6px;
-      border-radius: 11px;
-      background: rgba(3, 5, 10, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      cursor: pointer;
-      transition: all 0.2s ease;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px;
+      padding: 9px 5px; border-radius: 10px; background: rgba(3, 5, 10, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; transition: all 0.2s ease;
     }
-    .stair-step:hover { border-color: rgba(244, 213, 141, 0.55); transform: translateY(-3px); }
-    .stair-step.is-selected {
-      border-color: #f4d58d;
-      background: rgba(8, 11, 18, 0.92);
-      box-shadow: 0 0 22px rgba(244, 213, 141, 0.3);
-    }
-
-    .pilot-halo {
-      width: 58px; height: 58px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle, #0e131f 0%, #020408 100%);
-    }
-    .halo-red { border: 1.5px solid #ef4444; box-shadow: 0 0 16px rgba(239, 68, 68, 0.55); color: #fca5a5; }
-    .halo-green { border: 1.5px solid #10b981; box-shadow: 0 0 16px rgba(16, 185, 129, 0.55); color: #6ee7b7; }
-    .halo-gold { border: 1.5px solid #f4d58d; box-shadow: 0 0 20px rgba(244, 213, 141, 0.65); color: #f4d58d; }
-
-    .perf-model-pill {
-      padding: 3px 8px; border-radius: 999px; border: 1px solid rgba(244, 213, 141, 0.45);
-      background: #060912; color: #f3d078; font-size: 8.5px; font-weight: 400; letter-spacing: 0.04em;
-    }
-
-    .flow-chip {
-      width: 100%; padding: 4px 4px; border-radius: 4px;
-      font-family: "JetBrains Mono", monospace; font-size: 9.5px; font-weight: 400;
-    }
-    .chip-picam { background: #b91c1c; color: #ffffff; }
+    .stair-step.is-selected { border-color: #f4d58d; background: rgba(8, 11, 18, 0.96); box-shadow: 0 0 20px rgba(244, 213, 141, 0.32); }
+    .pilot-halo { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #03060d; }
+    .halo-red { border: 1.5px solid #ef4444; box-shadow: 0 0 14px rgba(239, 68, 68, 0.5); color: #fca5a5; }
+    .halo-green { border: 1.5px solid #10b981; box-shadow: 0 0 14px rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+    .halo-gold { border: 1.5px solid #f4d58d; box-shadow: 0 0 18px rgba(244, 213, 141, 0.65); color: #f4d58d; }
+    .flow-chip { width: 100%; padding: 3px 4px; border-radius: 4px; font-family: "JetBrains Mono", monospace; font-size: 8.5px; }
+    .chip-picam { background: #b91c1c; color: #fff; }
     .chip-dicam { background: #475569; color: #f1f5f9; }
-    .chip-gicam { background: #15803d; color: #ffffff; }
-    .chip-vicam { background: #ca8a04; color: #ffffff; }
+    .chip-gicam { background: #15803d; color: #fff; }
+    .chip-vicam { background: #ca8a04; color: #fff; }
 
-    .stair-zone-labels {
-      position: absolute; bottom: 6px; left: 12px; right: 12px;
-      display: grid; grid-template-columns: 3fr 2fr 1fr; text-align: center;
-      font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase;
+    /* 4. LES 2 TOURS DE BABEL */
+    .babel-dual-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px; background: #010307; }
+    .babel-tower-card {
+      border-radius: 14px; border: 1px solid rgba(244, 213, 141, 0.3); background: #03060e;
+      overflow: hidden; display: flex; flex-direction: column;
     }
-
-    /* =====================================================================
-       BATTERIES MEP
-    ===================================================================== */
-    .batteries-6-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
-    .battery-card {
-      padding: 9px 6px; border-radius: 9px; background: #03060e; border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex; flex-direction: column; align-items: center; gap: 5px; cursor: pointer;
+    .babel-tower-visual {
+      position: relative; width: 100%; height: 245px; background: #000;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
     }
-    .battery-card.is-selected { border-color: #f4d58d; box-shadow: 0 0 14px rgba(244, 213, 141, 0.22); }
-    .battery-cells { display: flex; flex-direction: column-reverse; gap: 3px; width: 42px; padding: 4px; border-radius: 5px; border: 1px solid #283447; background: #010307; }
-    .b-cell { height: 8px; border-radius: 2px; background: #161f2e; }
-    .b-cell.lit-red { background: #ef4444; box-shadow: 0 0 6px #ef4444; }
-    .b-cell.lit-amber { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
-    .b-cell.lit-green { background: #10b981; box-shadow: 0 0 6px #10b981; }
-    .b-cell.lit-gold { background: #f4d58d; box-shadow: 0 0 8px #f4d58d; }
+    .babel-tower-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .babel-center-badge {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      padding: 8px 18px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(217, 155, 62, 0.94), rgba(161, 108, 32, 0.94));
+      border: 1px solid #fef08a; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
+    }
+    .actors-jargon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 12px; }
+    .actor-jargon-btn {
+      padding: 7px 9px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.1);
+      background: #060b16; color: #e2e8f0; text-align: left; cursor: pointer; transition: all 0.15s ease;
+    }
+    .actor-jargon-btn:hover { border-color: #f4d58d; background: rgba(244, 213, 141, 0.12); }
 
-    /* =====================================================================
-       BANDEAU INFÉRIEUR "PILOT & COFFEE"
-    ===================================================================== */
+    /* BANDEAU INFÉRIEUR PILOT & COFFEE */
     .bottom-pilot-cavity { padding: 11px 16px; }
     .bottom-pilot-row { position: relative; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
     .bottom-pilot-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 260px; }
-
     .coffee-badge-emblem {
       width: 56px; height: 52px; border-radius: 11px; border: 1px solid rgba(244, 213, 141, 0.32);
       background: radial-gradient(circle at 50% 35%, #18150f 0%, #050811 100%);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--gold-led); flex-shrink: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--gold-led);
     }
-
     .play-square-btn {
-      width: 42px; height: 42px; flex-shrink: 0; border-radius: 10px; border: 1px solid rgba(244, 213, 141, 0.38);
+      width: 42px; height: 42px; border-radius: 10px; border: 1px solid rgba(244, 213, 141, 0.38);
       background: linear-gradient(180deg, #161e2e 0%, #080c16 100%); color: var(--gold-led);
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
-
     .oval-action-btn {
       padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(244, 213, 141, 0.45);
       background: linear-gradient(180deg, #1c2330 0%, #0c1018 100%);
-      color: #f8fafc; font-family: inherit; font-size: 9.5px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+      color: #f8fafc; font-family: inherit; font-size: 9.5px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
     }
-    .oval-action-btn.is-gold { border-color: #fff3d1; background: linear-gradient(180deg, #f0cf88 0%, #c29038 100%); color: #07090e; }
+    .oval-action-btn.is-gold { border-color: #fff3d1; background: linear-gradient(180deg, #f0cf88 0%, #c29038 100%); color: #07090e; font-weight: 500; }
 
     /* MODALE */
     .modal-backdrop {
@@ -503,12 +428,12 @@
     }
     .modal-backdrop.is-open { display: flex; }
     .modal-card {
-      width: 100%; max-width: 580px; border-radius: 15px; background: #04070f;
+      width: 100%; max-width: 620px; border-radius: 15px; background: #04070f;
       border: 1px solid rgba(244, 213, 141, 0.42); padding: 20px; display: flex; flex-direction: column; gap: 13px;
     }
 
-    @media (max-width: 1120px) {
-      .locked-cockpit-grid, .quadrant-2d-layout, .cam-top-split { grid-template-columns: 1fr; }
+    @media (max-width: 1180px) {
+      .locked-cockpit-grid, .quadrants-mirror-wrap, .cam-top-split, .babel-dual-grid { grid-template-columns: 1fr; }
       .center-groove { width: 100%; height: 1px; }
       .cockpit-main-keys { grid-template-columns: repeat(2, 1fr); }
       .altitude-staircase { grid-template-columns: repeat(2, 1fr); align-items: stretch; }
@@ -542,16 +467,16 @@
 
         <div class="top-engraved-header">
           <span class="engraved-text">COCKPIT IMMOBILIER TEHA™ · LANGAGE UNIVERSEL</span>
-          <span class="engraved-text">INSTRUMENTATION FIXE · 6 ALTITUDES (CLASSE F → CLASSE A)</span>
+          <span class="engraved-text">INSTRUMENTATION FIXE · 6 ALTITUDES &amp; ANNEAUX CONCENTRIQUES</span>
         </div>
 
         <div class="recessed-cavity top-title-cavity">
           <h1 class="digital-panel-title" id="panelMainHeading">
-            1. BÂTIMENT TROPHÉE — DU BÂTIMENT CHARGE AU PATRIMOINE AUTOFINANCÉ
+            1. BÂTIMENT TROPHÉE — QUAND VOTRE BÂTIMENT CESSE D'ÊTRE UNE CHARGE
           </h1>
           <div class="top-pills-row">
-            <button type="button" class="understand-pill-btn" id="btnUnderstand" onclick="setCockpitMode('understand')">
-              ⓘ COMPRENDRE L'INTERFACE (DÉCLIC PEB)
+            <button type="button" class="understand-pill-btn" id="btnPageVideo" onclick="openPageVideoModal()">
+              ▶ EXPLICATION VIDÉO DE CET ÉCRAN
             </button>
             <button type="button" class="understand-pill-btn" id="btnGenesis" onclick="setCockpitMode('genesis')">
               ✦ GENÈSE &amp; CONTACT TEHA™
@@ -565,19 +490,19 @@
           <div class="cockpit-main-keys">
             <button type="button" class="hw-btn is-active" data-mode="trophy" onclick="setCockpitMode('trophy')">
               <span class="hw-btn-top"><span class="hw-dot"></span><span>1. BÂTIMENT TROPHÉE</span></span>
-              <span class="hw-btn-sub">Déclic Charge → Autofinancement</span>
+              <span class="hw-btn-sub">Options 250 / 500 &amp; Les 5 CAM</span>
             </button>
             <button type="button" class="hw-btn" data-mode="quadrants" onclick="setCockpitMode('quadrants')">
-              <span class="hw-btn-top"><span class="hw-dot"></span><span>2. QUADRANTS TEHA™</span></span>
-              <span class="hw-btn-sub">Radar Marché &amp; Batteries MEP</span>
+              <span class="hw-btn-top"><span class="hw-dot"></span><span>2. QUADRANTS MIROIRS</span></span>
+              <span class="hw-btn-sub">Cadran Patrimoine &amp; Cadran Pilote</span>
             </button>
             <button type="button" class="hw-btn" data-mode="cams" onclick="setCockpitMode('cams')">
-              <span class="hw-btn-top"><span class="hw-dot"></span><span>3. LES 5 CAM (7 TCV)</span></span>
-              <span class="hw-btn-sub">Cadran 360° &amp; Rampe 6 Altitudes</span>
+              <span class="hw-btn-top"><span class="hw-dot"></span><span>3. LES 5 CAM + PEB</span></span>
+              <span class="hw-btn-sub">Disque Anneaux &amp; 6 Altitudes</span>
             </button>
             <button type="button" class="hw-btn" data-mode="babel" onclick="setCockpitMode('babel')">
-              <span class="hw-btn-top"><span class="hw-dot"></span><span>4. TOUR DE BABEL</span></span>
-              <span class="hw-btn-sub">Tickets Précodés &amp; Experts</span>
+              <span class="hw-btn-top"><span class="hw-dot"></span><span>4. TOURS DE BABEL</span></span>
+              <span class="hw-btn-sub">Immobilier (Brique) &amp; Énergie</span>
             </button>
             <button type="button" class="hw-btn" data-mode="genesis" onclick="setCockpitMode('genesis')">
               <span class="hw-btn-top"><span class="hw-dot"></span><span>5. GENÈSE &amp; CONTACT</span></span>
@@ -601,7 +526,7 @@
                   <span style="font-size:7.5px; letter-spacing:0.08em;">15 MIN</span>
                 </div>
 
-                <button type="button" class="play-square-btn" id="btnPlaySquare" onclick="setCockpitMode('video')" title="Voir la capsule vidéo de Tom">
+                <button type="button" class="play-square-btn" onclick="openPageVideoModal()" title="Écouter l'explication vidéo de cet écran">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;">
                     <path d="M8 5.2v13.6l11.5-6.8L8 5.2z" />
                   </svg>
@@ -618,8 +543,8 @@
               </div>
 
               <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
-                <button type="button" class="oval-action-btn" id="btnPillVideo" onclick="setCockpitMode('video')">
-                  ▶ VOIR LA VIDÉO (TOM)
+                <button type="button" class="oval-action-btn" onclick="openPageVideoModal()">
+                  ▶ VIDÉO EXPLICATIVE (CET ÉCRAN)
                 </button>
                 <button type="button" class="oval-action-btn is-gold" id="btnCalcAngleMort" onclick="setCockpitMode('cams')">
                   ◈ CALCULATEUR D'ANGLE MORT
@@ -637,73 +562,289 @@
     <div class="modal-card" id="modalCardContent"></div>
   </div>
 
-  <script id="teha-v3-state" type="application/json">null</script>
+  <script id="teha-v5-state" type="application/json">null</script>
   <script>
-    const BACKUP_KEY = "TEHA_COCKPIT_UNIFIE_V3_BACKUP";
+    const BACKUP_KEY = "TEHA_COCKPIT_UNIFIE_V5_BACKUP";
+    const IMG_BABEL_BRIQUE = "data:image/webp;base64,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";
+    const IMG_BABEL_ENERGIE = "data:image/webp;base64,UklGRjBRAABXRUJQVlA4ICRRAADQMQGdASr4Ap8BPmEulEekIqIhI7U5WIAMCWNu4XaeQHTeuvBzcn2Y72fr/4/8UvdZ5R7kfkn4Hzj9G3Y/lF9Mec7/X/tL7w/6j/ov2P+BL+p/5rz2vVz/f/+L6jf69/if3B93L/mftd7r/79/v/YI/t/+y9br/sf/b3aP7x/1v///7vgd/an//+0h/7vZj/vH/o/en20v//7AH//9tvpB4vfMTFfza+0P4L/Of87/De6jlr7b9SP5z+Rv53+X9LP+5/nvK/5Qf8fqL/mf9P/3XpsxDOvX3voHe6P2//m/478r/UY+o/W37O/9/3Av6N/cP+L69/8Txv/t3+5/a/4B/5h/gf/P/m/yA+Wn/2/3npj+vf/l7iX9B/xPWw/ef2W/3JGcH+TYWVVgH2qU5eJTMu+8sI5b0x4J3Mp5BUMohxCCJ59Oh9IhSaZAfI0NkFeJRM5qoJ57Gi2VVgH275NhZVWAfbvk2D8dzeoNf/1hvxsrN0bA83Lo8mWHNeeqZhYpUP1cL7QIdjIBxcdDgNmcwkyrJ3KxYlFfKvQPlETWdXecUrTmqeKaq0RgfPteHYkJLQtlVYB9u+TYWVVgHyyvvTMjK9OZ4vkyDDF4tbhD9OH0FjiJT7G8lfgJ6Ddn9fiSm1zwYxzqcfMekU3hewIdahFx+K/WiWA+8Wz3Rrdz5ECQ2KkGsh1J19fxFfaGrwqSFISWhbKqwD7d8mwsqqWnh3S3Ph01bW5QAef/tvWNTJVMUV7E/JwdZEJmQpOK+plGdCkxoZufoUcNEuHBnfY6SuVwyyeG1ecbywWn0uj9c1XkblNRCFqEQywazCwDCuXv75NhZVWAfbvk2FlVYB9QcarOENO3rSLAiB0ZwiOIE5CpS7re2sJqfDP+Qwj8j/mMw7NFSdr/kBb9tXjWR7NFEC3zDicxSOu0w07O6UHwpxhv7nqysaZH8JZjT61dhKr/RU/DW/JsLKqwD7d8mwsqrAPtnDPPRDeFuyzX4EdKuCCuT8ApTZj6i0KdlWuk8oQVbmJawwl9yd5HhN3IJoTDZWdPMMYCZbDIG5Ep/EI4NMxfd/6ajoxhD5fnSF/OZUsA+3fJsLKqwD7d8mwsqqWnBlIzQWx/UUAHhlpFppIeTCI0mRZnmaYrj7ABiJVG5TyoW82lD+pCk8smKjQKewo5mBgqvNGwz0cKHIdrAtg5mBVfBpVFeMkfQDv1sBC1qsA+3fJsLKqwD7d8mwsl3UTwj3EwTnff16srW/pjxCyNqhFMrawOvyj6lMO7Y2vmu5ba0eiQBTfCAEv49//Ts+FWbHUnzv9QZwlK4JhSELzZvKuPUPwVaCT+VFs31MCZsCrUewsqrAPt3ybCyqsA+3fH7+XgM62N0Rd7qrX+lnvsyd3W8Fgx96sTzX8c2Di5FWDvNG5gJ+CvJT2mf3MXFPf0ScU4vs8SUAUx0LkWPqc2rd0bNn+aiV18FaHKazmYg1SFJ4hKsqrAPt3ybCyqsA+3fJrQcF4lBneqfLfSdCd+GpQfEuJNzkYZ6DNQUGnfocBjOouaU2zzpme8b6XQOOBz9BlcDjsW7l9MpGmVKCw5IAYAqPMm9p4Rd5Xn/LGLpxtjr/oy7iyzmr8mwsqrAPt3ybCyqsA+VUvQ+g3kP5ncl4RQveKJxeNv4jF0nJlny9179j5GGqvhWoui727oP6LX2PeJ/P2G9ICnauS94uNNZ2jkIachD9azLiPT3dunQM7kBBZndJc5HJq/JsLKqwD7d8mwsqrANyLCLPbf6y7h04NaQIeR81dXU1+3irC5p9gBHnQA0Z0VZT13mPXAgP6IQA27SDdBnP4HCzNDltN8cu7A6jyVc8h5Yakbu0hJaFsqrAPt3ybCyqsA7bKxMrLqpGbZeL1p9XsuopSp1wIKYYAURTDVEIOyhZK+NdkGYig4daPsNTcBuOZulJ9uY3XSKlf9Wpl9ogk4mCoUhJaFsqrAPt3ybCyqr1MB7eemK461HbT7MPgdbvgHGOqIu/ggLPQXsJfuN3H5gOv0ZyI4e0ZomyYixZFdWUmH7FM/v4YeAj/5OcicV7/NMQeLRir8gL/I4gMpDmkyQpCS0LZVWAfbvk2FlVXq9RpdrCn7P+2UBxZNwlouYUEOx2NixoytRzev3SLrjgTdQxv3XfSrKqRqoyTYXvJXkFbQycCU52Z1QOjGGK0FSKlUOLkdCzBj1+zn0/RgFgccxF398mwsqrAPt3ybCyqsA+oQytHeLyCGSOgSv4/nFJ1cplndJ+q4lrwVvX6jm/qZijU3hqChQNyjyegfOwmiqFoADWD1QYhTwft8SDBHolW2RSbEw4Bz2Uruy6j24s9SdGZ+TYWVVgH275NhZVWAfbsqJhqqxPg6H/VEDzx08MkcEH6o+yOPq54JxSAQLYXyzaXHgXLu8DLwB+N9dGuoS1vxfSJFDWw2zuggzOe9cn2nqkbI8jPHvwdgUhwZngH275NhZVWAfbvk2FhWLc3PAINhttQnva5/SNDY01zBUpHx/vCmgEgqzmfsSVdGay+G+YesJP2dQgYqzBle9WIcnoGlTLjiuqvGRZRz+zg2pSEloWyqsA+3fJsLKqwDu4avjvuUOdgfe9+yhFQtyoslb0/YBF/3kMPwdME0EW8bSZbSRqtGB77Vmm//xuyMDX/A54hwkFRnnwORZZbD+ifjWUWfwR+IiCvj1nLezWJG7mrb6pFZVWAfbvk2FlVYB9u+TYSvWABNWHoEczsiuBZE18IraexjEZN53XvKSUfpECMqgW7ZEJQP15sEUOUsBpX/ldyvnauaBWODUUZqaJTpuTz63FJdU9IP8mwsqrAPt3ybCyqsANO/ldjMAfT8m08+xOqiqKjkh0qr3iktIewozD0ooDEnbxn92cXnVMMPXAQde/340srV9Dn2dmaEwhVIP8mwsqrAPt3ybCyqr+8GPz65b8Rjt+0u/+fFOSGB3zxEtG8okE9a0Jcbxwv9ONc4zL4h10cKMnGfeBGlKsTTNEPWmw0ptHZMq79WK3yjpAOG8NEIydcf4VWrg/k2FlVYB9u+TYWVVgHyuTP9V5g6R6ZPftEPRLqwZpVDVMeQr/IY/JObtDz7Wx7KihiXrI0pwyCPJhYFz7W+frELfHShjwD7d8mwsqrAPt3ybCyrGcAhyLikzkQhjwl9lORXI6FbKqwD7d8mwsqrAPt3ybCyqnQXp+/S2xtYponhBZOQbh2Bb3vUG2xUsWhbKqwD7d8mwsqrAPt3ybCyqsAx4C2Ra2g/kPAPt3ybCyqsA+MAAP7+aDiBuA7tSUUiNmymUCDp8/X3HHr6fOoBXXkR20V6axlJcBYp84/khTU0W5nzSHlCPMR2uiJ0RrixN+posa2uzOGQO7y8nCgF0ZBWVVUopBN4PZsi4K4aNJ0+H5448oRuhqbfoYNvEd4WWPOJpT0FpLCJpu7hSfe/TY7L0MjEbDDvbexzZA3iLiu2wmqz0+Fd1pg17xjGWp1PH+6JxC/1NsyfrbGUg2FUfsu6GpgTOtEqXXZO7jO7G8A7InUWODBdZKr5fuNLzz3wiq/L3C5Cfmm9kCLuksd+ysWNIpbdOCQ0XotlU9jxs0lJ2sdT96Gpsdfmk+DoUWcc5iaUN9JspQPw/p5AtNIL9IvtXzrcciAAgQXSBaRUciIfbD1JxGsoeJB9JJHVwR1s7KDT26plZKYNBI+Vq1NdfGFPnYYOLgu3uSKv5bI4n95Q//eL//exCymoK1YGOj/14Z46IN6Mu69/BSPIkIp4L74ksygXAcekNE7NjzilJ0hnf+VKN74pxZt/ykXciccMr0OO8kTHs8zpDQ4/lTWLtP72z7A/GW/8T/eGa1iYj1jgYPiOmYGCSxULi1+fOcRcdt8ByBJqcuxbo1zROtpwzxwg//2vq3tYMue62w/YD3UgXFOGuaRB/6shCJHzOij/BWCydp9YbnVBFGDgc/fdF0qlfqWgVJZv3/Tk8CD0cneucjSIkc+ReVd8C5cn7Fz+y0VqJwY+p0ELP2BerlPAMwymCnMMZiL7wDVktUSBuQs8BOIaZ6C/sNkmxbWPwtnlgnUMzHlmjsfyegVKGOWKdB0z4ZlzhjtkPgfSZJ2cd957zA9TO1kmF0diqOytkmZOSWxP8oPdPjWuJjGdPXyE/UHiyfR5Q4ZKNCxN9TUfpznCtEqc33IPckIUGbzjiB3aNuQ5kfxXCzIjJEyJRU7qj5Xf62VB6elZavj3+udM4MD7wmQlmAHKAUcxm9SBdz3bPSuhU9z93UmbfJqYWqOgLNef8pvqoYV2q1xCl4m9qwQO5Zsg95exeYp0OmjVlp8nhFjnGNgBC86FWaOBcZQsZO4UwBmcchbIEmdscTLTT4ECa9VuHthT/wHFhIheL71BkaRk7vMZnhJUSrZeb0kAliUf1XtLgh6BcW9TGSsqsXbyOBGR4oj5fEkpaizUNKX3gsZLRza4q63aFysPS3A/0/ILW4VnNb40txyieYCBBqXPLALAr5JvBQzy/FkGhp2BBcKqqfd26p41RUL9Tv7esOQ/VduzZCMm1MQCJ5Jg8n+WMk5b7Y6Hd+CgzcVqUwzP9J6p3ORjqFyw+MO/pXwLcCm0TR5dVUKjLeucEKYSidX72l30W8is+AbemAZXXFY3Hvge1hzL4UvKvMN4AiOp+Ms/NI5TaD5K4rRIDOvrjKf6/YUpaGnm8UenrhGnqct0Zov2wkqoqWJrv6AhrAY1uFJHKNTUM28+Qf97qcsX9P1f6ZL+VkvoYRxUmCGgp+BN/RA1kwvRd4uhE31fRoGIyQKZhzEVT2q4TF4ZHIdc+nns0dW3tMZlRR2KVQ58MJJ6MFh9mdqznUi4RW1Z4mgx1VrXg0ziI7B+JsbdqiNtsgi4RN0rk+dwN5u9yQjPBI82Hlerc1GcZWlN8LAbezBHSblCITj8I/oNPTDx7eSVFPs04Q7qt9XPBS5rvml/nqC7LgfOfzVql0iyiqh3FH5dhEh3XXV5bHRbBs6CMCXJv5hm6OObMEmA9NdbDCZs4111wP6TktY3lkmNYLVNUHAJc6I6hvFMKOHMTsBsaAV02KrqxIymA7oHE+MF47DFoc0pHwbQ+8LOBXQIPy1vfhyPrLk72pikxHFzkPgNFzAyGRkcSwVo3bhjgMYGBuh/ovVvjiibh3kGwBszZAMFpu9BFlSqZZO11vGrhDEvbGkwRyG9NbtVENEv7QSndPI0p1Mida7v8MZeZijH7kFFo+uNZry4zCPuPujgfmPqhigiKj3xXtmnt7rlSc9IoZsc5PY94J7p5e/Fni3DLllzslI9RIH6/bdh0mEvNcDjODcwmWpmzSrK58ze1FCYF1Do9SR+6F0ZRYN1hDXN4hyI9ADGKAu56eyQ2pK03cMXksSz3ESae2MJvYB907VC1cfBzgMsAkEisdtaW/4LIgVgRk6XNMJlOgqFnjySv8o9mne4xK2Y26Fp/Q9slIjp5O4rC16o8JxJ5yhJp2fghXdZe2XXLHhkB9VBtsEi4qzLFwaQXWaTo1e7+tjJv4xyAec/og098m/PV/81shMTzLThtpLnhX5GazWLR/wuj/KRFoM6F696NSUClMqsMafgQ7ERgVSpyxFGoVmlcr4tb4E1MS45vKeOR4w+1qDThxrwydhIlN3HuQ/eaYnd61NBa0cKxp+Cd0HJX2rFN8h5yq/mKG3zBPXHpFmjuSDqkUKl0GAVdZ5yVUKs+V9mEwz4/zkOCa9tvkug0Z2iPNH0sWXWGIxSFSqLMZ81Wwy7YWqb1jzDqOIYqP+PH1iwpqLnVreNpfCmelDnHTHs9Y5Bxfpq8vsoDQixyRe7YVtdk7ISJ7JTMqmMMt2Mi8XOZ75f8av2Dt1b4gFcFBtWYFr30LgiHtsaxVvlKIEG8AQavZ6LcE7meyi7T31s/Me886vPldOmQ2XoTls0tn+MpoHyPp9nE+bdvFs6ewlPsgqMEafqD65+jmMgpx3uGHw0KUNLlmtP/Yy9q7Ag1BYpB9nqzsKUitdcLG0JaoIJNFbXudX+XQfDusOQqO9fO+NgA9nfxpMDA0w75+99h0+WyDgWojUIU+jSoOypN4uKCu9ntbo7vU3tmQI86mfEn2qskzLE+rc7+GJ5F/0FBtkgawSBevVuP+1qX0c0ne2sktmVA/9LAc8uZIca/96A6I7texxjimo6Dvd68jQK0Azt2P1lhkyhvk3DoQOgGfd56T5Qi+R3mkGVFMOVd+BUEfZXqfZiPC0nHpKvDclwc3MJVe5OwdKor6EsOUbD37yXuCctA6impJf/5/Tl2NgsUinS+fxaYvHx+6a3KI79Bq3xvRr00P1KmuxHw+s8MgFDZpiv3LDwZTYCG/KGTP0mWiwYFCg+DrEPC616rI4vn7i6GiERFnx+OzReA0EAVFkU58riLuMIUjSew1IJCZKwLpi5EAyraEIHaiuZj0V+2zX56atYBpCZBkqcFG6gwHzGnAF4j5e+J7QOj0fzI1Ea6priltQ2zryfE9bVE4TVQpQ3F9FTZrUjhu60pksFEY8fzS5WVT+ZengAnvhOCz78ZZVbfS9SvgUQYx+WdDdQk9SLW8FGqr70cDjbGPuxXioxFjax3kmMl7nNcePJ2DkHiy2Ba1ah7xjEGuPv4wTJZoZkUigCRMvLB3b81/uDzrEdPLyS7y1P5pDlJLFEIMNIoWU+JZZ+TvR6NISPQnuedJqu9efaBXb1aUDvRjPDRlBPa0xVbFaIzmFqGwUaybPGtg4bGM0Qss6iAwp4772TElz883j6IDXgSTcdaUUlMKpcrOEkclIqf8Y8XGf7ymP7zUylvIb7kGuO+1PJWWvTzElhfhuOfAbwRUixUzfoCj3HcK9CFRQViW351KAIKoq5R65cVPanaaaThiBX5jangkPUKXfXRVuMugk4M+xWb5cX5md/fnFPOT9IgZrOpOYYq/4S1qnHpSObewXpr1zzGW0LSuCVqXgWVjGRiSszcYCGYW4LJXKBKlnCcJxq7OL/ej0ii34jAvxz5q/BGk0j7bWuPxKUILU38JGt/zLhclz9NkNDHro2nF++G/+GnBs2amW77F9iQpY+HCfWHsN+a6j1nYlIqtRH1q/NrDvr8I/98XgaoUPAlTasPlUz9cE1aLZ99bzCGPIFjbcMSGsEh0a67Xgb8PHxXa7FnIDkGqR/nPLEBU7reV/WK3HJhJa8PvWx371CgqNDeJ/qBkIg/wvVQQU0VlNNbzMte5rw/K7hgvFNNtiGiYn8VyKeFuRE2xWI/QVcBa4UqsoDn1OGGXJixgm3WbFcMHo5yGWqsYvpNcn0VB9HJ8r/7axlmuw9zPKX6tJf9g4qsKGVn/5aSrQQA44Gv9idYa/AlGMckRGt4FRRurwlRSkqPMu5dKdiVogwDMEGtmVdaMFgtGSFiSi9gcfLKA+ogl+kXDdfHcPueQMiYFJ86OOjbXRJHQdDrLZbwAWWhJjNNJeyu2NqNKfXgsVSLGstSmq5Dr6s/w+xznOOpC1ftQIzJdUNcatcl55smjOSLrwdZ0SFCr2tWpO+Pr03Iu/RtlLEAi8VX0YoVsaMsPn76yc7BMtKDFr/ZugfyXQ/TUzVdKvQWQNC8yoc2lCvsWPevbkgCwPfYrCWlEQv0joB97ned5st7XYaE7Dh8Hd5wxQcojB84pCY2Ur7VqC/2KRyPuQ8nDEhREdVU0IEaCPq853wUz0sMObLdNlOFrGf7wNIjLMfdBL7OWcSsoXYoXe5HbY8Zfjkov5xbPNltjQdnDdMg6dFlvQcA1q2e1SX+xK/2n+vT6VWLNFZN111syNetyqyXQ/0zBe3uErh/SrW0DjB5bwSN/bj024nSSEiWUEgwWqT8JiVo89g9NgDFdJVmlIUq5ndwck8HTd/9l/6+SBMvKkrk0iz55RBKB/rTjJSCGyUahAbPt9B6494/vMsRqqQahoRonbbIGQhbKfcJ4rNExP9HsGQcrX4Q4mgfmdYei+Zld1W1w0AWaHjj2uwgKlgwDdLZmdhPrGWalcwnffiC2DzoAnTsq4x/VV+MkpTvL+2J90P7RIHXUfcft6T9UrBbLIN8h/OeX+ynW39Xo+XNBhv6vGPd2UmZoVtZeaoUQdbifaYmdM2hYsYogFVrfK2vtpxVAY/SgFlzrifkSdE7lrpGyS/kLcJu4ccDEMiI/2D4zILoM59tICDpI3JNN3kIOPeShwr5scr732y4UcIon93n0nXhOs3wFJSONBiNFk8WYln0Puf3QLzs5DX/dy+gXnANM257F1H/V3lOejOa5RJmRGW/YeNPVQPJr6QknJ+V4PqPwvYLVVuDmW/RTBOhtVwp9NL5BWd473D/3LTLImWOcbKeSU9+HIZ4Uwljpme5Tm82N8orFGl3TkdDrpcarou5H79bcMKIas0te54RZTvEY3UoE/wLh7+MW8Q/LNQqr+i5EEvROAe6HOkwttTu9GQmy2sv27iBR3d6IovC6bbE38lh8QAWOBbojuHS69fNN1OWwJOPJO1xfHkKw+uXUVbXM8fLVfVBW7Z5BKNHyTFjZZdHNSKWsBSqj4H2NOmDiicZek2mKIZcNLZgWPOK4FO/BANxVAswQFfPQkos5nSq4kQCumQIkbLk4V518UOjxmjx3X56aRCMYtNvvo+bHVmRPfKdIPWsE8hgnzg0l91OfF+tCP9bsUSI9t3r0ihXRV3PBS7NNxSkXLLA+t9FBcOZ2XP1kc+k4AyIV7lBcMd+8TDfFz5/fXKXt0Q0Y2JO+6IMjPiog4vHAZTB3T++JFd1vvjrSm6DvzTEzSll00cYmdsbCVaRtJ4/h529qSBM6gUwKuNUQmx2YB/ZCV7Nco4yNq3+qV41yp9ZVEN8OG5jCYviffOdgH8hAS71FNgoEofQFR5CJIhyksvTg+NlhtVblgaPh9x/A4UeWqUAqe548BZkyLVI5sCoG3/jr25AjPGI2tmgAn4TGG/R9qbAOmxwhKSLofu5gAfCiIRN+VORDS7GnGfguctSfeHpX/ybq8gRuQIIDDybIJrLwSNRlvhth1LRkIpUzsG4QTJqvYaazvuybRud0kQPmDztXNnPuzbu9H9rH9xrxObSe1v1PuTt72faEZUQq30lU2tBQZ0gD8rqWInBYhKCuHzOFLjI7TdNbv8Uz1MmFRnadenwZT11IxgmiDS42+AJFg0o4oMolR5Jn7/BxIIHQ8Ig5mRkryXm0jw6GuUKWFQa+5N+GTnJty14wPyjk25DYoPSJj36TRnOEO0weZJnhDKSz7hKkrz1zmBGDDUCcTE4knmFbtoCFVhe2oIkdtMhm7Fiibym2hMJlj7kQ9o2Oe2hR/Y4nsmGIv07ZtC9K63l4/H7dXMTDPgY19bPziB5FJbQY1LqN6Z5p9lHzWRFyZR8P+G4JehQ898HQeZqeAUHt7Sga7YLS0Er9P+w7yrfHkR2tJ5//GBU8hPyQswVYzhgeLc0hUW2jruDGF6Cjw2Kk5j5v2+BmUDtz8PiuG6gOe8icsj2Wp3+IMm1EgTb5XYZ6yze4isavsJQEc1aMMZVWA+iqylLDe79V76KIR1ua5jEfUEHU1A8/rfb8OczJev9w6KuCI+rV8b9ddsXf0sojTyl5vZjHm/Hb1VriOOIERPaUynGv5NfIn3Z2cVghzQxz/cHlVqShnujFbhISGCXDP0Kv9AAHVEVHQNwrnb42152Z6b9GXzKeoUZRf4+YxWKX2cxUYOVNkvCBoxWod/vcg5Z+zPBs4brAT2H5hx7Vd87zXaq8PfdpcEI6wDPxwlh+t33i12aUC/T46gvVeXZCD8eVEm3SAlS4AoVmEJyDZiHa7J/TEBOJOS8Latt7TbRiEFA08sY/fu6DDtSYFm0+q4WH3kRaQNDi66auf88pg/f1XIGcemwdeO/xo9SSnX91wSnoMZSgmEOusxPqblOwrowN+Zf7vf1Xrken5AzhjQRYlVNhcG5YR+InXz5lz/cB4tOJQushryVnZ0etd7ao9xKdnfKdSuNBnAfU/ApKj0W3fAOPjMQDKDCBjMN3zzxriJR0ZPQGE+dp5Z6ZN8g8F2sHFX0eYMkGU3eD9rShzRrQMZ8BfyFqxIKyztPFwM5fB2b8oizS5ojGbORUfJ9y1z3pHoC/QNxAhGXcHc0hpidmWZr2h32zruyuxYOc5JJFAHKNifqqOarVoaBdV7zRBY2cAzcHNkxrMpdIy4g1cxeTTlG1OAnmxYGWuT5Yrclb/ZkagpdJ+wwWPIVHtd7h3sFylxLJ6eeX0b7ptNcesNKjIzYvOENKlsgd7d8mbDslTBa383vlyhHennmLK2JgJ6eqkCEpMJfGhDhkHOazKeHkL/F5p0DigqANsgKyRbbIdPlqcuJ84mkU5ugSolTzRCV1pDPIp5+5Ke/31Zs0CLGk2GngFdQHT2DHyv9rXllOyjxSxF5gbXbYau4rrzRRTzX1lfkQQM6c/EhAYvE75mxKdWzQ60WRcdh/uf3mbFoYylg5WKRc6WgnPkwuv0rqUBesvwIaoiDOSr426BlUdcLrFZqcv9+r0JJ039JWOk1CNTeC+uboUgRc4yWMC99spxwZj7qrykJPlGP0Js/jajJfLFqCWwuYme7BKn5cjjabE7yU0bXoNdNATiYYIn3ewLGo+mA3YuqQL9nr09n+3++Uux737b+WK3Is0kGRNUzZRiweMi35eKrEdzKQdD63Wu7cgPk5qhQ25XaKz1DuImlHXlgGUdQC9K5Q8frS8Utnu1/tJ28GooUfoQQldOmCK9Hychi3++UbzMAa8GUHcT16cWPr9mACVpaJmCW6iyyHINzJCWE9kMVWnaIarN/0YDqnjZ6fTvdvOaZhwwNmzypO+qYJJl8mcK1lbpk2jqmtPCX+6wKPHz6nyWUAeY7audCzPY7kcjc4ApKO9sF5nrDoh7lhLJRclLX5aweoIb010vaL/NIREG9EZlqRO+MGrro/9ny+qYlcCqPoO2xh4qOEeEFln17Mu0YHM+FeWXDEaYCAH9hnWYUJ/RSfVuG4UljYEkkUfOEST80EJSc817+EZ/6BuLLPt6eG/cPm+DbEtDogY9kR8CYoLaALDPC3I1fCXbyOF3JDKU6dO3Koium+437xa16vo6DaOdVrXc0KEZWJZVx4gepb+X4C2WlTtg/r4MpXemBgM6XgZKcPmBKz1sxw+Q2gKVN3h01R//GSNEcaZE4yh4qdfcTPudOvCjuUN51e4CykZmXUh7pkbtdaFR8GTqt+wriwHyobXvG5kqud4eFyEmLce+RsiT0MiaH0Ppe6i4wVU4PEUECIQ+KlwEOmLn+MTbp0vq99tGRV0oTMqF26Sy92MFM/DP872bgFNR6bdniZLOnrn7ti13+litnbv3fTmS1IcAcPJUNTZdhxm29uLx9Lp7LOO8XloJPelORNxB46PedYkq8G+FRqs0/adQ0SKuy9Hmb9KN1kHt6XJNqcXzRv4ZumdaxGiMn7zdptqhrESmqafpa2RUrV0AciwMT4MhRNRD4nxE8nKfqt9gNSoXOTI6TDhBN9VLoGdJ67TD3Pv/dXgQFrfQYPFZubr2vUbbCMVqzwG663qyB/CtPMSDxygQNQYWdP+xBlknEnDzBUiPmIiEJHUZHOV0D/LrEPoN04CPrkaBU2PTz4x+n2NPYURhL373lemoVnosnNzBllFhuPkTIoDx6oDVrIqjY0+wHIvYl8sciuIxJp4JH3iDAJv4VzoBvSPOgtVzcanFSNylPzuZIF9w8DHW9q+HDpqR4zx6SosNJmR2X9iHAZQQDhEFBcmU6JeiXuepTuoEPEBSTNwdznBQ2lkNrYmGohHdGcGXoXPsG8GSkOfiROIDH0Ia20HcvPmi6ulF++kAE+JFKt2FD6xN/Y95lRdOyLqPG9aWY8xk5z/enMoxb9TS25VcM0jetMwsvDrfnXuUVEmQ6TYopaOAyhjcQ3AjI6JjzCPLuKaTfbNQKKWHWHTJo6vYvZFkBSTEp/0co6Lddporm48tOG1hPVdzleWJ2pUlbdR2EpYJUTwYIzifYr4w+NnfMBDwrS6SRlMwJBHmCeJWQOXoQYmMz5InLf7n+mjM13L7RkuYEDvDwXhIgg0j1LHdBYACWCHXKqlL49yycc6fQtBHexm8ba1pjVIVobVVIlRG1eVofzY16xK7mgLAF+y/6SurSq/s/Redy9jXTq8TXNGbGY0C9eUt+ZUoZVGvkxOkUjx5V4w4ZzjeK81VU7xnRA2aIqrDOL11dA1NALVx+v6xVwgz9789NRpvN3wD4T7VLnCwLTcXp7Z/AdqP5nrRXr7Dj4bFfsH11jgIZoEVMj6ZuLMsc7Iw0HBL/XJkHy2grY/WoDdwxXRiRf1WBdU56PJVdmNvSRA+Kn41pepBEXcrvZSDqnZn4mZUIzab0gf2gbQissdAlvfhYIyAIoFEpQXEAVpY0jVpZp/+xpUMP2LjxpWCD3LyD4GZItr8Fl+vYumo+rBOWdCcVHBCnW6VTtDQwRLwX7QD2Erkn1QOUg440a9eyGzB/TcPtXmKroXcqFtZ0G4H5Qh/131eA8EYF33236ucAd91R+BC6MqAXBc32Mh9PsQkb4hY7C+J+pkrWFKLaZ7DpykKZQ2DbKm/KdS0J8+Amy+X7tCWuAk11TcUk9dub/7fkkr8zyLte/5GXywmELFqmx4cRwFWlXeDaSu9VcQ2Reny8JpTOQcPijpkD3WiGHRl2skehAen6ktwFDQEMgVV68QM5LvWRwRLTM8T2We3rys4JenC+SqHWrCq4lIlKfImHl5GJSLhlp5RbLPfQ4fJ2W0HhEVmI55TmzsgadD8nFSirPRa/UiezBq5WuwyjQEQ3YPVWCICk3qy8Cs9fb6iV8XPVgg2J6sVwzw4Bx0m9KWvOWlVrCGRY9PPqyFt0/BcQ3790T7zs2+lW/xyxwWO3vu5nuvVClS/FfssPbSn1X5Lw9LbrLWpsh8W1C/80tpx3s42RzpHZ/GZ1tZLOkEW+Zn02Hm+1Hsz3s8W7Hjv+0nRPjFHsnxu1pxmqy59RQqRQRxie3cIwurpmNp+fxgJREGKVA4E6TRZEtidswyEqZZ8x9kAH7e+Zexbm3dpc7l7+7zX6VOfy9XLI3BFq0OozA4plk70Pbp+a0RBBeKq1ydxS0Sgh8N7wlI7iEgqPH7268SKqkvNC4GnNEB7WsYxAdH/4ufuWeM1sLe/gA0B7kyy1dpdGcAjySGVFFf+70q5rHyuY4q7f/T4VvCPJY/saMRZRQGROdPtyCYUT59ydGI6lez+4Liwm0o5zi+ibAANHRcuBWGY2nyNQX1uMCeItIOg1Yv++M2udXraNGE99E6xZqmOUQDzf5ZRBO/+g7pvS489/xjSTNLGSKVO37Y/szgMo7zhEaF2CDP58hfFqAFCssjTULfj7gO4UAyHYl5Yrs0NW/ghvSF/JgUOSUkNi7GUIkSFoe70ULha8IihQttQABYuuNyqgBtSXGUNIdc8uimkFiMseeKNBnd7Kp1ReotP8i1NQ5CsG0MupAV2xCbSy6zj4gvWUPFaK0eBNsHrymjNVlp5NE2OOxdkqb27bD6w7Q93PU+mc66tolqzWajum3qZEdtykVQ8djVO2Xw/bWfVe7WQUS8wJXpznMaB5DeA0qrdntXehSzt/UIQOG0lnUtYtjlB9OsbU5PNi6KpRF5hMeKeAMnD5uWB2VqNv9Tg6Lh6kMuD/ACl6xhH1J8erVaROb7a7Wk4QtCWEbYy9lGN/81+31g0Vge8JCG9voi5AxuEtdmaSropZfljQSg2ZNHBGgDKFwNWuSf3crSs48Kk3AaKDOG8kI/6hq4GNMKRa4j6cv8kAak89f/U6JgrR9KnlB1jse4VoijCey3uEDZDB9nwm3Vaz2T5xkBLDyzh6Vnnv7JyGv6NcdxBUI2ndDBY8rM5pOxvKBrNKBKB+0ADbx93R/JQIV6MwdB4vgsvJ1WpwF3liNBFM5SoZ8zasJnPRruc91eskroCW5SsJuNqGYMQFLdc6LcU5uVLfpgkIZqKg6oWO9bK/OhryeCWqfR5oX+bWLkmdG60xfBjnKhB1D5E7IV8lGy88Fh5UqCUPfiWpY+8KCWCSLr/G6w0Hcmr4CShyaKZmXAOGFpllLtluiqG+VHJZ4jqZ1s0FkOnVkXi+cWNS8TGvORi19wOK/Nl4AmkrH9HZZJ3UXdYo8vcr6RMXL63tJZ8xARQ6K7vw78wVxXWX1nU50cL3KtjGvhO/7qPGev1+NiSj0SJzABhwasAKm2Bxp6sUzHq2gePX4+LAFzLc1s3glc9I3djFtrHlBMnA5KbTmn6yQTyzTNoiPuEUjXeERK1aUJfFbbVyZCEWo1nelGoBupEIKG0x+V6YeGffGfSDJ9YnFyqVZBT/eYk14penW7IhGN9U1JJJXR2Z3yI7F8+3YIgqdfO74GNbnZExF/ASyCGJ1yrybaySxSew/n9mwaag/UBX3MjEbKMVlz/SDn1LqoXvjSOX/2SkiyV6zXTcZoMzydW91XwnK77QNJbZREtUAvZzF3ZOH8cmNAc1/EsuMbq3wIoRZCQ8bNncI7eDxSICvXCpAtVf6qQSfpd66JDw90WJnx3m7d+auxUoDs3r7AC8XLzJRFrmmxwGlePyoMWyEWapKY8ke+UM6vc330N9SvgL+YzsmVsxfNdrZ9xEC3c/y1daeNJErhZOJ4Oodjn+wIcsAjSZWRXEiBGsJBc/qtVCM3i9I4oSEUyguWfOqPGl9HCITPxqSnBrvXCBi+BndDw1Q7XPRd4i9fqhRHpCOEpYUrhQ7To+rGBrAVxLrYaW8B4fEXic95LH2UjJvpx8YVBBMBnDLY2uND2KbVzt9qJOKDxvcYpl1ojBiLLLyrNSjmExsAvVPbWoKCFO3eDf+kH3tJO74hVowBtuSKzgQNqpnCF2dEYblqDIEVK00zeQd7rM9p6QABGLtge1Nfk5xrVqK7ISwwcAXExCsAvjTUMEv6VI137kI3VbDfuBFDNuDAajZKFF1s/8IdT/kp1TLYVZeC9csd7mHGVVCjaY+tl9W3yw/xt8OiLN/yMfpSTub4/TED4PhFNRkzgvmCCN7dV+AtTPJHsEQhF8YhdycRHW3KmRXReJhMUUmATvvByJfTUTyXWDX2G57EMGxejqq7lyafRdm5j/gPZXdVpsgAXCPcgnpj4uLIbjdZq/BcjixW+17g33ebNSpwbM5ExdFdJIlu+C5bIxStx49Gr1MNuypZHqay+akCRHq+BB3bt6PEhg2sRjdXJ5CEvSQIzixLUK9DBe4b2UrkmJs7XIZ1W+LxEaZ5gJCUGiCvy3IcWT17kOM6MjvPOfqdoAjXBEkhSby9bKR9J+vvHyn6Svn7kMECC2I4Hnp6uvyDGKXMo/waoWCmO/7pfY0h0LAXx1rlGxmrFX6QIm3yDA19wNDspmPdhaRnv5nAkPrVLsn0wHpwBP2+ktb8vsBC818K40QZjNXEkUmERxfIvKlOyImVl6yiDbtPMo4b0XneRVSvGP7RmV3kh2SSbTYn8ZVc9Q5MhKnDG1UK8B18JI0byscJWMyUYR1Qq0BUHJq4h/99GKVQ6uEGEgUWEUYZ0LL943D31bCoP1sLncKYSBTOHmj6TRmM+qswsiU4FqRw6VpwWw/r2YgMx6o7BGifdw/fMMMIX8Jb3UkgELcXc6fQ+AaLJWxxMXSHypDzPrqeWk3U35kCNNGBtfH1qPtvIvvJv72t57pPSKhCHuxgFnTuqOoQgHxX24imQueJxSCVBk7qfIbvmF87tfqEEubfT8zX1pyo+4CL4aXYgnmwTa66sEJUZgunp/Q6NZ4KXVEFVmDeQGbOqPo8AS6xt72QoYOmKZO+//EYhgmlh/6k1Na/kqALzlPNkm6MeMoJWqX4iins0QQ5Kl8xwFWjRHnVQMvIP5yOef9X5oBEm0AN6ATbg2fQgsL8J4yQmW2EXGKkcM6Don2diFORA1EkX3zxWUfsAzvPYbzweWdyh9U14nqxBMdn4HKJhe0PJyCmxw6KfQvnSrQW9FdE0pCpLnPn7o6t5UpKraP6ZZW4PuRo2qLmNW8O/mxdtq69eaPq6YdRdOohIjsE0Eb4+fnd4cyMDwUzCPLs6EsRoYV7SGmJkUdhFf1E1TwG0Z+10Nejj35asSPZrlCl2bY5iEXTMiQYDLxbh308j+qjyPimr8jh+mVuYOQ5Ij72UIgh/sjcvtml3IBox4lvp6KMIdLrPdWGpOOwVehhwYAAZ7k6p4PgAqK0fGUlXBui+ZoVGSy+w0U+IR6/hBAOaS56OX9EGPXrioOMc1oLY6GYdKxYVQNTbBdbY6MvAFyr1k1CKjNTyuvsPzZQPPZGwdk+Tip2GXX9woPW0nQFLINoopMvNW5XDfAUyKZegdS9LE2P7X7adc1haXeYPmwgw2wGeJcBP+aRAiji6d/MRCTJeHY6Sk8nUMLsRrXtgAdZNyr8qPDWU395C8Aoy+WCuawu5whc8D/Gm8IFO8kbOW4wXHTfTwFY+/FcAnYD7oKXC0AUKFuElnMcUYDKqlF4WbGuRyErby56IxTpBv4043WiLMpYaAx7bYDSPvjqk5ysCapqOiZbzEpgJhsxAJ2451wwR/XE9SPdMxapeFa+AATzUFjki+yuUwBTwmIau6pqRvWitVnxTa04O8ETrJvxbp5IvM7ouGG5HS7TxqzCPim5Z+ZwQGI+L5nL7AE0cc4vi7DaR3/6TFZP1z7eEtG5nVB5Nng7goBbG+ne7vgcTuEjMLwcW+S/R/HHgLP/ptj6muibcJPsvTvwr0o0XB5y4dOaywJgjcQKgO7BlptR73fofgsLFv95pQYFcC2/18Nn2qPfZGTFCTng9VvVrzhrhB4UJ/2/yvm/2+oLT83Zuea9ITcE2RNm6tFx63WfPfqyPF3qkxdVb6h1lQaTnExvwXQP4V7/fEsjOQZT+FcBj9nMYVGDxQhEO8/crQFggOu8aOHy5iGvLouCSrMzfr5RBNg12XPCxI2COFPm2kYo1HSonrkn25MNVH8oKOifE/pXiWN4tE+XbODoqrpJzO/bHE9GmntiKz3yhjMZzayph/w31cHhR1CNtG8pzgXS6tQs/kr5nhhvFDtFc4Jh9+cQO0zKz6Zne3C1c9m6MIKBAJjAXNeG6LtOG096LTL2yvjdFBorR16TE+ck6TE/Pre2jaaVYi0A/Sj2QLZsl0eJdGS1FOeWjgSSDTL3VwV18yaxWfZ64KaLAomYU4qdr1TwXb1ML2zBB+uBNRR9wD23e2StS4nCsxgLiyjxP2gBhdnmt/OGT7Fl8N3BkNFtlBw8fuw2iN6qGn7brT8+/YmgBhVacrCWj41FW3TxeSoTPx2lZr6hM1l3riouh7A5EBRwGd9Yb7o6tIiTYwcRk1iaZmVAItuLX1A/TmkAUFkzZ5rXM5fAl/0MhFv7mneuLiE0FfLUci1201W2TAl2PR91dEXpXd+TeT0/acXlK/zj7XM5q+AJjCHG9dBnC1kUXKZCGct9zJeanH6SwmhquHEwEAEZzrOiyUQZ5e9NfQtXlt3snz1lRsPO/mi9w9cKUE6l42GXKM0V44Q6lfWrUF45p6a9OFzZPKeU3NrdCNWZwDGnHkljAA+DsHxXDgOHzYxFh8UQTkYmRb99HWXTly/raFESKPjifu7lIhlewjYKRXdUta6UAgA2cIgYRii2YDTmsMmHJtWIKM0JIk4CkoDVy2YdwafdeMc+OgyU/zoYt9KjA1WawKKpHn2VQSYGou/0Kw4isDDDkGMm0xKTga7tSNte8bJOFMKOxHOkdzNEXunr3c8MmFRf65TzCV12dGhR88GbfOol9DQZOjoZdRbdYbdAlTDBdHZzalpQCC+DlCcvr3SweKgD1VgF15NRcjWm7ED/pBpIBXIDDOwAp6UEUoss5dcGVLno/BmEE4DxpsR47PIfpyvpieomzjv06Bay+ZVaGzP7fvItQJqNtZl5xAPZ92ImEh7PXH2+oK/xsT0lCxsx4I/1X/G6kYa2xlhXPJxVepYcf3YLxtLIi+0NWCunhpp7FiF/c5IhTC0rXcsCQAk4PdU6S7LwbugUNeNZBHvPRAuIjqzCvReNLNZ3VznzBLl8RKdRNLtIef62RgGn4r/KF8fw7U68ErR3oxsTtf22QZIVi9hKW9LBmekVICP5G/5alR5FHEVMo6rISl4NvbUe1aTosMeFm41CLJWACQmcFx0+h+ZXmLAqlk3wHgaeVwvnyqdHyE1efm4nrGwywrCfzlojgAggC91+GNHMOau/Vc+b8LI03Y6VBVNB9IDtE9bZSq2ne0WooqGIQRvGUOvhEUMGrP8Zh5Y4TJFohidgevlT3uvJcgs3G/UUwDNX87Om5f5S586T8SGr0jS0Soei42+ttp1au3TnN2MSFzmzq9Xeou+i+IvIqiVi0qZDeJUK8xOdySett6wwEYRMA0X4NXUfwD19jiioz6FuZkSYQVMpCfsBEtaPH2e7Eo6IQBj04MPZ2ZNJjFxnpDPH66XXKSb8u4R0NwQxsU7xATxqjwLxSIWE8vpdd9y/DC9cRVmhn76X6eUakct0+psZ/jKSk6T+Me2Mb02Avqpxee4/Z7oTRSh9MZSIvIWNF524pKiaDAtAxUfLwl+Hnl90YVgXnuRCfd/F/QI0tNPjlex3rMq+r6pdyd2VlbcU9U/io6PTzA8pieaibfhN6mCNJ4/wL4cNKnUF/TqEYYDTdY9Im9XA/t5vC1TIBnY28GeeLrcJWMa4Ve96Ysv5wUjJdyxnRFdyC/M93fKOSr2KQ7CzOFPmi5z7YLeRjdKkHYtGRAasiSIbwhAlCFvIzhiPeDV/2v0KqjSzegfqZBEcXnb3wXXJ5IdnvpIAZM2T0yQQYrJXTJ4SFx8LD6J3L4zRAEEXtexf97xyfL8VXgAArKiJVSH/RNngsvllOt06XjlJw6Uz0Vsw2Izv+ggzZfYR7Q18qxO97aD3t4AkzavStfB2cTZQqwB8e/1T/E+09A+0GVt3YG/Jk9AfcUZUNRDhVUmUdFE8QiMXArhPFp6FgfYICsqTCf/WEkjuQOf9gagLlUprL13NQfY3PpgYJF7B8M9I7T/ov/eAFu34RETKiUX419bfE8A+kXnbzpKxsb9PnfuZRj3bVfu2mjlZl3CN2K7Bq4o63E31I0nLy28nwkVMwXihnJJ/0X6wq0jptmbjtr+zXb/z0u70U4mzpVCkG3y6BSus1bQWgdMKX1MR5kWI6L2WJhktddZpsgcjALD6hxhxxEF4Zr+lI52tW2jWsQRMLenUqSNqFA5G44kgjHzpcpu5QkP9eWqInP2thECGMqex4x78Scsh79E316TRIQ83u0otIPpbVn+a5UN4wRU60Z4lchhjZ8hTR31vDlhhQAWh2eVBHdR+ys1yHIVdm/bknIPi6c5vlV+j5hT3mVWLC9WUQx3DTVml2Oz2gnfzr746S1hsSM3vxtokbETtVdTrco3NSvMaZklcJMx9FffjmdUjZY1QWiN22gD9Kr1UbZU1cxCOhcpKPDERpms0w52nGlqQQygzbCNpLz1VTPFgE5OGO2fQoPeqHT5we4xeFUl2/AyUE9YbdeHNxRwYWQLsvvMAufjK8m6wT0Ph62uiGdawAHsOLlmcf19FcQAdY6i1YTDjPdeFW9O5Bi+JmeID0RpRFBwFsKIWCuUdVxqklRI6wX2Jqo6i55qKxZWrqHnXYO2Mq1bzQpapR/N4fDGNVp29T/RtjE/XKvXw3zFxBRN7IyniRX8SJxsqThEo7k9FdF/+YrmVVWm93H0BlsA+nMFHqU3t/NMO5Svfpj8zvQLAhAVRcnuOJzkgyEyNauLtwZ1jPG8XLE0GV8rjjb2E0/7cnzpIamtkx45zWkwWpyFxmQ/j8Yb8/nhFp0tHaQD8P/hrKH0b3jzBYPCZurf8lER4c9Tl/zWRhcsMjCbSApTbSJmwvNJi1aGL3Dw3+Y9O8qjnR+mgj/DmGxIISWN37Y5Gm6vfO92/2A0Yi1EogHwX+NBbyH5wE3Gy3o7kLcSzV1eEZTFPYTDdXFjXRzg1F6zfbvYFI+o+NBVxLah+Rg8druP++L/7E00x5c+gjOTSgFZgeQ2MJU63DrmflqWX1JKHPwq4xRkkvxlYc2SwWkf4ZpYSx6RAKcvvjErXzbbWbdIwMJqoX3RkMNwzHbfyCP1fKyPdN7tD7VMYagnsoETX90Lb1oTiHTHM4fMctrOjvu9iBMBXw1+U4C/3xkpzo8U9hT6QZgDvKah3AreLTU1NoFOdZc6t2nqQrzU7oVhPXnIAK450pWC8jPg1yp2JX3qQTBTLNDyErvff+hwV+WLNCcEdJe5faODNlKh8NMDIW2K7ifqaXLcVyDp+GqttfxqI/qFIdPNmY/lXZWXeVV5Dbx+x0xFRWlO5RvUN+h9a4YPoQx35DZSS99SOkse/K33Lo+h4KSVwEv57HmVPQr9GnRoQHqmBPgnhw1bq99koXa4IhlaclCpVNVLQwsb5J3cvDU+dHB8PR6T+qEOW93t5QN7W5Wh4qK5z4aP4o11X43vUpBOkIN7uVjOpSVIs7fCcl0FvtG5rrLTkXe1KgA7j0KbAaMn6pAiNYn6E60kXH/EJjpDH/ycARwBUJfzjilUifwzZHOlEjNa60plrb34jMYtBneED74xsano4tf0wstbiRUr/jsNZHbb19Z+fphZ1jdnToeTles8BpUi3k64nMgHX1PNGU8JZ/zhY11ipuNc2mpumSpr3Y7frbLG/5cJ5sxszJSVUhb4SKsCOVdTGgCQ7xbMMiGODjgu4ZzFVCyDUflyInleWPbw22BDVr0P63lFHW5iJckQiG3u7c42MSZp2aPjZoIr4kb0pwiDdY3EiU/tQwUnfpnTTGToixhByg7MmOibXqviLwfF1Js52dyquvYsI6q56qCz48FhGe+JMY5lIjlxX/32HL8gJ46x9pirSiJ1IcfTxHaAK6lCxqRepaWGQJ3PLBW3xLgZ9+28FLk4hrArs4QVFNBkoLXYQkUthltBzfjXdPpmt2spfzJTgTnf7XS4f8xxvLC+cJ8n8SxlFFQ+k5gFW523j3cz7zdJ2aodJSanAvkG88gKMdhxb/guf8+O6dQRXxTowVNZ9xcpB2226eAFs7AuftRrUvkvjtlxfpz26oUBvrvR5g2JXLeeI5Gak7yqbRTEg+IygVxmChiPLCgvqiJCzbemTopHTrM9iazCReC0RWWUBPOU8lLhCyDyC3Ib8hTqlIA5Sj09cRWv+9MFgKiMnzPE9oXtH/ppedLBIX5d7flhpAdK9+ACmXyY2zEVigS4792E27D3Lv5ULOZLn79DYKF0no+s2Hw63QwQn6l/bbUFZndw6ApC3PC/XrkgSLxUtqPmH6nvOE5yoLYD5Y+eBhoqH4zCjACL872rDqdQ/Ke70nrC9U7feZSZKWYakn23+MHgQ7+A630DRcQRC4ejhbvLzVkZDf3heSH/mm/30EsGVljF2GUuZS/SZF6oTRHW/jYmWl79K72DQ7d5eeG8eKh+4ZaHNnR1nItMKXlpPd7BZnbhHCwaiQXeMSKi1TDQ5W93KpiwNIdc7K3NBzrFHoCyRBhHjbC7QzPBvvM/zqWr7oiTdJI+cGeWtS04t/dXlRGOwWY2lPGYHKmu+kfVZtHgk7uMj4u78zwoYhVc6/iZfPp8C1yuFaoN/TWMBKA/nbWacYm9O4V9cfLtwmNch1iQNrRkvjXDJ+wCaKGW85kmeH3w151ml++sZbQyzvhcuBGZU9gW4gB+bXLcLf77+siBGy12ggQ0QYovzuUp9IEQuYPlE/kJ0Y00wNYM4r7KXSHvK8OghMvTX8nzTAB4P7LgUJpYUJmLfNjc+bMT6oTaIC/4UZUFRv+xVhRlugrUSSTTdIUOhtErba4ak1q1npsgTDqA7RANvNbvOv3nqVPPs+OJerwIVI1SRu6+VeHP7Ypm42wEz5Z8B7q0zP6TbeLWPf3j2WgjJoI5fdh6G39/hm76QGIZsvx4buJA6i367d89fu/WfObRdxWu64ydQAH03QZH+l1RMR4usiyGVZH5mBvNeRUAc3h1OhzO+hEF+QGCquTMN1EJGLLC/g1QuS0Tz0w5DUfvECnCWrkGyzjGIJdTB/yIyxEYmd0BFCZ+hy19d+Pq/IldTS1zj9CwZe716d5nHIEf83Zfp7xyI+/stdfQsXZMoH4OqTZ4feDPg8yJjFBCrI94qOuVK31DxMA4gVMnVgUaHkkvF6OLU19ctD3TKovGk2Ije4tnvpLbEPtkXlbW214RYe+xBlUD6i2f4u3P4aok9sGd1PF3jqAeg9yu6NwHD/vQfhULC8GkNRdhvxGbgwlQNPriQtMZin6h53xK6MRW3G7Ez0meyYv+z0DwqtEiIejoUT/aA0pVhWttpUCXXJHPW5zRkP8iCb1DYFNxw7BaR/a4kKPKAQ/5s4xOprZWMRGpTl/gCLAIwQ6uL3YQZ3U6kgFl7Fa4LzAelVKOpwtscMVQ/QrPOnmdCVgBocJvl/6Ch175BNAArEAg351jT0SpD8wydbCfXsZlfTNPZ3F2nxsTIusjLA58zvhGefkxQN7d8Rsr4LgkCTyAJ5kuoc36tX7VV9telj8tmsZaHAk9EXfMI7ukXRQGEKvbhtrSZ9ReC4vgO64s+OW5or0w5XdDqv5jpJAf5Cxu+3QjXjZmmqCOvq4vHQit5cJrTLt8wo9ZaA+MtcYZ1YvMj7flNLvHAdPSeX+Sg1xHuu2iOn5Johx8xgviFxGsPtJa/9ISnfvD/flywd/rydS3Rm+9dIWLgJRBoFRrAWTyBTl8gs1k+u07Zxai9UZvJTOix6P9zOsn4HkDikHB84WCUzgpMR4XHw8b93+lHFsEsv/r+pJc9FuCeiUKLyyVT72BXpMvB3Cz6lO8aI3QGihwI2JKVqVzIMJoQiHq0CllOg8g1JHiYfI4gBypbeZXaR4BeNc5K0BH0TGjVf6z/maYT4qbxjBlwi8bP2boMncEY7C6eyVmLC3+RuxWGsGaMyNDAiKtHdLUTSXAZQGumc1Ls4yWYknU4jpDxlJ0rRg9TOMjm6MP7fUd+Ntu5NJRXY0EGVxbpwF3R/Qcp17e+dAltJ81POLr7QJSWPJ3Ahz5Gx5Ic1XTzdenSNDB8iofIrHArWH8hz8Mc6uPRoyX9QIOGSrhCaa2/iwf3P4nllGPUmRhpnMtdN3Vqob3tky1DA3ybcr+Y5+RKeXvCDzFM3hWcbYKsk+zo7HH5Mrvn3zZandIhIA2QJSTW8oeaAMiKpBdVCQogsfaD8edA/ABORK2GR3T8KbMFOMdG4Azbxj8XIiirmhJFPsVXs79SdpYtM6E9QgsB5pxBOwCSLDkOQSQlLqajYDwR/nGhlaosPTjKKJ37pw3PoyW8lyDCT5V2J2zjTsTfXFacirI39idtklyd6Wn/y3rHpsZ3TNsYW0cTc15CJ3mL5UvP1Gf6NuJUZ/g8kVvHd2zi/6iR96vy72Ui4uZ0+yu7fZpesoWftH3LXj82VaWHZzdEXpjZxQggAz52vSX8/WK8NKM9yBrM4sOI4WtJ3S2vIQZeqLIwPzL5SDw3dnTL06Nhw0nNNh4NmApAFf/dVSGCbdsZiNxRv2iKQNkqpgpdbzXXLgEltqYYm8o3ar6NVd607RL04i4LzI/f0dGk6GLQnh4OSWPlshs7kzbTSWjz3+kd6V+NaMcNDVwMhBm+50JmNid3/16YQxF/d87nWGBHebMMKxrmnEvJ+/ZgHrMqdxvI+JfNf6SAFnY+Bld0Fru3mdj7GhaSXXE/JywfU9MI5qAUxIdSa8233xWK7t7Euuvj5kL99BfNVIWcCGWr+9GU+OuLJDtZZR9AtlwH87Avi+mZiWBV00UzPJDUpH2zBPS92CpkUgPJcpvHS5DIQApQBSNeHmw9MKL+Cjlqj9QPy2mu0F61AsDydxTcLV/mD6sL7m9oEQG7mY4uN6YX62qLlXuQC8A3u8l23Oik92H5Zm6LcS/mgJ8+C8fk8+KhGkoE9msHYzihtcYvsCeF9NO7rJd+i09KYGv1eWOHmu5jqKlVKmhWksnGMjeXZe+y3LVxFRScBsZupTE92yDI/OSPPdj2o79ObRjoUdB1TIjcy5kSbahhlHbgb1V6nRR3qLfOoptYnUYz2/qqoC2Furt+wTk7LmgYjC0ThHM919ycJU2m0OcgoyoxHg+P/3oK8MAZ2gGpkPXZGua1xjAdcfyZoquQm0zuyiT2uFkFjOB5AHTYvCPh3+1xqtR7bE9fjoZe7ssUAIuIHHWn5lL1zKt57Y8prpuB20zUxDQMRvlgT1vCtJ1EQqYX0oKp75fY280XYevr7y0abKCSlK/ggwej5qwtr0MFDqUSD2E5B1fkUgpCTjtDblCH0/T1go4InVH809WVU/s8w8EKp3+U2/YrFq44cORkXV8houiMr6Hoi/M0ikYReadu9UMHfw2ylXwkAXuqRpW000YGrJ2hvrBLc5nPykgrUcuEXhhAwl4nBzm5Lb25C1/0Z8Dw1pwaJM+UWdvURaDwLdCKeWT3rZfmwyAN1oYWd95/xAL4THnx3IMgbpRp/e57pYmX41JPSu/I3d1L5uZNlvQAVu3VKPVxHXTUuar+wvK1juFIaLSVu65rZlbDbhmBvnwcsz4wVtIY69/aXFM34zZB7gNvtMmGnYAHhtlVwsPmD4faBJGekROZh45IGadUT6XoJXuHCb9SS5ICn4Nu1h5IZLT+gdU6fF4w0sZcazvoCFwk91EfVq8F5tNYKQv0evZM6rC/zv5hWXmT3AI45XVhqJwMWJBTws+8+YMXpFsafA5zHCBvIq0u0tNAT6RKU4RKvCMvvKek84nOtHYpULXtfonKlLHglY5D/LMMW2BGuMELRlBxtF6EbzgBUfUwJAOQli2nBe/9HaJNVrw6b+XfjVil7CZLsr6epb0i7LwbkYRH6lQU/tQvpNBcCyTJHEGP1va8vcuVQhPy3xg5cLtXuiQK8IrIQ288NY8zi6YNF18bkhdVBmf6YSk715F37NH1ES/3V5e59dO/yAybZuRjLS9pB1tj1yKrmOsMfZKejFRIfsWafSX571EayxB0cbgJbm1vuTyX/4VA1qkn/BctprXqIny8c2d2p1fXNTFsJjPBarQfyidKy4ESUslW6l9S2lvgLkbVtlgJDoIg0WGlj01vwoHkF+2y4lXGeNrRXMfUTjueWjFAwI2dptzh8DRu1RsT1w4fj2uoweCpdU7FD9Ge2a1qWlR5FMacWvFBIzUZA3mrxQWcEb4lvR/JgczzCq/cuXj5pKXHsoTUCFOOhfMObdbTSl/i/+Nce6+C8cwh9jh6sjfyUce3oBIFIg13nfgBfrii/8/IEeHmIdek0lveb+pI4Ie9yoxCdwjB4LdkELwJTC9A2cRndq1cvA7dnoJTDYVeu5/pRHcFMA2KbItANEXb4oAHhOeqJLxlbPsl5SSJy+Zoc1cAKKz/InbV6tNdO11dKdMLXYDoDcqO0J/H7n7FAW8FDS/rIBL80E/UwxRPG+n9WKBERqNFdrMxdn2tTnNPXHncbAMwIdDh2TwL7rpNzD9MUyz46kfr4WY9k8p+qLpL1eulAcz3s7dwNb6JLh3Fbr8FnbJYtP+b7bfBDFRpzoVzO9+PYg4j4iKgNRIQzy8KPghvp5XGS9ljyBmZNqsyfflACBVibKpj8A+G7gL/L3anCU+9I1NYjEpWT0wcsu3SLpKug8h8Y1hlMCN6oLaKtEQcbSyoZ0IpMlMvklRXVrLJqW/ccEW4ijV6nXbKi8oIh7uDB5SQjQWyzUHpfJax9EuysD0BQHKlCanzunHJhdRHIzNctSOkn5F4J9rbxl+0kE0eibiuYPTeT/hACbOeRFz1ibT4jogVnU/BMD6rmjrGyQ2OYoEkV4tvXi1Fql1QYEpqKdAXSZC6Uu0mk0GyU1nStigOyQK4NDz3ELn/zfp38VNT7bRg/uiGk6j2zix50RuTTYj+6BtqmvRW521UR8SmqA2IwPQcov6BljMz8qbWTaxjmjtwOc0EFx8QYtt2PtNbyLmHjST+3IzXg3B2nffhfRrODGpL9cvTrwwQJ8qRmhJ8kt9lDSzksJuKckHv1JZNBSlP1wEVtjZ4Mpp/JUqC4e4ldf0hR++H8hwf/qosG4NvGlEen4vDlLlgzhBDsoUcVz4FR+3gMuGFWd5RQ8tp+9j/mzjmRrVmNbdPunT+OULYQ2NfQHsTJ4TTOYeELIqj9yOy8+nDIJIj2eodZm/iqk+3i3rZ7Lz66nARUXnP1OE0SYY//cnyN1RkGlrsh5PCAA4uAxDB07YGmfJaWgw0lbGbFJjSc6Icjw7umWqJPBHe4wHCj0tiwcCh9LfM4IcdEff6JxUQe75e+buQZ8qlVLNsbRCZWTeWb0WinlDyEZ4Pitz5D5WEgUPyqJipOjgXLoMXpv5D15AS0B3I/jJvPzKcEfd2sNCmnTQbBG6oFBxOKrNpv9fX8euOTrTRlJYVFaTmPkLKab0bw5Rcb+MXpKu7yxZi+34r+WC9+mDbVjPvI8gyeD2DMflNOWmLURL+2/8lZaAo9fpwflfi1XKfo5S7WlMaL5Z1FbpFuNvy2Sozc5oQkGqk0XA/8YhYWpbRl7p/4AvCSekdS++z9vm2XdjA7H9TwmlL18B/Sv3HrTQK+lhlLTQ60M9Iltg2/eoWz7h6f1UvXpuVj1Tx7avQbVyVoc0mttcDaEe/nxBepx2n59uif3nWGqNJZcy9ickhO24f8ADPWDH3zZwFgpOIa7Wc5XbFxO25BCjYANLuVBUV7xPZaeAJj54rJ+gpiSgtDcLDCp7brj74fBWI0Re1gxKcSsH5tEpKr2paTI04DxUJSxMTHWqwordoxAnqBtMZGmEwdVx6WjBpcHdsx1tee1eG1Et2paizFOmolgBKStPXNnEcDQqH5aJFjyghq3mfM5eOB3TYs096xrEIDeHw13p/B/nCqJ+VeTvMgOi/DEhH31QmRmdoLGYuSZtu9q/B8/yI8T6t+yPtVPDl3ab7C2+pI6pnBYraN+Bx2CW+rUGxcsP9BR9ao0GzKk7GqF5KQSxq49ciRanyZnQ/vL9PpUEpaojNhu/ggTkCZTlfYBlqHlzMt8eyTxZFNWdzxCwZBruq69h1voyaPRWboMwYUBPnWnKLRTdk+53QIVoDiXGSwSV+a/K93RCB1MPa6OXgmORho6235TUzDuniQUKj77oOZvN2uAxPASN33AckN7VFDhecse/pmj6vPOiUE7RoCwvWsgdEEipUdZlw+OUU9VbFZrS7iatyBG15g3e13jEbCvvYadX9/pc4V//cFqD8Z57606deEawQ7siNxGiaoosofDdbOnligB9fLznm2cDpwAAAAnx9jRjKcZx5mzQguIgHp9FKpXBpZ/cy4+bgAz8i4UBkMgaTynmXL9aheLgimSDG0gAAAAAPZC0BxFSfu5EsYcitXz75Xdv90MN9O8lDQULhIbLDY7/haayQARzTL5Nc0wAfoEfQVxfWgF605IBxRv6RV4nI0usdR58xoWlabjaXo2bxgyaUpe89Jdi4hw5YUW1N/Ga2FerF6RxVV8qmCMwQowClGp7jDR9nkN0pay6HS9PQ/o5BawZlCcEiEwiHsKha92FAfOZJw1FljSYXbJ/S68VqLRI7cQjbrCi1OYU8xDcfhwUL49GE50nSdAc7ozzMR2irjig3VWewYe4Dtx01Om96Q147JMKAAAAAAAH8GKAAAAAA=";
 
-    // LES 6 ALTITUDES EN ESCALIER ASCENDANT (F -> A)
     const ALTITUDES_6 = [
-      { code: "CLASSE F", level: 1, tier: "red", posture: "INERTIE", buildingType: "Bâtiment gouffre", picam: -500, dicam: -600, gicam: 0, vicam: 0, marginBottom: 0, zone: "BASSE ALTITUDE" },
-      { code: "CLASSE E", level: 2, tier: "red", posture: "RÉACTION", buildingType: "Bâtiment brasier", picam: -500, dicam: -600, gicam: 0, vicam: 0, marginBottom: 26, zone: "BASSE ALTITUDE" },
-      { code: "CLASSE D", level: 3, tier: "red", posture: "DISPERSION", buildingType: "Bâtiment mirage", picam: -500, dicam: -600, gicam: 0, vicam: 0, marginBottom: 52, zone: "BASSE ALTITUDE" },
-      { code: "CLASSE C", level: 4, tier: "green", posture: "TENSION", buildingType: "Bâtiment parasite", picam: 0, dicam: -600, gicam: 500, vicam: 0, marginBottom: 80, zone: "TRANSITION" },
-      { code: "CLASSE B", level: 5, tier: "green", posture: "FLEXIBILITÉ", buildingType: "Bâtiment système", picam: 0, dicam: -600, gicam: 500, vicam: 0, marginBottom: 108, zone: "TRANSITION" },
-      { code: "CLASSE A", level: 6, tier: "gold", posture: "TRIPLE CONQUÊTE", buildingType: "Bâtiment trophée", picam: 0, dicam: 0, gicam: 500, vicam: 600, marginBottom: 136, zone: "HAUTE ALTITUDE" }
+      { code: "CLASSE F", level: 1, tier: "red", posture: "INERTIE", buildingType: "Bâtiment gouffre", picam: -500, dicam: -600, gicam: 0, vicam: 0, marginBottom: 0 },
+      { code: "CLASSE E", level: 2, tier: "red", posture: "RÉACTION", buildingType: "Bâtiment brasier", picam: -500, dicam: -600, gicam: 0, vicam: 0, marginBottom: 24 },
+      { code: "CLASSE D", level: 3, tier: "red", posture: "DISPERSION", buildingType: "Bâtiment mirage", picam: -500, dicam: -600, gicam: 0, vicam: 0, marginBottom: 48 },
+      { code: "CLASSE C", level: 4, tier: "green", posture: "TENSION", buildingType: "Bâtiment parasite", picam: 0, dicam: -600, gicam: 500, vicam: 0, marginBottom: 74 },
+      { code: "CLASSE B", level: 5, tier: "green", posture: "FLEXIBILITÉ", buildingType: "Bâtiment système", picam: 0, dicam: -600, gicam: 500, vicam: 0, marginBottom: 100 },
+      { code: "CLASSE A", level: 6, tier: "gold", posture: "TRIPLE CONQUÊTE", buildingType: "Bâtiment trophée", picam: 0, dicam: 0, gicam: 500, vicam: 600, marginBottom: 126 }
     ];
 
-    const BATTERIES_MEP = [
-      { id: "sens", group: "DIRECTION", name: "SENS", sub: "Direction intérieure", level: 4 },
-      { id: "vision", group: "DIRECTION", name: "VISION", sub: "Clarté", level: 4 },
-      { id: "serenite", group: "ENGAGEMENT", name: "SÉRÉNITÉ", sub: "Stabilité émotionnelle", level: 3 },
-      { id: "cohesion", group: "ENGAGEMENT", name: "COHÉSION", sub: "Synergie", level: 4 },
-      { id: "lucidite", group: "ACTION", name: "LUCIDITÉ", sub: "Vitesse mentale", level: 5 },
-      { id: "vitalite", group: "ACTION", name: "VITALITÉ", sub: "Endurance", level: 4 }
-    ];
-
-    let appState = {
-      cockpitMode: "trophy", // 'trophy' | 'quadrants' | 'cams' | 'babel' | 'genesis' | 'understand' | 'video'
-      classTarget: "today", // 'today' | 'classA'
-      selectedCamId: "energie",
-      selectedTcvIdx: 0,
-      selectedAltitudeIdx: 1, // Classe E par défaut
-      selectedBatteryId: "serenite",
-      videoUrl: "",
-      stripeUrl: "",
-      envelopes: [
-        { num: "5", name: "EXPANSION", amount: 36000, camLink: "lead" },
-        { num: "4", name: "TRAVAUX ÉNERGIE / PEB", amount: 14000, camLink: "peb" },
-        { num: "3", name: "TRAVAUX BRIQUES", amount: 15000, camLink: "brique" },
-        { num: "2", name: "CHARGES", amount: 10000, camLink: "energie" },
-        { num: "1", name: "PRÊT HYPOTHÉCAIRE", amount: 5000, camLink: "home" }
-      ],
-      picProfiles: [
-        { initial: "P", rest: "ROPRIÉTAIRE", sub: "(patrimoine & structure)", minDay: 1200, maxDay: 14800, cls: "F / E", camLink: "brique" },
-        { initial: "I", rest: "NVESTISSEUR", sub: "(rendement & valorisation)", minDay: 2400, maxDay: 19500, cls: "F / E", camLink: "peb" },
-        { initial: "C", rest: "ONSOMMATEUR", sub: "(énergie & usage réel)", minDay: 900, maxDay: 6400, cls: "E", camLink: "energie" }
-      ],
-      medhProfiles: [
-        { initial: "M", rest: "ANAGER", sub: "(coordination & flux)", minDay: 1800, maxDay: 12600, cls: "E", camLink: "energie" },
-        { initial: "E", rest: "NTREPRENEUR", sub: "(création & développement)", minDay: 1100, maxDay: 9400, cls: "F / E", camLink: "lead" },
-        { initial: "D", rest: "IRIGEANT", sub: "(arbitrage & décision)", minDay: 2200, maxDay: 16300, cls: "F / E", camLink: "lead" },
-        { initial: "H", rest: "ABITANT", sub: "(énergie & qualité de vie)", minDay: 500, maxDay: 4200, cls: "E / D", camLink: "home" }
-      ],
-      tickets: [
-        { code: "TEHA-ENERGIE-TCV2-ALT2", univers: "CAM ÉNERGIE", tcv: "TCV 2 · Pompes & Régulation", loss: "PICAM -500 € | DICAM -600 €", altitude: "Classe E → Classe A" },
-        { code: "TEHA-PEB-TCV4-ALT1", univers: "CAM PEB", tcv: "TCV 4 · Indexation Loyers & PEB", loss: "PICAM -500 € | DICAM -600 €", altitude: "Classe F → Classe A" }
-      ],
-      cams: {
-        brique: { id: "brique", initial: "B", rest: "RIQUE", entityMode: "building", subtitle: "structure, gros œuvre & valorisation bâti", tcvs: ["TCV 1 · Enveloppe", "TCV 2 · Toiture", "TCV 3 · Phasage", "TCV 4 · Qualité", "TCV 5 · Vénale", "TCV 6 · Entretien", "TCV 7 · Réemploi"] },
-        energie: { id: "energie", initial: "É", rest: "NERGIE", entityMode: "building", subtitle: "chauffage, ventilation, pompes & compteurs", tcvs: ["TCV 1 · Ventilation", "TCV 2 · Pompes", "TCV 3 · Compteurs", "TCV 4 · Eau Chaude", "TCV 5 · Éclairage", "TCV 6 · Horaires", "TCV 7 · Solaire"] },
-        peb: { id: "peb", initial: "P", rest: "EB", entityMode: "building", subtitle: "performance énergétique & trajectoire Classe A", tcvs: ["TCV 1 · Score PEB", "TCV 2 · Isolation", "TCV 3 · Châssis", "TCV 4 · Loyers", "TCV 5 · Primes", "TCV 6 · Valeur Verte", "TCV 7 · Classe A"] },
-        lead: { id: "lead", initial: "L", rest: "EAD", entityMode: "pilot", subtitle: "arbitrage, décisions & altitude dirigeant", tcvs: ["TCV 1 · Clarté", "TCV 2 · Arbitrage", "TCV 3 · Experts", "TCV 4 · Capital", "TCV 5 · Veille", "TCV 6 · Banques", "TCV 7 · Gouvernance"] },
-        home: { id: "home", initial: "H", rest: "OME", entityMode: "pilot", subtitle: "usage réel, occupation & qualité de vie", tcvs: ["TCV 1 · Confort", "TCV 2 · Air Pur", "TCV 3 · Occupation", "TCV 4 · Locataires", "TCV 5 · Ergonomie", "TCV 6 · Charges", "TCV 7 · Vitalité"] }
+    // ANNEAUX CONCENTRIQUES OFFICIELS DE TEHA-CAM COMPLET (TEHA 6 anneaux + PEB Flandre, Bruxelles, Wallonie)
+    const CAM_DISC_LIBRARIES = {
+      teha: {
+        coreTitle: "CAM TEHA™",
+        coreType: "th",
+        rings: [
+          { index: 1, classCode: "N1", shortName: "Bordeaux Crit.", rOuter: 152.3, colorStart: "#63040b", colorMid: "#4d0208", colorEnd: "#330105", nodeColor: "#8c0812", glowColor: "#d91626" },
+          { index: 2, classCode: "N2", shortName: "Rouge Alerte",   rOuter: 192.6, colorStart: "#bd0f1b", colorMid: "#9c0913", colorEnd: "#78050d", nodeColor: "#d91624", glowColor: "#ff3b49" },
+          { index: 3, classCode: "N3", shortName: "Orange Écart",   rOuter: 233.0, metallicType: "orange", colorMid: "#d95b0b", nodeColor: "#e36c1e", glowColor: "#ff9c54" },
+          { index: 4, classCode: "N4", shortName: "Vert Foncé",     rOuter: 273.3, colorStart: "#064726", colorMid: "#04361c", colorEnd: "#022412", nodeColor: "#0b6e3c", glowColor: "#17b566" },
+          { index: 5, classCode: "N5", shortName: "Vert Clair",     rOuter: 313.6, metallicType: "appleGreen", colorMid: "#54ab1d", nodeColor: "#5cb81f", glowColor: "#9cf257" },
+          { index: 6, classCode: "N6", shortName: "Plaque Or 24K",  rOuter: 354.0, metallicType: "gold", colorMid: "#c99626", nodeColor: "#d4a12a", glowColor: "#ffe680" }
+        ]
+      },
+      flandre: {
+        coreTitle: "PEB FLANDRE",
+        coreType: "flandre",
+        rings: [
+          { index: 1, classCode: "F",  shortName: "Classe F",  rOuter: 146.5, colorStart: "#b91c1c", colorMid: "#991b1b", colorEnd: "#7f1d1d", nodeColor: "#b91c1c", glowColor: "#ef4444" },
+          { index: 2, classCode: "E",  shortName: "Classe E",  rOuter: 181.1, colorStart: "#e30613", colorMid: "#c80510", colorEnd: "#9e040c", nodeColor: "#e30613", glowColor: "#f87171" },
+          { index: 3, classCode: "D",  shortName: "Classe D",  rOuter: 215.7, colorStart: "#f39200", colorMid: "#d97706", colorEnd: "#b45309", nodeColor: "#f39200", glowColor: "#fbbf24" },
+          { index: 4, classCode: "C",  shortName: "Classe C",  rOuter: 250.3, colorStart: "#ffed00", colorMid: "#eab308", colorEnd: "#ca8a04", nodeColor: "#eab308", glowColor: "#fef08a" },
+          { index: 5, classCode: "B",  shortName: "Classe B",  rOuter: 284.9, colorStart: "#c8d300", colorMid: "#a3b800", colorEnd: "#7c8c00", nodeColor: "#a3b800", glowColor: "#d9f99d" },
+          { index: 6, classCode: "A",  shortName: "Classe A",  rOuter: 319.4, colorStart: "#52ae32", colorMid: "#3f8f24", colorEnd: "#2e6e19", nodeColor: "#52ae32", glowColor: "#86efac" },
+          { index: 7, classCode: "A+", shortName: "Classe A+", rOuter: 354.0, colorStart: "#009640", colorMid: "#007a33", colorEnd: "#005c26", nodeColor: "#009640", glowColor: "#34d399" }
+        ]
+      },
+      bruxelles: {
+        coreTitle: "PEB BRUXELLES",
+        coreType: "bruxelles",
+        rings: [
+          { index: 1, classCode: "G", shortName: "Classe G", rOuter: 146.5, colorStart: "#b91c1c", colorMid: "#991b1b", colorEnd: "#7f1d1d", nodeColor: "#b91c1c", glowColor: "#ef4444" },
+          { index: 2, classCode: "F", shortName: "Classe F", rOuter: 181.1, colorStart: "#e30613", colorMid: "#c80510", colorEnd: "#9e040c", nodeColor: "#e30613", glowColor: "#f87171" },
+          { index: 3, classCode: "E", shortName: "Classe E", rOuter: 215.7, colorStart: "#f39200", colorMid: "#d97706", colorEnd: "#b45309", nodeColor: "#f39200", glowColor: "#fbbf24" },
+          { index: 4, classCode: "D", shortName: "Classe D", rOuter: 250.3, colorStart: "#fbbf24", colorMid: "#eab308", colorEnd: "#ca8a04", nodeColor: "#eab308", glowColor: "#fef08a" },
+          { index: 5, classCode: "C", shortName: "Classe C", rOuter: 284.9, colorStart: "#c8d300", colorMid: "#a3b800", colorEnd: "#7c8c00", nodeColor: "#a3b800", glowColor: "#d9f99d" },
+          { index: 6, classCode: "B", shortName: "Classe B", rOuter: 319.4, colorStart: "#52ae32", colorMid: "#3f8f24", colorEnd: "#2e6e19", nodeColor: "#52ae32", glowColor: "#86efac" },
+          { index: 7, classCode: "A", shortName: "Classe A", rOuter: 354.0, colorStart: "#009640", colorMid: "#007a33", colorEnd: "#005c26", nodeColor: "#009640", glowColor: "#34d399" }
+        ]
+      },
+      wallonie: {
+        coreTitle: "PEB WALLONIE",
+        coreType: "wallonie",
+        rings: [
+          { index: 1, classCode: "G",   shortName: "Classe G",   rOuter: 138.8, colorStart: "#991b1b", colorMid: "#7f1d1d", colorEnd: "#631313", nodeColor: "#991b1b", glowColor: "#ef4444" },
+          { index: 2, classCode: "F",   shortName: "Classe F",   rOuter: 165.7, colorStart: "#e30613", colorMid: "#c80510", colorEnd: "#9e040c", nodeColor: "#e30613", glowColor: "#f87171" },
+          { index: 3, classCode: "E",   shortName: "Classe E",   rOuter: 192.6, colorStart: "#ea580c", colorMid: "#c2410c", colorEnd: "#9a3412", nodeColor: "#ea580c", glowColor: "#fb923c" },
+          { index: 4, classCode: "D",   shortName: "Classe D",   rOuter: 219.5, colorStart: "#f59e0b", colorMid: "#d97706", colorEnd: "#b45309", nodeColor: "#f59e0b", glowColor: "#fbbf24" },
+          { index: 5, classCode: "C",   shortName: "Classe C",   rOuter: 246.4, colorStart: "#ffed00", colorMid: "#eab308", colorEnd: "#ca8a04", nodeColor: "#eab308", glowColor: "#fef08a" },
+          { index: 6, classCode: "B",   shortName: "Classe B",   rOuter: 273.3, colorStart: "#c8d300", colorMid: "#a3b800", colorEnd: "#7c8c00", nodeColor: "#a3b800", glowColor: "#d9f99d" },
+          { index: 7, classCode: "A",   shortName: "Classe A",   rOuter: 300.2, colorStart: "#52ae32", colorMid: "#3f8f24", colorEnd: "#2e6e19", nodeColor: "#52ae32", glowColor: "#86efac" },
+          { index: 8, classCode: "A+",  shortName: "Classe A+",  rOuter: 327.1, colorStart: "#009640", colorMid: "#007a33", colorEnd: "#005c26", nodeColor: "#009640", glowColor: "#34d399" },
+          { index: 9, classCode: "A++", shortName: "Classe A++", rOuter: 354.0, colorStart: "#006837", colorMid: "#00522b", colorEnd: "#003d20", nodeColor: "#006837", glowColor: "#10b981" }
+        ]
       }
     };
 
-    function fmt(n) { return Math.round(n).toLocaleString("fr-FR"); }
+    const BATTERIES_MEP = [
+      { id: "sens", group: "DIRECTION", name: "SENS", level: 4 },
+      { id: "vision", group: "DIRECTION", name: "VISION", level: 4 },
+      { id: "serenite", group: "ENGAGEMENT", name: "SÉRÉNITÉ", level: 3 },
+      { id: "cohesion", group: "ENGAGEMENT", name: "COHÉSION", level: 4 },
+      { id: "lucidite", group: "ACTION", name: "LUCIDITÉ", level: 5 },
+      { id: "vitalite", group: "ACTION", name: "VITALITÉ", level: 4 }
+    ];
 
-    function setCockpitMode(mode) {
-      appState.cockpitMode = mode;
+    const BABEL_ACTORS = {
+      brique: [
+        { role: "Notaire", jargon: "Servitudes, quotités & acte authentique de division", code: "BRQ-NOT" },
+        { role: "Courtier", jargon: "Taux fixe/variable, LTV & covenant bancaire", code: "BRQ-CRT" },
+        { role: "Assureur", jargon: "Valeur à neuf, RC objective & abandon de recours", code: "BRQ-ASS" },
+        { role: "Banquier", jargon: "DSCR, hypothèque de 1er rang & levier crédit", code: "BRQ-BNQ" },
+        { role: "Juriste / Avocat", jargon: "Bail commercial triennal, indexation santé & préavis", code: "BRQ-JUR" },
+        { role: "Financier", jargon: "TRI net après impôt, cash-on-cash & amortissement", code: "BRQ-FIN" },
+        { role: "Administration", jargon: "Permis d'urbanisme, affectation & conformité", code: "BRQ-ADM" },
+        { role: "Fiscaliste", jargon: "Précompte immobilier, droits d'enregistrement & société", code: "BRQ-FSC" },
+        { role: "Analyste Marché", jargon: "Cap rate prime, vacance structurelle & loyer facial", code: "BRQ-MKT" },
+        { role: "Patrimonial", jargon: "Démembrement, transmission & arbitrage d'actifs", code: "BRQ-PAT" },
+        { role: "Gestionnaire Locatif", jargon: "Charges récupérables, état des lieux & recouvrement", code: "BRQ-GES" },
+        { role: "Expert Bâtiment", jargon: "Pathologie structurelle, toiture & réception provisoire", code: "BRQ-BAT" },
+        { role: "Agent Immobilier", jargon: "Mandat exclusif, commercialisation & valeur vénale", code: "BRQ-AGT" },
+        { role: "Expert Immobilier", jargon: "Méthode par capitalisation, comparaison & valeur verte", code: "BRQ-EXP" }
+      ],
+      energie: [
+        { role: "Certificateur PEB", jargon: "Consommation primaire kWh/m².an, ponts thermiques & n50", code: "NRG-PEB" },
+        { role: "Auditeur Énergétique", jargon: "Scénarios de bouquets de travaux & ROI énergétique", code: "NRG-AUD" },
+        { role: "Thermicien HVAC", jargon: "COP saisonnier PAC, équilibrage hydraulique & loi d'eau", code: "NRG-HVC" },
+        { role: "Ingénieur Enveloppe", jargon: "Coefficient U parois, étanchéité à l'air & point de rosée", code: "NRG-ENV" },
+        { role: "Installateur Solaire / PV", jargon: "Autoconsommation, onduleur hybride & tarif prosumer", code: "NRG-SOL" },
+        { role: "Gestionnaire Régulation GTB", jargon: "Sondes ambiantes, programmation horaire & dérive consigne", code: "NRG-GTB" },
+        { role: "Spécialiste Primes", jargon: "Primes Renolution / Habitation & bonification Classe A", code: "NRG-PRM" },
+        { role: "Fournisseur & Compteurs", jargon: "Courbe de charge quart-horaire, puissance souscrite & kVA", code: "NRG-CPT" }
+      ]
+    };
+
+    let appState = {
+      cockpitMode: "trophy",
+      tomOption: 250, // Option 250 ou Option 500
+      selectedCamId: "energie",
+      pebRegion: "bruxelles", // 'bruxelles' | 'flandre' | 'wallonie' (pour CAM PEB)
+      selectedTcvIdx: 0,
+      selectedAltitudeIdx: 1, // Altitude 2 par défaut
+      selectedBatteryId: "serenite",
+      selectedMatrixRow: 1,
+      selectedMatrixCol: 5,
+      vicamStage: 0,
+      stripeUrl: "",
+      pageVideos: { trophy: "", quadrants: "", cams: "", babel: "", genesis: "" },
+      cams: {
+        brique: { id: "brique", initial: "B", rest: "RIQUE", entityMode: "building", subtitle: "structure, gros œuvre & valorisation bâti", minDay250: 45, maxDay250: 95, cls: "F / E", tcvs: ["ENVELOPPE", "TOITURE", "PHASAGE", "QUALITÉ", "VÉNALE", "ENTRETIEN", "RÉEMPLOI"] },
+        energie: { id: "energie", initial: "É", rest: "NERGIE", entityMode: "building", subtitle: "chauffage, ventilation, pompes & compteurs", minDay250: 38, maxDay250: 84, cls: "E", tcvs: ["VENTILATION", "POMPES", "COMPTEURS", "EAU CHAUDE", "ÉCLAIRAGE", "HORAIRES", "SOLAIRE"] },
+        peb: { id: "peb", initial: "P", rest: "EB", entityMode: "building", subtitle: "classes régionales (Flandre, Bruxelles, Wallonie)", minDay250: 42, maxDay250: 92, cls: "F / E", tcvs: ["MARCHÉ ACHAT", "FINANCEMENT", "MARCHÉ LOCATIF", "LE BAIL", "RENTABILITÉ", "FISCALITÉ", "LA REVENTE"] },
+        lead: { id: "lead", initial: "L", rest: "EAD", entityMode: "pilot", subtitle: "arbitrage, décisions & altitude dirigeant", minDay250: 55, maxDay250: 115, cls: "F / E", tcvs: ["CLARTÉ", "ARBITRAGE", "EXPERTS", "CAPITAL", "VEILLE", "BANQUES", "GOUVERNANCE"] },
+        home: { id: "home", initial: "H", rest: "OME", entityMode: "pilot", subtitle: "usage réel, occupation & qualité de vie", minDay250: 30, maxDay250: 68, cls: "E / D", tcvs: ["CONFORT", "AIR PUR", "OCCUPATION", "LOCATAIRES", "ERGONOMIE", "CHARGES", "VITALITÉ"] }
+      },
+      tickets: [
+        { code: "TEHA-BRQ-EXP-01", tower: "Tour de Babel Immobilier (Brique)", actor: "Expert Immobilier", jargon: "Méthode par capitalisation & valeur verte Classe A" },
+        { code: "TEHA-NRG-PEB-02", tower: "Tour de Babel Énergie", actor: "Certificateur PEB", jargon: "Consommation primaire kWh/m².an & trajectoire PEB A" }
+      ]
+    };
+
+    function fmt(n) { return Math.round(n).toLocaleString("fr-FR"); }
+    function setCockpitMode(mode) { appState.cockpitMode = mode; renderCockpit(); }
+
+    // =========================================================================
+    // DESSIN DU DISQUE OFFICIEL À ANNEAUX CONCENTRIQUES (IMPORTÉ DE TEHA-CAM COMPLET)
+    // =========================================================================
+    function polar(cx, cy, r, angleDeg) {
+      const rad = (angleDeg * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    }
+    function buildSectorPath(cx, cy, rInner, rOuter, startAngle, endAngle) {
+      const p1 = polar(cx, cy, rOuter, startAngle), p2 = polar(cx, cy, rOuter, endAngle);
+      const p3 = polar(cx, cy, rInner, endAngle), p4 = polar(cx, cy, rInner, startAngle);
+      return ['M', p1.x.toFixed(2), p1.y.toFixed(2), 'A', rOuter, rOuter, 0, 0, 1, p2.x.toFixed(2), p2.y.toFixed(2), 'L', p3.x.toFixed(2), p3.y.toFixed(2), 'A', rInner, rInner, 0, 0, 0, p4.x.toFixed(2), p4.y.toFixed(2), 'Z'].join(' ');
+    }
+    function buildTextArc(cx, cy, r, startAngle, endAngle, reverse) {
+      const a1 = reverse ? endAngle : startAngle, a2 = reverse ? startAngle : endAngle;
+      const p1 = polar(cx, cy, r, a1), p2 = polar(cx, cy, r, a2);
+      return 'M ' + p1.x.toFixed(2) + ' ' + p1.y.toFixed(2) + ' A ' + r + ' ' + r + ' 0 0 ' + (reverse ? 0 : 1) + ' ' + p2.x.toFixed(2) + ' ' + p2.y.toFixed(2);
+    }
+
+    function buildConcentricDiscSVG(cam) {
+      const isPeb = cam.id === "peb";
+      const lib = isPeb ? CAM_DISC_LIBRARIES[appState.pebRegion] : CAM_DISC_LIBRARIES.teha;
+      const rings = lib.rings;
+      const cx = 500, cy = 500, rCore = 112, rOuter = 474, rBezel = 484, sectorAngle = 360 / 7, startOffset = -90 - sectorAngle / 2;
+      const coreLabel = isPeb ? lib.coreTitle : `CAM ${cam.initial}${cam.rest}`;
+
+      let defs = `<defs>
+        <clipPath id="core-circle-clip"><circle cx="${cx}" cy="${cy}" r="${rCore}" /></clipPath>
+        <pattern id="core-brick-pattern" width="36" height="18" patternUnits="userSpaceOnUse">
+          <rect width="36" height="18" fill="#5c2112"/>
+          <rect x="1" y="1" width="16" height="7" rx="1" fill="#9e3d24"/>
+          <rect x="19" y="1" width="16" height="7" rx="1" fill="#82301b"/>
+          <rect x="-8" y="10" width="16" height="7" rx="1" fill="#8c351e"/>
+          <rect x="10" y="10" width="16" height="7" rx="1" fill="#ab4429"/>
+          <rect x="28" y="10" width="16" height="7" rx="1" fill="#752916"/>
+        </pattern>
+        <pattern id="brushed-metal-weave" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+          <line x1="0" y1="0" x2="6" y2="0" stroke="rgba(255,255,255,0.045)" stroke-width="0.7"/>
+          <line x1="0" y1="3" x2="6" y2="3" stroke="rgba(0,0,0,0.28)" stroke-width="0.8"/>
+        </pattern>
+        <linearGradient id="chassis-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#475569"/><stop offset="50%" stop-color="#1e293b"/><stop offset="100%" stop-color="#64748b"/>
+        </linearGradient>
+        <linearGradient id="oled-glass-sec" x1="12%" y1="8%" x2="88%" y2="92%">
+          <stop offset="0%" stop-color="#111622"/><stop offset="45%" stop-color="#06080d"/><stop offset="75%" stop-color="#111622"/><stop offset="100%" stop-color="#06080d"/>
+        </linearGradient>`;
+
+      rings.forEach(ring => {
+        if (ring.metallicType === 'gold') {
+          defs += `<linearGradient id="oled-ring-grad-${ring.index}" x1="8%" y1="6%" x2="92%" y2="94%"><stop offset="0%" stop-color="#8c6414"/><stop offset="18%" stop-color="#e8c766"/><stop offset="30%" stop-color="#fff4cc"/><stop offset="44%" stop-color="#c99626"/><stop offset="65%" stop-color="#7a530b"/><stop offset="82%" stop-color="#e3be59"/><stop offset="100%" stop-color="#6b4808"/></linearGradient>`;
+        } else if (ring.metallicType === 'appleGreen') {
+          defs += `<linearGradient id="oled-ring-grad-${ring.index}" x1="8%" y1="6%" x2="92%" y2="94%"><stop offset="0%" stop-color="#295909"/><stop offset="18%" stop-color="#6cc72c"/><stop offset="30%" stop-color="#d4fcb3"/><stop offset="44%" stop-color="#4da116"/><stop offset="65%" stop-color="#224a07"/><stop offset="82%" stop-color="#65bd28"/><stop offset="100%" stop-color="#1b3d05"/></linearGradient>`;
+        } else if (ring.metallicType === 'orange') {
+          defs += `<linearGradient id="oled-ring-grad-${ring.index}" x1="8%" y1="6%" x2="92%" y2="94%"><stop offset="0%" stop-color="#7d2f04"/><stop offset="18%" stop-color="#eb7323"/><stop offset="30%" stop-color="#ffd5b3"/><stop offset="44%" stop-color="#c95308"/><stop offset="65%" stop-color="#6b2602"/><stop offset="82%" stop-color="#e36c1e"/><stop offset="100%" stop-color="#591f01"/></linearGradient>`;
+        } else {
+          defs += `<linearGradient id="oled-ring-grad-${ring.index}" x1="15%" y1="10%" x2="85%" y2="90%"><stop offset="0%" stop-color="${ring.colorStart || ring.colorMid}"/><stop offset="50%" stop-color="${ring.colorMid}"/><stop offset="100%" stop-color="${ring.colorEnd || ring.colorMid}"/></linearGradient>`;
+        }
+      });
+
+      let sectorsMarkup = '', spokesMarkup = '', pointsMarkup = '';
+      const isNine = rings.length >= 9;
+      const nodeRadiusPt = isNine ? 5.6 : (rings.length === 7 ? 6.2 : 7.0);
+      const labelFontSize = isNine ? '8.5' : '9.5';
+
+      cam.tcvs.forEach((tcvTitle, idx) => {
+        const sAngle = startOffset + idx * sectorAngle, eAngle = sAngle + sectorAngle, midAngle = (sAngle + eAngle) / 2;
+        const normAngle = ((midAngle % 360) + 360) % 360, isBottom = normAngle > 22 && normAngle < 158;
+        const titleRadius = isBottom ? 444 : 436;
+        defs += `<path id="sec-arc-${idx}" d="${buildTextArc(cx, cy, titleRadius, sAngle + 3.5, eAngle - 3.5, isBottom)}" />`;
+        const sectorPath = buildSectorPath(cx, cy, rCore, rOuter, sAngle, eAngle);
+        const isSecSelected = idx === appState.selectedTcvIdx;
+
+        sectorsMarkup += `<g class="sector-group" onclick="appState.selectedTcvIdx=${idx}; renderCockpit();">
+          <path d="${sectorPath}" fill="url(#oled-glass-sec)" />
+          <path d="${sectorPath}" fill="url(#brushed-metal-weave)" />
+          <path class="sector-hover-overlay" d="${sectorPath}" fill="rgba(255,255,255,0.06)" />
+          ${isSecSelected ? `<path d="${sectorPath}" fill="rgba(235, 210, 139, 0.12)" />` : ''}
+          <text fill="${isSecSelected ? '#fff3c4' : '#f8fafc'}" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" letter-spacing="1.2">
+            <textPath href="#sec-arc-${idx}" startOffset="50%" text-anchor="middle"><tspan fill="#ebd28b" font-size="11">0${idx+1} </tspan>${tcvTitle}</textPath>
+          </text>
+        </g>`;
+
+        const pIn = polar(cx, cy, rCore, sAngle), pOut = polar(cx, cy, rOuter, sAngle);
+        spokesMarkup += `<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(2)}" stroke="rgba(255, 255, 255, 0.22)" stroke-width="0.9" pointer-events="none" />`;
+
+        const normSpoke = ((sAngle % 360) + 360) % 360;
+        const reverseLabel = normSpoke > 38 && normSpoke < 142;
+
+        rings.forEach((ring, rIdx) => {
+          const pos = polar(cx, cy, ring.rOuter, sAngle);
+          const fillAttr = ring.metallicType ? `url(#oled-ring-grad-${ring.index})` : (ring.nodeColor || ring.colorMid);
+          const deltaStartDeg = ((isNine ? 11.5 : 13.5) / ring.rOuter) * (180 / Math.PI);
+          const deltaSpanDeg = (68.0 / ring.rOuter) * (180 / Math.PI);
+          const rLabel = reverseLabel ? ring.rOuter - (isNine ? 3.0 : 3.6) : ring.rOuter - (isNine ? 8.2 : 9.8);
+          const ptCode = isPeb ? ring.classCode : `P${idx+1}${rIdx+1}`;
+          const isPtSelected = (idx === appState.selectedTcvIdx && Math.min(rIdx, 5) === appState.selectedAltitudeIdx);
+
+          defs += `<path id="pt-arc-${idx}-${rIdx}" d="${buildTextArc(cx, cy, rLabel, sAngle + deltaStartDeg, sAngle + deltaStartDeg + deltaSpanDeg, reverseLabel)}" />`;
+
+          pointsMarkup += `<g class="point-node" onclick="selectDiscNode(event, ${idx}, ${rIdx})">
+            ${isPtSelected ? `<circle class="pt-active-ring" cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${(nodeRadiusPt + 5).toFixed(1)}" fill="none" stroke="#ffffff" stroke-width="1.6" />` : ''}
+            <circle class="pt-halo" cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${(nodeRadiusPt + 4).toFixed(1)}" fill="${ring.glowColor || '#ffffff'}" opacity="0" />
+            <circle cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${nodeRadiusPt}" fill="${fillAttr}" stroke="rgba(255, 255, 255, 0.85)" stroke-width="1.15" />
+            <text fill="#080a0f" font-family="JetBrains Mono, sans-serif" font-size="${labelFontSize}" font-weight="700">
+              <textPath href="#pt-arc-${idx}-${rIdx}" startOffset="${reverseLabel ? '100%' : '0%'}" text-anchor="${reverseLabel ? 'end' : 'start'}">${ptCode}</textPath>
+            </text>
+          </g>`;
+        });
+      });
+      defs += `</defs>`;
+
+      let ringsMarkup = '';
+      for (let i = rings.length - 1; i >= 0; i--) {
+        const ring = rings[i];
+        const stroke = ring.metallicType === 'gold' ? ' stroke="rgba(255,243,196,0.55)" stroke-width="1.1"' : (ring.metallicType ? ' stroke="rgba(255,255,255,0.42)" stroke-width="1.0"' : '');
+        ringsMarkup += `<circle cx="${cx}" cy="${cy}" r="${ring.rOuter}" fill="url(#oled-ring-grad-${ring.index})"${stroke} pointer-events="none" />`;
+      }
+
+      // Noyau central (TH ou Régional Brique+PEB)
+      let coreMarkup = `<circle cx="${cx}" cy="${cy}" r="${rCore}" fill="#05070b" stroke="rgba(235, 210, 139, 0.82)" stroke-width="1.5" />
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#ebd28b" font-family="Cinzel, serif" font-size="14.5" font-weight="700" letter-spacing="1.4">${coreLabel}</text>
+        <text x="${cx}" y="${cy + 15}" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="10">7 TCV · 6 Altitudes</text>`;
+
+      if (isPeb) {
+        coreMarkup = `<g clip-path="url(#core-circle-clip)" pointer-events="none">
+          <rect x="${cx - rCore}" y="${cy - rCore}" width="${rCore * 2}" height="${rCore * 2}" fill="url(#core-brick-pattern)" />
+          <rect x="${cx - rCore}" y="${cy - 22}" width="${rCore * 2}" height="44" fill="rgba(5, 7, 11, 0.80)" />
+          <text x="${cx}" y="${cy + 5}" text-anchor="middle" fill="#ffffff" font-family="Cinzel, sans-serif" font-size="14.5" font-weight="700" letter-spacing="1.3">${coreLabel}</text>
+        </g>
+        <circle cx="${cx}" cy="${cy}" r="${rCore}" fill="none" stroke="rgba(255, 255, 255, 0.82)" stroke-width="1.8" />`;
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" style="width:100%; height:100%;">
+        ${defs}
+        <circle cx="${cx}" cy="${cy}" r="${rBezel}" fill="#070a10" stroke="url(#chassis-rim)" stroke-width="2.5" />
+        ${sectorsMarkup}${ringsMarkup}
+        ${coreMarkup}
+        ${spokesMarkup}${pointsMarkup}
+      </svg>`;
+    }
+
+    function selectDiscNode(ev, tcvIdx, ringIdx) {
+      if (ev) ev.stopPropagation();
+      appState.selectedTcvIdx = tcvIdx;
+      appState.selectedAltitudeIdx = Math.min(ringIdx, 5);
       renderCockpit();
     }
 
@@ -716,52 +857,49 @@
       document.querySelectorAll(".cockpit-main-keys .hw-btn").forEach(b => {
         b.classList.toggle("is-active", b.dataset.mode === appState.cockpitMode);
       });
-      document.getElementById("btnUnderstand").classList.toggle("is-active", appState.cockpitMode === "understand");
       document.getElementById("btnGenesis").classList.toggle("is-active", appState.cockpitMode === "genesis");
-      document.getElementById("btnPlaySquare").classList.toggle("is-active", appState.cockpitMode === "video");
-      document.getElementById("btnPillVideo").classList.toggle("is-active", appState.cockpitMode === "video");
-
       calcBtn.textContent = `◈ CALCULATEUR D'ANGLE MORT · CAM ${activeCam.initial}${activeCam.rest}`;
 
       // -------------------------------------------------------------------
-      // 1. BÂTIMENT TROPHÉE (DÉCLIC D'OUVERTURE EXACT DE VOTRE VISUEL)
+      // 1. BÂTIMENT TROPHÉE (OPTIONS 250 / 500 + BÂTIMENT TOM + 5 CAM)
       // -------------------------------------------------------------------
       if (appState.cockpitMode === "trophy") {
         heading.textContent = "1. BÂTIMENT TROPHÉE — QUAND VOTRE BÂTIMENT CESSE D'ÊTRE UNE CHARGE";
-        const isA = appState.classTarget === "classA";
-        const bYear = appState.envelopes.reduce((s, e) => s + e.amount, 0);
+        const multOpt = appState.tomOption === 500 ? 2 : 1;
+        const envelopesScaled = [
+          { num: "5", name: "EXPANSION", amount: 36000 * multOpt, camLink: "lead" },
+          { num: "4", name: "TRAVAUX ÉNERGIE / PEB", amount: 14000 * multOpt, camLink: "peb" },
+          { num: "3", name: "TRAVAUX BRIQUES", amount: 15000 * multOpt, camLink: "brique" },
+          { num: "2", name: "CHARGES", amount: 10000 * multOpt, camLink: "energie" },
+          { num: "1", name: "PRÊT HYPOTHÉCAIRE", amount: 5000 * multOpt, camLink: "home" }
+        ];
+        const bYear = envelopesScaled.reduce((s, e) => s + e.amount, 0);
         const bDay = Math.round(bYear / 365);
 
-        const renderProfileRow = (p) => `
-          <div class="profile-row" onclick="appState.selectedCamId='${p.camLink}'; setCockpitMode('cams');">
-            <div class="profile-label">
-              <span class="profile-initial">${p.initial}</span>${p.rest} <span class="profile-sub">${p.sub}</span>
-            </div>
-            <div class="cavity-glass-blue profile-cavity-box">
-              <span class="elec-num" style="font-size:10.5px; color:${isA ? '#34d399' : '#f8fafc'};">
-                ${isA ? `+${fmt(p.minDay)} € à +${fmt(p.maxDay)} €/jour` : `${fmt(p.minDay)} € à ${fmt(p.maxDay)} €/jour`}
-              </span>
-              <span style="font-size:9px; color:${isA ? '#34d399' : '#94a3b8'};">
-                Classe <span style="color:${isA ? '#34d399' : '#f87171'};">${isA ? 'A' : p.cls}</span>
-              </span>
-              <span class="gold-info-btn">i</span>
-            </div>
-          </div>
-        `;
+        const minTotalDay = Object.values(appState.cams).reduce((s, c) => s + (c.minDay250 * multOpt), 0);
+        const maxTotalDay = Object.values(appState.cams).reduce((s, c) => s + (c.maxDay250 * multOpt), 0);
+        const vicamYear = Math.round((bYear * appState.vicamStage) / 100);
 
         screen.innerHTML = `
+          <div class="oled-subbar">
+            <span class="oled-subbar-title">◈ COMPARATEUR DE SCÉNARIO DE TOM · PERTES QUOTIDIENNES VS COÛT DU BÂTIMENT</span>
+            <div class="sub-switch-group">
+              <button type="button" class="sub-pill ${appState.tomOption===250?'is-active':''}" onclick="appState.tomOption=250; renderCockpit();">Option 250 (250 m² · 80 000 €/an)</button>
+              <button type="button" class="sub-pill ${appState.tomOption===500?'is-active':''}" onclick="appState.tomOption=500; renderCockpit();">Option 500 (500 m² · 160 000 €/an)</button>
+            </div>
+          </div>
+
           <div class="locked-cockpit-grid">
-            <!-- GAUCHE : LE BÂTIMENT DE TOM -->
             <section class="cockpit-col">
               <div>
                 <div class="col-header">
                   <div>
-                    <h2 class="col-main-title">LE BÂTIMENT DE TOM</h2>
-                    <div class="col-sub-title"><span>MODÉLISATION TEHA</span> <span class="gold-info-btn">i</span></div>
+                    <h2 class="col-main-title">LE BÂTIMENT DE TOM (OPTION ${appState.tomOption})</h2>
+                    <div class="col-sub-title"><span>MODÉLISATION TEHA · 5 ENVELOPPES CONNUES</span></div>
                   </div>
                 </div>
 
-                <div class="building-wrap" style="margin-top:14px;">
+                <div class="building-wrap" style="margin-top:12px;">
                   <svg viewBox="0 0 440 54" style="width:100%; height:auto; display:block;" preserveAspectRatio="none">
                     <rect x="78" y="3" width="16" height="14" fill="#080c15" stroke="#222b3d" stroke-width="0.9" />
                     <rect x="50" y="9" width="340" height="2" rx="1" fill="#D4AF37" fill-opacity="0.65" />
@@ -769,14 +907,13 @@
                     <rect x="0" y="49" width="440" height="4" fill="#121826" stroke="#273145" stroke-width="0.75" />
                   </svg>
                   <div class="building-body">
-                    ${appState.envelopes.map(env => `
+                    ${envelopesScaled.map(env => `
                       <div class="building-floor-row" onclick="appState.selectedCamId='${env.camLink}'; setCockpitMode('cams');">
                         <div class="floor-left">
                           <div class="floor-icon-box">✉</div>
                           <div class="floor-label">
                             <span class="elec-num" style="color:#f3d078;">${env.num}</span>
                             <span>${env.name}</span>
-                            <span class="gold-info-btn">i</span>
                           </div>
                         </div>
                         <div class="cavity-glass-blue floor-amount-box elec-num">${fmt(env.amount)} €/an</div>
@@ -789,56 +926,77 @@
 
               <div class="left-bottom-grid">
                 <div class="cavity-glass-blue bottom-flat-box">
-                  <span style="font-size:10px; color:#94a3b8;">Coût du bâtiment de Tom</span>
-                  <div class="elec-num" style="font-size:17px; color:#f3d078; margin-top:5px;">${fmt(bYear)} €/an</div>
+                  <span style="font-size:10px; color:#94a3b8;">Coût annuel du bâtiment</span>
+                  <div class="elec-num" style="font-size:17px; color:#f3d078; margin-top:4px;">${fmt(bYear)} €/an</div>
                 </div>
                 <div class="cavity-glass-blue bottom-flat-box">
-                  <span style="font-size:10px; color:#94a3b8;">Coût du bâtiment de Tom</span>
-                  <div class="elec-num" style="font-size:17px; color:#f3d078; margin-top:5px;">${fmt(bDay)} €/jour</div>
+                  <span style="font-size:10px; color:#94a3b8;">Coût quotidien du bâtiment</span>
+                  <div class="elec-num" style="font-size:17px; color:#f3d078; margin-top:4px;">${fmt(bDay)} €/jour</div>
                 </div>
               </div>
             </section>
 
             <div class="center-groove"></div>
 
-            <!-- DROITE : LES PERTES DES ANGLES MORTS DE TOM (P.I.C. & M.E.D.H.) -->
             <section class="cockpit-col">
               <div>
                 <div class="col-header">
                   <div>
-                    <h2 class="col-main-title">${isA ? "GAINS DES JOURNÉES ÉLEVÉES EN CLASSE A" : "LES PERTES DES ANGLES MORTS DE TOM"}</h2>
-                    <div class="col-sub-title"><span>MODÉLISATION TEHA</span> <span class="gold-info-btn">i</span></div>
+                    <h2 class="col-main-title">LES PERTES DES ANGLES MORTS (5 CAM)</h2>
+                    <div class="col-sub-title"><span>CLIQUEZ SUR UN CAM POUR OUVRIR SON DISQUE &amp; SON ALTITUDE</span></div>
                   </div>
                 </div>
 
-                <div style="margin-top:10px;">
-                  <div class="profile-group-title">Tom pilote ses bâtiments à travers les trois profils P.I.C. <span class="gold-info-btn">i</span></div>
-                  ${appState.picProfiles.map(renderProfileRow).join("")}
+                <div style="display:flex; flex-direction:column; gap:5px; margin-top:8px;">
+                  ${Object.values(appState.cams).map(cam => `
+                    <div class="cam-row-entry" onclick="appState.selectedCamId='${cam.id}'; setCockpitMode('cams');">
+                      <div>
+                        <div style="font-size:11px; color:#f8fafc; letter-spacing:0.06em;">
+                          <span style="color:#d4af37;">CAM ${cam.initial}</span>${cam.rest}
+                        </div>
+                        <div style="font-size:9.5px; color:#8b9bb4;">${cam.subtitle}</div>
+                      </div>
+                      <div class="cavity-glass-blue cam-cavity-entry">
+                        <span class="elec-num" style="font-size:10.5px; color:#f8fafc; text-shadow:0 0 8px rgba(125,211,252,0.5);">
+                          ${cam.minDay250 * multOpt} € à ${cam.maxDay250 * multOpt} €/jour
+                        </span>
+                        <span style="font-size:9.5px; color:#94a3b8;">
+                          Classe <span style="color:#f87171;">${cam.cls}</span>
+                        </span>
+                      </div>
+                    </div>
+                  `).join("")}
                 </div>
+              </div>
 
-                <div style="margin-top:10px;">
-                  <div class="profile-group-title">Tom pilote ses journées à travers quatre profils M.E.D.H. <span class="gold-info-btn">i</span></div>
-                  ${appState.medhProfiles.map(renderProfileRow).join("")}
+              <div class="vicam-strip">
+                <div style="display:flex; justify-content:space-between; font-size:10px;">
+                  <span style="color:#f3d078;">ENVELOPPE VICAM : <span class="elec-num" style="color:#34d399;">${fmt(vicamYear)} €/an</span></span>
+                  <span style="color:#34d399;">${appState.vicamStage >= 100 ? "🏆 BÂTIMENT TROPHÉE" : appState.vicamStage >= 50 ? "⚡ TROPHÉE ÉNERGIE" : "Objectif Autofinancement 100%"}</span>
+                </div>
+                <div class="vicam-btns">
+                  <button type="button" class="vicam-btn ${appState.vicamStage>=0?'is-on':''}" onclick="appState.vicamStage=0; renderCockpit();">0% Départ</button>
+                  <button type="button" class="vicam-btn ${appState.vicamStage>=25?'is-on':''}" onclick="appState.vicamStage=25; renderCockpit();">25% (${fmt(bYear*0.25)}€)</button>
+                  <button type="button" class="vicam-btn ${appState.vicamStage>=50?'is-on':''}" onclick="appState.vicamStage=50; renderCockpit();">50% Énergie</button>
+                  <button type="button" class="vicam-btn ${appState.vicamStage>=100?'is-gold':''}" onclick="appState.vicamStage=100; renderCockpit();">100% Trophée</button>
                 </div>
               </div>
 
               <div class="cavity-glass-blue right-bottom-3cols">
                 <div class="rb-col">
-                  <span style="font-size:9px; color:#94a3b8;">Les journées de Tom aujourd'hui :</span>
-                  <span style="font-size:9.5px; color:#cbd5e1;">Classe <span style="color:#f87171;">F / E / D</span></span>
-                  <button type="button" class="toggle-pill-mini" onclick="appState.classTarget='today'; renderCockpit();">Aujourd'hui</button>
+                  <span style="font-size:9px; color:#94a3b8;">Pertes actuelles / jour</span>
+                  <span class="elec-num" style="font-size:11.5px; color:#f87171;">${minTotalDay} € à ${maxTotalDay} €/j</span>
+                  <span style="font-size:8.5px; color:#cbd5e1;">&gt; ${bDay} €/j bâtiment</span>
                 </div>
                 <div class="rb-col">
-                  <span style="font-size:9px; color:#94a3b8;">Les journées de Tom</span>
-                  <span style="font-size:9.5px; color:#34d399;">élevées vers Classe A</span>
-                  <button type="button" class="toggle-pill-mini is-class-a" onclick="appState.classTarget=isA?'today':'classA'; renderCockpit();">
-                    ${isA ? "✓ Mode Classe A" : "Classe A"}
-                  </button>
+                  <span style="font-size:9px; color:#94a3b8;">Coût du Cockpit TEHA™</span>
+                  <span class="elec-num" style="font-size:12.5px; color:#f3d078;">13,70 €/jour</span>
+                  <span style="font-size:8.5px; color:#34d399;">Autofinance le bien</span>
                 </div>
                 <div class="rb-col">
-                  <span style="font-size:9px; color:#94a3b8;">Potentiel de récupération</span>
-                  <span style="font-size:9px; color:#f3d078;">des pertes des angles morts</span>
-                  <span class="elec-num" style="font-size:10.5px; color:#34d399;">9 980 € à 82 750 €/jour</span>
+                  <span style="font-size:9px; color:#94a3b8;">Potentiel récupérable / an</span>
+                  <span class="elec-num" style="font-size:11.5px; color:#34d399;">${fmt(minTotalDay*365)} € à ${fmt(maxTotalDay*365)} €</span>
+                  <span style="font-size:8.5px; color:#f3d078;">Bâtiment Trophée</span>
                 </div>
               </div>
             </section>
@@ -848,77 +1006,89 @@
       }
 
       // -------------------------------------------------------------------
-      // 2. QUADRANTS TEHA™ (VRAI RADAR 2D MARCHÉ + 6 BATTERIES MEP)
+      // 2. QUADRANTS MIROIRS
       // -------------------------------------------------------------------
       if (appState.cockpitMode === "quadrants") {
-        heading.textContent = "2. QUADRANTS TEHA™ — POSITION DU PATRIMOINE SUR LE MARCHÉ & BATTERIES MEP";
+        heading.textContent = "2. QUADRANTS MIROIRS — CADRAN DU PATRIMOINE (BRIQUE × PEB) & CADRAN DU PILOTE";
         const selBat = BATTERIES_MEP.find(b => b.id === appState.selectedBatteryId) || BATTERIES_MEP[2];
-        const alt = ALTITUDES_6[appState.selectedAltitudeIdx] || ALTITUDES_6[1];
-        const rx = 25 + alt.level * 11;
-        const ry = 85 - alt.level * 12;
+        const rows = ["A", "B", "C", "D", "E", "F", "G"];
+        const bricks = ["B1", "B2", "B3", "B4", "B5", "B6"];
+        const brickLabels = ["Brique inexploitée", "Brique mal exploitée", "Brique sous-exploitée", "Brique bien exploitée", "Brique avec services", "Brique avec expériences"];
+
+        let gridHtml = `<div class="axis-vertical-bar"></div>`;
+        for (let r = 0; r < 7; r++) {
+          const gridRow = r < 4 ? r + 1 : r + 2;
+          const isConf = r <= 3;
+          for (let c = 0; c < 3; c++) {
+            gridHtml += renderMatrixCell(r, c, gridRow, c + 1, rows[r], bricks[c], brickLabels[c], isConf);
+          }
+          gridHtml += `<div style="grid-column:4/5; grid-row:${gridRow}/${gridRow+1}; z-index:20; display:flex; flex-direction:column; align-items:center; justify-content:center; color:#fff; font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:800;">${rows[r]}<span style="font-size:6px;">PEB</span></div>`;
+          for (let c = 3; c < 6; c++) {
+            gridHtml += renderMatrixCell(r, c, gridRow, c + 2, rows[r], bricks[c], brickLabels[c], isConf);
+          }
+        }
+
+        gridHtml += `<div class="axis-horizontal-bar">
+          ${bricks.slice(0,3).map(b => `<div style="text-align:center; color:#fff; font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:800;">${b}</div>`).join("")}
+          <div></div>
+          ${bricks.slice(3,6).map(b => `<div style="text-align:center; color:#fff; font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:800;">${b}</div>`).join("")}
+        </div>
+        <div class="teha-core-gold-plate">
+          <span style="font-family:'JetBrains Mono',monospace; font-weight:900; font-size:12px; color:#09090b;">TEHA</span>
+          <span style="font-family:'Oswald',sans-serif; font-size:6.5px; font-weight:700; color:#09090b;">BRIQUE ÉNERGIE</span>
+        </div>`;
+
+        const selCode = rows[appState.selectedMatrixRow] + bricks[appState.selectedMatrixCol];
 
         screen.innerHTML = `
-          <div class="oled-subbar">
-            <span class="oled-subbar-title">◈ RADAR 2D DE POSITIONNEMENT MARCHÉ (BRIQUE / ÉNERGIE) &amp; ÉNERGIE DÉCISIONNELLE MEP</span>
-            <button type="button" class="sub-pill is-active" onclick="setCockpitMode('cams')">Ajuster l'Altitude sur les 5 CAM →</button>
-          </div>
-
-          <div class="quadrant-2d-layout">
-            <!-- RADAR 2D ORTHOGONAL -->
+          <div class="quadrants-mirror-wrap">
             <div>
-              <div style="font-size:11px; color:#f4d58d; letter-spacing:0.1em; margin-bottom:8px;">MATRICE DE POSITIONNEMENT PATRIMONIAL (2 DIMENSIONS)</div>
-              <div class="radar-matrix">
-                <div class="quad-axis-v"></div>
-                <div class="quad-axis-h"></div>
-                <div class="quad-cell" style="background:rgba(16,185,129,0.06);">
-                  <span style="font-size:9.5px; color:#34d399; letter-spacing:0.08em;">CADRAN II · ÉNERGIE HAUTE / BRIQUE À VALORISER</span>
-                  <span style="font-size:10px; color:#64748b;">Transition Énergétique engagée</span>
-                </div>
-                <div class="quad-cell" style="background:rgba(244,213,141,0.1);">
-                  <span style="font-size:9.5px; color:#f4d58d; letter-spacing:0.08em;">CADRAN I · BÂTIMENT TROPHÉE (CLASSE A)</span>
-                  <span style="font-size:10px; color:#f3d078;">Valeur verte maximale · Triple Conquête</span>
-                </div>
-                <div class="quad-cell" style="background:rgba(239,68,68,0.08);">
-                  <span style="font-size:9.5px; color:#f87171; letter-spacing:0.08em;">CADRAN III · BÂTIMENT GOUFFRE (CLASSE F/E)</span>
-                  <span style="font-size:10px; color:#fca5a5;">Pertes d'écart maximales · Décote bancaire</span>
-                </div>
-                <div class="quad-cell" style="background:rgba(245,158,11,0.06);">
-                  <span style="font-size:9.5px; color:#fbbf24; letter-spacing:0.08em;">CADRAN IV · BÂTIMENT MIRAGE (CLASSE D)</span>
-                  <span style="font-size:10px; color:#94a3b8;">Belle brique mais passoire énergétique</span>
-                </div>
-                <div class="quad-reticle" style="left:${rx}%; top:${ry}%;" title="Position actuelle : ${alt.code}"></div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                <span style="font-size:10.5px; color:#f4d58d; letter-spacing:0.12em;">CADRAN PATRIMOINE · MATRICE BRIQUE × PEB</span>
+                <span class="elec-num" style="font-size:10.5px; color:#34d399;">Position : ${selCode}</span>
               </div>
-              <div style="display:flex; justify-content:space-between; font-size:9.5px; color:#8b9bb4; margin-top:6px;">
-                <span>← Axe Horizontal : Position Marché Brique (Achat / Vente / Banque) →</span>
-                <span style="color:#f4d58d;">Position : ${alt.code} (${alt.buildingType})</span>
+              <div class="teha-zones-row mb-1">
+                <div style="grid-column:1/4;" class="teha-zone-text text-[#fb923c]">Zone de décrochage</div>
+                <div style="grid-column:4/5;"></div>
+                <div style="grid-column:5/6;" class="teha-zone-text text-[#34d399]">Rentabilité</div>
+                <div style="grid-column:6/8;" class="teha-zone-text text-[#facc15]">Conquête</div>
+              </div>
+              <div class="teha-outer-frame">
+                <div class="teha-grid-7x8">${gridHtml}</div>
+              </div>
+              <div class="teha-zones-row mt-1">
+                <div style="grid-column:1/4;" class="teha-zone-text text-[#f87171]">Zone de double crash</div>
+                <div style="grid-column:4/5;"></div>
+                <div style="grid-column:5/8;" class="teha-zone-text text-[#94a3b8]">Zone mirage</div>
               </div>
             </div>
 
-            <!-- LES 6 BATTERIES MEP -->
-            <div style="display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
-              <div>
-                <div style="font-size:11px; color:#f4d58d; letter-spacing:0.1em; margin-bottom:6px;">ÉNERGIE DÉCISIONNELLE · ON PERD OU ON GAGNE AVANT D'AGIR</div>
-                <div class="batteries-6-grid">
-                  ${BATTERIES_MEP.map(b => {
-                    const cells = [1, 2, 3, 4, 5, 6].map(n => {
-                      let cls = n <= b.level ? (b.level <= 2 ? "lit-red" : b.level === 3 ? "lit-amber" : b.level <= 5 ? "lit-green" : "lit-gold") : "";
-                      return `<div class="b-cell ${cls}"></div>`;
-                    }).join("");
-                    return `
-                      <div class="battery-card ${b.id===selBat.id?'is-selected':''}" onclick="appState.selectedBatteryId='${b.id}'; renderCockpit();">
-                        <span style="font-size:8px; color:#f4d58d;">${b.group}</span>
-                        <span style="font-size:10px; color:#f8fafc;">${b.name}</span>
-                        <div class="battery-cells">${cells}</div>
-                        <span class="elec-num" style="font-size:9px; color:#f3d078;">NIV. ${b.level}</span>
-                      </div>
-                    `;
-                  }).join("")}
-                </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:10.5px; color:#f4d58d; letter-spacing:0.12em;">CADRAN PILOTE · ÉNERGIE DÉCISIONNELLE (MEP)</span>
+                <span style="font-size:10px; color:#94a3b8;">On perd ou on gagne avant d'agir</span>
               </div>
 
-              <div class="cavity-glass-blue" style="padding:12px; border-radius:10px; display:flex; flex-direction:column; gap:8px;">
-                <div style="display:flex; justify-content:space-between; font-size:11px;">
-                  <span>Charge de <strong style="color:#f4d58d;">${selBat.name}</strong> : Niveau ${selBat.level}/6</span>
+              <div class="batteries-6-grid">
+                ${BATTERIES_MEP.map(b => {
+                  const cells = [1, 2, 3, 4, 5, 6].map(n => {
+                    let cls = n <= b.level ? (b.level <= 2 ? "lit-red" : b.level === 3 ? "lit-amber" : b.level <= 5 ? "lit-green" : "lit-gold") : "";
+                    return `<div class="b-cell ${cls}"></div>`;
+                  }).join("");
+                  return `
+                    <div class="battery-card ${b.id===selBat.id?'is-selected':''}" onclick="appState.selectedBatteryId='${b.id}'; renderCockpit();">
+                      <span style="font-size:7.5px; color:#f4d58d;">${b.group}</span>
+                      <span style="font-size:9.5px; color:#f8fafc;">${b.name}</span>
+                      <div class="battery-cells">${cells}</div>
+                      <span class="elec-num" style="font-size:8.5px; color:#f3d078;">NIV.${b.level}</span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="cavity-glass-blue" style="padding:11px; border-radius:9px; display:flex; flex-direction:column; gap:7px;">
+                <div style="display:flex; justify-content:space-between; font-size:10.5px;">
+                  <span>Batterie <strong style="color:#f4d58d;">${selBat.name}</strong> · Niveau ${selBat.level}/6</span>
                   <span style="color:${selBat.level<=3?'#f87171':selBat.level<=5?'#34d399':'#f4d58d'};">
                     ${selBat.level<=3?'MODÈLE POMPIER (PERTES)':selBat.level<=5?'MODÈLE ARCHITECTE (GAINS)':'MODÈLE CHAMPION (VICTOIRES)'}
                   </span>
@@ -926,14 +1096,15 @@
                 <input type="range" min="1" max="6" value="${selBat.level}" style="width:100%; accent-color:#f4d58d; cursor:pointer;" oninput="updateBatteryLevel('${selBat.id}', this.value)" />
               </div>
 
-              <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:8px;">
-                <div class="cavity-glass-blue" style="padding:10px; border-radius:8px; text-align:center;">
-                  <span style="font-size:9px; color:#94a3b8;">Trésorerie d'écart Pompier</span>
-                  <div class="elec-num" style="font-size:12px; color:#f87171; margin-top:3px;">PICAM -12 400 € · DICAM -8 900 €</div>
-                </div>
-                <div class="cavity-glass-blue" style="padding:10px; border-radius:8px; text-align:center;">
-                  <span style="font-size:9px; color:#94a3b8;">Trésorerie d'écart Champion</span>
-                  <div class="elec-num" style="font-size:12px; color:#34d399; margin-top:3px;">GICAM +28 000 € · VICAM +41 500 €</div>
+              <div class="cavity-glass-blue" style="padding:12px; border-radius:9px; display:flex; flex-direction:column; gap:6px;">
+                <div style="font-size:10px; color:#f3d078; letter-spacing:0.08em;">DIAGNOSTIC MIROIR · POSITION ${selCode}</div>
+                <p style="font-size:11px; color:#e2e8f0; line-height:1.5;">
+                  ${appState.selectedMatrixRow <= 3 && appState.selectedMatrixCol >= 4
+                    ? `Position d'excellence (${selCode}) : conformité énergétique et forte création de valeur vers le sommet AB6.`
+                    : `Position ${selCode} : écart détecté face au Bâtiment Trophée AB6. Utilisez les 5 CAM pour chiffrer et résorber cet angle mort.`}
+                </p>
+                <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+                  <button type="button" class="t-btn t-btn--gold" onclick="setCockpitMode('cams')">Ouvrir les 5 CAM &amp; Disque →</button>
                 </div>
               </div>
             </div>
@@ -943,30 +1114,26 @@
       }
 
       // -------------------------------------------------------------------
-      // 3. LES 5 CAM — CADRAN 360° DES 7 TCV + RAMPE ASCENDANTE 6 ALTITUDES
+      // 3. LES 5 CAM + PEB RÉGIONAL (DISQUE OFFICIEL ANNEAUX CONCENTRIQUES + RAMPE 6 ALTITUDES)
       // -------------------------------------------------------------------
       if (appState.cockpitMode === "cams") {
-        heading.textContent = `3. LES 5 CAM — CAM ${activeCam.initial}${activeCam.rest} (CADRAN 360° & RAMPE DES 6 ALTITUDES)`;
+        heading.textContent = `3. LES 5 CAM — CAM ${activeCam.initial}${activeCam.rest} (ANNEAUX CONCENTRIQUES & 6 ALTITUDES)`;
         const selAlt = ALTITUDES_6[appState.selectedAltitudeIdx] || ALTITUDES_6[1];
         const isBuilding = activeCam.entityMode === "building";
+        const isPeb = activeCam.id === "peb";
 
-        // Coordonnées circulaires à 360° pour les 7 TCV
-        const nodesHtml = activeCam.tcvs.map((t, i) => {
-          const angle = (-90 + i * (360 / 7)) * (Math.PI / 180);
-          const x = 50 + 39 * Math.cos(angle);
-          const y = 50 + 39 * Math.sin(angle);
-          return `
-            <button type="button" class="tcv-node-btn ${i===appState.selectedTcvIdx?'is-active':''}"
-                    style="left:${x}%; top:${y}%;"
-                    onclick="appState.selectedTcvIdx=${i}; renderCockpit();">
-              TCV ${i+1}
-            </button>
-          `;
-        }).join("");
+        const pebSubBar = isPeb ? `
+          <div style="display:flex; align-items:center; gap:6px; padding:6px 12px; border-radius:8px; background:#050914; border:1px solid rgba(244,213,141,0.3);">
+            <span style="font-size:10px; color:#f4d58d;">Région PEB (couleurs &amp; anneaux officiels) :</span>
+            <button type="button" class="sub-pill ${appState.pebRegion==='flandre'?'is-active':''}" onclick="appState.pebRegion='flandre'; renderCockpit();">Flandre (7 ann. F→A+)</button>
+            <button type="button" class="sub-pill ${appState.pebRegion==='bruxelles'?'is-active':''}" onclick="appState.pebRegion='bruxelles'; renderCockpit();">Bruxelles (7 ann. G→A)</button>
+            <button type="button" class="sub-pill ${appState.pebRegion==='wallonie'?'is-active':''}" onclick="appState.pebRegion='wallonie'; renderCockpit();">Wallonie (9 ann. G→A++)</button>
+          </div>
+        ` : "";
 
         screen.innerHTML = `
           <div class="oled-subbar">
-            <span class="oled-subbar-title">◈ MAÎTRISE DE L'INSTALLATION · SÉLECTIONNEZ L'UNIVERS PUIS VOTRE ALTITUDE</span>
+            <span class="oled-subbar-title">◈ MAÎTRISE DE L'INSTALLATION · CLIQUEZ SUR UN POINT DU DISQUE POUR VOIR LE MAILLON FAIBLE</span>
             <div class="sub-switch-group">
               ${Object.values(appState.cams).map(c => `
                 <button type="button" class="sub-pill ${c.id===activeCam.id?'is-active':''}" onclick="appState.selectedCamId='${c.id}'; renderCockpit();">
@@ -977,33 +1144,27 @@
           </div>
 
           <div class="cam-workspace">
+            ${pebSubBar}
+
             <div class="cam-top-split">
-              <!-- CADRAN CIRCULAIRE 360° DES 7 TCV -->
-              <div class="radar-360-box">
-                <div class="radar-ring-inner"></div>
-                <div class="radar-center-hub">
-                  <span style="font-size:11px; color:#f4d58d; letter-spacing:0.1em;">CAM ${activeCam.initial}${activeCam.rest}</span>
-                  <span style="font-size:8.5px; color:#94a3b8; margin-top:2px;">7 TCV · 360°</span>
-                </div>
-                ${nodesHtml}
+              <!-- DISQUE OFFICIEL À ANNEAUX CONCENTRIQUES (TEHA-CAM COMPLET) -->
+              <div class="disc-stage-wrap">
+                ${buildConcentricDiscSVG(activeCam)}
               </div>
 
-              <!-- RAMPE ASCENDANTE DES 6 ALTITUDES (ESCALIER F -> A) -->
+              <!-- RAMPE ASCENDANTE DES 6 ALTITUDES -->
               <div class="altitude-staircase">
                 ${ALTITUDES_6.map((alt, idx) => {
                   const haloCls = alt.tier === "red" ? "halo-red" : alt.tier === "green" ? "halo-green" : "halo-gold";
                   const titleColor = alt.tier === "red" ? "#f87171" : alt.tier === "green" ? "#4ade80" : "#f4d58d";
-                  const pilotSvg = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 4.5-6 7-6s5.5 2 7 6"/><path d="M8 7h8"/></svg>`;
-                  const bldSvg = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`;
+                  const pilotSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M5 20c1.5-4 4.5-6 7-6s5.5 2 7 6"/><path d="M8 7h8"/></svg>`;
+                  const bldSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`;
                   return `
-                    <div class="stair-step ${idx===appState.selectedAltitudeIdx?'is-selected':''}"
-                         style="margin-bottom:${alt.marginBottom}px;"
-                         onclick="appState.selectedAltitudeIdx=${idx}; renderCockpit();">
-                      <span style="font-size:10.5px; letter-spacing:0.08em; color:${titleColor};">${alt.code}</span>
-                      <span style="font-size:9px; color:#f8fafc; letter-spacing:0.06em;">${alt.posture}</span>
-                      <span style="font-size:8.5px; color:#94a3b8;">${alt.buildingType}</span>
+                    <div class="stair-step ${idx===appState.selectedAltitudeIdx?'is-selected':''}" style="margin-bottom:${alt.marginBottom}px;" onclick="appState.selectedAltitudeIdx=${idx}; renderCockpit();">
+                      <span style="font-size:10px; color:${titleColor};">${alt.code}</span>
+                      <span style="font-size:8.5px; color:#f8fafc;">${alt.posture}</span>
+                      <span style="font-size:8px; color:#94a3b8;">${alt.buildingType}</span>
                       <div class="pilot-halo ${haloCls}">${isBuilding ? bldSvg : pilotSvg}</div>
-                      <span class="perf-model-pill">Modèles de performance</span>
                       ${alt.picam !== 0 ? `<div class="flow-chip chip-picam">PICAM | ${alt.picam}€</div>` : ""}
                       ${alt.dicam !== 0 ? `<div class="flow-chip chip-dicam">DICAM | ${alt.dicam}€</div>` : ""}
                       ${alt.gicam !== 0 ? `<div class="flow-chip chip-gicam">GICAM | +${alt.gicam}€</div>` : ""}
@@ -1011,22 +1172,16 @@
                     </div>
                   `;
                 }).join("")}
-
-                <div class="stair-zone-labels">
-                  <span style="color:#f87171;">— BASSE ALTITUDE (PERTES) —</span>
-                  <span style="color:#4ade80;">— TRANSITION —</span>
-                  <span style="color:#f4d58d;">— HAUTE ALTITUDE —</span>
-                </div>
               </div>
             </div>
 
             <div class="cavity-glass-blue" style="padding:11px 14px; border-radius:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
               <div style="font-size:11px; color:#cbd5e1;">
-                Trajectoire active : <span style="color:#f4d58d;">${activeCam.tcvs[appState.selectedTcvIdx]}</span> ·
-                Altitude : <span style="color:#f8fafc;">${selAlt.code} (${selAlt.posture} · ${selAlt.buildingType})</span>
+                Trajectoire TCV : <span style="color:#f4d58d;">0${appState.selectedTcvIdx+1} · ${activeCam.tcvs[appState.selectedTcvIdx]}</span> ·
+                Altitude : <span style="color:${selAlt.tier==='red'?'#f87171':'#34d399'};">${selAlt.code} (${selAlt.tier==='red'?'Maillon faible dans le rouge':'Trajectoire maîtrisée'})</span>
               </div>
-              <button type="button" class="t-btn t-btn--gold" onclick="createTicketFromAltitude()">
-                ◈ Générer Ticket Précodé → Tour de Babel
+              <button type="button" class="t-btn t-btn--gold" onclick="setCockpitMode('babel')">
+                ◈ Traduire ce maillon faible sur les Tours de Babel →
               </button>
             </div>
           </div>
@@ -1035,21 +1190,66 @@
       }
 
       // -------------------------------------------------------------------
-      // 4. TOUR DE BABEL TEHA™
+      // 4. LES 2 TOURS DE BABEL
       // -------------------------------------------------------------------
       if (appState.cockpitMode === "babel") {
-        heading.textContent = "4. TOUR DE BABEL TEHA™ — TICKETS PRÉCODÉS & MATCHING D'ALTITUDE";
+        heading.textContent = "4. TOURS DE BABEL TEHA™ — TOUR DE BABEL DE L'IMMOBILIER & TOUR DE BABEL DE L'ÉNERGIE";
         screen.innerHTML = `
           <div class="oled-subbar">
-            <span class="oled-subbar-title">◈ CONSOLE TOUR DE BABEL · LANGAGE UNIVERSEL BRIQUE &amp; ÉNERGIE</span>
-            <button type="button" class="sub-pill is-active" onclick="setCockpitMode('cams')">+ Créer un Ticket depuis les 5 CAM</button>
+            <span class="oled-subbar-title">◈ CLIQUEZ SUR UN ACTEUR &amp; SON JARGON TECHNIQUE POUR GÉNÉRER VOTRE TICKET PRÉCODÉ</span>
+            <span class="elec-num" style="font-size:10px; color:#34d399;">${appState.tickets.length} Ticket(s) actif(s)</span>
           </div>
-          <div class="cam-workspace">
+
+          <div class="babel-dual-grid">
+            <div class="babel-tower-card">
+              <div class="babel-tower-visual">
+                <img src="${IMG_BABEL_BRIQUE}" alt="Tour de Babel de l'Immobilier (Brique)" />
+              </div>
+              <div style="padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:11px; color:#f4d58d; letter-spacing:0.08em;">TOUR DE BABEL DE L'IMMOBILIER (BRIQUE)</span>
+                <span style="font-size:9px; color:#94a3b8;">14 corps de métiers</span>
+              </div>
+              <div class="actors-jargon-grid">
+                ${BABEL_ACTORS.brique.map(a => `
+                  <button type="button" class="actor-jargon-btn" onclick="createBabelTicket('Tour de Babel Immobilier (Brique)', '${a.role}', '${a.jargon}', '${a.code}')">
+                    <div style="font-size:10px; color:#f4d58d;">${a.role}</div>
+                    <div style="font-size:8.5px; color:#94a3b8; margin-top:2px;">« ${a.jargon} »</div>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="babel-tower-card">
+              <div class="babel-tower-visual">
+                <img src="${IMG_BABEL_ENERGIE}" alt="Tour de Babel de l'Énergie" />
+                <div class="babel-center-badge">
+                  <div style="font-size:13px; font-weight:500; color:#fff; letter-spacing:0.06em;">TOUR DE BABEL</div>
+                  <div style="font-size:10.5px; color:#fef3c7;">(Énergie &amp; PEB)</div>
+                </div>
+              </div>
+              <div style="padding:10px 12px; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:11px; color:#34d399; letter-spacing:0.08em;">TOUR DE BABEL DE L'ÉNERGIE</span>
+                <span style="font-size:9px; color:#94a3b8;">8 spécialistes PEB / HVAC</span>
+              </div>
+              <div class="actors-jargon-grid">
+                ${BABEL_ACTORS.energie.map(a => `
+                  <button type="button" class="actor-jargon-btn" onclick="createBabelTicket('Tour de Babel Énergie', '${a.role}', '${a.jargon}', '${a.code}')">
+                    <div style="font-size:10px; color:#34d399;">${a.role}</div>
+                    <div style="font-size:8.5px; color:#94a3b8; margin-top:2px;">« ${a.jargon} »</div>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:0 16px 16px; display:flex; flex-direction:column; gap:8px;">
+            <div style="font-size:10.5px; color:#f4d58d; letter-spacing:0.1em;">VOS TICKETS PRÉCODÉS EN LANGAGE UNIVERSEL TEHA™ :</div>
             ${appState.tickets.map(tk => `
-              <div class="cavity-glass-blue" style="padding:12px 14px; border-radius:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+              <div class="cavity-glass-blue" style="padding:10px 14px; border-radius:9px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
                 <div>
-                  <div class="elec-num" style="font-size:11.5px; color:#f4d58d;">${tk.code} · ${tk.univers}</div>
-                  <div style="font-size:11px; color:#e2e8f0; margin-top:2px;">${tk.tcv} (${tk.altitude}) · <span style="color:#34d399;">${tk.loss}</span></div>
+                  <span class="elec-num" style="font-size:11px; color:#f4d58d;">${tk.code}</span> ·
+                  <span style="font-size:11px; color:#fff;">${tk.actor}</span>
+                  <span style="font-size:10px; color:#94a3b8;"> (${tk.tower} — ${tk.jargon})</span>
                 </div>
                 <button type="button" class="t-btn t-btn--gold" onclick="openStripeModal()">Activer le Matching Expert →</button>
               </div>
@@ -1073,15 +1273,15 @@
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
               <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
                 <div style="color:#f4d58d; font-size:10.5px; letter-spacing:0.1em; margin-bottom:6px;">01 · 15 ANS D'INGÉNIERIE &amp; PIONNIER PEB</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Parmi les tout premiers conseillers en Performance Énergétique des Bâtiments (PEB) en Belgique. La mesure de l'écart entre la Classe F et la Classe A fonde chaque instrument du Cockpit.</p>
+                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Parmi les tout premiers conseillers en Performance Énergétique des Bâtiments (PEB) en Belgique.</p>
               </div>
               <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
                 <div style="color:#34d399; font-size:10.5px; letter-spacing:0.1em; margin-bottom:6px;">02 · 10 ANS DE DESIGN DU SOULIER D'ÉBÈNE</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Concepteur et livreur officiel pendant 10 ans du Trophée du Soulier d'Ébène : la culture de la haute performance, de l'énergie décisionnelle et de la conquête.</p>
+                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Concepteur et livreur officiel pendant 10 ans du prestigieux Trophée du Soulier d'Ébène en Belgique.</p>
               </div>
               <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
                 <div style="color:#93c5fd; font-size:10.5px; letter-spacing:0.1em; margin-bottom:6px;">03 · IMMERSION EN COCKPIT AIRBUS</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Visite des usines Airbus à Toulouse et immersion en plein vol dans le cockpit d'un avion commercial (trajet Toulouse → Châteauroux) : le pilotage patrimonial par altitude de croisière.</p>
+                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Visite des usines Airbus à Toulouse et immersion en plein vol dans le cockpit (trajet Toulouse → Châteauroux).</p>
               </div>
             </div>
             <div class="cavity-glass-blue" style="padding:14px; border-radius:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
@@ -1090,61 +1290,35 @@
             </div>
           </div>
         `;
-        return;
       }
+    }
 
-      if (appState.cockpitMode === "understand") {
-        heading.textContent = "COMPRENDRE L'INTERFACE — LES 3 DÉCLICS PEB DU COCKPIT TEHA™";
-        screen.innerHTML = `
-          <div class="oled-subbar">
-            <span class="oled-subbar-title">ⓘ D'OÙ VIENT LE COCKPIT ET COMMENT IL EST CONSTRUIT</span>
-            <button type="button" class="sub-pill" onclick="setCockpitMode('trophy')">✕ Fermer</button>
-          </div>
-          <div class="cam-workspace">
-            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:12px;">
-              <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
-                <div style="color:#f4d58d; font-size:10.5px; margin-bottom:5px;">DÉCLIC PEB N°1 · LES PERTES D'ÉCART</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">La PEB évalue tout bien face à sa meilleure version (Classe A). Chaque classe inférieure fabrique une perte d'écart dans les angles morts avant même d'agir.</p>
-              </div>
-              <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
-                <div style="color:#34d399; font-size:10.5px; margin-bottom:5px;">DÉCLIC PEB N°2 · L'IMMOBILIER EN 2D</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Le propriétaire devient un Pilote Patrimonial qui gère simultanément la position de son bien sur le marché et son énergie décisionnelle (Batteries MEP).</p>
-              </div>
-              <div class="cavity-glass-blue" style="padding:14px; border-radius:10px;">
-                <div style="color:#93c5fd; font-size:10.5px; margin-bottom:5px;">DÉCLIC PEB N°3 · LA TOUR DE BABEL</div>
-                <p style="font-size:11.5px; color:#cbd5e1; line-height:1.55;">Les Tickets Précodés traduisent les jargons techniques Brique et Énergie pour dialoguer à la bonne altitude avec les experts.</p>
-              </div>
-            </div>
-          </div>
-        `;
-        return;
-      }
+    function renderMatrixCell(r, c, gridRow, gridCol, rowLetter, brickCode, brickLabel, isConf) {
+      let tileCls = "tile-decrochage";
+      if (r === 0 && (c === 4 || c === 5)) tileCls = "tile-trophy-gold";
+      else if (isConf && c >= 4) tileCls = "tile-conquete-emerald";
+      else if (isConf && c === 3) tileCls = "tile-rentabilite";
+      else if (!isConf && c <= 2) tileCls = "tile-double-crash";
+      else if (!isConf && c >= 3) tileCls = "tile-mirage";
 
-      if (appState.cockpitMode === "video") {
-        heading.textContent = "CAPSULE VIDÉO — LE DÉCLIC PEB DE TOM (LE TEMPS D'UN CAFÉ)";
-        const cleanUrl = (appState.videoUrl || "").trim();
-        let bodyHtml = `
-          <div class="cavity-glass-blue" style="padding:24px; border-radius:12px; text-align:center;">
-            <div style="color:#f4d58d; font-size:11.5px; letter-spacing:0.1em; margin-bottom:8px;">CAPSULE VIDÉO DE TOM · INTÉGRATION DIRECTE</div>
-            <div style="display:flex; gap:8px; justify-content:center; max-width:480px; margin:0 auto;">
-              <input type="url" id="videoUrlField" placeholder="https://youtu.be/..." value="${cleanUrl}" style="flex:1; padding:8px 10px; border-radius:8px; border:1px solid #334155; background:#020408; color:#fff; font-size:12px;" />
-              <button type="button" class="t-btn t-btn--gold" onclick="appState.videoUrl=document.getElementById('videoUrlField').value; renderCockpit();">Charger</button>
-            </div>
-          </div>
-        `;
-        if (cleanUrl) {
-          const m = cleanUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
-          const src = m ? `https://www.youtube.com/embed/${m[1]}?rel=0` : cleanUrl;
-          bodyHtml = `<iframe src="${src}" style="width:100%; height:400px; border:none; border-radius:10px; background:#000;" allowfullscreen></iframe>`;
-        }
-        screen.innerHTML = `
-          <div class="oled-subbar">
-            <span class="oled-subbar-title">▶ VIDÉO · LE DÉCLIC PEB DE TOM</span>
-            <button type="button" class="sub-pill" onclick="setCockpitMode('trophy')">✕ Retour</button>
-          </div>
-          <div class="cam-workspace">${bodyHtml}</div>
-        `;
-      }
+      const isSel = (appState.selectedMatrixRow === r && appState.selectedMatrixCol === c);
+      const label = (r === 0 && (c === 4 || c === 5)) ? "Bâtiment Trophée" : brickLabel;
+      const pill = isConf ? `<span class="tile-pill-conforme">PEB Conforme</span>` : `<span class="tile-pill-crash">Crash PEB</span>`;
+      return `
+        <div class="teha-tile ${tileCls} ${isSel?'tile-active':''}" style="grid-column:${gridCol}/${gridCol+1}; grid-row:${gridRow}/${gridRow+1};"
+             onclick="appState.selectedMatrixRow=${r}; appState.selectedMatrixCol=${c}; renderCockpit();">
+          <span class="tile-code">${rowLetter}${brickCode}</span>
+          <span class="tile-brick-text">${label}</span>
+          ${pill}
+        </div>
+      `;
+    }
+
+    function createBabelTicket(tower, actor, jargon, codePrefix) {
+      const id = `TEHA-${codePrefix}-${String(appState.tickets.length + 1).padStart(2, "0")}`;
+      appState.tickets.unshift({ code: id, tower, actor, jargon });
+      renderCockpit();
+      showStatus(`Ticket précodé ${id} créé pour ${actor}`);
     }
 
     function updateBatteryLevel(batId, lvl) {
@@ -1152,19 +1326,56 @@
       if (b) { b.level = Number(lvl); renderCockpit(); }
     }
 
-    function createTicketFromAltitude() {
-      const cam = appState.cams[appState.selectedCamId];
-      const alt = ALTITUDES_6[appState.selectedAltitudeIdx];
-      const tcv = cam.tcvs[appState.selectedTcvIdx];
-      const code = `TEHA-${cam.id.toUpperCase()}-TCV${appState.selectedTcvIdx+1}-${alt.code.replace(" ","")}`;
-      appState.tickets.unshift({
-        code, univers: `CAM ${cam.initial}${cam.rest}`, tcv,
-        loss: alt.picam !== 0 ? `PICAM ${alt.picam}€ | DICAM ${alt.dicam}€` : `GICAM +${alt.gicam}€`,
-        altitude: `${alt.code} → Classe A`
-      });
-      appState.cockpitMode = "babel";
-      renderCockpit();
-      showStatus("Ticket précodé envoyé vers la Tour de Babel");
+    function openPageVideoModal() {
+      const mode = appState.cockpitMode;
+      const titles = {
+        trophy: "1. Bâtiment Trophée — Options 250 / 500 & Comment vos 5 CAM autofinancent votre bâtiment",
+        quadrants: "2. Quadrants Miroirs — Lecture croisée Patrimoine (Brique×PEB) & Pilote (MEP)",
+        cams: "3. Les 5 CAM & PEB Régional — Disque à anneaux concentriques & 6 Altitudes",
+        babel: "4. Les 2 Tours de Babel — Traduire le jargon Immobilier & Énergie en Tickets",
+        genesis: "5. Genèse TEHA™ — Ingénierie PEB, Soulier d'Ébène & Cockpit Airbus"
+      };
+      const currentUrl = (appState.pageVideos[mode] || "").trim();
+      let playerHtml = `
+        <div class="cavity-glass-blue" style="padding:20px; border-radius:10px; text-align:center;">
+          <div style="color:#f4d58d; font-size:11.5px; margin-bottom:8px;">CAPSULE VIDÉO EXPLICATIVE · ${titles[mode] || "COCKPIT TEHA™"}</div>
+          <p style="font-size:11px; color:#94a3b8; margin-bottom:10px;">Collez le lien YouTube (Non répertorié) de votre explication pour cet écran :</p>
+          <div style="display:flex; gap:8px;">
+            <input type="url" id="pageVidInput" placeholder="https://youtu.be/..." value="${currentUrl}" style="flex:1; padding:8px 10px; border-radius:7px; border:1px solid #334155; background:#020408; color:#fff; font-size:12px;" />
+            <button type="button" class="t-btn t-btn--gold" onclick="savePageVideo('${mode}')">Enregistrer</button>
+          </div>
+        </div>
+      `;
+      if (currentUrl) {
+        const m = currentUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+        const src = m ? `https://www.youtube.com/embed/${m[1]}?rel=0` : currentUrl;
+        playerHtml = `
+          <iframe src="${src}" style="width:100%; height:310px; border:none; border-radius:10px; background:#000;" allowfullscreen></iframe>
+          <div style="display:flex; gap:8px; margin-top:6px;">
+            <input type="url" id="pageVidInput" value="${currentUrl}" style="flex:1; padding:6px 9px; border-radius:7px; border:1px solid #334155; background:#020408; color:#94a3b8; font-size:11px;" />
+            <button type="button" class="t-btn" onclick="savePageVideo('${mode}')">Mettre à jour</button>
+          </div>
+        `;
+      }
+
+      const card = document.getElementById("modalCardContent");
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:10px; color:#f4d58d; letter-spacing:0.12em;">EXPLICATION VIDÉO DE L'ÉCRAN ACTIF</span>
+          <button type="button" class="t-btn" onclick="closeModal()">✕</button>
+        </div>
+        <div style="font-size:13.5px; color:#f8fafc;">${titles[mode] || ""}</div>
+        ${playerHtml}
+      `;
+      document.getElementById("infoModal").classList.add("is-open");
+    }
+
+    function savePageVideo(mode) {
+      const val = document.getElementById("pageVidInput").value.trim();
+      appState.pageVideos[mode] = val;
+      saveBackup(true);
+      openPageVideoModal();
+      showStatus("Vidéo explicative enregistrée pour cet écran");
     }
 
     function openStripeModal() {
@@ -1177,7 +1388,7 @@
         <div class="cavity-glass-blue" style="padding:12px; border-radius:9px; display:flex; justify-content:space-between; align-items:center;">
           <div>
             <div style="font-size:11px; color:#f3d078;">ABONNEMENT PILOTE PATRIMONIAL (SAISON)</div>
-            <div style="font-size:10px; color:#94a3b8;">5 Instruments · 35 TCV · 6 Altitudes · Tour de Babel · 2 vidéos/semaine</div>
+            <div style="font-size:10px; color:#94a3b8;">5 Instruments · Disques Concentriques · 6 Altitudes · 2 Tours de Babel</div>
           </div>
           <div class="elec-num" style="font-size:14px; color:#34d399;">13,70 €/jour</div>
         </div>
@@ -1225,7 +1436,7 @@
     function downloadStandaloneHTML() {
       closeModal();
       const clone = document.documentElement.cloneNode(true);
-      const st = clone.querySelector("#teha-v3-state");
+      const st = clone.querySelector("#teha-v5-state");
       if (st) st.textContent = JSON.stringify(appState).split("<").join("\\u003c");
       const sc = clone.querySelector("#oledScreen");
       if (sc) sc.innerHTML = "";
@@ -1235,12 +1446,12 @@
       a.href = url; a.download = "index.html";
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showStatus("Fichier index.html v3 téléchargé");
+      showStatus("Fichier index.html v5 téléchargé");
     }
 
     document.addEventListener("DOMContentLoaded", () => {
       try {
-        const emb = document.getElementById("teha-v3-state");
+        const emb = document.getElementById("teha-v5-state");
         if (emb && emb.textContent && emb.textContent.trim() !== "null") appState = JSON.parse(emb.textContent);
         else if (localStorage.getItem(BACKUP_KEY)) document.getElementById("restoreBtn").style.display = "inline-flex";
       } catch (e) {}
