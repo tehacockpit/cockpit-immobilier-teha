@@ -167,6 +167,34 @@
       pointer-events: none;
     }
 
+    /* CAVITÉ DIGITALE GRILLAGÉE BLEUE (ÉCRAN ÉLECTRONIQUE NET AVEC LED ZÉNITHALE INDIRECTE) */
+    .studio-digital-cavity {
+      position: relative;
+      overflow: hidden;
+      background-color: #020816;
+      background-image:
+        radial-gradient(85% 32% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.05) 55%, transparent 100%),
+        linear-gradient(rgba(56, 189, 248, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.065) 1px, transparent 1px);
+      background-size: 100% 100%, 4px 4px, 4px 4px;
+      border-top: 2px solid #000000;
+      border-left: 1.5px solid #000000;
+      border-right: 1px solid rgba(147, 197, 253, 0.34);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.42);
+      box-shadow:
+        inset 0 7px 16px rgba(0, 0, 0, 0.96),
+        inset 0 -3px 10px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .studio-digital-cavity::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 12%; right: 12%; height: 1.2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(125, 211, 252, 0.55) 28%, rgba(224, 242, 254, 0.95) 50%, rgba(125, 211, 252, 0.55) 72%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
     /* CADRAN TITRE SUPÉRIEUR VITRÉ LED */
     .top-title-screen {
       width: 100%;
@@ -738,13 +766,23 @@
     .oled-axis-h {
       grid-column: 1 / 8; grid-row: 5 / 6; margin-right: -18px;
       background:
-        linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 44%, rgba(0, 0, 0, 0.24) 52%, rgba(255, 255, 255, 0.10) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 35%, rgba(255, 255, 255, 0.02) 62%, rgba(0, 0, 0, 0.32) 100%),
         linear-gradient(90deg, #4d0207 0%, #990a14 24%, #66040b 47%, #032b16 51%, #074725 76%, #0d6938 94%, #137a43 100%);
-      border-radius: 5px 0 0 5px; z-index: 12;
+      border-radius: 6px 0 0 6px; z-index: 12;
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 68px repeat(3, minmax(0, 1fr));
       gap: 4px; padding-right: 18px; align-items: stretch; position: relative;
       border: none;
-      clip-path: polygon(0% 0%, calc(100% - 18px) 0%, 100% 50%, calc(100% - 18px) 100%, 0% 100%);
+      clip-path: polygon(
+        0% 0%,
+        calc(100% - 20px) 0%,
+        calc(100% - 16px) 4%,
+        calc(100% - 2px) 44%,
+        100% 50%,
+        calc(100% - 2px) 56%,
+        calc(100% - 16px) 96%,
+        calc(100% - 20px) 100%,
+        0% 100%
+      );
       filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.85));
     }
     .axis-h-cell {
@@ -811,7 +849,7 @@
     }
 
     /* =====================================================================
-       3. LES 5 CAM + ÉCRAN LCD iPHONE NET SANS FLOU + ZOOM INTERACTIF
+       3. LES CAM + ÉCRAN LCD iPHONE NET SANS FLOU + ZOOM INTERACTIF
     ===================================================================== */
     .cam-workspace { padding: 14px 16px; background: #010307; display: flex; flex-direction: column; gap: 12px; }
     .cam-top-split { display: grid; grid-template-columns: 440px 1fr; gap: 16px; align-items: center; }
@@ -1511,11 +1549,11 @@
             <div class="hw-btn" data-mode="cams" onclick="handleMainKeyClick('cams')">
               <div class="hw-single-face">
                 <span class="hw-declic-tag">Déclic PEB</span>
-                <span class="hw-btn-top"><span class="hw-dot"></span><span>CALCULATEUR D'ANGLES MORTS (CAMS)</span></span>
+                <span class="hw-btn-top"><span class="hw-dot"></span><span>CALCULATEURS D'ANGLES MORTS</span></span>
                 <span class="hw-btn-sub">Les pertes des angles morts</span>
               </div>
               <div class="hw-split-face">
-                <div class="hw-split-header"><span class="hw-dot"></span><span>PANNEAU TEHA 3 : 5 CAMS</span></div>
+                <div class="hw-split-header"><span class="hw-dot"></span><span>PANNEAU TEHA 3 : CAM</span></div>
                 <div class="hw-split-halves">
                   <button type="button" class="hw-half-btn hw-half-btn--video" data-choice="video" onclick="event.stopPropagation(); selectModeView('cams', 'video');">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/></svg>
@@ -1536,11 +1574,11 @@
             <div class="hw-btn" data-mode="babel" onclick="handleMainKeyClick('babel')">
               <div class="hw-single-face">
                 <span class="hw-declic-tag">Déclic PEB</span>
-                <span class="hw-btn-top"><span class="hw-dot"></span><span>TOUR DE BABEL</span></span>
+                <span class="hw-btn-top"><span class="hw-dot"></span><span>TOURS DE BABEL</span></span>
                 <span class="hw-btn-sub">Les jargons techniques qui industrialisent les pertes</span>
               </div>
               <div class="hw-split-face">
-                <div class="hw-split-header"><span class="hw-dot"></span><span>PANNEAU TEHA 4 : TOUR DE BABEL</span></div>
+                <div class="hw-split-header"><span class="hw-dot"></span><span>PANNEAU TEHA 4 : TOURS DE BABEL</span></div>
                 <div class="hw-split-halves">
                   <button type="button" class="hw-half-btn hw-half-btn--video" data-choice="video" onclick="event.stopPropagation(); selectModeView('babel', 'video');">
                     <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/></svg>
@@ -1590,20 +1628,23 @@
           <!-- BANDEAU INFÉRIEUR "SÉRIE Déclic PEB AVEC TOM" + 4 BOUTONS ORDONNÉS -->
           <div class="recessed-cavity bottom-pilot-cavity">
             <div class="bottom-pilot-row">
-              <!-- EXTRÊME GAUCHE : VIDÉO DE TOM -->
+              <!-- EXTRÊME GAUCHE : STUDIO TEHA · SÉRIE DÉCLIC PEB AVEC TOM -->
               <div class="bottom-pilot-left">
-                <button type="button" class="video-series-trigger" onclick="openFocusView({ type: 'declic_series', episode: appState.cockpitMode, returnMode: appState.cockpitMode })" title="Série Déclic PEB avec Tom">
+                <button type="button" class="video-series-trigger" onclick="openFocusView({ type: 'declic_series', episode: 'welcome', capsuleIdx: 0, returnMode: appState.cockpitMode })" title="Studio TEHA · Série Déclic PEB avec Tom">
                   <span class="play-square-btn">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;">
                       <path d="M8 5.2v13.6l11.5-6.8L8 5.2z" />
                     </svg>
                   </span>
                   <span style="display:flex; flex-direction:column; justify-content:center;">
+                    <div style="font-family:'Inter',sans-serif; font-size:6.3px; font-weight:200; letter-spacing:0.24em; text-transform:uppercase; background:linear-gradient(90deg, #c69732 0%, #f7df94 35%, #fff9db 52%, #dfb448 76%, #b38424 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:2px;">
+                      STUDIO TEHA
+                    </div>
                     <div style="font-size:13.5px; font-weight:300; letter-spacing:0.04em; color:#f8fafc;">
                       Série <span style="font-weight:500; background:linear-gradient(90deg, #d4af37, #fff5cc, #d4af37); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">Déclic PEB</span> avec Tom
                     </div>
-                    <div style="font-size:9px; font-weight:200; letter-spacing:0.18em; text-transform:uppercase; color:#94a3b8; margin-top:2px;">
-                      Capsules vidéo · Épisodes
+                    <div style="font-size:8.4px; font-weight:300; letter-spacing:0.02em; text-transform:none; color:#7c8da6; margin-top:2px; line-height:1.22;">
+                      Capsules vidéo par thème
                     </div>
                   </span>
                 </button>
@@ -1624,10 +1665,11 @@
 
               <!-- EXTRÊME DROITE : PANNEAUX TEHA 6 & 7 (CHARGER LES BATTERIES & TRANSPOSER LE DÉJÀ PROUVÉ) -->
               <div class="bottom-pilot-right-col">
-                <div class="hw-btn" data-mode="batteries" onclick="handleBottomPanelClick('batteries')" style="min-height:64px;">
+                <div class="hw-btn" data-mode="batteries" onclick="handleBottomPanelClick('batteries')" style="min-height:66px;">
                   <div class="hw-single-face">
+                    <span class="hw-declic-tag">Déclic PEB</span>
                     <span class="hw-btn-top"><span class="hw-dot" style="background:#34d399; box-shadow:0 0 8px #34d399;"></span><span style="color:#6ee7b7;">CHARGER VOS BATTERIES</span></span>
-                    <span class="hw-btn-sub">La matière première de ton résultat</span>
+                    <span class="hw-btn-sub">La matière première de tout résultat</span>
                   </div>
                   <div class="hw-split-face">
                     <div class="hw-split-header"><span class="hw-dot" style="background:#34d399; box-shadow:0 0 8px #34d399;"></span><span>PANNEAU TEHA 6 : CHARGER LES BATTERIES</span></div>
@@ -1648,11 +1690,11 @@
                   </div>
                 </div>
 
-                <div class="hw-btn" data-mode="dejaprouve" onclick="handleBottomPanelClick('dejaprouve')" style="min-height:64px;">
+                <div class="hw-btn" data-mode="dejaprouve" onclick="handleBottomPanelClick('dejaprouve')" style="min-height:66px;">
                   <div class="hw-single-face">
+                    <span class="hw-declic-tag">Déclic PEB</span>
                     <span class="hw-btn-top"><span class="hw-dot" style="background:#f4d58d; box-shadow:0 0 8px #f4d58d;"></span><span style="color:#f4d58d;">TRANSPOSER LE DÉJÀ PROUVÉ</span></span>
-                    <span class="hw-btn-sub" style="color:#cbd5e1;">Les modèles de performance</span>
-                    <span class="hw-btn-sub" style="color:#f4d58d; letter-spacing:0.06em;">• Ingénieur • Pilote • Champion</span>
+                    <span class="hw-btn-sub">Les modèles de performance</span>
                   </div>
                   <div class="hw-split-face">
                     <div class="hw-split-header"><span class="hw-dot" style="background:#f4d58d; box-shadow:0 0 8px #f4d58d;"></span><span>PANNEAU TEHA 7 : TRANSPOSER LE DÉJÀ PROUVÉ</span></div>
@@ -1942,7 +1984,7 @@
     const GLOSSARY_INFO = {
       teha_concept: {
         title: "TEHA™ · L'Intelligence Patrimoniale & Énergétique",
-        body: "TEHA™ est une ingénierie immobilière propriétaire qui réunit pour la première fois deux mondes qui s'ignoraient : la performance énergétique (PEB, kWh, systèmes techniques) et la rentabilité patrimoniale chiffrée (€/an, €/jour, valorisation d'actif). Là où le marché impose des travaux coûteux en jargon technique, TEHA™ mesure l'écart réel par rapport à la Classe A, révèle les pertes cachées des angles morts (les 5 CAM) et transforme chaque perte énergétique ou structurelle en levier d'autofinancement et en Bâtiment Trophée."
+        body: "TEHA™ est une ingénierie immobilière propriétaire qui réunit pour la première fois deux mondes qui s'ignoraient : la performance énergétique (PEB, kWh, systèmes techniques) et la rentabilité patrimoniale chiffrée (€/an, €/jour, valorisation d'actif). Là où le marché impose des travaux coûteux en jargon technique, TEHA™ mesure l'écart réel par rapport à la Classe A, révèle les pertes cachées des angles morts (les CAM) et transforme chaque perte énergétique ou structurelle en levier d'autofinancement et en Bâtiment Trophée."
       },
       cockpit_concept: {
         title: "Le Cockpit Immobilier · Pilotez votre Patrimoine",
@@ -1969,7 +2011,7 @@
       cam_peb: { title: "CAM PEB (Trajectoire Régionale Classe A)", body: "Calcule l'impact financier de la classe PEB (Flandre, Bruxelles, Wallonie) sur l'indexation des loyers, les primes et la valeur verte." },
       cam_lead: { title: "CAM LEAD (Leadership & Arbitrage)", body: "Mesure le coût des décisions tardives, du manque de clarté des données et des erreurs d'arbitrage du dirigeant." },
       cam_home: { title: "CAM HOME (Usage Réel & Confort)", body: "Chiffre l'impact de la qualité de l'air, du confort thermique et de l'ergonomie sur la vacance et la fidélisation locative." },
-      vicam: { title: "La Saison Patrimoniale · Du coût du bâtiment au Bâtiment Trophée", body: "1. Vous commencez la saison en modélisant le coût annuel et journalier de votre bâtiment (par défaut 80 000 €/an dans l'exemple de Tom, ou votre propre montant dès que vous le calculez) : ce coût devient l'objectif de votre Saison Patrimoniale. 2. Grâce à Déclic PEB et aux 5 CAM, vous démasquez vos pertes invisibles par jour et les comparez aux 13,70 €/jour du Cockpit. 3. En traversant les Tours de Babel avec les experts, vous transformez vos pertes en valeur patrimoniale et suivez votre rétribution palier par palier (VICAM 25 %, 50 %, 75 %, 100 % Bâtiment Trophée)." }
+      vicam: { title: "La Saison Patrimoniale · Du coût du bâtiment au Bâtiment Trophée", body: "1. Vous commencez la saison en modélisant le coût annuel et journalier de votre bâtiment (par défaut 80 000 €/an dans l'exemple de Tom, ou votre propre montant dès que vous le calculez) : ce coût devient l'objectif de votre Saison Patrimoniale. 2. Grâce à Déclic PEB et aux CAM, vous démasquez vos pertes invisibles par jour et les comparez aux 13,70 €/jour du Cockpit. 3. En traversant les Tours de Babel avec les experts, vous transformez vos pertes en valeur patrimoniale et suivez votre rétribution palier par palier (VICAM 25 %, 50 %, 75 %, 100 % Bâtiment Trophée)." }
     };
 
     let appState = {
@@ -1979,6 +2021,7 @@
       focusView: null,
       selectedCamId: "energie",
       pebRegion: "bruxelles",
+      energieSub: "installation",
       selectedTcvIdx: 0,
       selectedAltitudeIdx: 1,
       selectedPatrimoineRow: 0,
@@ -1993,14 +2036,80 @@
       babelPanelTab: "jargon",
       selectedBabelActor: { tower: "Tour de Babel de l'Énergie", towerKey: "energie", ...BABEL_PINS.energie[2] },
       selectedJargonTerm: "COP / EER",
-      pageVideos: { trophy: "", quadrants: "", cams: "", babel: "", genesis: "", deja_prouve: "", batteries: "", genesis_story: "", calc_angles: "" },
+      pageVideos: { trophy: "", quadrants: "", cams: "", babel: "", genesis: "", deja_prouve: "", batteries: "", genesis_story: "", calc_angles: "", panneau_8: "", panneau_9: "", studio_welcome: "" },
+      studioCapsules: {},
       pipExpanded: false,
       cams: {
-        brique: { id: "brique", infoKey: "cam_brique", initial: "B", rest: "RIQUE", entityMode: "building", subtitle: "structure, gros œuvre & valorisation bâti", minDay: 45, maxDay: 95, cls: "F", altIdx: 0, tcvs: ["ENVELOPPE", "TOITURE", "PHASAGE", "QUALITÉ", "VÉNALE", "ENTRETIEN", "RÉEMPLOI"] },
-        energie: { id: "energie", infoKey: "cam_energie", initial: "É", rest: "NERGIE", entityMode: "building", subtitle: "chauffage, ventilation, pompes & compteurs", minDay: 38, maxDay: 84, cls: "E", altIdx: 1, tcvs: ["VENTILATION", "POMPES", "COMPTEURS", "EAU CHAUDE", "ÉCLAIRAGE", "HORAIRES", "SOLAIRE"] },
-        peb: { id: "peb", infoKey: "cam_peb", initial: "P", rest: "EB", entityMode: "building", subtitle: "classes régionales (Flandre, Bruxelles, Wallonie)", minDay: 42, maxDay: 92, cls: "F", altIdx: 0, tcvs: ["MARCHÉ ACHAT", "FINANCEMENT", "MARCHÉ LOCATIF", "LE BAIL", "RENTABILITÉ", "FISCALITÉ", "LA REVENTE"] },
-        lead: { id: "lead", infoKey: "cam_lead", initial: "L", rest: "EAD", entityMode: "pilot", subtitle: "leadership, arbitrage & décisions dirigeant", minDay: 55, maxDay: 115, cls: "E", altIdx: 1, tcvs: ["CLARTÉ", "ARBITRAGE", "EXPERTS", "CAPITAL", "VEILLE", "BANQUES", "GOUVERNANCE"] },
-        home: { id: "home", infoKey: "cam_home", initial: "H", rest: "OME", entityMode: "pilot", subtitle: "usage réel, occupation & qualité de vie", minDay: 30, maxDay: 68, cls: "D", altIdx: 2, tcvs: ["CONFORT", "AIR PUR", "OCCUPATION", "LOCATAIRES", "ERGONOMIE", "CHARGES", "VITALITÉ"] }
+        brique: {
+          id: "brique", infoKey: "cam_brique", initial: "B", rest: "RIQUE", entityMode: "building",
+          subtitle: "structure, gros œuvre & valorisation bâti", minDay: 45, maxDay: 95, cls: "F", altIdx: 0,
+          tcvs: ["ENVELOPPE", "TOITURE", "PHASAGE", "QUALITÉ", "VÉNALE", "ENTRETIEN", "RÉEMPLOI"],
+          tcvSubs: [
+            "Isolation des façades, ponts thermiques et étanchéité à l'air",
+            "Performance thermique de la couverture et pertes par le haut",
+            "Ordre logique des travaux sans surcoûts ni reprises",
+            "Durabilité des matériaux et tenue technique du bâti",
+            "Valeur patrimoniale sur le marché et décote d'obsolescence",
+            "Maintenance préventive contre l'usure et les pannes coûteuses",
+            "Valorisation circulaire et préservation des actifs existants"
+          ]
+        },
+        energie: {
+          id: "energie", infoKey: "cam_energie", initial: "É", rest: "NERGIE", entityMode: "building",
+          subtitle: "chauffage, ventilation, pompes & compteurs", minDay: 38, maxDay: 84, cls: "E", altIdx: 1,
+          tcvs: ["VENTILATION", "POMPES", "COMPTEURS", "EAU CHAUDE", "ÉCLAIRAGE", "HORAIRES", "SOLAIRE"],
+          tcvSubs: [
+            "Débits d'air hygiéniques et récupération de chaleur",
+            "Circulateurs, équilibrage hydraulique et pertes de charge",
+            "Sous-comptage réel par zone et détection des dérives",
+            "Production, bouclage et pertes de stockage sanitaire",
+            "Puissance installée, gestion de présence et lumière naturelle",
+            "Programmation horaire alignée sur l'occupation effective",
+            "Autoproduction photovoltaïque et autoconsommation sur site"
+          ]
+        },
+        peb: {
+          id: "peb", infoKey: "cam_peb", initial: "P", rest: "EB", entityMode: "building",
+          subtitle: "classes régionales (Flandre, Bruxelles, Wallonie)", minDay: 42, maxDay: 92, cls: "F", altIdx: 0,
+          tcvs: ["MARCHÉ ACHAT", "FINANCEMENT", "MARCHÉ LOCATIF", "LE BAIL", "RENTABILITÉ", "FISCALITÉ", "LA REVENTE"],
+          tcvSubs: [
+            "Prix d'acquisition corrigé du coût réel de mise à niveau",
+            "Conditions bancaires, taux verts et capacité d'emprunt",
+            "Attractivité locative et vitesse de relocation sans vacance",
+            "Indexation légale des loyers selon la classe énergétique",
+            "Rendement net après charges etCAPEX programmés",
+            "Droits, primes régionales et incitants fiscaux mobilisables",
+            "Liquidité à la sortie et prime verte face aux biens classés"
+          ]
+        },
+        lead: {
+          id: "lead", infoKey: "cam_lead", initial: "L", rest: "EAD", entityMode: "pilot",
+          subtitle: "leadership, arbitrage & décisions dirigeant", minDay: 55, maxDay: 115, cls: "E", altIdx: 1,
+          tcvs: ["CLARTÉ", "ARBITRAGE", "EXPERTS", "CAPITAL", "VEILLE", "BANQUES", "GOUVERNANCE"],
+          tcvSubs: [
+            "Lecture chiffrée des priorités sans brouillard technique",
+            "Décisions d'investissement classées par retour sur capital",
+            "Pilotage des bureaux d'études et entreprises sans dépendance",
+            "Allocation stratégique de la trésorerie et effet de levier",
+            "Anticipation des échéances légales et seuils réglementaires",
+            "Négociation des lignes de crédit sur trajectoire chiffrée",
+            "Règles de décision stables et suivi des engagements"
+          ]
+        },
+        home: {
+          id: "home", infoKey: "cam_home", initial: "H", rest: "OME", entityMode: "pilot",
+          subtitle: "usage réel, occupation & qualité de vie", minDay: 30, maxDay: 68, cls: "D", altIdx: 2,
+          tcvs: ["CONFORT", "AIR PUR", "OCCUPATION", "LOCATAIRES", "ERGONOMIE", "CHARGES", "VITALITÉ"],
+          tcvSubs: [
+            "Stabilité thermique été comme hiver sans parois froides",
+            "Renouvellement d'air sain, taux de CO2 et hygrométrie maîtrisés",
+            "Adéquation entre horaires réels d'usage et fonctionnement",
+            "Satisfaction, fidélisation et réduction du turnover locatif",
+            "Simplicité d'utilisation des commandes au quotidien",
+            "Maîtrise des provisions et suppression des régularisations subies",
+            "Énergie mentale et sérénité des occupants et du propriétaire"
+          ]
+        }
       },
       tickets: [
         { code: "TEHA-NRG-ING-01", type: "Ticket Expert Pré-encodé", tower: "Tour de Babel de l'Énergie", actor: "Ingénieur", jargon: "Dimensionnement · Point de consigne · Rendement" },
@@ -2124,6 +2233,46 @@
       document.getElementById("infoModal").classList.add("is-open");
     }
 
+    function getEffectiveCam(cam) {
+      if (!cam || cam.id !== "energie") return cam;
+      if (appState.energieSub === "facture") {
+        return {
+          ...cam,
+          displayTitle: "CAM FACTURE D'ÉNERGIE",
+          subtitle: "consommation réelle, tarifs, indexation & dérives de facture",
+          minDay: 41,
+          maxDay: 89,
+          tcvs: ["FACTURES", "TARIFS KWH", "INDEXATION", "ABONNEMENT", "POINTES", "COMPTAGE", "OPTIMISATION"],
+          tcvSubs: [
+            "Audit des lignes facturées et écarts avec la consommation utile",
+            "Comparaison des contrats fournisseurs et coûts au kWh réel",
+            "Impact des formules d'indexation et clauses de révision",
+            "Puissance souscrite, redevances fixes et taxes réseau",
+            "Appels de puissance et pénalités de dépassement horaire",
+            "Concordance entre index relevés, estimations et compteurs",
+            "Renégociation tarifaire et effacement des surcoûts récurrents"
+          ]
+        };
+      }
+      return {
+        ...cam,
+        displayTitle: "CAM INSTALLATION",
+        subtitle: "chauffage, ventilation, pompes & régulation",
+        minDay: 38,
+        maxDay: 84,
+        tcvs: ["VENTILATION", "POMPES", "COMPTEURS", "EAU CHAUDE", "ÉCLAIRAGE", "HORAIRES", "SOLAIRE"],
+        tcvSubs: [
+          "Débits d'air hygiéniques et récupération de chaleur",
+          "Circulateurs, équilibrage hydraulique et pertes de charge",
+          "Sous-comptage réel par zone et détection des dérives",
+          "Production, bouclage et pertes de stockage sanitaire",
+          "Puissance installée, gestion de présence et lumière naturelle",
+          "Programmation horaire alignée sur l'occupation effective",
+          "Autoproduction photovoltaïque et autoconsommation sur site"
+        ]
+      };
+    }
+
     // DESSIN DU DISQUE OFFICIEL À ANNEAUX CONCENTRIQUES
     function polar(cx, cy, r, angleDeg) {
       const rad = (angleDeg * Math.PI) / 180;
@@ -2140,12 +2289,13 @@
       return 'M ' + p1.x.toFixed(2) + ' ' + p1.y.toFixed(2) + ' A ' + r + ' ' + r + ' 0 0 ' + (reverse ? 0 : 1) + ' ' + p2.x.toFixed(2) + ' ' + p2.y.toFixed(2);
     }
 
-    function buildConcentricDiscSVG(cam) {
+    function buildConcentricDiscSVG(rawCam) {
+      const cam = getEffectiveCam(rawCam);
       const isPeb = cam.id === "peb";
       const lib = isPeb ? CAM_DISC_LIBRARIES[appState.pebRegion] : CAM_DISC_LIBRARIES.teha;
       const rings = lib.rings;
       const cx = 500, cy = 500, rCore = 110, rOuter = 476, rBezel = 488, sectorAngle = 360 / 7, startOffset = -90 - sectorAngle / 2;
-      const coreLabel = isPeb ? lib.coreTitle : `CAM ${cam.initial}${cam.rest}`;
+      const coreLabel = isPeb ? lib.coreTitle : (cam.displayTitle || `CAM ${cam.initial}${cam.rest}`);
 
       let defs = `<defs>
         <clipPath id="core-circle-clip"><circle cx="${cx}" cy="${cy}" r="${rCore}" /></clipPath>
@@ -2194,8 +2344,12 @@
       cam.tcvs.forEach((tcvTitle, idx) => {
         const sAngle = startOffset + idx * sectorAngle, eAngle = sAngle + sectorAngle, midAngle = (sAngle + eAngle) / 2;
         const normAngle = ((midAngle % 360) + 360) % 360, isBottom = normAngle > 22 && normAngle < 158;
-        const titleRadius = isBottom ? 442 : 430;
-        defs += `<path id="sec-arc-${idx}" d="${buildTextArc(cx, cy, titleRadius, sAngle + 2.5, eAngle - 2.5, isBottom)}" />`;
+        const titleRadius = isBottom ? 452 : 444;
+        const subRadius = isBottom ? 426 : 418;
+        const rawSub = (cam.tcvSubs && cam.tcvSubs[idx]) ? cam.tcvSubs[idx] : "";
+        const subFormatted = rawSub ? (rawSub.charAt(0).toUpperCase() + rawSub.slice(1).toLowerCase()) : "";
+        defs += `<path id="sec-arc-${idx}" d="${buildTextArc(cx, cy, titleRadius, sAngle + 1.8, eAngle - 1.8, isBottom)}" />`;
+        defs += `<path id="sec-sub-arc-${idx}" d="${buildTextArc(cx, cy, subRadius, sAngle + 1.4, eAngle - 1.4, isBottom)}" />`;
         const sectorPath = buildSectorPath(cx, cy, rCore, rOuter, sAngle, eAngle);
         const isSecSelected = idx === appState.selectedTcvIdx;
 
@@ -2203,9 +2357,13 @@
           <path d="${sectorPath}" fill="url(#oled-glass-sec)" />
           <path class="sector-hover-overlay" d="${sectorPath}" fill="rgba(255,255,255,0.06)" />
           ${isSecSelected ? `<path d="${sectorPath}" fill="rgba(125, 211, 252, 0.16)" />` : ''}
-          <text fill="url(#metallic-silver-ink)" font-family="Inter, sans-serif" font-size="22" font-weight="200" letter-spacing="1.4">
-            <textPath href="#sec-arc-${idx}" startOffset="50%" text-anchor="middle"><tspan fill="#f4d58d" font-size="17" font-weight="300">0${idx+1} </tspan>${tcvTitle}</textPath>
+          <text fill="url(#metallic-silver-ink)" font-family="Inter, sans-serif" font-size="21" font-weight="300" letter-spacing="1.3">
+            <textPath href="#sec-arc-${idx}" startOffset="50%" text-anchor="middle"><tspan fill="#f4d58d" font-size="16.5" font-weight="400">0${idx+1} </tspan>${tcvTitle}</textPath>
           </text>
+          ${subFormatted ? `
+          <text fill="#cbd5e1" font-family="Inter, sans-serif" font-style="italic" font-size="11.2" font-weight="300" letter-spacing="0.2">
+            <textPath href="#sec-sub-arc-${idx}" startOffset="50%" text-anchor="middle">${subFormatted}</textPath>
+          </text>` : ''}
         </g>`;
 
         const pIn = polar(cx, cy, rCore, sAngle), pOut = polar(cx, cy, rOuter, sAngle);
@@ -2278,11 +2436,15 @@
     }
 
     function renderDiscZoomFocus(screen) {
-      const cam = appState.cams[appState.selectedCamId] || appState.cams.energie;
+      const cam = getEffectiveCam(appState.cams[appState.selectedCamId] || appState.cams.energie);
       const selAlt = ALTITUDES_6[appState.selectedAltitudeIdx] || ALTITUDES_6[cam.altIdx];
       const isPeb = cam.id === "peb";
+      const isEnergie = cam.id === "energie";
       const minYear = cam.minDay * 365;
       const maxYear = cam.maxDay * 365;
+      const camLedTitle = cam.displayTitle || `CAM ${cam.initial}${cam.rest}`;
+      const rawLevierSub = (cam.tcvSubs && cam.tcvSubs[appState.selectedTcvIdx]) ? cam.tcvSubs[appState.selectedTcvIdx] : "";
+      const formattedLevierSub = rawLevierSub ? (rawLevierSub.charAt(0).toUpperCase() + rawLevierSub.slice(1).toLowerCase()) : "";
 
       const altMultipliers = [
         { lossRatio: 1.00, gainRatio: 0.00 },
@@ -2293,39 +2455,50 @@
         { lossRatio: 0.00, gainRatio: 1.00 }
       ];
 
-      const pebBar = isPeb ? `
+      const subBar = isPeb ? `
         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
           <span style="font-size:9.5px; color:#f4d58d;">Région PEB :</span>
           <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='flandre'?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.pebRegion='flandre'; renderCockpit();">Flandre</button>
           <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='bruxelles'?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.pebRegion='bruxelles'; renderCockpit();">Bruxelles</button>
           <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='wallonie'?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.pebRegion='wallonie'; renderCockpit();">Wallonie</button>
         </div>
-      ` : "";
+      ` : (isEnergie ? `
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:9.5px; color:#f4d58d;">Volet Énergie :</span>
+          <button type="button" class="cockpit-lux-btn ${appState.energieSub==='installation'?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.energieSub='installation'; renderCockpit();">CAM Installation</button>
+          <button type="button" class="cockpit-lux-btn ${appState.energieSub==='facture'?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.energieSub='facture'; renderCockpit();">CAM Facture d'énergie</button>
+        </div>
+      ` : "");
 
       screen.innerHTML = `
         <div class="focus-top-bar">
-          <div style="display:flex; flex-direction:column; gap:2px;">
-            <div style="font-size:9.5px; letter-spacing:0.2em; text-transform:uppercase; color:#f4d58d;">
-              DÉTAILS DU DISQUE · INSTRUMENTATION ABONNÉS TEHA™
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="font-size:9.5px; letter-spacing:0.2em; text-transform:uppercase; color:#7dd3fc;">
+              VUE PLEIN ÉCRAN · ${camLedTitle} (CALCULATEUR D'ANGLES MORTS)
             </div>
-            <div style="font-size:15px; font-weight:400; letter-spacing:0.1em; text-transform:uppercase; color:#ffffff;">
-              DÉTAILS DU DISQUE · <span style="color:#f4d58d;">CAM ${cam.initial}</span>${cam.rest} — ${cam.subtitle}
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${Object.values(appState.cams).map(c => `
+                <button type="button" class="cockpit-lux-btn ${c.id===cam.id?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.selectedCamId='${c.id}'; renderCockpit();">
+                  CAM ${c.initial}${c.rest}
+                </button>
+              `).join("")}
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-            ${pebBar}
+            ${subBar}
+            <button type="button" class="cockpit-lux-btn" style="border-color:rgba(244,213,141,0.6); color:#f4d58d;" onclick="openZoomAltitudesModal()">⇄ Basculer vers TCV</button>
             <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeFocusView()">✕ Fermer</button>
           </div>
         </div>
 
-        <div class="focus-cam-split">
-          <!-- GAUCHE : DISQUE TCV CONCENTRIQUE AVEC SES 6 ALTITUDES -->
+        <div class="focus-cam-split" style="grid-template-columns: 490px 1fr;">
+          <!-- GAUCHE : DISQUE CAM AGRANDI -->
           <div style="display:flex; flex-direction:column; gap:10px; align-items:center;">
-            <div class="disc-stage-wrap" style="max-width:430px;">
+            <div class="disc-stage-wrap" style="max-width:480px;">
               ${buildConcentricDiscSVG(cam)}
             </div>
             <div class="luxury-led-cavity" style="width:100%; padding:11px 14px; border-radius:10px; text-align:center;">
-              <div style="font-size:10px; color:#94a3b8; letter-spacing:0.1em; text-transform:uppercase;">Position sur le disque CAM ${cam.initial}${cam.rest}</div>
+              <div style="font-size:10px; color:#94a3b8; letter-spacing:0.1em; text-transform:uppercase;">Position sur le disque ${camLedTitle}</div>
               <div style="font-size:13px; color:#f8fafc; margin-top:3px;">
                 Écart actuel : <strong class="elec-num" style="color:#f87171;">${cam.minDay} € à ${cam.maxDay} €/jour</strong>
                 (<span class="elec-num" style="color:#fda4af;">${fmt(minYear)} € à ${fmt(maxYear)} €/an</span>) en <strong style="color:#f87171;">Classe ${cam.cls}</strong>.
@@ -2333,27 +2506,28 @@
             </div>
           </div>
 
-          <!-- DROITE : DÉTAILS DU DISQUE (ÉCRAN DIGITAL TCV + TABLEAU DES 6 ALTITUDES) -->
+          <!-- DROITE : TABLEAU D'EXPLICATION DU CAM (LEVIER + 6 NIVEAUX) -->
           <div style="display:flex; flex-direction:column; gap:11px;">
-            <div class="luxury-led-cavity" style="padding:14px 16px; border-radius:12px; border-color:rgba(244,213,141,0.5);">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
-                <span style="font-size:10px; color:#f4d58d; letter-spacing:0.14em; text-transform:uppercase;">
-                  DÉTAILS DU DISQUE TCV · 0${appState.selectedTcvIdx+1} ${cam.tcvs[appState.selectedTcvIdx]} · ${selAlt.code}
+            <div class="luxury-led-cavity" style="padding:14px 16px; border-radius:12px; border-color:rgba(125,211,252,0.5);">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                <span style="font-size:11px; color:#f4d58d; letter-spacing:0.14em; text-transform:uppercase;">
+                  LEVIER 0${appState.selectedTcvIdx+1} · ${cam.tcvs[appState.selectedTcvIdx]} · ${selAlt.code}
                 </span>
                 <span class="elec-num" style="font-size:11px; color:${selAlt.tier==='gold'?'#fde047':selAlt.tier==='red'?'#f87171':'#34d399'};">
                   ${selAlt.posture} · ${selAlt.buildingType}
                 </span>
               </div>
+              <div style="font-style:italic; font-size:11.5px; color:#93c5fd; margin-bottom:7px;">${formattedLevierSub}</div>
               <p style="font-size:12px; color:#f1f5f9; line-height:1.55;">${selAlt.diagnostic}</p>
-              <p style="font-size:11px; color:#93c5fd; margin-top:6px; line-height:1.45;">${selAlt.flowDetail}</p>
+              <p style="font-size:11px; color:#cbd5e1; margin-top:6px; line-height:1.45;">${selAlt.flowDetail}</p>
             </div>
 
             <div class="luxury-led-cavity" style="padding:13px 14px; border-radius:12px; display:flex; flex-direction:column; gap:7px;">
               <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,0.1);">
                 <span style="font-size:10.5px; font-weight:500; color:#f4d58d; letter-spacing:0.12em; text-transform:uppercase;">
-                  DÉTAILS DU DISQUE · TABLEAU DES 6 ALTITUDES (CLASSE F → CLASSE A)
+                  EXPLICATION DU ${camLedTitle} · LES 6 ANNEAUX (CLASSE F → CLASSE A)
                 </span>
-                <span style="font-size:9.5px; color:#94a3b8;">Cliquez sur une altitude ou un point du disque</span>
+                <span style="font-size:9.5px; color:#94a3b8;">Cliquez sur une ligne ou un point du disque</span>
               </div>
 
               ${ALTITUDES_6.map((alt, idx) => {
@@ -2408,45 +2582,95 @@
     }
 
     function renderAltitudesZoomFocus(screen) {
-      const cam = appState.cams[appState.selectedCamId] || appState.cams.energie;
+      const cam = getEffectiveCam(appState.cams[appState.selectedCamId] || appState.cams.energie);
       const selAlt = ALTITUDES_6[appState.selectedAltitudeIdx] || ALTITUDES_6[1];
       const isBuilding = cam.entityMode === "building";
+      const isPeb = cam.id === "peb";
+      const isEnergie = cam.id === "energie";
+      const camLedTitle = cam.displayTitle || `CAM ${cam.initial}${cam.rest}`;
+      const rawLevierSub = (cam.tcvSubs && cam.tcvSubs[appState.selectedTcvIdx]) ? cam.tcvSubs[appState.selectedTcvIdx] : "";
+      const formattedLevierSub = rawLevierSub ? (rawLevierSub.charAt(0).toUpperCase() + rawLevierSub.slice(1).toLowerCase()) : "";
       const pilotSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10a6 6 0 0 1 12 0v2a6 6 0 0 1-12 0v-2z"/><path d="M6 9.5h12"/><path d="M19.5 12.5c0 2.5-2.2 3.5-5 3.5"/><circle cx="14" cy="16" r="1" fill="currentColor"/><path d="M5 21c1.6-3 4.2-4.2 7-4.2s5.4 1.2 7 4.2"/></svg>`;
       const bldSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`;
 
+      const subBar = isPeb ? `
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:9.5px; color:#f4d58d;">Région PEB :</span>
+          <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='flandre'?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.pebRegion='flandre'; renderCockpit();">Flandre</button>
+          <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='bruxelles'?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.pebRegion='bruxelles'; renderCockpit();">Bruxelles</button>
+          <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='wallonie'?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.pebRegion='wallonie'; renderCockpit();">Wallonie</button>
+        </div>
+      ` : (isEnergie ? `
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+          <span style="font-size:9.5px; color:#f4d58d;">Volet Énergie :</span>
+          <button type="button" class="cockpit-lux-btn ${appState.energieSub==='installation'?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.energieSub='installation'; renderCockpit();">CAM Installation</button>
+          <button type="button" class="cockpit-lux-btn ${appState.energieSub==='facture'?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.energieSub='facture'; renderCockpit();">CAM Facture d'énergie</button>
+        </div>
+      ` : "");
+
       screen.innerHTML = `
         <div class="focus-top-bar">
-          <span style="font-size:11px; color:#f4d58d; letter-spacing:0.14em;">ZOOM INTERACTIF · LES 6 ALTITUDES &amp; FLUX — CAM ${cam.initial}${cam.rest}</span>
-          <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeFocusView()">✕ Fermer</button>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <div style="font-size:9.5px; letter-spacing:0.2em; text-transform:uppercase; color:#f4d58d;">
+              VUE PLEIN ÉCRAN · TCV (TRAJECTOIRE DE CRÉATION DE VALEUR) — ${camLedTitle}
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              ${Object.values(appState.cams).map(c => `
+                <button type="button" class="cockpit-lux-btn ${c.id===cam.id?'is-active':''}" style="padding:4px 9px; font-size:9px;" onclick="appState.selectedCamId='${c.id}'; renderCockpit();">
+                  CAM ${c.initial}${c.rest}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            ${subBar}
+            <button type="button" class="cockpit-lux-btn" style="border-color:rgba(125,211,252,0.6); color:#7dd3fc;" onclick="openZoomDiscModal()">⇄ Basculer vers CAM</button>
+            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeFocusView()">✕ Fermer</button>
+          </div>
         </div>
 
-        <div class="zoom-split-grid" style="padding:18px; background:#010307;">
-          <div class="altitude-staircase" style="min-height:360px;">
-            ${ALTITUDES_6.map((alt, idx) => {
-              const isGold = alt.tier === "gold";
-              const haloCls = alt.tier === "red" ? "halo-red" : alt.tier === "green" ? "halo-green" : "halo-gold";
-              const titleColor = alt.tier === "red" ? "#fda4af" : alt.tier === "green" ? "#6ee7b7" : "#09090b";
-              return `
-                <div class="stair-step ${isGold ? 'stair-step--gold-trophy' : ''} ${idx===appState.selectedAltitudeIdx?'is-selected':''}"
-                     style="margin-bottom:${alt.marginBottom}px;"
-                     onclick="appState.selectedAltitudeIdx=${idx}; renderCockpit();">
-                  <span class="stair-title" style="font-size:10px; color:${titleColor};">${alt.code}</span>
-                  <span class="stair-sub" style="font-size:8.5px; color:#f8fafc;">${alt.posture}</span>
-                  <span class="stair-sub" style="font-size:8px; color:#94a3b8;">${alt.buildingType}</span>
-                  <div class="pilot-halo ${haloCls}">${isBuilding ? bldSvg : pilotSvg}</div>
-                  ${alt.picam !== 0 ? `<div class="flow-chip chip-picam">PICAM | ${alt.picam}€</div>` : ""}
-                  ${alt.dicam !== 0 ? `<div class="flow-chip chip-dicam">DICAM | ${alt.dicam}€</div>` : ""}
-                  ${alt.gicam !== 0 ? `<div class="flow-chip chip-gicam">GICAM | +${alt.gicam}€</div>` : ""}
-                  ${alt.vicam !== 0 ? `<div class="flow-chip chip-vicam-gold">VICAM | +${alt.vicam}€</div>` : ""}
-                </div>
-              `;
-            }).join("")}
+        <div class="zoom-split-grid" style="padding:18px; background:#010307; grid-template-columns: 1.25fr 1fr;">
+          <!-- GAUCHE : TCV AGRANDIE À PART -->
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="luxury-led-cavity" style="padding:9px 14px; border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+              <div>
+                <div style="font-size:12px; font-weight:500; letter-spacing:0.16em; color:#f4d58d;">TCV · ${camLedTitle}</div>
+                <div style="font-size:9.5px; color:#e2e8f0;">Trajectoire de création de valeur · Cliquez sur un palier d'altitude</div>
+              </div>
+              <span class="elec-num" style="font-size:11px; color:#7dd3fc;">${selAlt.code}</span>
+            </div>
+
+            <div class="altitude-staircase" style="min-height:390px;">
+              ${ALTITUDES_6.map((alt, idx) => {
+                const isGold = alt.tier === "gold";
+                const haloCls = alt.tier === "red" ? "halo-red" : alt.tier === "green" ? "halo-green" : "halo-gold";
+                const titleColor = alt.tier === "red" ? "#fda4af" : alt.tier === "green" ? "#6ee7b7" : "#09090b";
+                return `
+                  <div class="stair-step ${isGold ? 'stair-step--gold-trophy' : ''} ${idx===appState.selectedAltitudeIdx?'is-selected':''}"
+                       style="margin-bottom:${alt.marginBottom}px;"
+                       onclick="appState.selectedAltitudeIdx=${idx}; renderCockpit();">
+                    <span class="stair-title" style="font-size:10px; color:${titleColor};">${alt.code}</span>
+                    <span class="stair-sub" style="font-size:8.5px; color:#f8fafc;">${alt.posture}</span>
+                    <span class="stair-sub" style="font-size:8px; color:#94a3b8;">${alt.buildingType}</span>
+                    <div class="pilot-halo ${haloCls}">${isBuilding ? bldSvg : pilotSvg}</div>
+                    ${alt.picam !== 0 ? `<div class="flow-chip chip-picam">PICAM | ${alt.picam}€</div>` : ""}
+                    ${alt.dicam !== 0 ? `<div class="flow-chip chip-dicam">DICAM | ${alt.dicam}€</div>` : ""}
+                    ${alt.gicam !== 0 ? `<div class="flow-chip chip-gicam">GICAM | +${alt.gicam}€</div>` : ""}
+                    ${alt.vicam !== 0 ? `<div class="flow-chip chip-vicam-gold">VICAM | +${alt.vicam}€</div>` : ""}
+                  </div>
+                `;
+              }).join("")}
+            </div>
           </div>
 
+          <!-- DROITE : TABLEAU DE LECTURE DE LA TCV JUSTE À CÔTÉ -->
           <div class="luxury-led-cavity" style="padding:18px; border-radius:14px; display:flex; flex-direction:column; gap:12px;">
-            <div style="font-size:10px; color:#f4d58d; letter-spacing:0.14em;">LECTURE INSTRUMENTATION · ALTITUDE SÉLECTIONNÉE</div>
+            <div style="font-size:10px; color:#f4d58d; letter-spacing:0.14em;">TABLEAU DE LECTURE · TRAJECTOIRE DE CRÉATION DE VALEUR (TCV)</div>
             <div style="font-size:16px; color:#f8fafc;">${selAlt.code} · <span style="color:#f4d58d;">${selAlt.posture}</span></div>
-            <div style="font-size:11.5px; color:#93c5fd;">Typologie : ${selAlt.buildingType} · Levier actif : 0${appState.selectedTcvIdx+1} (${cam.tcvs[appState.selectedTcvIdx]})</div>
+            <div style="padding:9px 11px; border-radius:8px; background:rgba(2,6,16,0.85); border:1px solid rgba(125,211,252,0.28);">
+              <div style="font-size:9.5px; color:#7dd3fc; text-transform:uppercase; letter-spacing:0.08em;">Levier actif : 0${appState.selectedTcvIdx+1} · ${cam.tcvs[appState.selectedTcvIdx]}</div>
+              <div style="font-style:italic; font-size:11px; color:#e2e8f0; margin-top:3px;">${formattedLevierSub}</div>
+            </div>
 
             <div style="padding:12px; border-radius:9px; background:rgba(2,6,16,0.85); border:1px solid rgba(147,197,253,0.28);">
               <div style="font-size:10px; color:#f4d58d; margin-bottom:4px;">DIAGNOSTIC D'ALTITUDE</div>
@@ -2469,11 +2693,49 @@
     function renderQuadrantZoomFocus(screen, which) {
       const isPatrimoine = which === "patrimoine";
 
+      const regionLabels = {
+        bruxelles: "BRUXELLES",
+        wallonie:  "WALLONIE",
+        flandre:   "FLANDRE"
+      };
       const patRowsByRegion = {
         bruxelles: ["A", "B", "C", "D", "E", "F", "G"],
         wallonie:  ["A++", "A+", "A", "B", "C", "D", "E", "F", "G"],
         flandre:   ["A+", "A", "B", "C", "D", "E", "F"]
       };
+      // Consommations officielles selon les certificats PEB régionaux (kWh/m².an)
+      const pebKwhByRegion = {
+        bruxelles: {
+          "A": "≤ 45 kWh/m².an",
+          "B": "46 à 95 kWh/m².an",
+          "C": "96 à 150 kWh/m².an",
+          "D": "151 à 210 kWh/m².an",
+          "E": "211 à 275 kWh/m².an",
+          "F": "276 à 345 kWh/m².an",
+          "G": "> 345 kWh/m².an"
+        },
+        wallonie: {
+          "A++": "≤ 0 kWh/m².an",
+          "A+":  "1 à 45 kWh/m².an",
+          "A":   "46 à 85 kWh/m².an",
+          "B":   "86 à 170 kWh/m².an",
+          "C":   "171 à 255 kWh/m².an",
+          "D":   "256 à 340 kWh/m².an",
+          "E":   "341 à 425 kWh/m².an",
+          "F":   "426 à 510 kWh/m².an",
+          "G":   "> 510 kWh/m².an"
+        },
+        flandre: {
+          "A+": "≤ 0 kWh/m².an",
+          "A":  "1 à 100 kWh/m².an",
+          "B":  "101 à 200 kWh/m².an",
+          "C":  "201 à 300 kWh/m².an",
+          "D":  "301 à 400 kWh/m².an",
+          "E":  "401 à 500 kWh/m².an",
+          "F":  "> 500 kWh/m².an"
+        }
+      };
+
       const patRows = patRowsByRegion[appState.pebRegion] || patRowsByRegion.bruxelles;
       const patCols = ["B1", "B2", "B3", "B4", "B5", "B6"];
       const patLabels = [
@@ -2500,18 +2762,71 @@
       const rIdx = isPatrimoine ? Math.min(appState.selectedPatrimoineRow, patRows.length - 1) : Math.min(appState.selectedPiloteRow, 5);
       const cIdx = isPatrimoine ? appState.selectedPatrimoineCol : appState.selectedPiloteCol;
 
-      const classY = isPatrimoine ? `Classe PEB ${patRows[rIdx]}` : `${pilRows[rIdx]} (${pilRowNames[rIdx]})`;
-      const classX = isPatrimoine ? `${patCols[cIdx]} (${patLabels[cIdx]})` : `${pilCols[cIdx]} (${pilLabels[cIdx]})`;
+      // Couleurs demandées :
+      // PEB : A..D en vert (#34d399), E..G en rouge (#f87171)
+      // Brique : B1..B3 en rouge (#f87171), B4..B6 en vert (#34d399)
+      const pebLetter = patRows[rIdx];
+      const isPebGreen = isPatrimoine ? !["E", "F", "G"].includes(pebLetter) : (rIdx <= 2);
+      const yCodeColor = isPebGreen ? "#34d399" : "#f87171";
+      const isXGreen = cIdx >= 3;
+      const xCodeColor = isXGreen ? "#34d399" : "#f87171";
+
+      const regionUpper = regionLabels[appState.pebRegion] || "BRUXELLES";
+      const pebKwhText = isPatrimoine ? ((pebKwhByRegion[appState.pebRegion] && pebKwhByRegion[appState.pebRegion][pebLetter]) || "") : "";
+
+      const leftBoxHeader = isPatrimoine ? `CLASSE ÉNERGÉTIQUE PEB · ${regionUpper}` : "NIVEAU D'ÉNERGIE";
+      const leftBoxMainCode = isPatrimoine ? `Classe ${pebLetter}` : pilRows[rIdx];
+      const leftBoxSubText = isPatrimoine ? pebKwhText : pilRowNames[rIdx];
+
+      const rightBoxHeader = isPatrimoine ? "CLASSE BRIQUE" : "CLASSE COMPÉTENCE";
+      const rightBoxMainCode = isPatrimoine ? patCols[cIdx] : pilCols[cIdx];
+      const rightBoxSubText = isPatrimoine ? patLabels[cIdx] : pilLabels[cIdx];
+
+      const classYText = isPatrimoine ? `Classe ${pebLetter} (${regionUpper})` : `${pilRows[rIdx]} · ${pilRowNames[rIdx]}`;
+      const classXText = isPatrimoine ? `${patCols[cIdx]} · ${patLabels[cIdx]}` : `${pilCols[cIdx]} · ${pilLabels[cIdx]}`;
 
       const analysisText = isPatrimoine
-        ? `Votre immeuble croise la <strong>${classY}</strong> et le niveau <strong>${classX}</strong>. Pour résorber vos angles morts et faire progresser ce bien vers la Zone de Conquête (Trophée), explorez les trajectoires dans le <strong>CAM Énergie</strong> et le <strong>CAM Brique</strong>.`
-        : `Votre <strong>position décisionnelle</strong> croise votre <strong>${classX}</strong> et votre classe énergétique <strong>${classY}</strong> (<em>E3 : Stress · E2 : Épuisement / fatigue chronique · E1 : Burnout / effondrement</em>). Quel que soit votre niveau de compétence (C1 à C6), si l'énergie humaine descend en zone basse, le cerveau bascule en mode protection et verrouille vos compétences stratégiques. Pour recharger vos batteries et activer vos compétences, explorez le <strong>CAM Lead</strong> et le <strong>CAM Home</strong>.`;
+        ? `Votre immeuble croise la <strong>${classYText}</strong> et le niveau <strong>${classXText}</strong>. Pour résorber vos angles morts et faire progresser ce bien vers la Zone de Conquête (Trophée), explorez les trajectoires dans le <strong>CAM Énergie</strong> et le <strong>CAM Brique</strong>.`
+        : `Votre <strong>position décisionnelle</strong> croise votre <strong>${classXText}</strong> et votre classe énergétique <strong>${classYText}</strong> (<em>E3 : Stress · E2 : Épuisement / fatigue chronique · E1 : Burnout / effondrement</em>). Quel que soit votre niveau de compétence (C1 à C6), si l'énergie humaine descend en zone basse, le cerveau bascule en mode protection et verrouille vos compétences stratégiques. Pour recharger vos batteries et activer vos compétences, explorez le <strong>CAM Lead</strong> et le <strong>CAM Home</strong>.`;
+
+      // Exemples concrets de pertes possibles & gains possibles selon la position (rIdx, cIdx)
+      let lossesExamples = "";
+      let gainsExamples = "";
+      if (isPatrimoine) {
+        if (!isPebGreen && !isXGreen) {
+          lossesExamples = "• Gel légal de l'indexation des loyers et décote vénale à la revente<br/>• Déperditions thermiques élevées, vacance locative et travaux subis en urgence";
+          gainsExamples = "• Réservoir maximal de valorisation verte en passant de E–G vers C–A<br/>• Récupération de la pleine indexation locative et autofinancement des travaux";
+        } else if (!isPebGreen && isXGreen) {
+          lossesExamples = "• Services et équipements freinés par une enveloppe énergivore (classe E–G)<br/>• Charges énergétiques élevées qui amputent la rentabilité nette du bien";
+          gainsExamples = "• Effet de levier immédiat : l'isolation valorise déjà les services existants<br/>• Accès direct à la Zone de Rentabilité et hausse de la valeur de capitalisation";
+        } else if (isPebGreen && !isXGreen) {
+          lossesExamples = "• Bâtiment sobre (classe A–D) mais sous-exploité en revenus et services (B1–B3)<br/>• Manque à gagner locatif par rapport au potentiel réel de l'actif";
+          gainsExamples = "• Ajout de services et d'usages à forte marge sans gros œuvre énergétique<br/>• Bascule rapide vers le statut de Bâtiment Trophée à haut rendement";
+        } else {
+          lossesExamples = "• Dérives silencieuses de réglage ou d'entretien si le pilotage se relâche<br/>• Écart résiduel par rapport au standard Trophée (B5–B6 · Classe A)";
+          gainsExamples = "• Prime verte maximale à la revente, loyers sécurisés et financement préférentiel<br/>• Autofinancement patrimonial durable et attractivité locative de premier plan";
+        }
+      } else {
+        if (!isPebGreen && !isXGreen) {
+          lossesExamples = "• Décisions prises dans l'urgence (« mode pompier ») et erreurs d'arbitrage<br/>• Fatigue décisionnelle, dépendance aux prestataires et surcoûts non maîtrisés";
+          gainsExamples = "• Rechargement des batteries (E1–E3 → E4–E6) libérant la clarté stratégique<br/>• Structuration immédiate des priorités et reprise des commandes du patrimoine";
+        } else if (!isPebGreen && isXGreen) {
+          lossesExamples = "• Compétences élevées (C4–C6) bridées par l'épuisement ou le stress (E1–E3)<br/>• Risque de blocage décisionnel malgré une forte maîtrise technique";
+          gainsExamples = "• Retour en énergie haute (E4–E6) démultipliant l'impact des compétences<br/>• Bascule directe dans la Zone de Conquête (Athlète / Champion)";
+        } else if (isPebGreen && !isXGreen) {
+          lossesExamples = "• Énergie disponible mais dispersion opérationnelle faute de méthode (C1–C3)<br/>• Temps consacré à des tâches à faible levier patrimonial";
+          gainsExamples = "• Acquisition d'outils de pilotage structurés (C4–C6) à fort effet de levier<br/>• Transformation rapide de l'énergie disponible en performance mesurable";
+        } else {
+          lossesExamples = "• Relâchement de la veille réglementaire ou délégation sans contrôle<br/>• Érosion progressive des marges si les indicateurs ne sont pas suivis";
+          gainsExamples = "• Alignement complet énergie humaine + leadership patrimonial (C4–C6 · E4–E6)<br/>• Arbitrages rapides, négociations bancaires optimales et croissance pérenne";
+        }
+      }
 
       const camButtonsHtml = isPatrimoine
-        ? `<button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="openFocusView({ type: 'cam_tcv', camId: 'energie', returnMode: 'quadrants' });">◈ Ouvrir TCV CAM Énergie →</button>
-           <button type="button" class="cockpit-lux-btn" style="border-color:rgba(244,213,141,0.6); color:#f4d58d;" onclick="openFocusView({ type: 'cam_tcv', camId: 'brique', returnMode: 'quadrants' });">◈ Ouvrir TCV CAM Brique →</button>`
-        : `<button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="openFocusView({ type: 'cam_tcv', camId: 'lead', returnMode: 'quadrants' });">◈ Ouvrir TCV CAM Lead (Compétences) →</button>
-           <button type="button" class="cockpit-lux-btn" style="border-color:rgba(52,211,153,0.6); color:#6ee7b7;" onclick="openFocusView({ type: 'cam_tcv', camId: 'home', returnMode: 'quadrants' });">◈ Ouvrir TCV CAM Home (Énergie humaine) →</button>`;
+        ? `<button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="openFocusView({ type: 'cam_tcv', camId: 'energie', returnMode: 'quadrants' });">◈ Ouvrir TCV : CAM Énergie →</button>
+           <button type="button" class="cockpit-lux-btn" style="border-color:rgba(244,213,141,0.6); color:#f4d58d;" onclick="openFocusView({ type: 'cam_tcv', camId: 'brique', returnMode: 'quadrants' });">◈ Ouvrir TCV : CAM Brique →</button>`
+        : `<button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="openFocusView({ type: 'cam_tcv', camId: 'lead', returnMode: 'quadrants' });">◈ Ouvrir TCV : CAM Lead →</button>
+           <button type="button" class="cockpit-lux-btn" style="border-color:rgba(52,211,153,0.6); color:#6ee7b7;" onclick="openFocusView({ type: 'cam_tcv', camId: 'home', returnMode: 'quadrants' });">◈ Ouvrir TCV : CAM Home →</button>`;
 
       screen.innerHTML = `
         <div class="focus-top-bar">
@@ -2531,27 +2846,46 @@
             ${buildQuadrantHTML(which, true)}
           </div>
 
-          <div class="luxury-led-cavity" style="padding:18px; border-radius:14px; display:flex; flex-direction:column; gap:12px;">
+          <div class="luxury-led-cavity" style="padding:18px; border-radius:14px; display:flex; flex-direction:column; gap:11px;">
             <div style="font-size:10px; color:#f4d58d; letter-spacing:0.14em;">DIAGNOSTIC DE POSITION · COCKPIT TEHA™</div>
 
+            <!-- 2 CELLULES SUPÉRIEURES : CLASSE ÉNERGÉTIQUE PEB (AVEC RÉGION + KWH/M².AN) & CLASSE BRIQUE / COMPÉTENCE -->
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-              <div style="padding:11px; border-radius:9px; background:rgba(2,6,16,0.88); border:1px solid rgba(52,211,153,0.4);">
-                <div style="font-size:9px; color:#94a3b8;">${isPatrimoine ? "CLASSE ÉNERGÉTIQUE (PEB)" : "NIVEAU D'ÉNERGIE"}</div>
-                <div class="elec-num" style="font-size:13px; color:#34d399; margin-top:3px;">${classY}</div>
+              <div style="padding:11px 12px; border-radius:9px; background:rgba(2,6,16,0.90); border:1px solid ${isPebGreen ? 'rgba(52,211,153,0.45)' : 'rgba(248,113,113,0.45)'};">
+                <div style="font-size:8.8px; color:#94a3b8; letter-spacing:0.08em; text-transform:uppercase;">${leftBoxHeader}</div>
+                <div class="elec-num" style="font-size:14px; font-weight:600; color:${yCodeColor}; margin-top:4px;">${leftBoxMainCode}</div>
+                <div style="font-size:11px; color:#7dd3fc; margin-top:3px;">${leftBoxSubText}</div>
               </div>
-              <div style="padding:11px; border-radius:9px; background:rgba(2,6,16,0.88); border:1px solid rgba(244,213,141,0.4);">
-                <div style="font-size:9px; color:#94a3b8;">${isPatrimoine ? "CLASSE BRIQUE" : "CLASSE COMPÉTENCE"}</div>
-                <div class="elec-num" style="font-size:12px; color:#f4d58d; margin-top:3px;">${classX}</div>
+
+              <div style="padding:11px 12px; border-radius:9px; background:rgba(2,6,16,0.90); border:1px solid ${isXGreen ? 'rgba(52,211,153,0.45)' : 'rgba(248,113,113,0.45)'};">
+                <div style="font-size:8.8px; color:#94a3b8; letter-spacing:0.08em; text-transform:uppercase;">${rightBoxHeader}</div>
+                <div class="elec-num" style="font-size:14px; font-weight:600; color:${xCodeColor}; margin-top:4px;">${rightBoxMainCode}</div>
+                <div style="font-size:11px; color:#7dd3fc; margin-top:3px;">${rightBoxSubText}</div>
               </div>
             </div>
 
-            <div style="padding:13px; border-radius:9px; background:rgba(2,6,16,0.88); border:1px solid rgba(147,197,253,0.3);">
-              <div style="font-size:10px; color:#93c5fd; margin-bottom:5px;">ANALYSE &amp; TRAJECTOIRES À EXPLORER</div>
-              <p style="font-size:11.5px; color:#e2e8f0; line-height:1.58;">${analysisText}</p>
+            <!-- 2 CELLULES : PERTES POSSIBLES & GAINS POSSIBLES DE CETTE POSITION -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div style="padding:11px 12px; border-radius:9px; background:rgba(45,10,16,0.55); border:1px solid rgba(248,113,113,0.42);">
+                <div style="font-size:9px; font-weight:600; color:#fda4af; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">PERTES POSSIBLES DE CETTE POSITION</div>
+                <div style="font-size:10.5px; color:#fecdd3; line-height:1.48;">${lossesExamples}</div>
+              </div>
+
+              <div style="padding:11px 12px; border-radius:9px; background:rgba(6,40,24,0.55); border:1px solid rgba(52,211,153,0.42);">
+                <div style="font-size:9px; font-weight:600; color:#6ee7b7; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">GAINS POSSIBLES DE CETTE POSITION</div>
+                <div style="font-size:10.5px; color:#d1fae5; line-height:1.48;">${gainsExamples}</div>
+              </div>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
-              <div style="font-size:9.5px; color:#94a3b8; letter-spacing:0.08em;">CALCULER MES ANGLES MORTS SUR LES DISQUES CAM :</div>
+            <!-- ANALYSE & TRAJECTOIRES À EXPLORER -->
+            <div style="padding:12px 13px; border-radius:9px; background:rgba(2,6,16,0.88); border:1px solid rgba(147,197,253,0.3);">
+              <div style="font-size:10px; color:#93c5fd; margin-bottom:4px;">ANALYSE &amp; TRAJECTOIRES À EXPLORER</div>
+              <p style="font-size:11.5px; color:#e2e8f0; line-height:1.55;">${analysisText}</p>
+            </div>
+
+            <!-- CALCULER LES ANGLES MORTS SUR LES CAM -->
+            <div style="display:flex; flex-direction:column; gap:7px; margin-top:2px;">
+              <div style="font-size:9.5px; color:#94a3b8; letter-spacing:0.08em;">CALCULER LES ANGLES MORTS SUR LES CAM :</div>
               <div style="display:flex; flex-wrap:wrap; gap:8px;">
                 ${camButtonsHtml}
               </div>
@@ -2861,7 +3195,7 @@
       const FULL_TITLES = {
         trophy: "1. BÂTIMENT TROPHÉE — VOTRE BÂTIMENT CESSE D'ÊTRE UN COÛT ET DEVIENT TROPHÉE PATRIMONIAL",
         quadrants: "2. QUADRANTS MIROIRS — LA PEB A TRANSFORMÉ INVESTISSEURS ET PROPRIÉTAIRES EN PILOTES PATRIMONIAUX",
-        cams: "3. LES 5 CAM — RÉDUIRE LES PERTES DES ANGLES MORTS ET FINANCER VOTRE BÂTIMENT",
+        cams: "3. CAM — RÉDUIRE LES PERTES DES ANGLES MORTS ET FINANCER VOTRE BÂTIMENT",
         babel: "4. TOURS DE BABEL — COMMENT LE JARGON TECHNIQUE INDUSTRIALISE LES PERTES",
         genesis: "5. REJOINDRE LA SAISON PATRIMONIALE — 13,70 €/JOUR"
       };
@@ -3025,78 +3359,346 @@
         return;
       }
 
-      // A2. FOCUS SUR "SÉRIE Déclic PEB AVEC TOM" (PANNEAU UNIQUE ÉPURÉ : VIDÉO + EXPLICATIONS + FERMER)
+      // A2. FOCUS SUR "STUDIO TEHA · SÉRIE DÉCLIC PEB AVEC TOM" (BIENVENUE + VIDÉO D'INTRODUCTION + 9 THÈMES EN 3 COLONNES)
       if (fv.type === "declic_series") {
-        const ep = fv.episode || appState.cockpitMode || "trophy";
-        const episodes = [
-          { id: "trophy", num: "ÉPISODE 01", title: "Bâtiment Trophée", desc: "Comment votre bâtiment cesse d'être un centre de coûts et devient un Trophée Patrimonial autofinancé." },
-          { id: "quadrants", num: "ÉPISODE 02", title: "Quadrants Miroirs", desc: "Comment la PEB a transformé investisseurs et propriétaires en pilotes patrimoniaux." },
-          { id: "cams", num: "ÉPISODE 03", title: "Les 5 CAM", desc: "Déclic PEB : calculer ce que vous perdez déjà même dans ce qui marche par rapport à la Classe A." },
-          { id: "babel", num: "ÉPISODE 04", title: "Tours de Babel", desc: "Comment le jargon technique des 28 acteurs du bâtiment industrialise les pertes." },
-          { id: "genesis", num: "ÉPISODE 05", title: "Saison Patrimoniale", desc: "Modifier votre modèle de performance et rejoindre la saison patrimoniale à 13,70 €/jour." }
+        const ep = fv.episode || "welcome";
+        const themes = [
+          {
+            id: "trophy",
+            num: "THÈME 01",
+            panelTag: "PANNEAU TEHA 1",
+            title: "Bâtiment Trophée",
+            desc: "Ce thème explique le Panneau TEHA 1 : comment votre bâtiment cesse d'être un centre de coûts et devient un Trophée Patrimonial autofinancé.",
+            hasUi: true,
+            capsules: [
+              { code: "CAPSULE 01", name: "Vue d'ensemble du Panneau TEHA 1 · Bâtiment Trophée", summary: "Comprendre la lecture verticale du bâtiment et l'autofinancement par la réduction des angles morts." },
+              { code: "CAPSULE 02", name: "De centre de coûts à actif patrimonial rentable", summary: "Comment chaque amélioration énergétique augmente directement la valeur vénale et la rentabilité nette." },
+              { code: "CAPSULE 03", name: "Cas concret & questions fréquentes sur le Bâtiment Trophée", summary: "Réponses aux questions clés des propriétaires et investisseurs sur le parcours vers la Classe A." }
+            ]
+          },
+          {
+            id: "quadrants",
+            num: "THÈME 02",
+            panelTag: "PANNEAU TEHA 2",
+            title: "Quadrants Miroirs",
+            desc: "Ce thème explique le Panneau TEHA 2 : comment la PEB a transformé investisseurs et propriétaires en véritables pilotes patrimoniaux.",
+            hasUi: true,
+            capsules: [
+              { code: "CAPSULE 01", name: "Vue d'ensemble du Panneau TEHA 2 · Quadrants Miroirs", summary: "Lire simultanément l'état du bâtiment (Quadrant du Patrimoine) et la posture du dirigeant (Quadrant du Pilote)." },
+              { code: "CAPSULE 02", name: "Sortir de la Zone de Crash et de la Zone Mirage", summary: "Identifier sa position exacte sur la matrice et tracer la trajectoire vers la Zone de Conquête." },
+              { code: "CAPSULE 03", name: "Cas concret & questions fréquentes sur les Quadrants TEHA", summary: "Comment l'énergie du pilote conditionne la qualité des arbitrages patrimoniaux." }
+            ]
+          },
+          {
+            id: "cams",
+            num: "THÈME 03",
+            panelTag: "PANNEAU TEHA 3",
+            title: "CAM · Calculateurs d'Angles Morts",
+            desc: "Ce thème explique le Panneau TEHA 3 : calculer ce que vous perdez déjà, même dans ce qui marche, par rapport à la Classe A.",
+            hasUi: true,
+            capsules: [
+              { code: "CAPSULE 01", name: "Vue d'ensemble du Panneau TEHA 3 · Les CAM et la TCV", summary: "Comprendre les 5 calculateurs d'angles morts (Brique, Énergie, PEB, Lead, Home) et la Trajectoire de Création de Valeur." },
+              { code: "CAPSULE 02", name: "CAM Installation vs CAM Facture d'énergie", summary: "Distinguer les pertes liées aux équipements techniques des dérives cachées sur vos factures d'énergie." },
+              { code: "CAPSULE 03", name: "Les 6 altitudes (PICAM, DICAM, GICAM, VICAM)", summary: "Comment mesurer vos pertes quotidiennes et les convertir en gains patrimoniaux durables." }
+            ]
+          },
+          {
+            id: "babel",
+            num: "THÈME 04",
+            panelTag: "PANNEAU TEHA 4",
+            title: "Tours de Babel",
+            desc: "Ce thème explique le Panneau TEHA 4 : comment le jargon technique des 28 acteurs du bâtiment industrialise les pertes.",
+            hasUi: true,
+            capsules: [
+              { code: "CAPSULE 01", name: "Vue d'ensemble du Panneau TEHA 4 · Les deux Tours de Babel", summary: "Explorer la Tour de Babel de la Brique et la Tour de Babel de l'Énergie pour reprendre les commandes." },
+              { code: "CAPSULE 02", name: "Traduire le jargon technique en décisions financières", summary: "Comprendre le langage des 28 intervenants du bâtiment sans subir les surcoûts ni les erreurs de phasage." },
+              { code: "CAPSULE 03", name: "Questions fréquentes & situations de chantier", summary: "Comment aligner bureaux d'études, entrepreneurs et experts autour d'un objectif chiffré." }
+            ]
+          },
+          {
+            id: "genesis",
+            num: "THÈME 05",
+            panelTag: "PANNEAU TEHA 5",
+            title: "Saison Patrimoniale",
+            desc: "Ce thème explique le Panneau TEHA 5 : modifier votre modèle de performance et rejoindre la Saison Patrimoniale à 13,70 €/jour.",
+            hasUi: true,
+            capsules: [
+              { code: "CAPSULE 01", name: "Vue d'ensemble du Panneau TEHA 5 · Saison Patrimoniale", summary: "Pourquoi piloter son patrimoine au quotidien à 13,70 €/jour coûte une fraction des pertes invisibles subies." },
+              { code: "CAPSULE 02", name: "Le calendrier et les étapes d'une Saison Patrimoniale", summary: "Comment structurer vos décisions sur 12 mois avec l'instrumentation complète du Cockpit Immobilier." },
+              { code: "CAPSULE 03", name: "Questions fréquentes sur l'adhésion & l'accompagnement", summary: "Tout savoir sur l'accès au Cockpit TEHA™ et le suivi de votre trajectoire." }
+            ]
+          },
+          {
+            id: "batteries",
+            num: "THÈME 06",
+            panelTag: "PANNEAU TEHA 6",
+            title: "Charger vos batteries",
+            desc: "Ce thème explique le Panneau TEHA 6 : la matière première de votre résultat en rechargeant vos 6 Batteries MEP (Sens, Vision, Sérénité, Lucidité, Cohésion, Vitalité).",
+            hasUi: true,
+            capsules: [
+              { code: "CAPSULE 01", name: "Vue d'ensemble du Panneau TEHA 6 · Les 6 Batteries MEP", summary: "Mesurer et recharger vos 6 batteries pour passer du mode Pompier au mode Architecte puis Champion." },
+              { code: "CAPSULE 02", name: "L'impact direct des batteries sur la rentabilité immobilière", summary: "Pourquoi la lucidité et la vitalité du dirigeant protègent la marge de chaque projet." },
+              { code: "CAPSULE 03", name: "Rituels de recharge & questions fréquentes", summary: "Actions concrètes pour maintenir vos batteries en zone haute tout au long de l'année." }
+            ]
+          },
+          {
+            id: "deja_prouve",
+            num: "THÈME 07",
+            panelTag: "PANNEAU TEHA 7",
+            title: "Transposer le déjà prouvé",
+            desc: "Ce thème explique le Panneau TEHA 7 : les modèles de performance éprouvés pour passer de la réaction subie au pilotage patrimonial maîtrisé.",
+            hasUi: true,
+            capsules: [
+              { code: "CAPSULE 01", name: "Vue d'ensemble du Panneau TEHA 7 · Les modèles de performance", summary: "Comment transposer des méthodes qui ont déjà fait leurs preuves dans la gestion de votre patrimoine." },
+              { code: "CAPSULE 02", name: "Éviter les pièges classiques de la rénovation énergétique", summary: "Les séquences gagnantes observées sur le terrain pour sécuriser le retour sur investissement." },
+              { code: "CAPSULE 03", name: "Retours d'expérience & questions fréquentes", summary: "Exemples concrets d'application et réponses aux cas particuliers des propriétaires." }
+            ]
+          },
+          {
+            id: "panneau_8",
+            num: "THÈME 08",
+            panelTag: "PANNEAU TEHA 8",
+            title: "Approfondissements thématiques",
+            desc: "Ce thème explique le Panneau TEHA 8 : capsules vidéo dédiées aux approfondissements thématiques et aux questions des membres.",
+            hasUi: false,
+            capsules: [
+              { code: "CAPSULE 01", name: "Présentation du Panneau TEHA 8", summary: "Introduction aux enjeux et aux repères clés associés au Panneau TEHA 8." },
+              { code: "CAPSULE 02", name: "Questions fréquentes & études de cas", summary: "Réponses ciblées aux questions posées par les propriétaires et investisseurs." }
+            ]
+          },
+          {
+            id: "panneau_9",
+            num: "THÈME 09",
+            panelTag: "PANNEAU TEHA 9",
+            title: "Retours terrain & cas pratiques",
+            desc: "Ce thème explique le Panneau TEHA 9 : capsules vidéo dédiées aux questions d'actualité, retours terrain et mises en pratique.",
+            hasUi: false,
+            capsules: [
+              { code: "CAPSULE 01", name: "Présentation du Panneau TEHA 9", summary: "Introduction aux repères clés et aux mises en application du Panneau TEHA 9." },
+              { code: "CAPSULE 02", name: "Questions fréquentes & études de cas", summary: "Réponses concrètes aux questions des membres et mises en situation." }
+            ]
+          }
         ];
-        const curEp = episodes.find(e => e.id === ep) || episodes[0];
-        const currentUrl = (appState.pageVideos[curEp.id] || "").trim();
 
-        let videoBoxHtml = `
-          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:12px; padding:26px 18px; border-radius:12px; background:#02050c; border:1px solid rgba(244,213,141,0.35); min-height:280px;">
-            <div style="width:58px; height:58px; border-radius:50%; border:1.5px solid #f4d58d; background:rgba(244,213,141,0.14); color:#f4d58d; display:flex; align-items:center; justify-content:center; box-shadow:0 0 22px rgba(244,213,141,0.3);">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/></svg>
-            </div>
-            <div style="font-size:10.5px; letter-spacing:0.18em; text-transform:uppercase; color:#f4d58d;">${curEp.num} · ${curEp.title}</div>
-            <p style="max-width:560px; font-size:12.5px; color:#f1f5f9; line-height:1.6;">${curEp.desc}</p>
-            <div style="display:flex; gap:8px; width:100%; max-width:480px; margin-top:4px;">
-              <input type="url" id="declicSeriesVidInput" placeholder="Coller le lien vidéo YouTube de cet épisode..." value="${currentUrl}" style="flex:1; padding:8px 11px; border-radius:8px; border:1px solid rgba(244,213,141,0.45); background:#010307; color:#fff; font-size:12px;" />
-              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="const inp=document.getElementById('declicSeriesVidInput'); if(inp){ appState.pageVideos['${curEp.id}']=inp.value.trim(); renderCockpit(); }">▶ Charger</button>
-            </div>
-          </div>
-        `;
-        if (currentUrl) {
-          const m = currentUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
-          const src = m ? `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1` : currentUrl;
+        const isWelcome = ep === "welcome";
+        const curTheme = isWelcome ? null : (themes.find(t => t.id === ep) || themes[0]);
+        const capIdx = curTheme ? Math.min(Math.max(0, Number(fv.capsuleIdx) || 0), curTheme.capsules.length - 1) : 0;
+        const curCap = curTheme ? curTheme.capsules[capIdx] : null;
+        const capKey = curTheme ? `${curTheme.id}_cap_${capIdx}` : "studio_welcome";
+        const currentUrl = isWelcome
+          ? (appState.pageVideos.studio_welcome || "").trim()
+          : (appState.studioCapsules[capKey] || (capIdx === 0 ? appState.pageVideos[curTheme.id] : "") || "").trim();
+
+        let videoBoxHtml = "";
+        if (isWelcome) {
           videoBoxHtml = `
-            <iframe src="${src}" style="width:100%; height:410px; border:none; border-radius:12px; background:#000;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            <div style="position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:13px; padding:28px 22px; border-radius:12px; background:linear-gradient(180deg, #0b1322 0%, #04070e 58%, #020409 100%); border:1px solid rgba(244,213,141,0.52); min-height:260px;">
+              <div style="position:absolute; top:0; left:18%; right:18%; height:1.5px; background:linear-gradient(90deg, transparent 0%, rgba(244,213,141,0.55) 25%, #fff9db 50%, rgba(244,213,141,0.55) 75%, transparent 100%); pointer-events:none;"></div>
+              <div style="position:relative; width:62px; height:62px; border-radius:50%; border:1.5px solid #f4d58d; background:linear-gradient(180deg, #1d2433 0%, #090d16 100%); color:#fff6cc; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 1px 0 rgba(255,250,224,0.45), 0 6px 16px rgba(0,0,0,0.85);">
+                <span style="position:absolute; inset:4px; border-radius:50%; border:1px solid rgba(244,213,141,0.38); pointer-events:none;"></span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/></svg>
+              </div>
+              <div style="font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:#f4d58d; font-weight:600;">
+                STUDIO TEHA · VIDÉO DE BIENVENUE &amp; MODE D'EMPLOI
+              </div>
+              <div style="font-size:15.5px; font-weight:400; color:#ffffff; letter-spacing:0.01em;">
+                Comment fonctionne le Studio TEHA et la Série Déclic PEB avec Tom ?
+              </div>
+              <p style="max-width:620px; font-size:12px; color:#dbeafe; line-height:1.65;">
+                Dans cette vidéo d'accueil, Tom vous explique comment naviguer librement parmi les <strong>9 Thèmes</strong> du Studio TEHA : chaque thème correspond à un <strong>Panneau TEHA</strong> du cockpit et rassemble ses <strong>capsules vidéo</strong> pour maîtriser votre patrimoine à votre rythme.
+              </p>
+              <div style="display:flex; gap:8px; width:100%; max-width:520px; margin-top:4px;">
+                <input type="url" id="declicSeriesVidInput" placeholder="Coller le lien vidéo YouTube de bienvenue du Studio TEHA..." value="${currentUrl}" style="flex:1; padding:8px 11px; border-radius:8px; border:1px solid rgba(244,213,141,0.55); background:#03060d; color:#fff; font-size:12px;" />
+                <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="const inp=document.getElementById('declicSeriesVidInput'); if(inp){ appState.pageVideos.studio_welcome=inp.value.trim(); renderCockpit(); }">▶ Charger</button>
+              </div>
+            </div>
+          `;
+        } else {
+          videoBoxHtml = `
+            <div style="position:relative; overflow:hidden; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:13px; padding:28px 20px; border-radius:12px; background:linear-gradient(180deg, #0b1322 0%, #04070e 58%, #020409 100%); border:1px solid rgba(125,211,252,0.45); min-height:260px;">
+              <div style="position:absolute; top:0; left:18%; right:18%; height:1.5px; background:linear-gradient(90deg, transparent 0%, rgba(125,211,252,0.55) 25%, #e0f2fe 50%, rgba(125,211,252,0.55) 75%, transparent 100%); pointer-events:none;"></div>
+              <div style="position:relative; width:60px; height:60px; border-radius:50%; border:1.5px solid #f4d58d; background:linear-gradient(180deg, #1d2433 0%, #090d16 100%); color:#fff6cc; display:flex; align-items:center; justify-content:center; box-shadow:inset 0 1px 0 rgba(255,250,224,0.45), 0 6px 16px rgba(0,0,0,0.85);">
+                <span style="position:absolute; inset:4px; border-radius:50%; border:1px solid rgba(244,213,141,0.38); pointer-events:none;"></span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/></svg>
+              </div>
+              <div style="font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:#7dd3fc; font-weight:500;">
+                STUDIO TEHA · ${curTheme.num} · ${curCap.code}
+              </div>
+              <div style="font-size:15px; font-weight:400; color:#f4d58d;">${curCap.name}</div>
+              <p style="max-width:600px; font-size:12px; color:#e2e8f0; line-height:1.6;">${curCap.summary}</p>
+              <div style="display:flex; gap:8px; width:100%; max-width:500px; margin-top:4px;">
+                <input type="url" id="declicSeriesVidInput" placeholder="Coller le lien vidéo YouTube de cette capsule..." value="${currentUrl}" style="flex:1; padding:8px 11px; border-radius:8px; border:1px solid rgba(244,213,141,0.5); background:#03060d; color:#fff; font-size:12px;" />
+                <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="const inp=document.getElementById('declicSeriesVidInput'); if(inp){ const u=inp.value.trim(); appState.studioCapsules['${capKey}']=u; if(${capIdx}===0){ appState.pageVideos['${curTheme.id}']=u; } renderCockpit(); }">▶ Charger</button>
+              </div>
+            </div>
           `;
         }
 
+        if (currentUrl) {
+          const m = currentUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{6,})/);
+          const isShort = /youtube\.com\/shorts\//.test(currentUrl);
+          const src = m ? `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&modestbranding=1` : currentUrl;
+          videoBoxHtml = `
+            <div style="width:100%; border-radius:12px; overflow:hidden; background:#000; border:1px solid rgba(244,213,141,0.45); display:flex; justify-content:center;">
+              <iframe src="${src}" style="width:100%; ${isShort ? 'max-width:420px; aspect-ratio:9/16; min-height:520px;' : 'aspect-ratio:16/9; min-height:340px; max-height:74vh;'} height:auto; border:none; background:#000; display:block;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          `;
+        }
+
+        const bottomPanelIdMap = { deja_prouve: "dejaprouve", batteries: "batteries" };
+        const openUiAction = curTheme
+          ? (bottomPanelIdMap[curTheme.id]
+              ? `closeFocusView(); selectBottomPanelView('${bottomPanelIdMap[curTheme.id]}', 'ui');`
+              : `selectModeView('${curTheme.id}', 'ui');`)
+          : "";
+
         screen.innerHTML = `
           <div class="focus-top-bar">
-            <span style="font-size:12px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:#f4d58d;">
-              SÉRIE Déclic PEB AVEC TOM · ${curEp.num} — ${curEp.title}
-            </span>
+            <div style="display:flex; flex-direction:column; gap:2px;">
+              <span style="font-size:12px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:#f4d58d;">
+                STUDIO TEHA · SÉRIE DÉCLIC PEB AVEC TOM
+              </span>
+              <span style="font-size:10px; color:#cbd5e1; letter-spacing:0.06em;">
+                ${isWelcome ? "BIENVENUE · Présentation du Studio TEHA & Vidéo d'introduction" : `${curTheme.num} · ${curTheme.title} — ${curCap.code}`}
+              </span>
+            </div>
             <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeFocusView()">
               ✕ Fermer
             </button>
           </div>
 
-          <div style="padding:18px 20px; background:#010307;">
-            <!-- PANNEAU UNIQUE : ÉPISODES + LECTEUR VIDÉO + EXPLICATIONS -->
-            <div class="luxury-led-cavity" style="padding:18px 20px; border-radius:14px; border-color:rgba(244,213,141,0.52); display:flex; flex-direction:column; gap:14px;">
-              <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center; padding-bottom:10px; border-bottom:1px solid rgba(255,255,255,0.08);">
-                ${episodes.map(e => `
-                  <button type="button" class="cockpit-lux-btn ${e.id===curEp.id?'is-active':''}" style="padding:5px 11px; font-size:9.5px;"
-                          onclick="appState.focusView.episode='${e.id}'; renderCockpit();">
-                    ${e.num} · ${e.title}
-                  </button>
-                `).join("")}
+          <div style="padding:16px 20px; background:#010307; display:flex; flex-direction:column; gap:14px;">
+            <!-- ZONE DE BIENVENUE EN CAVITÉ DIGITALE GRILLAGÉE BLEUE AVEC LED ZÉNITHALE -->
+            <div class="studio-digital-cavity"
+                 style="padding:15px 18px; border-radius:12px;
+                        border-right-color:${isWelcome ? 'rgba(244,213,141,0.55)' : 'rgba(147,197,253,0.34)'};
+                        border-bottom-color:${isWelcome ? 'rgba(244,213,141,0.62)' : 'rgba(147,197,253,0.42)'};
+                        display:flex; flex-direction:column; gap:10px;">
+              <div style="position:relative; z-index:3; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+                <button type="button"
+                        onclick="appState.focusView.episode='welcome'; appState.focusView.capsuleIdx=0; renderCockpit();"
+                        style="display:inline-flex; align-items:center; gap:9px; padding:6px 14px; border-radius:8px; cursor:pointer; transition:all 0.16s ease;
+                               background:${isWelcome ? 'linear-gradient(180deg, #272011 0%, #141008 100%)' : '#07101f'};
+                               border:1px solid ${isWelcome ? '#f4d58d' : 'rgba(244,213,141,0.45)'};
+                               box-shadow:inset 0 1px 0 rgba(255,250,230,0.28);">
+                  <span style="width:6px; height:6px; border-radius:50%; background:#f4d58d;"></span>
+                  <span style="font-size:11.5px; font-weight:600; letter-spacing:0.16em; text-transform:uppercase; color:#fff8dc;">
+                    BIENVENUE DANS LE STUDIO TEHA
+                  </span>
+                </button>
+                <button type="button"
+                        class="cockpit-lux-btn ${isWelcome ? 'cockpit-lux-btn--gold' : ''}"
+                        style="padding:5px 12px; font-size:9.5px;"
+                        onclick="appState.focusView.episode='welcome'; appState.focusView.capsuleIdx=0; renderCockpit();">
+                  ▶ Vidéo de bienvenue
+                </button>
               </div>
 
+              <div style="position:relative; z-index:3; font-size:12px; color:#e2e8f0; line-height:1.65; display:flex; flex-direction:column; gap:4px; padding-left:8px; border-left:2px solid #d4af37;">
+                <div>
+                  Le <strong style="color:#f4d58d;">Studio TEHA</strong> est votre espace vidéo dédié à la <strong style="color:#ffffff;">Série Déclic PEB avec Tom</strong>.
+                </div>
+                <div>
+                  Choisissez librement un <strong style="color:#7dd3fc;">Thème</strong> ci-dessous : chaque thème explique un <strong style="color:#f4d58d;">Panneau TEHA</strong> du cockpit et regroupe ses <strong style="color:#ffffff;">capsules vidéo</strong> par sujet.
+                </div>
+              </div>
+            </div>
+
+            <!-- LECTEUR VIDÉO PRINCIPAL (ADAPTABLE) + 9 THÈMES EN 3 CAVITÉS DIGITALES + CAPSULES EN CAVITÉ -->
+            <div style="position:relative; padding:16px 18px; border-radius:14px; background:linear-gradient(180deg, #090f1c 0%, #04070e 100%); border:1px solid rgba(244,213,141,0.45); box-shadow:inset 0 1px 0 rgba(255,255,255,0.12), 0 12px 28px rgba(0,0,0,0.85); display:flex; flex-direction:column; gap:14px;">
+
+              <!-- LECTEUR VIDÉO EN HAUT (ADAPTABLE SELON LA VIDÉO) -->
               ${videoBoxHtml}
 
-              <div style="padding:12px 15px; border-radius:10px; background:rgba(2,6,16,0.9); border:1px solid rgba(147,197,253,0.3); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
-                <div style="flex:1; min-width:260px;">
-                  <div style="font-size:10px; color:#f4d58d; letter-spacing:0.14em; text-transform:uppercase;">EXPLICATION DE L'ÉPISODE · DÉCLIC PEB</div>
-                  <p style="font-size:12px; color:#e2e8f0; margin-top:4px; line-height:1.55;">${curEp.desc}</p>
+              <!-- SÉLECTEUR DES 9 THÈMES EN 3 CAVITÉS DIGITALES GRILLAGÉES BLEUES AVEC LED EN HAUT -->
+              <div style="display:flex; flex-direction:column; gap:8px; padding-top:4px; border-top:1px solid rgba(255,255,255,0.08);">
+                <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                  <span style="font-size:10px; font-weight:500; color:#f4d58d; letter-spacing:0.15em; text-transform:uppercase;">
+                    CHOISISSEZ UN THÈME · 9 THÈMES DE LA SÉRIE DÉCLIC PEB
+                  </span>
+                  <span style="font-size:9.5px; color:#94a3b8;">Cliquez sur un thème pour afficher ses capsules et son Panneau TEHA</span>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                  <button type="button" class="cockpit-lux-btn" style="border-color:rgba(52,211,153,0.65); color:#6ee7b7;" onclick="openCalculatorForPanel('${curEp.id}')">
-                    Calculer vos propres pertes →
-                  </button>
-                  <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="selectModeView('${curEp.id}', 'ui')">
-                    Ouvrir l'interface correspondante →
-                  </button>
+                <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:10px;">
+                  ${[0, 1, 2].map(colIdx => `
+                    <div class="studio-digital-cavity" style="display:flex; flex-direction:column; gap:7px; padding:11px 10px 10px; border-radius:11px;">
+                      ${themes.slice(colIdx * 3, colIdx * 3 + 3).map(t => `
+                        <button type="button" class="cockpit-lux-btn ${!isWelcome && t.id===curTheme.id?'is-active':''}"
+                                style="position:relative; z-index:3; width:100%; justify-content:space-between; padding:8px 12px; font-size:9.5px; text-align:left;"
+                                onclick="appState.focusView.episode='${t.id}'; appState.focusView.capsuleIdx=0; renderCockpit();">
+                          <span style="color:#f4d58d; font-weight:600; flex-shrink:0; letter-spacing:0.1em;">${t.num}</span>
+                          <span style="color:#f8fafc; font-weight:400; text-align:right; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-left:8px;">${t.title}</span>
+                        </button>
+                      `).join("")}
+                    </div>
+                  `).join("")}
                 </div>
               </div>
+
+              ${isWelcome ? `
+                <!-- ZONE "PRÊT À EXPLORER LES CAPSULES ?" EN CAVITÉ DIGITALE GRILLAGÉE BLEUE AVEC LED EN HAUT -->
+                <div class="studio-digital-cavity" style="padding:13px 16px; border-radius:11px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                  <div style="position:relative; z-index:3; flex:1; min-width:260px;">
+                    <div style="font-size:10px; color:#f4d58d; letter-spacing:0.14em; text-transform:uppercase;">
+                      PRÊT À EXPLORER LES CAPSULES ?
+                    </div>
+                    <p style="font-size:12px; color:#e2e8f0; margin-top:4px; line-height:1.55;">
+                      Sélectionnez n'importe lequel des <strong>9 Thèmes</strong> ci-dessus pour découvrir les capsules vidéo correspondantes et ouvrir le <strong>Panneau TEHA</strong> associé.
+                    </p>
+                  </div>
+                  <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="position:relative; z-index:3;" onclick="appState.focusView.episode='trophy'; appState.focusView.capsuleIdx=0; renderCockpit();">
+                    Commencer par le Thème 01 →
+                  </button>
+                </div>
+              ` : `
+                <!-- LISTE DES CAPSULES DU THÈME SÉLECTIONNÉ EN CAVITÉ DIGITALE GRILLAGÉE BLEUE -->
+                <div class="studio-digital-cavity" style="display:flex; flex-direction:column; gap:9px; padding:13px 15px; border-radius:11px;">
+                  <div style="position:relative; z-index:3; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+                    <span style="font-size:10px; font-weight:500; color:#f4d58d; letter-spacing:0.14em; text-transform:uppercase;">
+                      CAPSULES DE LA SÉRIE DÉCLIC PEB · ${curTheme.num} — ${curTheme.title}
+                    </span>
+                    <span style="font-size:9.5px; color:#94a3b8;">Sélectionnez une capsule à visionner</span>
+                  </div>
+                  <div style="position:relative; z-index:3; display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:9px;">
+                    ${curTheme.capsules.map((cap, idx) => {
+                      const isCapActive = idx === capIdx;
+                      return `
+                        <button type="button"
+                                onclick="appState.focusView.capsuleIdx=${idx}; renderCockpit();"
+                                style="text-align:left; padding:10px 12px; border-radius:10px; cursor:pointer; transition:all 0.16s ease;
+                                       background:${isCapActive ? 'rgba(56,189,248,0.18)' : 'rgba(2,6,16,0.88)'};
+                                       border:1px solid ${isCapActive ? 'rgba(125,211,252,0.85)' : 'rgba(255,255,255,0.12)'};
+                                       box-shadow:${isCapActive ? 'inset 0 1px 0 rgba(186,230,253,0.35)' : 'none'};">
+                          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:4px;">
+                            <span style="font-size:9px; font-weight:600; letter-spacing:0.14em; color:${isCapActive ? '#7dd3fc' : '#f4d58d'};">${cap.code}</span>
+                            <span style="font-size:9px; color:${isCapActive ? '#7dd3fc' : '#94a3b8'};">${isCapActive ? '▶ En lecture' : '▶ Regarder'}</span>
+                          </div>
+                          <div style="font-size:11.5px; font-weight:500; color:#f8fafc; line-height:1.35;">${cap.name}</div>
+                          <div style="font-size:10px; color:#94a3b8; margin-top:3px; line-height:1.4;">${cap.summary}</div>
+                        </button>
+                      `;
+                    }).join("")}
+                  </div>
+                </div>
+
+                <!-- EXPLICATION DU THÈME & ACCÈS DIRECT AU PANNEAU TEHA CORRESPONDANT EN CAVITÉ DIGITALE -->
+                <div class="studio-digital-cavity" style="padding:13px 16px; border-radius:11px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+                  <div style="position:relative; z-index:3; flex:1; min-width:260px;">
+                    <div style="font-size:10px; color:#f4d58d; letter-spacing:0.14em; text-transform:uppercase;">
+                      ${curTheme.num} · ${curTheme.panelTag} — ${curTheme.title}
+                    </div>
+                    <p style="font-size:12px; color:#e2e8f0; margin-top:4px; line-height:1.55;">${curTheme.desc}</p>
+                  </div>
+                  ${curTheme.hasUi ? `
+                  <div style="position:relative; z-index:3; display:flex; flex-wrap:wrap; gap:8px;">
+                    <button type="button" class="cockpit-lux-btn" style="border-color:rgba(52,211,153,0.65); color:#6ee7b7;" onclick="openCalculatorForPanel('${curTheme.id}')">
+                      Calculer vos propres pertes →
+                    </button>
+                    <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="${openUiAction}">
+                      Ouvrir le ${curTheme.panelTag} →
+                    </button>
+                  </div>` : ''}
+                </div>
+              `}
             </div>
           </div>
         `;
@@ -3143,7 +3745,7 @@
                 <div style="font-size:9.5px; color:#34d399; letter-spacing:0.12em;">02 · AVEC LE COCKPIT TEHA™</div>
                 <div class="elec-num" style="font-size:16px; color:#6ee7b7; margin-top:4px;">+80 000 € / an récupérables</div>
                 <div style="font-size:10.5px; color:#94a3b8; margin-top:4px; line-height:1.45;">
-                  Trajectoires TCV, Quadrants Miroirs, 5 CAM, traduction des 2 Tours de Babel et recharge de vos 6 Batteries MEP.
+                  Trajectoires TCV, Quadrants Miroirs, CAM, traduction des 2 Tours de Babel et recharge de vos 6 Batteries MEP.
                 </div>
               </div>
 
@@ -3176,9 +3778,11 @@
         const videoPitches = {
           trophy: "Capsule Déclic PEB #1 : Comment votre bâtiment cesse d'être un centre de coûts et devient un Trophée Patrimonial qui s'autofinance en résorbant ses angles morts.",
           quadrants: "Capsule Déclic PEB #2 : Comment la réglementation PEB a transformé investisseurs et propriétaires en véritables pilotes patrimoniaux.",
-          cams: "Capsule Déclic PEB #3 : Déclic PEB — identifier et chiffrer les pertes des angles morts dans vos 5 CAM par rapport à la Classe A.",
+          cams: "Capsule Déclic PEB #3 : Déclic PEB — identifier et chiffrer les pertes des angles morts dans vos CAM par rapport à la Classe A.",
           babel: "Capsule Déclic PEB #4 : Comment les jargons techniques des 28 acteurs du bâtiment industrialisent les pertes, et comment reprendre les commandes.",
-          genesis: "Capsule Déclic PEB #5 : Pourquoi rejoindre la Saison Patrimoniale TEHA™ à 13,70 €/jour."
+          genesis: "Capsule Déclic PEB #5 : Pourquoi rejoindre la Saison Patrimoniale TEHA™ à 13,70 €/jour.",
+          batteries: "Capsule Déclic PEB #6 : Charger vos 6 Batteries MEP — la matière première de votre résultat.",
+          deja_prouve: "Capsule Déclic PEB #7 : Transposer le déjà prouvé — les modèles de performance."
         };
         const currentUrl = (appState.pageVideos[mode] || "").trim();
         let mediaStage = `
@@ -3520,7 +4124,7 @@
       const FULL_TITLES = {
         trophy: "1. BÂTIMENT TROPHÉE — VOTRE BÂTIMENT CESSE D'ÊTRE UN COÛT ET DEVIENT TROPHÉE PATRIMONIAL",
         quadrants: "2. QUADRANTS MIROIRS — LA PEB A TRANSFORMÉ INVESTISSEURS ET PROPRIÉTAIRES EN PILOTES PATRIMONIAUX",
-        cams: "3. LES 5 CAM — RÉDUIRE LES PERTES DES ANGLES MORTS ET FINANCER VOTRE BÂTIMENT",
+        cams: "3. CAM — RÉDUIRE LES PERTES DES ANGLES MORTS ET FINANCER VOTRE BÂTIMENT",
         babel: "4. TOURS DE BABEL — COMMENT LE JARGON TECHNIQUE INDUSTRIALISE LES PERTES",
         genesis: "5. REJOINDRE LA SAISON PATRIMONIALE — 13,70 €/JOUR"
       };
@@ -3531,7 +4135,7 @@
         const videoPitches = {
           trophy: "Capsule Déclic PEB #1 : Comment votre bâtiment cesse d'être un centre de coûts et devient un Trophée Patrimonial qui s'autofinance en résorbant ses angles morts.",
           quadrants: "Capsule Déclic PEB #2 : Comment la réglementation PEB a transformé investisseurs et propriétaires en véritables pilotes patrimoniaux.",
-          cams: "Capsule Déclic PEB #3 : Déclic PEB — identifier et chiffrer les pertes des angles morts dans vos 5 CAM par rapport à la Classe A.",
+          cams: "Capsule Déclic PEB #3 : Déclic PEB — identifier et chiffrer les pertes des angles morts dans vos CAM par rapport à la Classe A.",
           babel: "Capsule Déclic PEB #4 : Comment les jargons techniques des 28 acteurs du bâtiment industrialisent les pertes, et comment reprendre les commandes.",
           genesis: "Capsule Déclic PEB #5 : Pourquoi rejoindre la Saison Patrimoniale TEHA™ à 13,70 €/jour."
         };
@@ -3804,7 +4408,7 @@
                 Pour voir chaque position et afficher son diagnostic détaillé, <strong>zoomez</strong> d'abord sur un Quadrant (ou sélectionnez une case pour l'agrandir).
               </div>
               <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="setCockpitMode('cams')">
-                Ouvrir les 5 CAM &amp; Altitudes →
+                Ouvrir les CAM &amp; Altitudes →
               </button>
             </div>
           </div>
@@ -3812,22 +4416,34 @@
         return;
       }
 
-      // 3. LES 5 CAM
+      // 3. CAM (CALCULATEURS D'ANGLES MORTS)
       // -------------------------------------------------------------------
       if (appState.cockpitMode === "cams") {
-        heading.textContent = "3. LES 5 CAM — RÉDUIRE LES PERTES DES ANGLES MORTS ET FINANCER VOTRE BÂTIMENT";
+        heading.textContent = "3. CAM — RÉDUIRE LES PERTES DES ANGLES MORTS ET FINANCER VOTRE BÂTIMENT";
+        const effCam = getEffectiveCam(activeCam);
         const selAlt = ALTITUDES_6[appState.selectedAltitudeIdx] || ALTITUDES_6[1];
-        const isBuilding = activeCam.entityMode === "building";
-        const isPeb = activeCam.id === "peb";
+        const isBuilding = effCam.entityMode === "building";
+        const isPeb = effCam.id === "peb";
+        const isEnergie = effCam.id === "energie";
+        const camLedTitle = effCam.displayTitle || `CAM ${effCam.initial}${effCam.rest}`;
+        const activeLevierName = effCam.tcvs[appState.selectedTcvIdx] || "";
+        const rawLevierSub = (effCam.tcvSubs && effCam.tcvSubs[appState.selectedTcvIdx]) ? effCam.tcvSubs[appState.selectedTcvIdx] : "";
+        const formattedLevierSub = rawLevierSub ? (rawLevierSub.charAt(0).toUpperCase() + rawLevierSub.slice(1).toLowerCase()) : "";
 
         const pebSubBar = isPeb ? `
-          <div style="display:flex; align-items:center; gap:6px; padding:7px 12px; border-radius:9px; background:#050914; border:1px solid rgba(244,213,141,0.3);">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:7px 12px; border-radius:9px; background:#050914; border:1px solid rgba(244,213,141,0.3);">
             <span style="font-size:10px; color:#f4d58d; margin-right:4px;">Région PEB :</span>
             <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='flandre'?'is-active':''}" onclick="appState.pebRegion='flandre'; renderCockpit();">Flandre (7 ann. F→A+)</button>
             <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='bruxelles'?'is-active':''}" onclick="appState.pebRegion='bruxelles'; renderCockpit();">Bruxelles (7 ann. G→A)</button>
             <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='wallonie'?'is-active':''}" onclick="appState.pebRegion='wallonie'; renderCockpit();">Wallonie (9 ann. G→A++)</button>
           </div>
-        ` : "";
+        ` : (isEnergie ? `
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:7px 12px; border-radius:9px; background:#050914; border:1px solid rgba(244,213,141,0.3);">
+            <span style="font-size:10px; color:#f4d58d; margin-right:4px;">CAM Énergie :</span>
+            <button type="button" class="cockpit-lux-btn ${appState.energieSub==='installation'?'is-active':''}" onclick="appState.energieSub='installation'; renderCockpit();">CAM Installation</button>
+            <button type="button" class="cockpit-lux-btn ${appState.energieSub==='facture'?'is-active':''}" onclick="appState.energieSub='facture'; renderCockpit();">CAM Facture d'énergie</button>
+          </div>
+        ` : "");
 
         screen.innerHTML = `
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 16px; background:#04060b; border-bottom:1px solid rgba(255,255,255,0.08);">
@@ -3839,11 +4455,11 @@
               `).join("")}
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="cockpit-lux-btn" style="border-color:rgba(244,213,141,0.5); color:#f4d58d;" onclick="openZoomDiscModal()">
-                ⤢ Détails du Disque
+              <button type="button" class="cockpit-lux-btn" style="border-color:rgba(125,211,252,0.6); color:#7dd3fc;" onclick="openZoomDiscModal()">
+                ⤢ Agrandir le CAM
               </button>
               <button type="button" class="cockpit-lux-btn" style="border-color:rgba(244,213,141,0.65); color:#f4d58d;" onclick="openZoomAltitudesModal()">
-                ⤢ Zoom 6 Altitudes
+                ⤢ Agrandir la TCV
               </button>
             </div>
           </div>
@@ -3851,43 +4467,88 @@
           <div class="cam-workspace">
             ${pebSubBar}
 
-            <div class="cam-top-split">
-              <div class="disc-stage-wrap">
-                ${buildConcentricDiscSVG(activeCam)}
+            <div class="cam-top-split" style="align-items:stretch;">
+              <!-- COLONNE GAUCHE : PETIT ÉCRAN LED DU CAM + DISQUE -->
+              <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
+                <div class="luxury-led-cavity" style="padding:9px 14px; border-radius:11px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-color:rgba(125,211,252,0.5);">
+                  <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                    <span style="font-size:12.5px; font-weight:500; letter-spacing:0.16em; text-transform:uppercase; color:#f8fafc; text-shadow:0 0 12px rgba(125,211,252,0.55);">${camLedTitle}</span>
+                    <span style="font-size:9.5px; color:#93c5fd; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${effCam.subtitle}</span>
+                  </div>
+                  <button type="button" class="cockpit-lux-btn" style="padding:5px 10px; font-size:9px; border-color:rgba(125,211,252,0.6); color:#7dd3fc; flex-shrink:0;" onclick="openZoomDiscModal()">
+                    ⤢ Agrandir CAM
+                  </button>
+                </div>
+
+                <div class="disc-stage-wrap">
+                  ${buildConcentricDiscSVG(effCam)}
+                </div>
               </div>
 
-              <div class="altitude-staircase">
-                ${ALTITUDES_6.map((alt, idx) => {
-                  const isGold = alt.tier === "gold";
-                  const haloCls = alt.tier === "red" ? "halo-red" : alt.tier === "green" ? "halo-green" : "halo-gold";
-                  const titleColor = alt.tier === "red" ? "#fda4af" : alt.tier === "green" ? "#6ee7b7" : "#09090b";
-                  const pilotSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10a6 6 0 0 1 12 0v2a6 6 0 0 1-12 0v-2z"/><path d="M6 9.5h12"/><path d="M19.5 12.5c0 2.5-2.2 3.5-5 3.5"/><circle cx="14" cy="16" r="1" fill="currentColor"/><path d="M5 21c1.6-3 4.2-4.2 7-4.2s5.4 1.2 7 4.2"/></svg>`;
-                  const bldSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`;
-                  return `
-                    <div class="stair-step ${isGold ? 'stair-step--gold-trophy' : ''} ${idx===appState.selectedAltitudeIdx?'is-selected':''}"
-                         style="margin-bottom:${alt.marginBottom}px;"
-                         onclick="appState.selectedAltitudeIdx=${idx}; renderCockpit();">
-                      <span class="stair-title" style="font-size:10px; color:${titleColor};">${alt.code}</span>
-                      <span class="stair-sub" style="font-size:8.5px; color:#f8fafc;">${alt.posture}</span>
-                      <span class="stair-sub" style="font-size:8px; color:#94a3b8;">${alt.buildingType}</span>
-                      <div class="pilot-halo ${haloCls}">${isBuilding ? bldSvg : pilotSvg}</div>
-                      ${alt.picam !== 0 ? `<div class="flow-chip chip-picam">PICAM | ${alt.picam}€</div>` : ""}
-                      ${alt.dicam !== 0 ? `<div class="flow-chip chip-dicam">DICAM | ${alt.dicam}€</div>` : ""}
-                      ${alt.gicam !== 0 ? `<div class="flow-chip chip-gicam">GICAM | +${alt.gicam}€</div>` : ""}
-                      ${alt.vicam !== 0 ? `<div class="flow-chip chip-vicam-gold">VICAM | +${alt.vicam}€</div>` : ""}
-                    </div>
-                  `;
-                }).join("")}
+              <!-- COLONNE DROITE : PETIT ÉCRAN LED TCV (TRAJECTOIRE DE CRÉATION DE VALEUR) + ESCALIER DES 6 ALTITUDES -->
+              <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
+                <div class="luxury-led-cavity" style="padding:9px 14px; border-radius:11px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-color:rgba(244,213,141,0.52);">
+                  <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
+                    <span style="font-size:12.5px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:#f4d58d; text-shadow:0 0 12px rgba(244,213,141,0.5);">TCV</span>
+                    <span style="font-size:9.5px; color:#e2e8f0; letter-spacing:0.06em;">Trajectoire de création de valeur</span>
+                  </div>
+                  <button type="button" class="cockpit-lux-btn" style="padding:5px 10px; font-size:9px; border-color:rgba(244,213,141,0.65); color:#f4d58d; flex-shrink:0;" onclick="openZoomAltitudesModal()">
+                    ⤢ Agrandir TCV
+                  </button>
+                </div>
+
+                <div class="altitude-staircase" style="flex:1;">
+                  ${ALTITUDES_6.map((alt, idx) => {
+                    const isGold = alt.tier === "gold";
+                    const haloCls = alt.tier === "red" ? "halo-red" : alt.tier === "green" ? "halo-green" : "halo-gold";
+                    const titleColor = alt.tier === "red" ? "#fda4af" : alt.tier === "green" ? "#6ee7b7" : "#09090b";
+                    const pilotSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10a6 6 0 0 1 12 0v2a6 6 0 0 1-12 0v-2z"/><path d="M6 9.5h12"/><path d="M19.5 12.5c0 2.5-2.2 3.5-5 3.5"/><circle cx="14" cy="16" r="1" fill="currentColor"/><path d="M5 21c1.6-3 4.2-4.2 7-4.2s5.4 1.2 7 4.2"/></svg>`;
+                    const bldSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`;
+                    return `
+                      <div class="stair-step ${isGold ? 'stair-step--gold-trophy' : ''} ${idx===appState.selectedAltitudeIdx?'is-selected':''}"
+                           style="margin-bottom:${alt.marginBottom}px;"
+                           onclick="appState.selectedAltitudeIdx=${idx}; renderCockpit();">
+                        <span class="stair-title" style="font-size:10px; color:${titleColor};">${alt.code}</span>
+                        <span class="stair-sub" style="font-size:8.5px; color:#f8fafc;">${alt.posture}</span>
+                        <span class="stair-sub" style="font-size:8px; color:#94a3b8;">${alt.buildingType}</span>
+                        <div class="pilot-halo ${haloCls}">${isBuilding ? bldSvg : pilotSvg}</div>
+                        ${alt.picam !== 0 ? `<div class="flow-chip chip-picam">PICAM | ${alt.picam}€</div>` : ""}
+                        ${alt.dicam !== 0 ? `<div class="flow-chip chip-dicam">DICAM | ${alt.dicam}€</div>` : ""}
+                        ${alt.gicam !== 0 ? `<div class="flow-chip chip-gicam">GICAM | +${alt.gicam}€</div>` : ""}
+                        ${alt.vicam !== 0 ? `<div class="flow-chip chip-vicam-gold">VICAM | +${alt.vicam}€</div>` : ""}
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </div>
+
+            <!-- BARRE DU LEVIER ACTIF (2 LIGNES PLEINE LARGEUR : LEVIER + SOUS-TITRE EN ITALIQUE MINUSCULE SAUF 1ÈRE LETTRE) -->
+            <div class="luxury-led-cavity" style="padding:11px 16px; border-radius:10px; border-color:rgba(125,211,252,0.42); display:flex; flex-direction:column; gap:4px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <span style="font-size:10px; color:#7dd3fc; letter-spacing:0.14em; text-transform:uppercase;">
+                  Levier actif : <strong style="color:#f4d58d;">0${appState.selectedTcvIdx+1} · ${activeLevierName}</strong>
+                </span>
+                <div style="display:flex; gap:5px; flex-wrap:wrap;">
+                  ${effCam.tcvs.map((tName, tIdx) => `
+                    <button type="button" class="cockpit-lux-btn ${tIdx===appState.selectedTcvIdx?'is-active':''}" style="padding:3px 8px; font-size:8.5px;" onclick="appState.selectedTcvIdx=${tIdx}; renderCockpit();">
+                      0${tIdx+1} ${tName}
+                    </button>
+                  `).join("")}
+                </div>
+              </div>
+              <div style="width:100%; font-style:italic; font-size:11.5px; color:#e2e8f0; line-height:1.45; padding-top:2px;">
+                ${formattedLevierSub}
               </div>
             </div>
 
             <div class="luxury-led-cavity" style="padding:13px 16px; border-radius:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
               <div style="flex:1; min-width:280px; display:flex; flex-direction:column; gap:5px;">
                 <div style="font-size:11px; color:#f8fafc;">
-                  Position actuelle sur <strong>CAM ${activeCam.initial}${activeCam.rest}</strong> :
-                  <span style="color:#f87171; font-weight:600;">Classe ${activeCam.cls}</span>
-                  (<span class="elec-num" style="color:#fda4af;">${activeCam.minDay} € à ${activeCam.maxDay} €/jour</span> de pertes invisibles) ·
-                  TCV : <span style="color:#f4d58d;">0${appState.selectedTcvIdx+1} · ${activeCam.tcvs[appState.selectedTcvIdx]}</span> ·
+                  Position actuelle sur <strong>${camLedTitle}</strong> :
+                  <span style="color:#f87171; font-weight:600;">Classe ${effCam.cls}</span>
+                  (<span class="elec-num" style="color:#fda4af;">${effCam.minDay} € à ${effCam.maxDay} €/jour</span> de pertes invisibles) ·
+                  TCV : <span style="color:#f4d58d;">0${appState.selectedTcvIdx+1} · ${activeLevierName}</span> ·
                   Altitude : <span style="color:${selAlt.tier==='gold'?'#facc15':selAlt.tier==='red'?'#fda4af':'#34d399'};">${selAlt.code} (${selAlt.posture} · ${selAlt.buildingType})</span>
                 </div>
                 <div style="font-size:10.5px; color:#cbd5e1;">${selAlt.diagnostic}</div>
@@ -3950,7 +4611,7 @@
                 <div style="font-size:9.5px; color:#34d399; letter-spacing:0.12em;">02 · AVEC LE COCKPIT TEHA™</div>
                 <div class="elec-num" style="font-size:16px; color:#6ee7b7; margin-top:4px;">+80 000 € / an récupérables</div>
                 <div style="font-size:10.5px; color:#94a3b8; margin-top:4px; line-height:1.45;">
-                  Trajectoires TCV, Quadrants Miroirs, 5 CAM, traduction des 2 Tours de Babel et recharge de vos 6 Batteries MEP.
+                  Trajectoires TCV, Quadrants Miroirs, CAM, traduction des 2 Tours de Babel et recharge de vos 6 Batteries MEP.
                 </div>
               </div>
 
@@ -4123,7 +4784,7 @@
 
         <div class="luxury-led-cavity" style="padding:14px 16px; border-radius:11px;">
           <div style="color:#f4d58d; font-size:10px; letter-spacing:0.14em; margin-bottom:5px;">L'INGÉNIERIE TEHA™ · RÉUNIR PERFORMANCE ÉNERGÉTIQUE &amp; RENTABILITÉ PATRIMONIALE</div>
-          <p style="font-size:12px; color:#f1f5f9; line-height:1.6;">TEHA™ réunit pour la première fois deux mondes qui s'ignoraient : la performance énergétique (PEB, kWh, systèmes techniques) et la rentabilité patrimoniale chiffrée (€/an, €/jour, valorisation d'actif). Là où le marché impose des travaux coûteux en jargon technique, TEHA™ mesure l'écart réel par rapport à la Classe A, révèle les pertes cachées des angles morts (les 5 CAM) et transforme chaque perte en levier d'autofinancement et en Bâtiment Trophée.</p>
+          <p style="font-size:12px; color:#f1f5f9; line-height:1.6;">TEHA™ réunit pour la première fois deux mondes qui s'ignoraient : la performance énergétique (PEB, kWh, systèmes techniques) et la rentabilité patrimoniale chiffrée (€/an, €/jour, valorisation d'actif). Là où le marché impose des travaux coûteux en jargon technique, TEHA™ mesure l'écart réel par rapport à la Classe A, révèle les pertes cachées des angles morts (les CAM) et transforme chaque perte en levier d'autofinancement et en Bâtiment Trophée.</p>
         </div>
 
         ${buildInlineVideoBlock("genesis_story", "GENÈSE · D'OÙ VIENT LE COCKPIT IMMOBILIER TEHA™ ?", "Comment mon parcours en ingénierie (1ʳᵉ promotion PEB), dans le sport de haut niveau (Trophée du Soulier d'Ébène) et dans l'aéronautique (Cockpit Airbus) a donné naissance au Cockpit Immobilier TEHA™.")}
@@ -4196,7 +4857,7 @@
       const panelLabels = {
         trophy: "PANNEAU TEHA 1 · BÂTIMENT TROPHÉE",
         quadrants: "PANNEAU TEHA 2 · QUADRANTS TEHA",
-        cams: "PANNEAU TEHA 3 · LES 5 CAM",
+        cams: "PANNEAU TEHA 3 · CAM",
         babel: "PANNEAU TEHA 4 · TOURS DE BABEL",
         genesis: "PANNEAU TEHA 5 · SAISON PATRIMONIALE",
         batteries: "PANNEAU TEHA 6 · CHARGER LES BATTERIES",
@@ -4280,7 +4941,7 @@
           </div>
         </div>
         <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="cockpit-lux-btn" onclick="closeModal(); setCockpitMode('cams');">Explorer les 5 CAM →</button>
+          <button type="button" class="cockpit-lux-btn" onclick="closeModal(); setCockpitMode('cams');">Explorer les CAM →</button>
           <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal(); setCockpitMode('genesis');">Rejoindre la saison (13,70 €/j) →</button>
         </div>
       `;
@@ -4474,7 +5135,7 @@
     }
 
     function openPageVideoModal(forcedMode) {
-      openFocusView({ type: 'declic_series', episode: forcedMode || appState.cockpitMode, returnMode: appState.cockpitMode });
+      openFocusView({ type: 'declic_series', episode: forcedMode || appState.cockpitMode, capsuleIdx: 0, returnMode: appState.cockpitMode });
     }
 
     function _legacyOpenPageVideoModal(forcedMode) {
@@ -4486,7 +5147,7 @@
       const titles = {
         trophy: "Déclic PEB #1 — Bâtiment Trophée",
         quadrants: "Déclic PEB #2 — Quadrants Miroirs",
-        cams: "Déclic PEB #3 — Les 5 CAM",
+        cams: "Déclic PEB #3 — CAM",
         babel: "Déclic PEB #4 — Tours de Babel",
         genesis: "Déclic PEB #5 — Saison Patrimoniale"
       };
