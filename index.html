@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEHA™ · Cockpit Immobilier</title>
+  <title>TEHA™ · Cockpit Immobilier (Index v75 · Tour de Babel Épurée & Liaison Fine)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,500&family=Manrope:wght@500;700;800&family=Inter:wght@100;200;300;400;500;600;700&family=JetBrains+Mono:wght@200;300;400;500;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -1087,6 +1087,416 @@
       font-weight: 600;
     }
 
+
+/* =====================================================================
+   4. PANNEAU 4 : TOURS DE BABEL 14 ÉTAGES ULTRA-RÉALISTE + CAVITÉS COCKPIT
+===================================================================== */
+.b4-cockpit-wrap {
+  --acc: #f4d58d;
+  --acc-rgb: 244, 213, 141;
+  --loss: #ff6b6b;
+  --gain: #34d399;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #010307;
+  padding: 12px 14px 14px;
+}
+.b4-cockpit-wrap[data-domain="energie"] {
+  --acc: #34d399;
+  --acc-rgb: 52, 211, 153;
+}
+.b4-stage {
+  position: relative;
+  width: 1460px;
+  transform-origin: 0 0;
+  display: grid;
+  grid-template-columns: 454px 22px 984px;
+  gap: 0;
+  align-items: start;
+}
+.b4-tw {
+  position: relative;
+  width: 454px;
+  height: 990px;
+  border-radius: 14px;
+  overflow: visible;
+  background: #010307;
+  border: none;
+  box-shadow: none;
+}
+.b4-tw canvas {
+  position: absolute;
+  inset: 0;
+  width: 454px;
+  height: 990px;
+  border-radius: 14px;
+  display: block;
+}
+.b4-tw svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 477px;
+  height: 990px;
+  overflow: visible;
+  display: block;
+  z-index: 6;
+}
+.b4-floor { cursor: pointer; }
+.b4-floor .shape { fill: transparent; }
+.b4-floor .glass-highlight {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+.b4-floor.on .glass-highlight { opacity: 1; }
+.b4-floor .balcony-beam {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 2.2;
+  stroke-opacity: 0;
+  stroke-linecap: round;
+  transition: stroke-opacity 0.18s ease;
+  filter: drop-shadow(0 0 6px rgba(var(--acc-rgb), 0.95));
+}
+.b4-floor.on .balcony-beam { stroke-opacity: 1; }
+.b4-floor .ln {
+  stroke: var(--acc);
+  stroke-opacity: 0.72;
+  transition: stroke-opacity 0.18s, stroke-width 0.18s;
+}
+.b4-floor.on .ln { stroke-opacity: 1; stroke-width: 2.0; }
+.b4-floor.on .ln.ln-bridge { stroke-opacity: 1; stroke-width: 1.25; filter: drop-shadow(0 0 4px rgba(var(--acc-rgb), 0.9)); }
+.b4-floor .bd {
+  fill: #050912;
+  stroke: var(--acc);
+  stroke-width: 1.6;
+  transition: all 0.18s;
+}
+.b4-floor.on .bd,
+.b4-floor.done .bd {
+  fill: var(--acc);
+}
+.b4-floor .bt {
+  fill: var(--acc);
+  font: 700 11.5px "JetBrains Mono", monospace;
+  transition: fill 0.18s;
+}
+.b4-floor.on .bt,
+.b4-floor.done .bt {
+  fill: #050912;
+}
+.b4-floor .dot {
+  fill: var(--acc);
+  filter: drop-shadow(0 0 5px rgba(var(--acc-rgb), 0.9));
+}
+
+.b4-side { min-width: 0; display: flex; flex-direction: column; }
+.b4-top {
+  min-height: 110px;
+  padding: 14px 0 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.b4-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.b4-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.b4-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #1b202b 0%, #0b0e14 100%);
+  color: #cbd5e1;
+  font-family: "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.18s ease;
+}
+.b4-tab:hover {
+  color: #ffffff;
+  border-color: rgba(244, 213, 141, 0.65);
+}
+.b4-tab[aria-selected="true"] {
+  color: #090b10;
+  border-color: #fff3c4;
+  background: linear-gradient(180deg, #f6d57e 0%, #d89f28 100%);
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(244, 213, 141, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.b4-domain-drawer {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: rgba(5, 10, 22, 0.92);
+  border: 1px solid rgba(244, 213, 141, 0.32);
+}
+.b4-domain-drawer.is-open {
+  display: inline-flex;
+}
+.b4-dom-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #161c28 0%, #0a0d14 100%);
+  color: #94a3b8;
+  font-family: "Inter", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.b4-dom-btn:hover {
+  color: #ffffff;
+}
+.b4-dom-btn[data-domain="brique"][aria-selected="true"] {
+  color: #fffbeb;
+  border-color: rgba(244, 213, 141, 0.9);
+  background: radial-gradient(95% 85% at 50% 0%, rgba(244, 213, 141, 0.28) 0%, #171208 100%);
+  box-shadow: 0 0 14px rgba(244, 213, 141, 0.25);
+}
+.b4-dom-btn[data-domain="energie"][aria-selected="true"] {
+  color: #ecfdf5;
+  border-color: rgba(52, 211, 153, 0.9);
+  background: radial-gradient(95% 85% at 50% 0%, rgba(52, 211, 153, 0.28) 0%, #041812 100%);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.25);
+}
+.b4-top-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(244, 213, 141, 0.85) 0%, rgba(244, 213, 141, 0.35) 65%, transparent 100%);
+}
+
+/* Cavité digitale grillagée bleue avec éclairage LED indirect du Cockpit TEHA */
+.b4-cavity-panel {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.2px solid rgba(147, 197, 253, 0.48);
+  box-shadow:
+    inset 0 7px 16px rgba(0, 0, 0, 0.96),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(0, 0, 0, 0.88);
+}
+.b4-ptitle {
+  min-height: 46px;
+  padding: 7px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acc);
+  background: rgba(2, 6, 16, 0.92);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.24);
+}
+.b4-ptitle-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+.b4-grid {
+  display: grid;
+  grid-template-columns: 40px 124px 148px 142px 184px 134px 134px;
+  align-items: center;
+  column-gap: 8px;
+  padding: 0 24px 0 12px;
+}
+.b4-head {
+  height: 44px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  background: rgba(1, 5, 14, 0.92);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.28);
+}
+
+/* 48px par ligne = exactement le pas P=48 de chaque balcon */
+.b4-row {
+  height: 48px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+  font-size: 11.5px;
+  transition: background 0.15s ease;
+}
+.b4-row:nth-child(even) { background: rgba(56, 189, 248, 0.025); }
+.b4-row:last-child { border-bottom: none; }
+.b4-row.on {
+  background: radial-gradient(90% 100% at 50% 50%, rgba(var(--acc-rgb), 0.18) 0%, rgba(7, 19, 36, 0.85) 100%);
+  box-shadow: inset 3px 0 0 var(--acc);
+}
+.b4-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--acc);
+  text-shadow: 0 0 10px rgba(var(--acc-rgb), 0.5);
+}
+.b4-actor {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+.b4-actor .info-i-btn {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 5px;
+  margin-top: -1px;
+}
+.b4-jsel {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #f8fafc;
+  background: #030917 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f4d58d' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;
+  border: 1px solid rgba(147, 197, 253, 0.34);
+  border-radius: 6px;
+  padding: 6px 24px 6px 9px;
+  cursor: pointer;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+.b4-jsel.empty {
+  color: var(--acc);
+  border-color: rgba(var(--acc-rgb), 0.55);
+}
+.b4-jsel option { background: #040916; color: #f8fafc; }
+
+
+.b4-model-btn {
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 7px;
+  border: 1px solid rgba(244, 213, 141, 0.55);
+  background: linear-gradient(180deg, #272b34 0%, #141821 100%);
+  color: #f4d58d;
+  font-family: "Inter", sans-serif;
+  font-size: 8.7px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: 0.03em;
+  text-align: center;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(244, 213, 141, 0.22);
+  transition: all 0.16s ease;
+}
+.b4-model-btn:hover:not(:disabled) {
+  border-color: #fff3c4;
+  background: linear-gradient(180deg, #353b48 0%, #1d222e 100%);
+  color: #fff3c4;
+  box-shadow: 0 0 14px rgba(244, 213, 141, 0.35);
+}
+.b4-model-btn:disabled {
+  opacity: 0.88;
+  color: #f4d58d;
+  border-color: rgba(244, 213, 141, 0.38);
+  cursor: not-allowed;
+}
+
+.b4-pg-box {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  height: 34px;
+  align-items: center;
+  background: #01050e;
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+.b4-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  padding: 0 7px;
+  border-left: 1px solid rgba(147, 197, 253, 0.14);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.b4-cell:first-child { border-left: none; }
+.b4-cell .l { color: var(--loss); }
+.b4-cell .g { color: var(--gain); }
+.b4-mask {
+  display: inline-block;
+  width: 48px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(147, 197, 253, 0.14);
+}
+.b4-foot-guide {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.b4-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #030814;
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  font-size: 11px;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+.b4-step-card i {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid var(--acc);
+  color: var(--acc);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 10.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
     /* =====================================================================
        BANDEAU INFÉRIEUR "SÉRIE Déclic PEB AVEC TOM" & 4 BOUTONS ORDONNÉS
     ===================================================================== */
@@ -1957,7 +2367,7 @@
         { tier: 4, role: "Administration", dayLoss: 60, yearLoss: 22000, formula: "8 mois de vacance locative forcée pour régularisation d'affectation urbanistique", jargons: ["Permis d'urbanisme", "Affectation", "Conformité"], change2026: "Délais d'instruction allongés et exigences acoustiques/isolantes renforcées.", loss: "Infraction urbanistique & blocage locatif (-22 000 €)" },
         { tier: 4, role: "Fiscaliste", dayLoss: 24, yearLoss: 8900, formula: "Absence d'amortissement accéléré & abattements verts non activés", jargons: ["Précompte immobilier", "Droits d'enregistrement", "Société"], change2026: "Révision des abattements fiscaux et incitants régionaux liés à la performance énergétique.", loss: "Sur-imposition des revenus locatifs (-8 900 €/an)" },
         { tier: 5, role: "Analyste du Marché", dayLoss: 21, yearLoss: 7500, formula: "Loyer facial sous-coté de 12 % face aux actifs rénovés du même quartier", jargons: ["Cap rate prime", "Vacance structurelle", "Loyer facial"], change2026: "Polarisation brutale du marché : prime de valeur verte (+14 %) vs décote brune (-19 %).", loss: "Sous-évaluation du loyer de marché (-7 500 €/an)" },
-        { tier: 5, role: "Patrimonial", dayLoss: 96, yearLoss: 35000, formula: "Droits de transmission & décote d'illiquidité sur passoire thermique non arbitrée", jargons: ["Démembrement", "Transmission", "Arbitrage d'actifs"], change2026: "Arbitrage nécessaire entre actifs passoires coûteux et Bâtiments Trophées autofinancés.", loss: "Érosion successorale non anticipée (-35 000 €)" },
+        { tier: 5, role: "Gestionnaire du patrimoine", dayLoss: 96, yearLoss: 35000, formula: "Droits de transmission & décote d'illiquidité sur passoire thermique non arbitrée", jargons: ["Démembrement", "Transmission", "Arbitrage d'actifs"], change2026: "Arbitrage nécessaire entre actifs passoires coûteux et Bâtiments Trophées autofinancés.", loss: "Érosion successorale non anticipée (-35 000 €)" },
         { tier: 6, role: "Gestionnaire Locatif", dayLoss: 13, yearLoss: 4800, formula: "Charges communes et décomptes d'énergie non refacturés par imprécision du bail", jargons: ["Charges récupérables", "État des lieux", "Recouvrement"], change2026: "Transparence obligatoire des décomptes individuels d'énergie et répartition des charges.", loss: "Charges communes non refacturées (-4 800 €/an)" },
         { tier: 6, role: "Expert Bâtiment", dayLoss: 52, yearLoss: 19000, formula: "Ponts thermiques & infiltrations en toiture non traités avant ravalement", jargons: ["Pathologie structurelle", "Étanchéité toiture", "Réception provisoire"], change2026: "Détection systématique des ponts thermiques et défauts d'étanchéité à l'air.", loss: "Infiltrations & dégradation gros œuvre (-19 000 €)" },
         { tier: 7, role: "Agent Immobilier", dayLoss: 25, yearLoss: 9200, formula: "4,5 mois de vacance commerciale liés à l'affichage d'un score PEB pénalisant", jargons: ["Mandat exclusif", "Commercialisation", "Valeur vénale"], change2026: "Affichage obligatoire du score PEB et des coûts énergétiques dès la mise en vitrine.", loss: "Vacance locative prolongée (-9 200 €)" },
@@ -3846,244 +4256,1046 @@
       }
     }
 
+
+    var B4_STATE = { mode: 'tour', domain: 'brique', domainOpen: false, sel: {} };
+
     function renderBabelBody(screen, isFocus) {
+      // =========================================================================
+      // GÉOMÉTRIE CLAUDE RÉTAILLÉE & CALÉE AU PIXEL PRÈS (ZÉRO DÉCALAGE) :
+      // P = 48px par étage | RS = 190 | GY = 914 (sol parvis) | CX = 226
+      // =========================================================================
+      var P = 48, RS = 190, GY = 914, W = 454, H = 990, CX = 224;
+      function yc(k) { return RS + (14 - k) * P + P / 2; }
+      function aR(k) { return 165 - (k - 1) * 1.1; }
+      function bR(k) { return 4 + (GY - yc(k)) * 0.0155; }
+      function yN(k, X) { var a = aR(k), u = Math.max(-1, Math.min(1, X / a)); return yc(k) - bR(k) * Math.sqrt(1 - u * u); }
 
-        const selAct = appState.selectedBabelActor;
+      var ACT = {
+        brique: ["Expert immobilier","Gestionnaire locatif","Expert bâtiment","Agent immobilier","Gestionnaire du patrimoine","Analyste du marché","Fiscaliste","Administration","Financier","Juriste / Avocat","Banquier","Assureur","Courtier","Notaire"],
+        energie: ["Consultant énergie","Organisme de contrôle","Chasseur des primes","Assureur énergie","Fournisseur d'énergie","Juriste énergie","Agrégateur d'effacement","Maintenance","Gestionnaire de réseau","Installateur","Administration énergie","Fabricant","Régulateur","Ingénieur"]
+      };
 
-        // Géométrie cylindrique exacte mesurée sur l'image 1600x900 :
-        // L'horizon caméra est à l'étage 4 (i=3). Au-dessus, les anneaux montent vers le centre ; en-dessous, ils descendent vers le centre.
-        const floorSpecs = [
-          { yBase: 127, tilt: -6.5, sag: -2.2 }, // Étage 1 (haut)
-          { yBase: 245, tilt: -4.2, sag: -1.5 }, // Étage 2
-          { yBase: 355, tilt: -2.0, sag: -0.8 }, // Étage 3
-          { yBase: 458, tilt:  0.0, sag:  0.0 }, // Étage 4 (horizon)
-          { yBase: 568, tilt: +2.0, sag:  0.8 }, // Étage 5
-          { yBase: 676, tilt: +4.0, sag:  1.5 }, // Étage 6
-          { yBase: 766, tilt: +6.0, sag:  2.2 }  // Étage 7 (bas)
-        ];
+      var ACT_INFO = {
+        brique: [
+          ["Étage 01 · Expert immobilier", "Évalue la valeur vénale, la valeur locative et la décote technique ou énergétique d'un bien. Son rapport conditionne le prix de vente, le refinancement bancaire et la crédibilité de la valorisation patrimoniale."],
+          ["Étage 02 · Gestionnaire locatif", "Pilote l'exploitation quotidienne de l'immeuble : baux, indexation des loyers, décomptes de charges récupérables et suivi des locataires. Une imprécision sur les charges ou l'indexation crée une perte récurrente immédiate."],
+          ["Étage 03 · Expert bâtiment", "Diagnostique la structure physique du bâti : ponts thermiques, humidité, toiture, stabilité et conformité technique. Il évite les travaux mal ciblés et les pathologies cachées coûteuses."],
+          ["Étage 04 · Agent immobilier", "Organise la mise en marché, la commercialisation et la négociation entre vendeur et acquéreur. L'affichage du score PEB et la préparation du dossier déterminent directement la rapidité de cession et le prix net obtenu."],
+          ["Étage 05 · Gestionnaire du patrimoine", "Orchestre l'allocation globale des actifs, l'arbitrage entre biens coûteux et actifs performants, ainsi que la stratégie de détention et de transmission pour maximiser la valeur nette long terme."],
+          ["Étage 06 · Analyste du marché", "Étudie les cycles immobiliers, la tension locative, les loyers faciaux et la prime de valeur verte par quartier. Il permet d'acheter, rénover ou arbitrer au bon moment du cycle."],
+          ["Étage 07 · Fiscaliste", "Structure la fiscalité des revenus locatifs, des plus-values, des amortissements et des droits de mutation ou d'enregistrement afin d'éviter la sur-imposition des flux et des travaux."],
+          ["Étage 08 · Administration", "Encadre les permis d'urbanisme, les affectations, le revenu cadastral, le précompte immobilier et les obligations réglementaires PEB. Un défaut de conformité bloque la location ou la revente."],
+          ["Étage 09 · Financier", "Modélise la rentabilité nette, le cash-flow actualisé, le taux de rendement interne (TRI) et l'amortissement des CAPEX pour transformer chaque euro investi enautofinancement mesurable."],
+          ["Étage 10 · Juriste / Avocat", "Sécurise les contrats, baux commerciaux ou résidentiels, servitudes, clauses suspensives et garanties contre les vices cachés afin de protéger juridiquement les revenus et la propriété."],
+          ["Étage 11 · Banquier", "Accorde le levier de crédit, fixe la quotité d'emprunt (LTV), la durée et les conditions financières. La trajectoire énergétique (PEB) influence désormais directement l'accès au financement et les marges."],
+          ["Étage 12 · Assureur", "Couvre les risques d'incendie, de dégâts des eaux, de responsabilité civile immeuble et de perte de loyers. Une mauvaise évaluation des capitaux ou de la conformité expose à la règle proportionnelle."],
+          ["Étage 13 · Courtier", "Met en concurrence les établissements bancaires et assureurs, structure le dossier de financement et négocie les taux, frais et garanties pour optimiser le coût global de la dette."],
+          ["Étage 14 · Notaire", "Authentifie les actes de vente, vérifie les titres de propriété, purge les hypothèques et liquide les droits d'enregistrement. C'est le verrou juridique final de toute transaction immobilière."]
+        ],
+        energie: [
+          ["Étage 01 · Consultant énergie", "Réalise l'audit énergétique global, établit le plan de sous-comptage par usage et trace la feuille de route vers l'autoconsommation et la haute performance PEB."],
+          ["Étage 02 · Organisme de contrôle", "Contrôle légalement la conformité des installations électriques (RGIE), gaz, chaufferies et dispositifs de sécurité. Une non-conformité peut entraîner une mise sous scellés immédiate."],
+          ["Étage 03 · Chasseur des primes", "Identifie, monte et sécurise les primes régionales (Renolution, Mijn VerbouwPremie, primes Wallonie), subventions et incitants fiscaux liés aux travaux de performance énergétique."],
+          ["Étage 04 · Assureur énergie", "Assure les équipements techniques (pompes à chaleur, photovoltaïque, batteries, chaufferies) et la responsabilité décennale des travaux énergétiques sous réserve de conformité."],
+          ["Étage 05 · Fournisseur d'énergie", "Fournit l'électricité et le gaz selon des contrats à prix fixe, variable ou dynamique. Le profil de consommation horaire détermine directement le prix moyen du kWh payé."],
+          ["Étage 06 · Juriste énergie", "Rédige les clauses de garantie de performance énergétique, encadre les contrats de travaux et défend le propriétaire en cas de malfaçon ou de non-atteinte des résultats promis."],
+          ["Étage 07 · Agrégateur d'effacement", "Valorise la flexibilité énergétique du bâtiment (stockage thermique, batteries, pilotage des charges) en monétisant l'effacement lors des pointes du réseau électrique."],
+          ["Étage 08 · Maintenance", "Assure l'entretien préventif, le désembouage hydraulique, le réglage des régulations et le dépannage des installations pour éviter les pannes et la surconsommation."],
+          ["Étage 09 · Gestionnaire de réseau", "Gère le raccordement au réseau de distribution (Sibelga, Fluvius, ORES, RESA), la puissance disponible, le comptage intelligent et l'injection solaire."],
+          ["Étage 10 · Installateur", "Exécute la pose et la mise en service des systèmes de chauffage, ventilation, isolation et production solaire. La qualité de mise en œuvre conditionne le rendement réel."],
+          ["Étage 11 · Administration énergie", "Délivre et contrôle les certificats PEB, les règles Ecodesign et les normes de ventilation. L'absence de preuves documentaires entraîne un déclassement automatique du certificat."],
+          ["Étage 12 · Fabricant", "Conçoit les équipements (chaudières, pompes à chaleur, onduleurs, panneaux) et définit leurs courbes de rendement (COP/EER) et paramètres de régulation optimale."],
+          ["Étage 13 · Régulateur", "Fixe les tarifs de réseau, les règles d'autoconsommation, les certificats verts et les mécanismes de tarification dynamique qui encadrent la rentabilité énergétique."],
+          ["Étage 14 · Ingénieur", "Dimensionne thermiquement et hydrauliquement les installations (déperditions, points de consigne, équilibrage) pour éviter le surdimensionnement et garantir le rendement saisonnier."]
+        ]
+      };
 
-        const renderPhotorealisticTower = (key, title, imgSrc, actors, isEnergy) => {
-          const uid = isEnergy ? "nrg" : "brq";
-          const towerLabel = isEnergy ? "Tour de Babel de l'Énergie" : "Tour de Babel de l'Immobilier (Brique)";
+      var RAW = {
+        brique: [
+          ["Décote|Valorisation & décote technique|Décote technique|Valeur de vente","Valeur vénale|Valorisation par comparaison|Prix surévalué|Prix défendable","Taux de capitalisation|Capitalisation des revenus|Rendement sous-évalué|Valeur capitalisée"],
+          ["Charges|Contrôle des charges récupérables|Charges non refacturées|Charges récupérées","Indexation|Indexation annuelle du loyer|Non-indexation|+2,8% Net","Vacances locatives|Réduction de la vacance|Mois de vide|Relocation rapide"],
+          ["Pont thermique|Audit thermique & pathologie|Déperdition thermique|Rénovation ciblée","Conformité électrique|Contrôle de conformité|Non-conformité, sanction|Installation sûre","Humidité ascensionnelle|Diagnostic d'humidité|Dégradation du bâti|Assainissement"],
+          ["Mandat|Conversion & exclusivité|Vacance prolongée|Mandat exclusif","Offre ferme|Négociation du prix|Offre perdue|Vente sécurisée","Compromis|Sécurisation du compromis|Désistement|Vente conclue"],
+          ["Allocation d'actifs|Diversification du patrimoine|Concentration|Équilibre du portefeuille","Stratégie de transmission|Transmission optimisée|Droits de succession|Pérennité","Horizon d'investissement|Arbitrage de durée|Sortie forcée|Horizon aligné"],
+          ["Cycles|Lecture des cycles|Achat en haut de cycle|Entrée au creux","Heatmaps|Cartographie des prix|Zone surchauffée|Zone sous-valorisée","Scoring de quartier|Scoring multicritère|Quartier en déclin|Quartier porteur"],
+          ["Taxation des loyers|Optimisation fiscale des loyers|Taxation excessive|Loyer mieux taxé","Taxation des plus-values|Gestion de la plus-value|Plus-value taxée plein|Plus-value réduite","Déductibilité des intérêts|Déduction des intérêts|Intérêts non déduits|Déduction maximale"],
+          ["PEB|Conformité PEB|Décote PEB F/G|Subventions","Revenu cadastral|Conformité cadastrale|Revenu cadastral obsolète|Base fiscale juste","Précompte immobilier|Optimisation du précompte|Précompte trop élevé|Précompte réduit"],
+          ["Rendement|Rendement net|Rendement dilué|Rendement optimisé","Cash-flow|Modèle de cash-flow|Cash-flow négatif|+4,2% Cash-flow","Stratégie d'investissement|Industrialisation de la rentabilité|Surcoût d'action|Effet d'échelle"],
+          ["Servitudes|Analyse des servitudes|Servitude cachée|Bien libre de charges","Vices cachés|Protection contre les vices|Vice caché subi|Garantie","Clause suspensive|Sécurisation contractuelle|Nullité de vente|Vente conditionnée"],
+          ["Quotité|Quotité d'emprunt|Refus de prêt|Financement obtenu","Taux fixe/variable|Choix du taux|Surcoût de taux|Taux maîtrisé","Solde restant dû|Amortissement & solde|Capital mal remboursé|Trésorerie"],
+          ["Franchise|Transfert de risques|Franchise mal calibrée|Couverture","RC immeuble|Responsabilité civile|Sinistre non couvert|Risque transféré","Abandon de recours|Clauses de recours|Recours perdu|Recours protégé"],
+          ["Frais de courtage|Optimisation financière|Décote de taux|+1,4% Rendement","Optimisation du dossier|Montage de dossier|Dossier refusé|Dossier accepté","Accord de principe multi-banques|Mise en concurrence|Offre unique|Meilleure offre"],
+          ["Acte authentique|Frais d'acquisition & purge|-2,2% (retards)|Sécurisation","Purge hypothécaire|Purge des hypothèques|Hypothèque oubliée|Titre purgé","Droits d'enregistrement|Optimisation des droits|Droits surpayés|Droits réduits"]
+        ],
+        energie: [
+          ["Plan de comptage|Mesure & comptage|Consommation opaque|Consommation pilotée","Autoconsommation|Optimisation de l'autoconsommation|Surplus mal valorisé|Facture réduite","Bâtiment à énergie positive|Conception à énergie positive|Besoin non couvert|Surplus d'énergie"],
+          ["Tirage insuffisant|Contrôle du tirage|Défaut de tirage|Installation conforme","Défaut d'étanchéité gaz|Contrôle d'étanchéité|Fuite de gaz|Étanchéité validée","Absence de dispositif différentiel|Contrôle électrique|Risque d'électrisation|Installation protégée"],
+          ["Éligibilité|Éligibilité aux aides|Prime manquée|Primes perçues","Cumulabilité|Cumul des primes|Primes non cumulées|Cumul maximal","Taux d'intervention|Taux d'aide|Taux sous-évalué|Aide maximale"],
+          ["Exclusion de garantie|Lecture des exclusions|Sinistre exclu|Couverture claire","Déchéance de garantie|Maintien de la garantie|Garantie perdue|Garantie maintenue","Aggravation du risque|Déclaration du risque|Prime majorée|Prime stable"],
+          ["Contrat à prix fixe|Prix verrouillé|Prix fixe trop haut|Budget stable","Contrat à prix variable|Exposition au marché|Pic de prix|Baisse captée","Contrat dynamique|Tarification dynamique|Pointe subie|Consommation décalée"],
+          ["Garantie décennale|Garantie décennale|Garantie expirée|Recours ouvert","Vices cachés|Protection contre les vices|Vice caché subi|Réparation obtenue","Malfaçons|Recours malfaçons|Travaux à refaire|Reprise sous garantie"],
+          ["Effacement|Valorisation de l'effacement|Effacement non valorisé|Revenus d'effacement","Pilotage des charges|Pilotage des charges|Pointe subie|Charges lissées","Pilotage de la flexibilité|Valorisation de la flexibilité|Flexibilité dormante|Revenus de flex"],
+          ["Maintenance curative|Dépannage|Arrêt prolongé|Remise en service","Maintenance corrective|Correction ciblée|Panne répétée|Défaut éliminé","Maintenance préventive|Plan préventif|Panne imprévue|Disponibilité accrue"],
+          ["Raccordement monophasé|Capacité monophasée|Puissance insuffisante|Raccordement adapté","Raccordement triphasé|Capacité triphasée|Surcoût de raccordement|Puissance disponible","Compteur intelligent|Comptage intelligent|Lecture estimée|Données en temps réel"],
+          ["Puissance de raccordement|Dimensionnement du raccordement|Installation sous-dimensionnée|Installation adaptée","Équilibrage des phases|Équilibrage|Déséquilibre de phases|Phases équilibrées","Surcharge|Protection contre la surcharge|Déclenchements|Installation stable"],
+          ["Certificat PEB|Certification PEB|Décote PEB|Valeur verte","Ventilation type C, type D|Exigences de ventilation|Non-conformité|Conformité","Ecodesign / ErP|Conformité Ecodesign|Produit non conforme|Produit conforme"],
+          ["kWc / kilowatt-crête|Puissance & rendement|Puissance surestimée|Puissance réelle","Dégradation annuelle|Dégradation annuelle|Perte de production|Production garantie","COP / EER|Performance COP/EER|COP dégradé|COP élevé"],
+          ["Certificats verts|Certificats verts|Certificats perdus|Revenus de certificats","Tarif prosumer|Tarif prosumer|Surcoût prosumer|Tarif maîtrisé","Tarif dynamique|Tarif dynamique|Pointe tarifaire|Prix lissé"],
+          ["Dimensionnement|Dimensionnement du système|Surdimensionnement|Système ajusté","Point de consigne|Réglage du point de consigne|Surconsommation|Confort & économie","Rendement|Optimisation du rendement|Rendement dégradé|Rendement maximal"]
+        ]
+      };
 
-          // Teintes encastrées dans la pierre : quasi-invisibles comme une gravure d'origine dans le mur
-          const recessFill   = isEnergy ? "rgba(8, 36, 26, 0.78)" : "rgba(14, 11, 7, 0.78)";
-          const recessStroke = isEnergy ? "rgba(212, 175, 55, 0.55)" : "rgba(212, 175, 55, 0.52)";
-          const labelFill    = isEnergy ? "#e6c875" : "#e6c875";
+      function getEntry(mode, dom, k, idx) {
+        if (mode === 'veille') return ['Veille ' + (idx + 1), 'À définir', 'À définir', 'À définir'];
+        return RAW[dom][k - 1][idx].split('|');
+      }
 
-          let defsPaths = "";
-          let overlayGroups = "";
+      var focusHeader = isFocus ? `
+        <div class="focus-top-bar">
+          <span style="font-size:11px; letter-spacing:0.18em; text-transform:uppercase; color:#f4d58d; font-weight:600;">MODE FOCUS · PANNEAU 4 — TOURS DE BABEL & VEILLE</span>
+          <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeFocusView()">✕ Quitter le mode focus</button>
+        </div>
+      ` : "";
 
-          for (let i = 0; i < 7; i++) {
-            const actL = actors[i * 2];
-            const actR = actors[i * 2 + 1];
-            const isSelL = selAct && selAct.role === actL.role;
-            const isSelR = selAct && selAct.role === actR.role;
+      screen.innerHTML = focusHeader + `
+        <div class="b4-cockpit-wrap" id="b4Wrap" data-domain="${B4_STATE.domain}">
+          <div class="b4-stage" id="b4Stage">
+            <div class="b4-tw" id="b4Tower" style="width:454px;">
+              <canvas id="b4Cv" style="width:454px; height:990px;" role="img" aria-label="Tour cylindrique de verre architectural haute couture de 14 étages plus rez-de-chaussée"></canvas>
+              <svg id="b4Ov" width="477" height="990" viewBox="0 0 477 990" style="width:477px; height:990px;"></svg>
+            </div>
+            <div class="b4-bridge-col" aria-hidden="true"></div>
+            <div class="b4-side">
+              <div class="b4-top">
+                <div class="b4-tabs-row">
+                  <div class="b4-tabs" role="tablist" aria-label="Choix du mode">
+                    <button type="button" class="b4-tab" role="tab" data-mode="tour" aria-selected="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="4" width="10" height="4" rx="0.8"/><rect x="4" y="10" width="7" height="4" rx="0.8"/><rect x="13" y="10" width="7" height="4" rx="0.8"/><rect x="2" y="16" width="6" height="4" rx="0.8"/><rect x="9.5" y="16" width="5" height="4" rx="0.8"/><rect x="16" y="16" width="6" height="4" rx="0.8"/></svg>
+                      <span>Tour de Babel</span>
+                    </button>
+                    <button type="button" class="b4-tab" role="tab" data-mode="veille" aria-selected="false">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+                      <span>Veille &amp; Sentinelle</span>
+                    </button>
+                  </div>
+                  <div class="b4-domain-drawer" id="b4DomainDrawer" role="group" aria-label="Choisir la tour">
+                    <span style="font-size:9px; letter-spacing:0.12em; text-transform:uppercase; color:#94a3b8; padding:0 4px;">Choisir la tour :</span>
+                    <button type="button" class="b4-dom-btn" data-domain="brique" aria-selected="true">Tour Brique</button>
+                    <button type="button" class="b4-dom-btn" data-domain="energie" aria-selected="false">Tour Énergie</button>
+                  </div>
+                </div>
+                <div class="b4-top-divider"></div>
+              </div>
+              <div class="studio-digital-cavity b4-cavity-panel">
+                <div class="b4-ptitle" id="b4Ptitle"></div>
+                <div class="b4-grid b4-head">
+                  <div>Étage</div>
+                  <div>Acteur<br/>métier <button type="button" class="info-i-btn" data-i="actor" title="Comprendre">i</button></div>
+                  <div><span id="b4H2">Jargon</span> <button type="button" class="info-i-btn" data-i="jargon" title="Comprendre">i</button></div>
+                  <div style="text-align:center;">Modèle de<br/>performance <button type="button" class="info-i-btn" data-i="model" title="Comprendre">i</button></div>
+                  <div>
+                    <div style="color:var(--acc); font-size:8.4px; letter-spacing:0.03em; white-space:nowrap; text-align:center;">Pertes &amp; gains industrialisés <button type="button" class="info-i-btn" data-i="loss" title="Comprendre">i</button></div>
+                    <div style="display:grid; grid-template-columns:repeat(2,1fr); color:#93c5fd; font-size:7.6px; line-height:1.15; margin-top:2px; text-align:center;">
+                      <span>Calculé<br/>par an</span>
+                      <span>Calculé<br/>par jour</span>
+                    </div>
+                  </div>
+                  <div style="text-align:center;">Demande<br/>qualifiée <button type="button" class="info-i-btn" data-i="ticket" title="Comprendre">i</button></div>
+                  <div style="text-align:center;">Mise en relation<br/>qualifiée <button type="button" class="info-i-btn" data-i="match" title="Comprendre">i</button></div>
+                </div>
+                <div id="b4Rows"></div>
+              </div>
+              <div class="b4-foot-guide">
+                <div class="b4-step-card"><i>1</i><span><b style="color:#fff;">Choisissez l'acteur</b> : clic sur un étage ou sur une ligne.</span></div>
+                <div class="b4-step-card"><i>2</i><span><b style="color:#fff;">Choisissez son jargon</b> dans la liste déroulante.</span></div>
+                <div class="b4-step-card"><i>3</i><span><b style="color:#fff;">Ouvrez le modèle associé</b> caché derrière le jargon.</span></div>
+                <div class="b4-step-card"><i>4</i><span><b style="color:#fff;">Visualisez</b> le simulateur (espace abonné TEHA™).</span></div>
+                <div class="b4-step-card"><i>5</i><span><b style="color:#fff;">Passez à l'action</b> : demande qualifiée ou mise en relation qualifiée.</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
 
-            const actLStr = JSON.stringify({ tower: towerLabel, towerKey: key, ...actL }).replace(/'/g, "&apos;");
-            const actRStr = JSON.stringify({ tower: towerLabel, towerKey: key, ...actR }).replace(/'/g, "&apos;");
+      // =========================================================================
+      // RENDU 3D ULTRA-NET (SURSAMPLING 4x RETINA, ZÉRO FLOU, ZÉRO LUMIÈRE VERTE)
+      // - Éclairage intérieur naturel et clair IDENTIQUE sur Brique & Énergie
+      // - Brique : Structures métalliques DORÉES (24K brossé) & verre clair
+      // - Énergie : Structures en VERRE FONCÉ / GRAPHITE FUMÉ (sans aucune lumière verte)
+      // =========================================================================
+      var cv = document.getElementById('b4Cv'), SC = 4;
+      cv.width = W * SC; cv.height = H * SC;
+      var c = cv.getContext('2d');
+      c.imageSmoothingEnabled = true;
+      c.imageSmoothingQuality = 'high';
+      var seed = 1;
+      function rnd() { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }
+      function rr(a, b) { return a + rnd() * (b - a); }
+      var D2R = Math.PI / 180;
 
-            const { yBase, tilt, sag } = floorSpecs[i];
-            const hitTop = 54 + i * 108;
-            const hPlaque = 14.5;
+      var PALS = {
+        brique: {
+          // Éclairage intérieur clair chaud naturel identique
+          gTop: '#fffdf5', gMid: '#f2d9a6', gBot: '#7a562c',
+          coreGlow: '255, 224, 165',
+          // Structures métalliques DORÉES (dalles, balcons, garde-corps, meneaux, couronne)
+          edgeLed: '#ffe699',
+          aluDark: '#261b0c', aluMid: '#a6823c', aluHi: '#f7df9c', aluSpec: '#fffbe8',
+          crownSide: '#171108', crownMid: '#423117', crownCenter: '#614822',
+          crownTxtTop: '#ffffff', crownTxtBot: '#f7dc94',
+          facadeTintTop: 'rgba(24, 28, 38, 0.24)',
+          facadeTintMid: 'rgba(40, 36, 30, 0.10)',
+          facadeTintBot: 'rgba(18, 20, 28, 0.28)',
+          glassSky: 'rgba(175, 205, 240,',
+          spill: '245, 210, 148'
+        },
+        energie: {
+          // MÊME éclairage intérieur clair chaud naturel (ZÉRO lumière verte ou bleue !)
+          gTop: '#fffdf5', gMid: '#f2d9a6', gBot: '#7a562c',
+          coreGlow: '255, 224, 165',
+          // Balcons, structures métalliques et couronne sommitale en VERT FONCÉ
+          edgeLed: '#4ade80',
+          aluDark: '#041f14', aluMid: '#0f5c3e', aluHi: '#248f63', aluSpec: '#7cd9b0',
+          crownSide: '#031810', crownMid: '#093b27', crownCenter: '#0f573a',
+          crownTxtTop: '#ffffff', crownTxtBot: '#6ee7b7',
+          facadeTintTop: 'rgba(18, 24, 22, 0.28)',
+          facadeTintMid: 'rgba(24, 32, 28, 0.14)',
+          facadeTintBot: 'rgba(14, 20, 18, 0.32)',
+          glassSky: 'rgba(175, 205, 240,',
+          spill: '245, 210, 148'
+        }
+      };
+      var PAL = PALS.brique, SPR = null;
 
-            // Colonne Gauche : x1 = 548 (bord extérieur) -> x2 = 620 (bord intérieur près de la vitre)
-            const yL1 = yBase;
-            const yL2 = yBase + tilt;
-            const yLm = (yL1 + yL2) / 2 + sag;
+      function makeGlow(rgb) {
+        var s = document.createElement('canvas'); s.width = s.height = 32;
+        var g = s.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16);
+        gr.addColorStop(0, 'rgba(255,255,255,0.95)');
+        gr.addColorStop(0.22, 'rgba(' + rgb + ',0.68)');
+        gr.addColorStop(0.58, 'rgba(' + rgb + ',0.18)');
+        gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+        g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
+        return s;
+      }
 
-            // Colonne Droite (miroir cylindrique exact) : x1 = 948 (bord intérieur) -> x2 = 1020 (bord extérieur)
-            const yR1 = yBase + tilt;
-            const yR2 = yBase;
-            const yRm = (yR1 + yR2) / 2 + sag;
+      function bandPath(rw, topYFn, botYFn) {
+        c.beginPath(); var X, y;
+        for (X = -rw; X <= rw + 0.01; X += 2) { y = topYFn(X); if (X === -rw) c.moveTo(CX + X, y); else c.lineTo(CX + X, y); }
+        for (X = rw; X >= -rw - 0.01; X -= 2) c.lineTo(CX + X, botYFn(X));
+        c.closePath();
+      }
 
-            // Ligne de base typographique courbée strictement parallèle à l'inclinaison de l'étage
-            defsPaths += `<path id="jpArcL-${uid}-${i}" d="M 549,${yL1 + 11.2} Q 584,${yLm + 11.2} 619,${yL2 + 11.2}" />`;
-            defsPaths += `<path id="jpArcR-${uid}-${i}" d="M 949,${yR1 + 11.2} Q 984,${yRm + 11.2} 1019,${yR2 + 11.2}" />`;
+      var SILC = ['#0a0c12', '#11131b', '#151218', '#0c131c', '#131019'];
+      function human(x, yF, h, col, o) {
+        var t = yF - h, sw = h * 0.145, hw = h * 0.10, sh = t + h * 0.175, hip = t + h * (o.seat ? 0.58 : 0.50);
+        c.fillStyle = col;
+        c.beginPath(); c.ellipse(x, t + h * 0.072, h * 0.048, h * 0.065, 0, 0, 6.283); c.fill();
+        if (o.fem) { c.beginPath(); c.ellipse(x, t + h * 0.092, h * 0.064, h * 0.088, 0, 0, 6.283); c.fill(); }
+        c.fillRect(x - h * 0.017, t + h * 0.128, h * 0.034, h * 0.046);
+        c.beginPath();
+        c.moveTo(x - sw, sh + h * 0.022);
+        c.quadraticCurveTo(x - sw, sh - h * 0.005, x - sw * 0.52, sh - h * 0.012);
+        c.lineTo(x + sw * 0.52, sh - h * 0.012);
+        c.quadraticCurveTo(x + sw, sh - h * 0.005, x + sw, sh + h * 0.022);
+        c.lineTo(x + hw, hip); c.lineTo(x - hw, hip); c.closePath(); c.fill();
+        if (o.talk) {
+          c.beginPath();
+          c.moveTo(x - sw, sh + h * 0.02); c.lineTo(x - sw - h * 0.062, sh + h * 0.14);
+          c.lineTo(x - sw - h * 0.02, sh + h * 0.21); c.lineTo(x - sw + h * 0.01, sh + h * 0.13);
+          c.closePath(); c.fill();
+          c.fillRect(x + sw - h * 0.007, sh + h * 0.012, h * 0.035, h * 0.28);
+        } else {
+          c.fillRect(x - sw - h * 0.03, sh + h * 0.012, h * 0.035, h * (o.seat ? 0.20 : 0.29));
+          c.fillRect(x + sw - h * 0.005, sh + h * 0.012, h * 0.035, h * (o.seat ? 0.20 : 0.29));
+        }
+        if (o.seat) {
+          c.fillRect(x - hw * 1.3, hip - h * 0.18, hw * 0.34, h * 0.20);
+          c.fillRect(x - hw * 1.15, hip, hw * 2.15, h * 0.042);
+          c.fillRect(x + hw * 0.55, hip + h * 0.04, hw * 0.42, yF - hip - h * 0.04);
+        } else {
+          if (o.fem) {
+            c.beginPath(); c.moveTo(x - hw, hip); c.lineTo(x + hw, hip); c.lineTo(x + hw * 1.22, hip + h * 0.21); c.lineTo(x - hw * 1.22, hip + h * 0.21); c.closePath(); c.fill();
+            c.fillRect(x - hw * 0.70, hip + h * 0.21, hw * 0.60, yF - hip - h * 0.21);
+            c.fillRect(x + hw * 0.10, hip + h * 0.21, hw * 0.60, yF - hip - h * 0.21);
+          } else {
+            c.fillRect(x - hw * 0.92, hip - 1, hw * 0.84, yF - hip + 1);
+            c.fillRect(x + hw * 0.08, hip - 1, hw * 0.84, yF - hip + 1);
+          }
+        }
+      }
 
-            overlayGroups += `
-              <!-- ÉTAGE ${i + 1} · GAUCHE (${actL.role}) -->
-              <rect class="babel-wall-hit" x="536" y="${hitTop}" width="92" height="98" fill="transparent"
-                    onclick='selectBabelActorTab(${actLStr}, "jargon")' />
-              <g class="babel-jargon-plaque ${isSelL ? 'is-selected' : ''}"
-                 onclick='selectBabelActorTab(${actLStr}, "jargon")'>
-                <!-- Ombre d'encastrement supérieur dans la pierre -->
-                <path d="M 548,${yL1 - 0.8} Q 584,${yLm - 0.8} 620,${yL2 - 0.8}"
-                      fill="none" stroke="rgba(0,0,0,0.9)" stroke-width="1.4" />
-                <!-- Cartouche encastré parallèle à la courbure du cylindre -->
-                <path class="plaque-recess"
-                      d="M 548,${yL1} Q 584,${yLm} 620,${yL2} L 620,${yL2 + hPlaque} Q 584,${yLm + hPlaque} 548,${yL1 + hPlaque} Z"
-                      fill="${isSelL ? (isEnergy ? 'rgba(6, 78, 59, 0.95)' : 'rgba(68, 48, 14, 0.95)') : recessFill}"
-                      stroke="${isSelL ? '#fff3c4' : recessStroke}" stroke-width="${isSelL ? '1.2' : '0.65'}" />
-                <text class="plaque-label" fill="${isSelL ? '#ffffff' : labelFill}" font-family="Cinzel, Georgia, serif" font-size="7.6" font-weight="600" letter-spacing="1.4">
-                  <textPath href="#jpArcL-${uid}-${i}" startOffset="50%" text-anchor="middle">JARGON</textPath>
-                </text>
-              </g>
+      // Plateau de bureau ultra-net : éclairage clair naturel, collaborateurs à l'intérieur,
+      // puis façade vitrée et meneaux (dorés pour Brique, verre foncé pour Énergie)
+      function drawFloorInterior(k) {
+        var rw = aR(k) - 5.5, y0 = yc(k) - 52 - bR(k), y1 = yc(k), mid = yc(k) - 24, i, j, x, y;
+        c.save();
+        bandPath(rw, function (X) { return yN(k + 1, X) + 3; }, function (X) { return yN(k, X) - 3; });
+        c.clip();
 
-              <!-- ÉTAGE ${i + 1} · DROITE (${actR.role}) -->
-              <rect class="babel-wall-hit" x="940" y="${hitTop}" width="92" height="98" fill="transparent"
-                    onclick='selectBabelActorTab(${actRStr}, "jargon")' />
-              <g class="babel-jargon-plaque ${isSelR ? 'is-selected' : ''}"
-                 onclick='selectBabelActorTab(${actRStr}, "jargon")'>
-                <path d="M 948,${yR1 - 0.8} Q 984,${yRm - 0.8} 1020,${yR2 - 0.8}"
-                      fill="none" stroke="rgba(0,0,0,0.9)" stroke-width="1.4" />
-                <path class="plaque-recess"
-                      d="M 948,${yR1} Q 984,${yRm} 1020,${yR2} L 1020,${yR2 + hPlaque} Q 984,${yRm + hPlaque} 948,${yR1 + hPlaque} Z"
-                      fill="${isSelR ? (isEnergy ? 'rgba(6, 78, 59, 0.95)' : 'rgba(68, 48, 14, 0.95)') : recessFill}"
-                      stroke="${isSelR ? '#fff3c4' : recessStroke}" stroke-width="${isSelR ? '1.2' : '0.65'}" />
-                <text class="plaque-label" fill="${isSelR ? '#ffffff' : labelFill}" font-family="Cinzel, Georgia, serif" font-size="7.6" font-weight="600" letter-spacing="1.4">
-                  <textPath href="#jpArcR-${uid}-${i}" startOffset="50%" text-anchor="middle">JARGON</textPath>
-                </text>
-              </g>
-            `;
+        // 1. Éclairage intérieur clair et naturel
+        var g = c.createLinearGradient(0, y0, 0, y1);
+        g.addColorStop(0, PAL.gTop);
+        g.addColorStop(0.45, PAL.gMid);
+        g.addColorStop(1, PAL.gBot);
+        c.fillStyle = g;
+        c.fillRect(CX - rw, y0, 2 * rw, y1 - y0 + 4);
+
+        var core = c.createRadialGradient(CX, mid - 2, 4, CX, mid, rw * 0.88);
+        core.addColorStop(0, 'rgba(255, 254, 248, 0.72)');
+        core.addColorStop(0.48, 'rgba(' + PAL.coreGlow + ', 0.28)');
+        core.addColorStop(1, 'rgba(10, 14, 24, 0.42)');
+        c.fillStyle = core;
+        c.fillRect(CX - rw, y0, 2 * rw, y1 - y0 + 4);
+
+        // 2. Plafond architectural à luminaires LED encastrés nets
+        var yCe = yc(k + 1) + 4, fr = [0.24, 0.50, 0.76, 0.92], bK = bR(k + 1) / aR(k + 1);
+        for (i = 0; i < fr.length; i++) {
+          var rf = fr[i], n = Math.max(8, Math.round(6.283 * rf * rw / 12)), ph = rnd() * 6.283;
+          for (j = 0; j < n; j++) {
+            var a = ph + j * 6.283 / n;
+            x = CX + rf * rw * Math.sin(a);
+            y = yCe - bK * rf * rw * Math.cos(a);
+            c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.42;
+            c.drawImage(SPR, x - 8, y - 8, 16, 16);
+            c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+            c.fillStyle = '#ffffff'; c.fillRect(x - 2.2, y - 0.5, 4.4, 1.0);
+          }
+        }
+
+        // 3. Colonnes porteuses intérieures
+        var cols = [-74, -44, -14, 14, 44, 74];
+        for (j = 0; j < cols.length; j++) {
+          var an = cols[j] * D2R; x = CX + 0.62 * rw * Math.sin(an); var cw = 2.0 + 2.4 * Math.cos(an);
+          c.fillStyle = PAL.aluHi; c.fillRect(x - cw / 2, y0, cw * 0.55, y1 - y0 + 4);
+          c.fillStyle = PAL.aluDark; c.fillRect(x - cw / 2 + cw * 0.55, y0, cw * 0.45, y1 - y0 + 4);
+        }
+
+        // 4. Collaborateurs & postes de travail strictement à l'intérieur
+        var nd = 3 + Math.floor(rnd() * 2), np = 5 + Math.floor(rnd() * 3), tries = 0, px = [];
+        function placeInside(rf, phi) {
+          var X0 = rf * (rw - 12) * Math.sin(phi);
+          return { x: CX + X0, y: yN(k, X0) - 7.5 };
+        }
+        for (i = 0; i < nd; i++) {
+          var p = placeInside(rr(0.28, 0.82), rr(-58, 58) * D2R);
+          c.fillStyle = '#1c1814'; c.fillRect(p.x - 10, p.y - 8.5, 20, 1.8);
+          c.fillRect(p.x - 9, p.y - 6.7, 1.2, 6.7); c.fillRect(p.x + 7.8, p.y - 6.7, 1.2, 6.7);
+          c.fillStyle = PAL.aluHi; c.fillRect(p.x - 10, p.y - 9, 20, 0.7);
+          c.fillStyle = '#e0f2fe'; c.fillRect(p.x + 1.5, p.y - 14.2, 6.2, 4.4);
+          c.globalCompositeOperation = 'lighter'; c.globalAlpha = 0.42;
+          c.drawImage(SPR, p.x - 2.5, p.y - 18, 14, 14);
+          c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+          human(p.x - 2.6, p.y, 20.5, SILC[Math.floor(rnd() * 5)], { seat: 1, fem: rnd() < 0.42 });
+          px.push(p.x - 2.6);
+        }
+
+        while (px.length < np + 3 && tries++ < 35) {
+          var q = placeInside(rr(0.25, 0.84), rr(-60, 60) * D2R), ok = true;
+          for (i = 0; i < px.length; i++) if (Math.abs(px[i] - q.x) < 9.5) ok = false;
+          if (!ok) continue; px.push(q.x);
+          var isPair = rnd() < 0.45;
+          human(q.x, q.y, rr(23.5, 27.5), SILC[Math.floor(rnd() * 5)], { fem: rnd() < 0.42, talk: isPair });
+          if (isPair) {
+            var q2 = { x: q.x + 6.4, y: q.y };
+            human(q2.x, q2.y, rr(23.0, 27.0), SILC[Math.floor(rnd() * 5)], { fem: rnd() < 0.5, talk: 1 });
+            px.push(q2.x);
+          }
+        }
+
+        // 5. Vitrage extérieur : clair sur Brique, verre foncé architectural sur Énergie
+        var facadeGlass = c.createLinearGradient(0, y0, 0, y1);
+        facadeGlass.addColorStop(0, PAL.facadeTintTop);
+        facadeGlass.addColorStop(0.5, PAL.facadeTintMid);
+        facadeGlass.addColorStop(1, PAL.facadeTintBot);
+        c.fillStyle = facadeGlass;
+        c.fillRect(CX - rw, y0, 2 * rw, y1 - y0 + 4);
+
+        // Reflet net du ciel nocturne en haut du vitrage
+        var skyRef = c.createLinearGradient(0, y0, 0, y0 + (y1 - y0) * 0.56);
+        skyRef.addColorStop(0, PAL.glassSky + '0.24)');
+        skyRef.addColorStop(1, PAL.glassSky + '0)');
+        c.fillStyle = skyRef;
+        c.fillRect(CX - rw, y0, 2 * rw, y1 - y0 + 4);
+
+        // Reflets spéculaires courbes ultra-nets
+        var spec1 = c.createLinearGradient(CX - rw * 0.48, 0, CX - rw * 0.34, 0);
+        spec1.addColorStop(0, 'rgba(255,255,255,0)');
+        spec1.addColorStop(0.45, 'rgba(255,255,255,0.20)');
+        spec1.addColorStop(0.7, 'rgba(215,240,255,0.08)');
+        spec1.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = spec1;
+        c.fillRect(CX - rw * 0.48, y0, rw * 0.14, y1 - y0 + 4);
+
+        c.fillStyle = 'rgba(255,255,255,0.14)';
+        c.fillRect(CX - rw * 0.31, y0, rw * 0.014, y1 - y0 + 4);
+        c.fillStyle = 'rgba(215,240,255,0.10)';
+        c.fillRect(CX + rw * 0.30, y0, rw * 0.042, y1 - y0 + 4);
+
+        // Meneaux verticaux (dorés pour Brique, verre foncé graphite pour Énergie)
+        for (j = -13; j <= 13; j++) {
+          var th = j * 6.5 * D2R; x = CX + rw * Math.sin(th); var cs = Math.cos(th);
+          var mw = 1.0 + 1.25 * cs;
+          c.fillStyle = 'rgba(7, 10, 16, ' + (0.68 + 0.28 * cs).toFixed(2) + ')';
+          c.fillRect(x - mw / 2, y0, mw, y1 - y0 + 4);
+          c.fillStyle = (B4_STATE.domain === 'brique' ? 'rgba(247, 223, 156, ' : 'rgba(74, 175, 130, ') + (0.42 * cs).toFixed(2) + ')';
+          c.fillRect(x + (th > 0 ? -mw * 0.5 - 0.6 : mw * 0.5), y0, 0.6, y1 - y0 + 4);
+        }
+
+        // Courbure cylindrique réaliste
+        var ed = c.createLinearGradient(CX - rw, 0, CX + rw, 0);
+        ed.addColorStop(0, 'rgba(1, 3, 8, 0.94)');
+        ed.addColorStop(0.05, 'rgba(2, 5, 12, 0.64)');
+        ed.addColorStop(0.16, 'rgba(3, 7, 16, 0.18)');
+        ed.addColorStop(0.30, 'rgba(3, 7, 16, 0)');
+        ed.addColorStop(0.70, 'rgba(3, 7, 16, 0)');
+        ed.addColorStop(0.84, 'rgba(3, 7, 16, 0.20)');
+        ed.addColorStop(0.95, 'rgba(2, 5, 12, 0.64)');
+        ed.addColorStop(1, 'rgba(1, 3, 8, 0.94)');
+        c.fillStyle = ed;
+        c.fillRect(CX - rw, y0, 2 * rw, y1 - y0 + 4);
+        c.restore();
+      }
+
+      // Dalle de balcon (métal doré sur Brique, verre foncé sur Énergie)
+      function drawSlab(k) {
+        var a = aR(k), X;
+        for (var d = 0; d < 5; d++) {
+          c.beginPath();
+          for (X = -a + 3; X <= a - 3; X += 3) { var y = yN(k, X) + 3.4 + d; if (X === -a + 3) c.moveTo(CX + X, y); else c.lineTo(CX + X, y); }
+          c.strokeStyle = 'rgba(0,0,0,' + (0.44 * (1 - d / 5)).toFixed(2) + ')'; c.lineWidth = 1.2; c.stroke();
+        }
+        c.beginPath();
+        for (X = -a; X <= a + 0.01; X += 2) { var yy = yN(k, X) - 3; if (X === -a) c.moveTo(CX + X, yy); else c.lineTo(CX + X, yy); }
+        for (X = a; X >= -a - 0.01; X -= 2) c.lineTo(CX + X, yN(k, X) + 3);
+        c.closePath();
+        var g = c.createLinearGradient(CX - a, 0, CX + a, 0);
+        g.addColorStop(0, PAL.aluDark);
+        g.addColorStop(0.22, PAL.aluMid);
+        g.addColorStop(0.50, PAL.aluSpec);
+        g.addColorStop(0.78, PAL.aluMid);
+        g.addColorStop(1, PAL.aluDark);
+        c.fillStyle = g; c.fill();
+
+        c.beginPath();
+        for (X = -a; X <= a + 0.01; X += 2) { var y2 = yN(k, X) - 3; if (X === -a) c.moveTo(CX + X, y2); else c.lineTo(CX + X, y2); }
+        c.strokeStyle = B4_STATE.domain === 'brique' ? 'rgba(255, 250, 224, 0.92)' : 'rgba(125, 215, 175, 0.78)';
+        c.lineWidth = 0.85; c.stroke();
+
+        // Fin filet lumineux net sous la dalle (sans halo flou excessif)
+        c.beginPath();
+        for (X = -a + 3; X <= a - 3 + 0.01; X += 2) { var y3 = yN(k, X) + 3.4; if (X === -a + 3) c.moveTo(CX + X, y3); else c.lineTo(CX + X, y3); }
+        c.strokeStyle = PAL.edgeLed; c.lineWidth = 1.1; c.stroke();
+      }
+
+      // Garde-corps vitré avec main courante dorée (Brique) ou verre foncé (Énergie)
+      function drawRail(k) {
+        var a = aR(k), X, th;
+        c.beginPath();
+        for (X = -a + 1; X <= a - 1 + 0.01; X += 2) { var y = yN(k, X) - 11; if (X === -a + 1) c.moveTo(CX + X, y); else c.lineTo(CX + X, y); }
+        for (X = a - 1; X >= -a + 1 - 0.01; X -= 2) c.lineTo(CX + X, yN(k, X) - 3);
+        c.closePath();
+        c.fillStyle = B4_STATE.domain === 'brique' ? 'rgba(225, 240, 255, 0.14)' : 'rgba(6, 48, 32, 0.38)';
+        c.fill();
+
+        for (th = -84; th <= 84; th += 4) {
+          var x = CX + (a - 1) * Math.sin(th * D2R), cs = Math.cos(th * D2R);
+          c.strokeStyle = (B4_STATE.domain === 'brique' ? 'rgba(255, 245, 215, ' : 'rgba(95, 195, 150, ') + (0.16 + 0.30 * cs).toFixed(2) + ')';
+          c.lineWidth = 0.4 + 0.45 * cs;
+          c.beginPath(); c.moveTo(x, yN(k, x - CX) - 3); c.lineTo(x, yN(k, x - CX) - 11); c.stroke();
+        }
+        c.beginPath();
+        for (X = -a + 1; X <= a - 1 + 0.01; X += 2) { var y4 = yN(k, X) - 11; if (X === -a + 1) c.moveTo(CX + X, y4); else c.lineTo(CX + X, y4); }
+        c.strokeStyle = PAL.aluSpec; c.lineWidth = 1.1; c.stroke();
+      }
+
+      function drawCurvedCrownText(txt, fontSpec, yCenter, arcSag, isMain) {
+        c.save();
+        c.font = fontSpec;
+        c.textAlign = 'center';
+        c.textBaseline = 'middle';
+        var totalW = 0, i, widths = [];
+        var letterSpacing = isMain ? 3.2 : 4.2;
+        for (i = 0; i < txt.length; i++) {
+          var w = c.measureText(txt[i]).width;
+          widths.push(w);
+          totalW += w + (i < txt.length - 1 ? letterSpacing : 0);
+        }
+        var curX = CX - totalW / 2;
+        var halfSpan = aR(15) - 14;
+        for (i = 0; i < txt.length; i++) {
+          var chCenter = curX + widths[i] / 2;
+          var u = Math.max(-1, Math.min(1, (chCenter - CX) / halfSpan));
+          var yOff = -arcSag * Math.sqrt(Math.max(0, 1 - u * u)) + arcSag * 0.65;
+          var slope = (u * arcSag) / (halfSpan * Math.sqrt(Math.max(0.15, 1 - u * u)));
+          var angle = Math.atan(slope) * 0.65;
+
+          c.save();
+          c.translate(chCenter, yCenter + yOff);
+          c.rotate(angle);
+          c.fillStyle = 'rgba(0, 0, 0, 0.94)';
+          c.fillText(txt[i], 0.9, 1.2);
+          var gr = c.createLinearGradient(0, -10, 0, 10);
+          gr.addColorStop(0, PAL.crownTxtTop);
+          gr.addColorStop(1, PAL.crownTxtBot);
+          c.fillStyle = gr;
+          c.fillText(txt[i], 0, 0);
+          c.restore();
+
+          curX += widths[i] + letterSpacing;
+        }
+        c.restore();
+      }
+
+      // Enseigne sommitale lisse centrée (dorée pour Brique, verre foncé pour Énergie)
+      function drawSmoothCrown(mode, domain) {
+        var k = 15, rw = aR(k) - 3;
+        var yTop = 76;
+        var yBot = yN(k, 0) - 3;
+
+        c.save();
+        c.beginPath();
+        for (var X = -rw; X <= rw + 0.01; X += 2) {
+          var yt = yTop - bR(16) * Math.sqrt(Math.max(0, 1 - (X / rw) * (X / rw)));
+          if (X === -rw) c.moveTo(CX + X, yt); else c.lineTo(CX + X, yt);
+        }
+        for (var X2 = rw; X2 >= -rw - 0.01; X2 -= 2) {
+          c.lineTo(CX + X2, yN(k, X2) - 3);
+        }
+        c.closePath();
+        c.clip();
+
+        var g = c.createLinearGradient(CX - rw, 0, CX + rw, 0);
+        g.addColorStop(0, PAL.crownSide);
+        g.addColorStop(0.24, PAL.crownMid);
+        g.addColorStop(0.50, PAL.crownCenter);
+        g.addColorStop(0.76, PAL.crownMid);
+        g.addColorStop(1, PAL.crownSide);
+        c.fillStyle = g;
+        c.fillRect(CX - rw, yTop - 16, 2 * rw, yBot - yTop + 26);
+
+        var spec = c.createLinearGradient(CX - rw * 0.45, 0, CX - rw * 0.28, 0);
+        spec.addColorStop(0, 'rgba(255,255,255,0)');
+        spec.addColorStop(0.5, 'rgba(255,255,255,0.11)');
+        spec.addColorStop(1, 'rgba(255,255,255,0)');
+        c.fillStyle = spec;
+        c.fillRect(CX - rw * 0.45, yTop - 16, rw * 0.17, yBot - yTop + 26);
+
+        var line1 = (mode === 'veille') ? 'LA VEILLE DU MARCHÉ' : 'LA TOUR DE BABEL';
+        var line2 = (domain === 'brique') ? 'BRIQUE' : 'ÉNERGIE';
+        var f1 = (mode === 'veille') ? '700 15.5px Cinzel,Georgia,serif' : '700 17.5px Cinzel,Georgia,serif';
+        drawCurvedCrownText(line1, f1, 106, 9.5, true);
+        drawCurvedCrownText(line2, '600 11.5px Inter,sans-serif', 132, 8.5, false);
+        c.restore();
+
+        c.beginPath();
+        for (var X3 = -rw; X3 <= rw + 0.01; X3 += 2) {
+          var yRim = yTop - bR(16) * Math.sqrt(Math.max(0, 1 - (X3 / rw) * (X3 / rw)));
+          if (X3 === -rw) c.moveTo(CX + X3, yRim); else c.lineTo(CX + X3, yRim);
+        }
+        c.strokeStyle = PAL.aluHi;
+        c.lineWidth = 1.4;
+        c.stroke();
+      }
+
+      // =========================================================================
+      // REZ-DE-CHAUSSÉE ULTRA-RÉALISTE DESIGN MODERNE (yc(1) -> GY = 914) :
+      // Architecture contemporaine de siège social :
+      // - Double hauteur vitrée sans cadre lourd, plafond bois-laiton & gorges LED linéaires
+      // - Mur sculptural en travertin sombre rainuré + totem numérique vertical
+      // - Banque d'accueil monolithe rétro-éclairée avec 2 postes d'accueil
+      // - Salon d'attente design contemporain (canapé bas, 2 fauteuils lounge, table basse)
+      // - Grande porte tambour vitrée motorisée & parvis en dalles de granit nettes
+      // =========================================================================
+      function drawLobby() {
+        var rw = aR(1) - 5.5, j, x, X, top = function (X) { return yN(1, X) + 3; };
+        c.save();
+        c.beginPath();
+        for (X = -rw; X <= rw + 0.01; X += 2) { var y = top(X); if (X === -rw) c.moveTo(CX + X, y); else c.lineTo(CX + X, y); }
+        c.lineTo(CX + rw, GY); c.lineTo(CX - rw, GY); c.closePath();
+        c.clip();
+
+        // 1. Volume intérieur clair chaleureux d'un grand hall contemporain
+        var g = c.createLinearGradient(0, yc(1) - 10, 0, GY);
+        g.addColorStop(0, '#fffdf7');
+        g.addColorStop(0.32, '#f5e4c3');
+        g.addColorStop(0.72, '#c49a64');
+        g.addColorStop(1, '#594025');
+        c.fillStyle = g;
+        c.fillRect(CX - rw, yc(1) - 10, 2 * rw, GY - yc(1) + 10);
+
+        var rg = c.createRadialGradient(CX, GY - 34, 4, CX, GY - 34, rw * 0.95);
+        rg.addColorStop(0, 'rgba(255, 254, 248, 0.88)');
+        rg.addColorStop(0.55, 'rgba(250, 232, 192, 0.36)');
+        rg.addColorStop(1, 'rgba(18, 16, 14, 0.34)');
+        c.fillStyle = rg;
+        c.fillRect(CX - rw, yc(1) - 10, 2 * rw, GY - yc(1) + 10);
+
+        // 2. Plafond architectural contemporain à lames & rubans LED continus
+        c.fillStyle = 'rgba(32, 24, 16, 0.28)';
+        c.fillRect(CX - rw, yc(1) + 2, 2 * rw, 9);
+        for (j = -11; j <= 11; j++) {
+          x = CX + rw * 0.92 * Math.sin(j * 8 * D2R);
+          var yy = yN(1, x - CX) + 8.5;
+          c.fillStyle = '#ffffff';
+          c.fillRect(x - 2.6, yy - 0.6, 5.2, 1.2);
+        }
+        // Luminaires linéaires architecturaux suspendus
+        [-84, 84].forEach(function (lx) {
+          c.strokeStyle = 'rgba(40, 32, 22, 0.55)'; c.lineWidth = 0.65;
+          c.beginPath();
+          c.moveTo(CX + lx - 18, yc(1) + 7); c.lineTo(CX + lx - 18, yc(1) + 17);
+          c.moveTo(CX + lx + 18, yc(1) + 7); c.lineTo(CX + lx + 18, yc(1) + 17);
+          c.stroke();
+          c.fillStyle = '#ffffff';
+          c.fillRect(CX + lx - 21, yc(1) + 17, 42, 2.0);
+        });
+
+        // 3. Paroi architecturale arrière en travertin sombre rainuré + ascenseurs vitrés au fond
+        c.fillStyle = '#241d17';
+        c.fillRect(CX - 126, GY - 54, 86, 54);
+        // Rainures verticales fines sur le mur en pierre sombre
+        c.fillStyle = 'rgba(255, 248, 230, 0.08)';
+        for (var rx = -122; rx <= -44; rx += 4) {
+          c.fillRect(CX + rx, GY - 54, 1, 54);
+        }
+        // Enseigne murale rétro-éclairée minimaliste derrière la réception
+        c.fillStyle = '#fff9e6';
+        c.fillRect(CX - 102, GY - 42, 36, 4.5);
+        c.fillStyle = 'rgba(255, 249, 230, 0.45)';
+        c.fillRect(CX - 94, GY - 35, 20, 1.4);
+
+        // Réceptionniste debout/assis derrière la banque d'accueil + écran fin
+        human(CX - 82, GY - 15, 24.5, '#12151e', { fem: 1, seat: 1 });
+        c.fillStyle = '#e0f2fe';
+        c.fillRect(CX - 70, GY - 26, 7.5, 4.8);
+
+        // Banque d'accueil monolithe contemporaine (pierre noire + gorge LED chaude horizontale + plateau clair)
+        c.fillStyle = '#12100e';
+        c.fillRect(CX - 122, GY - 18, 78, 18);
+        c.fillStyle = '#fff3cf';
+        c.fillRect(CX - 124, GY - 20.5, 82, 2.5);
+        c.fillStyle = '#ffe299';
+        c.fillRect(CX - 120, GY - 11, 74, 1.3);
+
+        // 4. Zone Lounge moderne à droite : mur de verre dépoli, canapé bas contemporain,
+        //    fauteuil design, table basse & plante architecturale haute
+        c.fillStyle = '#1f1b18';
+        c.fillRect(CX + 42, GY - 54, 84, 54);
+        c.fillStyle = 'rgba(255, 250, 238, 0.14)';
+        c.fillRect(CX + 46, GY - 50, 76, 46);
+
+        // Canapé moderne bas en cuir cognac/anthracite
+        c.fillStyle = '#191614';
+        c.fillRect(CX + 48, GY - 13, 34, 13);
+        c.fillStyle = '#3b2c22';
+        c.fillRect(CX + 49, GY - 11, 32, 4.5);
+        // Table basse architecturale
+        c.fillStyle = '#e2e8f0';
+        c.fillRect(CX + 86, GY - 6.5, 16, 1.4);
+        c.fillStyle = '#1e2430';
+        c.fillRect(CX + 88, GY - 5.1, 1.3, 5.1);
+        c.fillRect(CX + 99, GY - 5.1, 1.3, 5.1);
+        // Fauteuil lounge contemporain
+        c.fillStyle = '#191614';
+        c.fillRect(CX + 106, GY - 14, 16, 14);
+        c.fillStyle = '#3b2c22';
+        c.fillRect(CX + 107, GY - 11.5, 14, 4.5);
+        // Plante architecturale en bac minéral
+        c.fillStyle = '#14171f';
+        c.fillRect(CX + 30, GY - 11, 8, 11);
+        c.fillStyle = '#1b3b28';
+        c.beginPath(); c.arc(CX + 34, GY - 16, 5.5, 0, 6.283); c.fill();
+        c.beginPath(); c.arc(CX + 31, GY - 21, 4.2, 0, 6.283); c.fill();
+
+        // 5. Grande porte tambour vitrée motorisée au centre + auvent contemporain
+        c.fillStyle = '#090b10'; c.fillRect(CX - 23, GY - 60, 46, 60);
+        c.fillStyle = '#fff9eb'; c.fillRect(CX - 20.5, GY - 57.5, 19, 57.5); c.fillRect(CX + 1.5, GY - 57.5, 19, 57.5);
+        c.fillStyle = PAL.aluHi; c.fillRect(CX - 0.8, GY - 58, 1.6, 58);
+        c.fillStyle = '#94a3b8'; c.fillRect(CX - 5.5, GY - 32, 1.5, 11); c.fillRect(CX + 4.0, GY - 32, 1.5, 11);
+        // Auvent architectural fin avec sous-face lumineuse
+        c.fillStyle = '#10131a'; c.fillRect(CX - 30, GY - 63, 60, 3.8);
+        c.fillStyle = '#fff4d4'; c.fillRect(CX - 29, GY - 59.5, 58, 1.1);
+
+        // 6. Colonnes porteuses cylindriques élancées du RDC
+        for (j = -7; j <= 7; j++) {
+          var th = j * 11 * D2R; x = CX + rw * Math.sin(th); var cs = Math.cos(th), cw = 2.0 + 3.8 * cs;
+          c.fillStyle = PAL.aluHi; c.fillRect(x - cw / 2, yc(1) - 10, cw * 0.6, GY - yc(1) + 10);
+          c.fillStyle = PAL.aluDark; c.fillRect(x - cw / 2 + cw * 0.6, yc(1) - 10, cw * 0.4, GY - yc(1) + 10);
+        }
+
+        // 7. Reflets vitrés nets du RDC (sans flou)
+        var ed = c.createLinearGradient(CX - rw, 0, CX + rw, 0);
+        ed.addColorStop(0, 'rgba(2,5,12,.88)'); ed.addColorStop(0.12, 'rgba(2,5,12,.28)'); ed.addColorStop(0.3, 'rgba(2,5,12,0)'); ed.addColorStop(0.7, 'rgba(2,5,12,0)'); ed.addColorStop(0.88, 'rgba(2,5,12,.28)'); ed.addColorStop(1, 'rgba(2,5,12,.88)');
+        c.fillStyle = ed; c.fillRect(CX - rw, yc(1) - 10, 2 * rw, GY - yc(1) + 10);
+        c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(CX - rw * 0.48, yc(1) - 10, rw * 0.085, GY - yc(1) + 10);
+        c.restore();
+        c.fillStyle = '#080a0f'; c.fillRect(CX - rw - 2, GY - 3, 2 * rw + 4, 3);
+      }
+
+      // Silhouette réaliste d'un dirigeant en costume trois-pièces vu de dos entrant par la porte
+      function executiveEnteringDoor(x, fy, sc) {
+        c.save();
+        c.translate(x, fy);
+        c.scale(sc, sc);
+
+        var suitGrad = c.createLinearGradient(-10, -68, 10, 0);
+        suitGrad.addColorStop(0, '#1e2430');
+        suitGrad.addColorStop(0.3, '#0b0e14');
+        suitGrad.addColorStop(0.7, '#090b10');
+        suitGrad.addColorStop(1, '#232936');
+
+        c.fillStyle = '#141214';
+        c.beginPath(); c.ellipse(0, -62.5, 4.1, 5.0, 0, 0, 6.283); c.fill();
+        c.fillStyle = 'rgba(241, 245, 249, 0.78)';
+        c.fillRect(-2.1, -57.2, 4.2, 1.3);
+
+        c.fillStyle = suitGrad;
+        c.beginPath();
+        c.moveTo(-8.2, -52.5);
+        c.quadraticCurveTo(-8.0, -56.0, -3.2, -56.2);
+        c.lineTo(3.2, -56.2);
+        c.quadraticCurveTo(8.0, -56.0, 8.2, -52.5);
+        c.lineTo(6.6, -31.5);
+        c.lineTo(7.1, -26.5);
+        c.lineTo(-7.1, -26.5);
+        c.lineTo(-6.6, -31.5);
+        c.closePath();
+        c.fill();
+
+        c.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        c.lineWidth = 0.6;
+        c.beginPath(); c.moveTo(0, -35); c.lineTo(0, -26.8); c.stroke();
+
+        c.fillStyle = '#0a0c12';
+        c.beginPath();
+        c.moveTo(-5.6, -27); c.lineTo(-0.7, -27);
+        c.lineTo(-1.3, -1.5); c.lineTo(-5.8, -1.5); c.lineTo(-5.0, -3.5);
+        c.closePath(); c.fill();
+
+        c.beginPath();
+        c.moveTo(0.7, -27); c.lineTo(5.6, -27);
+        c.lineTo(6.0, -4.0); c.lineTo(7.3, -2.5); c.lineTo(2.0, -2.5);
+        c.closePath(); c.fill();
+
+        c.fillStyle = suitGrad;
+        c.beginPath();
+        c.moveTo(-8.2, -53.2); c.lineTo(-5.9, -52.8);
+        c.lineTo(-7.0, -29.5); c.lineTo(-9.3, -29.8);
+        c.closePath(); c.fill();
+
+        c.beginPath();
+        c.moveTo(5.9, -52.8); c.lineTo(8.2, -53.2);
+        c.lineTo(9.5, -29.8); c.lineTo(7.2, -29.5);
+        c.closePath(); c.fill();
+
+        c.fillStyle = '#14100d';
+        c.fillRect(6.2, -30.2, 10.4, 7.6);
+        c.strokeStyle = 'rgba(244, 213, 141, 0.48)';
+        c.lineWidth = 0.65;
+        c.strokeRect(6.4, -30.0, 10.0, 7.2);
+
+        c.strokeStyle = 'rgba(' + PAL.spill + ', 0.58)';
+        c.lineWidth = 0.85;
+        c.beginPath();
+        c.arc(0, -62.5, 4.3, -2.4, -0.7);
+        c.stroke();
+        c.beginPath();
+        c.moveTo(-7.8, -54.2);
+        c.quadraticCurveTo(0, -57.2, 7.8, -54.2);
+        c.stroke();
+
+        c.restore();
+      }
+
+      // Parvis en dalles de granit sombre ultra-net (ZÉRO c.filter='blur' !)
+      function drawGround() {
+        var g = c.createLinearGradient(0, GY, 0, H); g.addColorStop(0, '#090c12'); g.addColorStop(1, '#020306');
+        c.fillStyle = g; c.fillRect(0, GY, W, H - GY);
+
+        // Reflet architectural net du hall sur le parvis poli (sans filtre flou)
+        c.save();
+        c.translate(0, 2 * GY);
+        c.scale(1, -1);
+        c.globalAlpha = 0.32;
+        c.drawImage(cv, 0, (GY - 64) * SC, W * SC, 64 * SC, 0, GY - 64, W, 64);
+        c.restore();
+
+        var fd = c.createLinearGradient(0, GY, 0, GY + 66); fd.addColorStop(0, 'rgba(2,3,6,0.15)'); fd.addColorStop(1, 'rgba(2,3,6,1)');
+        c.fillStyle = fd; c.fillRect(0, GY, W, 66);
+        var sp = c.createRadialGradient(CX, GY + 4, 2, CX, GY + 4, 200); sp.addColorStop(0, 'rgba(' + PAL.spill + ',.28)'); sp.addColorStop(1, 'rgba(' + PAL.spill + ',0)');
+        c.save(); c.translate(0, GY); c.scale(1, 0.2); c.translate(0, -GY - 4); c.fillStyle = sp; c.fillRect(0, GY - 40, W, 300); c.restore();
+        c.strokeStyle = 'rgba(148,163,184,.09)'; c.lineWidth = 0.9;
+        [8, 18, 32, 52].forEach(function (d) { c.beginPath(); c.moveTo(0, GY + d); c.lineTo(W, GY + d); c.stroke(); });
+        for (var i = -9; i <= 9; i++) { c.beginPath(); c.moveTo(CX + i * 20, GY); c.lineTo(CX + i * 70, H); c.stroke(); }
+
+        var mx = CX, fy = GY + 21, sc = 0.84;
+        c.save(); c.fillStyle = 'rgba(0,0,0,.55)'; c.beginPath(); c.ellipse(mx, fy + 0.5, 10, 2.2, 0, 0, 6.283); c.fill(); c.restore();
+        c.save(); c.globalAlpha = 0.24; c.translate(0, fy * (1 + 0.34)); c.scale(1, -0.34); executiveEnteringDoor(mx, fy, sc); c.restore();
+        executiveEnteringDoor(mx, fy, sc);
+      }
+
+      function drawTower(domain, mode) {
+        PAL = PALS[domain]; SPR = makeGlow(PAL.coreGlow); seed = 20261215;
+        c.setTransform(SC, 0, 0, SC, 0, 0); c.clearRect(0, 0, W, H);
+        var bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#010205'); bg.addColorStop(1, '#040710');
+        c.fillStyle = bg; c.fillRect(0, 0, W, H);
+        for (var k = 14; k >= 1; k--) drawFloorInterior(k);
+        drawLobby();
+        drawSmoothCrown(mode, domain);
+        for (k = 15; k >= 1; k--) { drawSlab(k); if (k <= 14) drawRail(k); }
+        drawGround();
+      }
+
+      // =========================================================================
+      // SURCOUCHE INTERACTIVE SANS CARRÉ DE DESSIN :
+      // Reflet vitré doux qui suit la courbe cylindrique + arête LED du balcon
+      // =========================================================================
+      var ov = document.getElementById('b4Ov');
+      function floorPoly(k) {
+        var a = aR(k), X, pts = [];
+        for (X = -a; X <= a + 0.01; X += 6) pts.push((CX + X).toFixed(1) + ',' + (yN(k + 1, X) + 3).toFixed(1));
+        for (X = a; X >= -a - 0.01; X -= 6) pts.push((CX + X).toFixed(1) + ',' + (yN(k, X) + 3).toFixed(1));
+        return pts.join(' ');
+      }
+      function balconyArcPath(k) {
+        var a = aR(k), d = '';
+        for (var X = -a; X <= a + 0.01; X += 6) {
+          var y = yN(k, X);
+          d += (X === -a ? 'M' : 'L') + (CX + X).toFixed(1) + ',' + y.toFixed(1);
+        }
+        return d;
+      }
+
+      function buildOverlay() {
+        var s = '<defs>' +
+          '<linearGradient id="b4GlassSheen" x1="0%" y1="0%" x2="100%" y2="0%">' +
+            '<stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>' +
+            '<stop offset="22%" stop-color="#ffffff" stop-opacity="0.16"/>' +
+            '<stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>' +
+            '<stop offset="78%" stop-color="#ffffff" stop-opacity="0.16"/>' +
+            '<stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>' +
+          '</linearGradient>' +
+        '</defs>';
+        for (var k = 14; k >= 1; k--) {
+          var y = yc(k), n = k < 10 ? '0' + k : k, pl = floorPoly(k), arc = balconyArcPath(k), ex = CX + aR(k);
+          s += '<g class="b4-floor" data-k="' + k + '">' +
+            '<polygon class="glass-highlight" points="' + pl + '" fill="url(#b4GlassSheen)"/>' +
+            '<polygon class="shape" points="' + pl + '"/>' +
+            '<path class="balcony-beam" d="' + arc + '"/>' +
+            '<circle class="dot" cx="' + (ex + 1).toFixed(1) + '" cy="' + y + '" r="3.2"/>' +
+            '<line class="ln" x1="' + (ex + 1).toFixed(1) + '" y1="' + y + '" x2="395" y2="' + y + '" stroke-width="1.4"/>' +
+            '<line class="ln ln-bridge" x1="419" y1="' + y + '" x2="476" y2="' + y + '" stroke-width="0.9"/>' +
+            '<circle class="dot" cx="476" cy="' + y + '" r="3.2"/>' +
+            '<circle class="bd" cx="407" cy="' + y + '" r="12"/>' +
+            '<text class="bt" x="407" y="' + (y + 4) + '" text-anchor="middle">' + n + '</text>' +
+          '</g>';
+        }
+        ov.innerHTML = s;
+      }
+
+      buildOverlay();
+      drawTower(B4_STATE.domain, B4_STATE.mode);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(function () { drawTower(B4_STATE.domain, B4_STATE.mode); });
+      }
+
+      var wrap = document.getElementById('b4Wrap');
+      var stage = document.getElementById('b4Stage');
+      var rowsEl = document.getElementById('b4Rows');
+      var tower = document.getElementById('b4Tower');
+      var NF = new Intl.NumberFormat('fr-BE', { maximumFractionDigits: 0 });
+      function eur(n) { return NF.format(Math.round(n)).replace(/ /g, ' ') + ' €'; }
+      function annual(k, idx) {
+        var dm = B4_STATE.domain === 'brique' ? 0 : 1;
+        var base = 2400 + ((k * 37 + idx * 91 + dm * 53) % 17) * 850;
+        return [Math.round(base / 50) * 50, Math.round(base * (0.55 + ((k * 13 + idx * 7) % 9) * 0.07) / 50) * 50];
+      }
+      var PER = [1, 1 / 365];
+      function sk(k) { return B4_STATE.mode + '-' + B4_STATE.domain + '-' + k; }
+      function nbFound() {
+        var n = 0;
+        for (var k = 1; k <= 14; k++) if (B4_STATE.sel[sk(k)] !== undefined) n++;
+        return n;
+      }
+
+      function renderRows() {
+        var dom = B4_STATE.domain;
+        var veille = B4_STATE.mode === 'veille';
+        var lab = dom === 'brique' ? 'Brique' : 'Énergie';
+        wrap.dataset.domain = dom;
+
+        document.getElementById('b4Ptitle').innerHTML =
+          '<div>' +
+            '<div>' + (veille ? 'Veille stratégique du marché (' + lab + ')' : 'Modèles de performance &amp; détection des pertes (' + lab + ')') + '</div>' +
+            '<span class="b4-ptitle-sub">' + (veille
+              ? 'Surveillez les signaux clés du marché pour anticiper les évolutions, éviter les pertes et mieux décider.'
+              : 'Transformez chaque jargon technique en information décisionnelle claire pour piloter vos arbitrages.') + '</span>' +
+          '</div>' +
+          '<span style="color:#94a3b8; font-size:11px; white-space:nowrap;"><b style="color:var(--acc);">' + nbFound() + '</b> / 14 ' + (veille ? 'signaux' : 'jargons') + ' choisis</span>';
+        document.getElementById('b4H2').textContent = veille ? 'Veille' : 'Jargon';
+
+        var html = '';
+        for (var k = 14; k >= 1; k--) {
+          var ix = B4_STATE.sel[sk(k)];
+          var open = ix !== undefined;
+          var ent = open ? getEntry(B4_STATE.mode, dom, k, ix) : null;
+          var opts = '<option value=""' + (open ? '' : ' selected') + ' disabled>' + (veille ? 'Choisir un signal…' : 'Choisir un jargon…') + '</option>';
+          for (var j = 0; j < 3; j++) {
+            opts += '<option value="' + j + '"' + (j === ix ? ' selected' : '') + '>' + getEntry(B4_STATE.mode, dom, k, j)[0] + '</option>';
+          }
+          var dis = open ? '' : ' disabled';
+          var pgHtml = '';
+          if (!open) {
+            for (var p = 0; p < 2; p++) pgHtml += '<div class="b4-cell"><span class="l">− <i class="b4-mask"></i></span><span class="g">+ <i class="b4-mask"></i></span></div>';
+          } else if (veille) {
+            for (var p = 0; p < 2; p++) pgHtml += '<div class="b4-cell"><span class="l">—</span><span class="g">—</span></div>';
+          } else {
+            var am = annual(k, ix);
+            for (var p = 0; p < 2; p++) pgHtml += '<div class="b4-cell"><span class="l">−' + eur(am[0] * PER[p]) + '</span><span class="g">+' + eur(am[1] * PER[p]) + '</span></div>';
           }
 
-          return `
-            <div class="babel-visual-stage ${isEnergy ? 'babel-visual-stage--energy' : ''}">
-              <div style="padding:10px 14px; border-bottom:1px solid rgba(255,255,255,0.08); display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <div>
-                  <span style="font-size:11px; font-weight:600; color:${isEnergy?'#34d399':'#f4d58d'}; letter-spacing:0.12em;">${title}</span>
-                </div>
-                <button type="button" class="cockpit-lux-btn" onclick="if(appState.focusView){ closeFocusView(); } else { zoomBabelTowerWithDefault('${key}', 'jargon'); }">
-                  ${appState.focusView ? "✕ Fermer" : "⤢ Agrandir + Écran"}
-                </button>
-              </div>
+          html += '<div class="b4-grid b4-row" data-k="' + k + '">' +
+            '<div class="b4-num">' + (k < 10 ? '0' + k : k) + '</div>' +
+            '<div class="b4-actor"><span>' + (function(n){ var sp = n.indexOf(' '); return sp > -1 ? n.slice(0, sp) + '<br/>' + n.slice(sp + 1) : n; })(ACT[dom][k - 1]) + '</span><button type="button" class="info-i-btn" data-actor-info="' + (k - 1) + '" title="Comprendre le rôle de cet acteur">i</button></div>' +
+            '<div><select class="b4-jsel' + (open ? '' : ' empty') + '" data-k="' + k + '">' + opts + '</select></div>' +
+            '<div><button type="button" class="b4-model-btn" data-act="view" data-k="' + k + '"' + dis + ' title="' + (open ? ent[1] : 'Choisissez d\'abord un jargon') + '">Modèle de<br/>performance associée</button></div>' +
+            '<div class="b4-pg-box">' + pgHtml + '</div>' +
+            '<div><button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="width:100%; padding:4px 5px; font-size:8px; line-height:1.22; flex-direction:column; gap:0;" data-act="ticket" data-k="' + k + '"' + dis + '><span>Ticket expert</span><span>pré-encodé</span></button></div>' +
+            '<div><button type="button" class="cockpit-lux-btn" style="width:100%; padding:4px 5px; font-size:8px; line-height:1.22; flex-direction:column; gap:0;" data-act="match" data-k="' + k + '"' + dis + '><span>Mise en relation</span><span>qualifiée</span></button></div>' +
+          '</div>';
+        }
+        rowsEl.innerHTML = html;
 
-              <div class="babel-hd-viewport">
-                <img src="${imgSrc}" alt="${title}" />
-                <svg class="babel-hd-overlay" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-                  <defs>${defsPaths}</defs>
-                  ${overlayGroups}
-                </svg>
-              </div>
+        wrap.querySelectorAll('.b4-tab').forEach(function (t) {
+          t.setAttribute('aria-selected', (t.dataset.mode === B4_STATE.mode) ? 'true' : 'false');
+        });
+        var drawer = document.getElementById('b4DomainDrawer');
+        if (drawer) drawer.classList.toggle('is-open', !!B4_STATE.domainOpen);
+        wrap.querySelectorAll('.b4-dom-btn').forEach(function (d) {
+          d.setAttribute('aria-selected', (d.dataset.domain === B4_STATE.domain) ? 'true' : 'false');
+        });
+        ov.querySelectorAll('.b4-floor').forEach(function (fl) {
+          fl.classList.toggle('done', B4_STATE.sel[sk(+fl.dataset.k)] !== undefined);
+        });
+      }
 
-              <!-- PLAQUETTES AU PIED DE LA TOUR : VEILLE & MÉTHODE DE CALCUL -->
-              <div class="babel-plaque-bar">
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <button type="button" class="babel-plaque-btn babel-plaque-btn--veille" onclick="zoomBabelTowerWithDefault('${key}', 'veille')">
-                    ⚡ VEILLE (${isEnergy ? 'Énergie' : 'Brique'})
-                  </button>
-                  <button type="button" class="babel-plaque-btn babel-plaque-btn--calc" onclick="zoomBabelTowerWithDefault('${key}', 'calcul')">
-                    🧮 CALCUL &amp; PERTES
-                  </button>
-                </div>
-                <span style="font-size:9.5px; color:#cbd5e1;">
-                  Cliquez sur une plaquette <strong>JARGON</strong> du mur
-                </span>
-              </div>
-            </div>
-          `;
-        };
+      function setHighlight(k) {
+        ov.querySelectorAll('.b4-floor').forEach(function (fl) { fl.classList.toggle('on', k !== null && +fl.dataset.k === k); });
+        rowsEl.querySelectorAll('.b4-row').forEach(function (rw) { rw.classList.toggle('on', k !== null && +rw.dataset.k === k); });
+        tower.classList.toggle('has-on', k !== null);
+      }
 
-        const isZoomed = appState.babelZoom === "brique" || appState.babelZoom === "energie";
-        const showBrique = appState.babelZoom === "both" || appState.babelZoom === "brique";
-        const showEnergie = appState.babelZoom === "both" || appState.babelZoom === "energie";
+      wrap.querySelector('.b4-tabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('.b4-tab');
+        if (!btn) return;
+        B4_STATE.mode = btn.dataset.mode;
+        B4_STATE.domainOpen = true;
+        renderRows();
+        drawTower(B4_STATE.domain, B4_STATE.mode);
+      });
 
-        // Écran latéral droit (affiché à côté de la tour agrandie pour une lecture directe et ergonomique)
-        const activeTowerKey = appState.babelZoom === "energie" ? "energie" : "brique";
-        const activeActors = BABEL_PINS[activeTowerKey] || [];
-        const currentAct = (selAct && selAct.towerKey === activeTowerKey)
-          ? selAct
-          : { tower: activeTowerKey === "energie" ? "Tour de Babel de l'Énergie" : "Tour de Babel de l'Immobilier (Brique)", towerKey: activeTowerKey, ...activeActors[0] };
+      wrap.querySelector('#b4DomainDrawer').addEventListener('click', function (e) {
+        var dBtn = e.target.closest('.b4-dom-btn');
+        if (!dBtn) return;
+        B4_STATE.domain = dBtn.dataset.domain;
+        renderRows();
+        drawTower(B4_STATE.domain, B4_STATE.mode);
+      });
 
-        const sideScreenHtml = isZoomed ? `
-          <div class="luxury-led-cavity babel-side-screen" style="border-color:${activeTowerKey==='energie'?'rgba(52,211,153,0.55)':'rgba(244,213,141,0.55)'};">
-            <div style="display:flex; flex-direction:column; gap:12px;">
-              <!-- En-tête de l'acteur sélectionné -->
-              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:10px;">
-                <div>
-                  <div style="font-size:9.5px; color:${activeTowerKey==='energie'?'#34d399':'#f4d58d'}; letter-spacing:0.14em;">${currentAct.tower.toUpperCase()}</div>
-                  <div style="font-size:17px; font-weight:500; color:#ffffff; margin-top:2px; letter-spacing:0.06em;">${currentAct.role.toUpperCase()}</div>
-                  <div style="font-size:11.5px; color:#fda4af; margin-top:3px;">Perte d'angle mort : <strong>${currentAct.loss}</strong></div>
-                </div>
-                <button type="button" class="cockpit-lux-btn" onclick="if(appState.focusView){ closeFocusView(); } else { appState.babelZoom='both'; appState.selectedBabelActor=null; renderCockpit(); }">
-                  ✕ Fermer
-                </button>
-              </div>
+      rowsEl.addEventListener('change', function (e) {
+        var selEl = e.target.closest('.b4-jsel');
+        if (!selEl || selEl.value === '') return;
+        var k = +selEl.dataset.k;
+        B4_STATE.sel[sk(k)] = +selEl.value;
+        renderRows();
+        setHighlight(k);
+        var ns = rowsEl.querySelector('.b4-jsel[data-k="' + k + '"]');
+        if (ns) ns.focus();
+      });
 
-              <!-- Onglets de l'écran latéral : Jargon / Veille / Méthode de Calcul -->
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button type="button" class="cockpit-lux-btn ${appState.babelPanelTab==='jargon'?'is-active':''}" onclick="appState.babelPanelTab='jargon'; renderCockpit();">◈ Jargon (3 termes)</button>
-                <button type="button" class="cockpit-lux-btn ${appState.babelPanelTab==='veille'?'is-active':''}" onclick="appState.babelPanelTab='veille'; renderCockpit();">⚡ Veille</button>
-                <button type="button" class="cockpit-lux-btn ${appState.babelPanelTab==='calcul'?'is-active':''}" onclick="appState.babelPanelTab='calcul'; renderCockpit();">🧮 Méthode de Calcul</button>
-              </div>
+      ov.addEventListener('mouseover', function (e) { var g = e.target.closest('.b4-floor'); if (g) setHighlight(+g.dataset.k); });
+      ov.addEventListener('mouseleave', function () { setHighlight(null); });
+      rowsEl.addEventListener('mouseover', function (e) { var r = e.target.closest('.b4-row'); if (r) setHighlight(+r.dataset.k); });
+      rowsEl.addEventListener('mouseleave', function () { setHighlight(null); });
+      ov.addEventListener('click', function (e) {
+        var g = e.target.closest('.b4-floor');
+        if (!g) return;
+        var k = +g.dataset.k;
+        setHighlight(k);
+        var s = rowsEl.querySelector('.b4-jsel[data-k="' + k + '"]');
+        if (s) s.focus();
+      });
 
-              <!-- Contenu dynamique de l'écran latéral -->
-              ${appState.babelPanelTab === "jargon" ? `
-                <div style="display:flex; flex-direction:column; gap:9px;">
-                  <div style="font-size:10.5px; color:#94a3b8;">Sélectionnez un jargon de <strong>${currentAct.role}</strong> pour générer votre ticket :</div>
-                  <div style="display:flex; flex-direction:column; gap:7px;">
-                    ${currentAct.jargons.map(term => `
-                      <button type="button" class="babel-jargon-chip ${(appState.selectedJargonTerm || currentAct.jargons[0])===term ? 'is-selected' : ''}"
-                              onclick="appState.selectedBabelActor=${JSON.stringify(currentAct).replace(/'/g, "&apos;")}; appState.selectedJargonTerm='${term.replace(/'/g, "\'")}'; renderCockpit();">
-                        <span>◈ <strong>${term}</strong></span>
-                      </button>
-                    `).join("")}
-                  </div>
-                </div>
-              ` : appState.babelPanelTab === "veille" ? `
-                <div style="padding:14px; border-radius:10px; background:rgba(2,10,24,0.92); border:1px solid rgba(56,189,248,0.45); display:flex; flex-direction:column; gap:8px;">
-                  <div style="font-size:10px; color:#7dd3fc; letter-spacing:0.12em;">⚡ VEILLE RÉGLEMENTAIRE &amp; MARCHÉ — ${currentAct.role.toUpperCase()}</div>
-                  <div style="font-size:12.5px; color:#f8fafc; line-height:1.55;">${currentAct.change2026}</div>
-                </div>
-              ` : `
-                <div style="padding:14px; border-radius:10px; background:rgba(2,16,12,0.92); border:1px solid rgba(52,211,153,0.48); display:flex; flex-direction:column; gap:8px;">
-                  <div style="font-size:10px; color:#6ee7b7; letter-spacing:0.12em;">🧮 MÉTHODE DE CALCUL TEHA™ · ÉCART CLASSE ACTUELLE VS CLASSE A</div>
-                  <div style="font-size:12.5px; color:#f8fafc; line-height:1.55;">
-                    <strong>Formule :</strong> ${currentAct.formula}
-                  </div>
-                  <div style="display:flex; gap:16px; margin-top:4px; font-size:12px;">
-                    <span style="color:#fda4af;">Perte / jour : <strong class="elec-num">-${currentAct.dayLoss} €/j</strong></span>
-                    <span style="color:#f4d58d;">Perte / an : <strong class="elec-num">-${fmt(currentAct.yearLoss)} €/an</strong></span>
-                  </div>
-                </div>
-              `}
+      var INFO = {
+        actor: ['Acteur métier', 'L\'intervenant rencontré dans la chaîne immobilière ou énergétique. Chaque étage (01 à 14) correspond à un acteur précis.'],
+        jargon: ['Jargon → Information décisionnelle', 'Les termes techniques utilisés par cet acteur. Le Cockpit traduit chaque jargon obscur en une information décisionnelle claire qui révèle un gain ou une perte mesurable.'],
+        jargonV: ['Veille & Sentinelle', 'Les signaux de veille du marché propres à cet étage : anticipez les évolutions réglementaires, financières ou techniques pour éviter les pertes et mieux décider.'],
+        model: ['Modèle de performance & Décision', 'La mécanique économique ou technique dissimulée derrière le jargon, traduite en langage décisionnel clair pour arbitrer. Le bouton « Modèle de performance associée » ouvre la fiche et le simulateur détaillé (espace abonné TEHA™).'],
+        loss: ['Pertes & gains industrialisés', 'L\'impact financier récurrent généré dans les angles morts, décliné par an et par jour pour piloter vos décisions.'],
+        ticket: ['Demande qualifiée', 'Déclenchez immédiatement un ticket expert pré-encodé directement depuis le Cockpit avec tous les paramètres de l\'étage.'],
+        match: ['Mise en relation qualifiée', 'Activez la mise en relation qualifiée d\'altitude entre l\'acteur Brique et son homologue Énergie.']
+      };
 
-              <!-- Sélecteur rapide des 14 acteurs de cette tour -->
-              <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:10px;">
-                <div style="font-size:9.5px; color:#94a3b8; letter-spacing:0.1em; margin-bottom:6px;">ACCÈS RAPIDE AUX 14 ACTEURS DE CETTE TOUR :</div>
-                <div style="display:flex; flex-wrap:wrap; gap:5px;">
-                  ${activeActors.map(a => {
-                    const aStr = JSON.stringify({ tower: currentAct.tower, towerKey: activeTowerKey, ...a }).replace(/'/g, "&apos;");
-                    const activeBtn = currentAct.role === a.role;
-                    return `<button type="button" class="cockpit-lux-btn ${activeBtn?'is-active':''}" style="padding:4px 8px; font-size:8.5px;" onclick='selectBabelActorTab(${aStr}, appState.babelPanelTab)'>${a.role}</button>`;
-                  }).join("")}
-                </div>
-              </div>
-            </div>
+      wrap.querySelector('.b4-head').addEventListener('click', function (e) {
+        var b = e.target.closest('.info-i-btn');
+        if (!b) return;
+        var key = b.dataset.i;
+        var item = INFO[key === 'jargon' && B4_STATE.mode === 'veille' ? 'jargonV' : key];
+        var modal = document.getElementById('infoModal'), card = document.getElementById('modalCardContent');
+        card.className = 'modal-card';
+        card.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:10px;letter-spacing:.18em;color:#f4d58d;">GUIDE COCKPIT TEHA™</span><button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">✕ Fermer</button></div><h3 style="font-size:18px;color:#fff;">' + item[0] + '</h3><p style="font-size:13px;line-height:1.6;color:#cbd5e1;">' + item[1] + '</p>';
+        modal.classList.add('is-open');
+      });
 
-            <!-- Pied de l'écran latéral : Boutons Ticket Expert Pré-encodé & Matching d'Altitude + Tickets générés -->
-            <div style="display:flex; flex-direction:column; gap:8px; border-top:1px solid rgba(244,213,141,0.28); padding-top:12px;">
-              <div style="display:flex; flex-wrap:wrap; gap:8px;">
-                <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="flex:1;"
-                        onclick='dispatchBabelAction("Ticket Expert Pré-encodé", ${JSON.stringify(currentAct).replace(/'/g, "&apos;")}, "${(appState.selectedJargonTerm || currentAct.jargons[0]).replace(/"/g, "&quot;")}")'>
-                  ◈ Prendre Ticket Expert Pré-encodé
-                </button>
-                <button type="button" class="cockpit-lux-btn" style="border-color:rgba(147,197,253,0.65); color:#bae6fd;"
-                        onclick='dispatchBabelAction("Matching d&apos;Altitude", ${JSON.stringify(currentAct).replace(/'/g, "&apos;")}, "${(appState.selectedJargonTerm || currentAct.jargons[0]).replace(/"/g, "&quot;")}")'>
-                  ✦ Matching d'Altitude
-                </button>
-              </div>
+      rowsEl.addEventListener('click', function (e) {
+        var actorInfoBtn = e.target.closest('[data-actor-info]');
+        if (actorInfoBtn) {
+          e.stopPropagation();
+          var aIdx = +actorInfoBtn.dataset.actorInfo;
+          var aItem = ACT_INFO[B4_STATE.domain][aIdx];
+          var modal = document.getElementById('infoModal');
+          var card = document.getElementById('modalCardContent');
+          card.className = 'modal-card';
+          card.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:10px;letter-spacing:.18em;color:#f4d58d;">ACTEUR MÉTIER · ' + (B4_STATE.domain === 'brique' ? 'TOUR BRIQUE' : 'TOUR ÉNERGIE') + '</span><button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">✕ Fermer</button></div><h3 style="font-size:18px;color:#fff;">' + aItem[0] + '</h3><p style="font-size:13px;line-height:1.65;color:#cbd5e1;">' + aItem[1] + '</p>';
+          modal.classList.add('is-open');
+          return;
+        }
+        var btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        var act = btn.dataset.act;
+        var k = +btn.dataset.k;
+        var ix = B4_STATE.sel[sk(k)];
+        if (ix === undefined) return;
+        var ent = getEntry(B4_STATE.mode, B4_STATE.domain, k, ix);
+        var actor = ACT[B4_STATE.domain][k - 1];
+        var nStr = k < 10 ? '0' + k : '' + k;
+        var modal = document.getElementById('infoModal');
+        var card = document.getElementById('modalCardContent');
+        card.className = 'modal-card';
+        if (act === 'view') {
+          card.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:10px;letter-spacing:.18em;color:#f4d58d;">MODÈLE DE PERFORMANCE ASSOCIÉ · ÉTAGE ' + nStr + '</span><button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">✕ Fermer</button></div><h3 style="font-size:18px;color:#fff;">' + ent[1] + '</h3><p style="font-size:12.5px;color:#94a3b8;">Acteur : <b>' + actor + '</b> · Jargon : <b>' + ent[0] + '</b></p><div style="padding:14px;border-radius:10px;background:#070d19;border:1px solid rgba(244,213,141,0.35);font-size:13px;line-height:1.55;color:#e2e8f0;"><b>Simulateur réservé aux abonnés TEHA™.</b><br/>Ce modèle calcule l\'exposition exacte aux angles morts (Perte : <span style="color:#ff6b6b;">' + ent[2] + '</span> · Gain : <span style="color:#34d399;">' + ent[3] + '</span>).</div>';
+        } else if (act === 'ticket') {
+          card.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:10px;letter-spacing:.18em;color:#f4d58d;">DEMANDE QUALIFIÉE · TICKET EXPERT PRÉ-ENCODÉ · ÉTAGE ' + nStr + '</span><button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">✕ Fermer</button></div><h3 style="font-size:18px;color:#fff;">' + actor + ' — ' + ent[0] + '</h3><p style="font-size:12.5px;color:#94a3b8;">Modèle : <b>' + ent[1] + '</b></p><textarea placeholder="Décrivez votre dossier ou le bien concerné…" style="width:100%;min-height:80px;background:#070c16;color:#fff;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:10px;"></textarea><div style="display:flex;justify-content:flex-end;gap:8px;"><button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">Envoyer la demande qualifiée</button></div>';
+        } else {
+          var oppDom = B4_STATE.domain === 'brique' ? 'Énergie' : 'Brique';
+          var oppAct = ACT[B4_STATE.domain === 'brique' ? 'energie' : 'brique'][k - 1];
+          card.innerHTML = '<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:10px;letter-spacing:.18em;color:#f4d58d;">MISE EN RELATION QUALIFIÉE · ÉTAGE ' + nStr + '</span><button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">✕ Fermer</button></div><h3 style="font-size:18px;color:#fff;">Synchronisation Brique ↔ Énergie</h3><p style="font-size:13px;line-height:1.55;color:#cbd5e1;">À l\'étage <b>' + nStr + '</b>, <b>' + actor + '</b> est mis en relation qualifiée avec <b>' + oppAct + ' (' + oppDom + ')</b>.</p>';
+        }
+        modal.classList.add('is-open');
+      });
 
-              ${appState.tickets.slice(0, 3).map(tk => `
-                <div style="padding:7px 10px; border-radius:7px; background:rgba(0,0,0,0.75); border:1px solid rgba(244,213,141,0.35); display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:10px;">
-                  <span><strong class="elec-num" style="color:#f4d58d;">${tk.code}</strong> · <span style="color:#34d399;">[${tk.type}]</span> · ${tk.actor} (${tk.jargon})</span>
-                  <span style="color:#f3d078;">✓</span>
-                </div>
-              `).join("")}
-            </div>
-          </div>
-        ` : "";
-
-        screen.innerHTML = `
-          <div class="${isZoomed ? 'babel-split-workspace' : 'babel-dual-grid'}">
-            ${showBrique ? renderPhotorealisticTower("brique", "TOUR DE BABEL DE L'IMMOBILIER · NOIR DORÉ (BRIQUE)", IMG_BABEL_BRIQUE_HD, BABEL_PINS.brique, false) : ""}
-            ${showEnergie ? renderPhotorealisticTower("energie", "TOUR DE BABEL DE L'ÉNERGIE · VERT DORÉ (ÉNERGIE)", IMG_BABEL_ENERGIE_HD, BABEL_PINS.energie, true) : ""}
-            ${sideScreenHtml}
-          </div>
-        `;
-        
+      function fitStage() {
+        if (!wrap || !stage) return;
+        var w = wrap.clientWidth || screen.clientWidth;
+        var s = Math.min((w - 28) / 1460, 1);
+        stage.style.transform = 'scale(' + s + ')';
+        wrap.style.height = Math.ceil(990 * s + 24) + 'px';
+      }
+      window.addEventListener('resize', fitStage);
+      renderRows();
+      fitStage();
     }
+
 
     function renderCockpit() {
       const screen = document.getElementById("oledScreen");
