@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEHA™ · Cockpit Immobilier — 7 Panneaux TEHA (v139)</title>
+  <title>TEHA™ · Cockpit Immobilier — 7 Panneaux TEHA (v148)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,500&family=Manrope:wght@500;700;800&family=Inter:wght@100;200;300;400;500;600;700&family=JetBrains+Mono:wght@200;300;400;500;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -2350,6 +2350,11 @@
       background: #01050f;
       border-bottom: 1px solid rgba(147,197,253,0.28);
     }
+    .v122-ref-table th:not(:last-child),
+    .v122-ref-table td:not(:last-child) {
+      border-right: 1px solid rgba(125, 211, 252, 0.30);
+      box-shadow: inset -1px 0 6px rgba(56, 189, 248, 0.08);
+    }
     .v122-ref-table td {
       padding: 13px 14px;
       border-bottom: 1px solid rgba(56,189,248,0.12);
@@ -2398,7 +2403,51 @@
     .v122-status-sel.fac { border-color: #38bdf8; color: #7dd3fc; }
     .v122-status-sel.moy { border-color: #f4d58d; color: #fde68a; }
     .v122-status-sel.dif { border-color: #f43f5e; color: #fda4af; }
-    .v122-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+    .v122-pills { display: flex; flex-direction: column; gap: 5px; }
+    .v147-check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4.5px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(148,163,184,0.28);
+      background: #050a14;
+      color: #cbd5e1;
+      font-size: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+    .v147-check-item:hover { border-color: rgba(244,213,141,0.58); color: #fff; }
+    .v147-check-item.is-on {
+      background: rgba(244,213,141,0.16);
+      border-color: #f4d58d;
+      color: #fef3c7;
+      font-weight: 500;
+    }
+    .v147-check-item input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      accent-color: #f4d58d;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .v147-target-sel {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #030917;
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      cursor: pointer;
+      margin-bottom: 5px;
+    }
+    .v147-target-sel--pos {
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.45);
+    }
     .v122-pill {
       padding: 3.5px 9px;
       border-radius: 999px;
@@ -2813,24 +2862,27 @@
     .v125-cta-stacked {
       display: inline-flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
+      text-align: left;
       gap: 2px;
-      padding: 8px 18px !important;
+      padding: 8px 14px !important;
       line-height: 1.25;
       min-width: 215px;
+      font-family: "Inter", sans-serif;
     }
     .v125-cta-stacked .cta-line-main {
+      font-family: "Inter", sans-serif;
       font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: none;
     }
     .v125-cta-stacked .cta-line-price {
-      font-family: "JetBrains Mono", monospace;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
       color: #07090e;
     }
 
@@ -3397,14 +3449,55 @@
     /* V137 · VEILLE DU MARCHÉ (4 CAVITÉS LCD LUXE) */
     .v137-veille-shell {
       margin: 14px 14px 16px;
-      padding: 16px;
-      border-radius: 14px;
-      background: linear-gradient(180deg, #040914 0%, #010308 100%);
-      border: 1px solid rgba(125, 211, 252, 0.34);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 14px 36px rgba(0,0,0,0.85);
+      padding: 18px;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       gap: 14px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .v137-veille-shell--brique,
+    .v137-veille-shell--energie {
+      background: linear-gradient(180deg, #05070c 0%, #000000 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 16px 40px rgba(0, 0, 0, 0.95);
+    }
+    .v145-veille-top-bandeau {
+      position: relative;
+      height: 76px;
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto 4px;
+      border-radius: 11px;
+      padding: 5px;
+      background: linear-gradient(180deg, #1b2029 0%, #07090e 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.38);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .v146-lcd-tv-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: radial-gradient(90% 80% at 50% 0%, #07192b 0%, #020813 60%, #010308 100%);
+      border: 1px solid #000000;
+      box-shadow: inset 0 5px 14px rgba(0, 0, 0, 0.95), inset 0 0 18px rgba(56, 189, 248, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v146-lcd-tv-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.015) 34%, transparent 50%);
+      pointer-events: none;
     }
     .v137-veille-grid {
       display: grid;
@@ -3581,6 +3674,35 @@
       border-radius: 10px;
       background: linear-gradient(90deg, rgba(6, 78, 59, 0.22) 0%, rgba(15, 23, 42, 0.85) 55%, rgba(120, 80, 10, 0.24) 100%);
       border: 1px solid rgba(244, 213, 141, 0.34);
+    }
+
+    /* V140 · FOCUS PLEIN ÉCRAN EXCLUSIF SUR LES ZOOMS (DISQUE CAM / TCV) */
+    .teha-inner-chassis.is-focus-mode #v119WelcomeBar,
+    .teha-inner-chassis.is-focus-mode #v118ProBar,
+    .teha-inner-chassis.is-focus-mode #v118PanelNav,
+    .teha-inner-chassis.is-focus-mode .v136-chassis-topbar,
+    .teha-inner-chassis.is-focus-mode #v121PanelHeader,
+    .teha-inner-chassis.is-focus-mode #v137AutoStrip,
+    .teha-inner-chassis.is-focus-mode .v121-panel-bottom-lip {
+      display: none !important;
+    }
+    .teha-inner-chassis.is-focus-mode .v121-panel-frame {
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: #010307 !important;
+    }
+    .teha-inner-chassis.is-focus-mode .v121-panel-frame::before {
+      display: none !important;
+    }
+    .teha-inner-chassis.is-focus-mode .v121-panel-inner {
+      border: none !important;
+      box-shadow: none !important;
+    }
+    /* V140 · VICAM 4 BOUTONS TOUJOURS SUR UNE LIGNE */
+    .v140-vicam-row > button {
+      min-width: 0 !important;
+      overflow: hidden;
     }
   </style>
 </head>
@@ -3998,15 +4120,15 @@
 
         /* CONSOLE INFÉRIEURE : BOUTONS - / + ET ÉCRAN MODE DE PILOTAGE EN CAVITÉ LED BLEUE QUADRILLÉE */
         '.controls{position:relative;display:grid;grid-template-columns:3.45em 1fr 3.45em;align-items:center;gap:.52em;padding:.08em 0 0}',
-        '.mep-spacer{height:2.4em;border-radius:.6em;background:#020306;border:1px solid rgba(255,255,255,0.08);box-shadow:inset 0 2px 6px rgba(0,0,0,0.95)}',
+        '.mep-spacer{height:2.4em;border-radius:.6em;background:#020306;border:1px solid rgba(255,255,255,0.08);box-shadow:inset 0 2px 6px rgba(0,0,0,0.95);display:flex;align-items:center;justify-content:center;font-family:"Inter",sans-serif;font-size:.82em;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#cbd5e1}',
         '.knob{position:relative;width:3.45em;height:3.45em;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#1f242e 0%,#0b0d12 100%);border:1.3px solid rgba(244,213,141,.68);box-shadow:0 .35em .75em rgba(0,0,0,.92),inset 0 1px 0 rgba(255,248,225,.35);transition:all .16s ease}',
         '.knob:hover{border-color:#fffbeb;box-shadow:0 0 .95em rgba(244,213,141,.55);transform:scale(1.06)}',
         '.knob:active{transform:scale(.95)}',
         '.knob svg{width:1.55em;height:1.55em;fill:none;stroke:#f7df94;stroke-width:2.5;stroke-linecap:round}',
 
         '.readout{position:relative;height:4.95em;padding:.38em .35em;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.30em;text-align:center}',
-        '.readout small{position:relative;z-index:2;font-family:"Inter",sans-serif;font-size:.65em;font-weight:400;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(90deg,#d4af37 0%,#f7df94 30%,#fffbeb 50%,#e2b84a 72%,#b88928 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.95)) drop-shadow(0 0 .45em rgba(244,213,141,0.45));line-height:1.1;white-space:nowrap}',
-        '.readout .mname{position:relative;z-index:2;font-family:"Inter",sans-serif;font-weight:700;font-size:.75em;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}',
+        '.readout small{position:relative;z-index:2;font-family:"Inter",sans-serif;font-size:.85em;font-weight:400;letter-spacing:.14em;text-transform:uppercase;background:linear-gradient(90deg,#d4af37 0%,#f7df94 30%,#fffbeb 50%,#e2b84a 72%,#b88928 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.95)) drop-shadow(0 0 .45em rgba(244,213,141,0.45));line-height:1.1;white-space:nowrap}',
+        '.readout .mname{position:relative;z-index:2;font-family:"Inter",sans-serif;font-weight:700;font-size:1.05em;letter-spacing:.11em;text-transform:uppercase;white-space:nowrap}',
         '.readout .mname.is-pompier{background:linear-gradient(90deg,#dc2626 0%,#fca5a5 28%,#fff1f2 50%,#f87171 74%,#b91c1c 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.98)) drop-shadow(0 0 .55em rgba(248,113,113,0.75))}',
         '.readout .mname.is-architecte{background:linear-gradient(90deg,#10b981 0%,#a7f3d0 28%,#ecfdf5 50%,#6ee7b7 74%,#059669 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.98)) drop-shadow(0 0 .55em rgba(52,211,153,0.75))}',
         '.readout .mname.is-champion{background:linear-gradient(90deg,#c99a32 0%,#f7df94 30%,#fffbeb 50%,#dfb448 74%,#b38424 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.98)) drop-shadow(0 0 .6em rgba(244,213,141,0.9))}'
@@ -4031,7 +4153,7 @@
               '</div>' +
               '<div class="controls">' +
                 '<button class="knob minus" type="button" title="Niveau inférieur (-1)" aria-label="Niveau inférieur"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>' +
-                '<div class="mep-spacer" aria-hidden="true"></div>' +
+                '<div class="mep-spacer" aria-label="Niveau d\'énergie">NIVEAU</div>' +
                 '<button class="knob plus" type="button" title="Niveau supérieur (+1)" aria-label="Niveau supérieur"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>' +
               '</div>' +
               '<div class="readout led-blue-cavity" style="width:100%; height:4.4em; margin-top:.12em;"><small>MODE DE PILOTAGE</small><span class="mname"></span></div>' +
@@ -6668,7 +6790,7 @@
                   <div class="b4-tabs" role="tablist" aria-label="Choix du mode">
                     <button type="button" class="b4-tab" role="tab" data-mode="tour" aria-selected="true">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="4" width="10" height="4" rx="0.8"/><rect x="4" y="10" width="7" height="4" rx="0.8"/><rect x="13" y="10" width="7" height="4" rx="0.8"/><rect x="2" y="16" width="6" height="4" rx="0.8"/><rect x="9.5" y="16" width="5" height="4" rx="0.8"/><rect x="16" y="16" width="6" height="4" rx="0.8"/></svg>
-                      <span>Tour de Babel</span>
+                      <span>Tours de Babel</span>
                     </button>
                     <button type="button" class="b4-tab" role="tab" data-mode="veille" aria-selected="false">
                       <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
@@ -7489,6 +7611,7 @@
         B4_STATE.domainOpen = true;
         renderRows();
         drawTower(B4_STATE.domain, B4_STATE.mode);
+        if (typeof window.v143SyncVeilleMode === 'function') window.v143SyncVeilleMode();
       });
 
       wrap.querySelector('#b4DomainDrawer').addEventListener('click', function (e) {
@@ -7497,6 +7620,7 @@
         B4_STATE.domain = dBtn.dataset.domain;
         renderRows();
         drawTower(B4_STATE.domain, B4_STATE.mode);
+        if (typeof window.v137MountVeilleInBabel === 'function') window.v137MountVeilleInBabel();
       });
 
       rowsEl.addEventListener('change', function (e) {
@@ -7583,11 +7707,20 @@
 
       function fitStage() {
         if (!wrap || !stage) return;
+        var isVeille = !!(wrap.querySelector('.b4-tab[data-mode="veille"][aria-selected="true"]'));
+        if (isVeille) {
+          stage.style.transform = 'none';
+          stage.style.width = '100%';
+          wrap.style.height = 'auto';
+          return;
+        }
+        stage.style.width = '1460px';
         var w = wrap.clientWidth || screen.clientWidth;
         var s = Math.min((w - 28) / 1460, 1);
         stage.style.transform = 'scale(' + s + ')';
         wrap.style.height = Math.ceil(990 * s + 24) + 'px';
       }
+      window.b4FitStage = fitStage;
       window.addEventListener('resize', fitStage);
       renderRows();
       fitStage();
@@ -7601,7 +7734,7 @@
       const activeCam = appState.cams[appState.selectedCamId] || appState.cams.energie;
 
       if (chassis) {
-        chassis.classList.toggle("is-focus-mode", Boolean(appState.focusView));
+        chassis.classList.toggle("is-focus-mode", Boolean(appState.focusView && appState.focusView.type !== "bio_patrimonial"));
         chassis.classList.toggle("is-choice-mode", Boolean(appState.pendingChoiceMode));
       }
 
@@ -7745,7 +7878,7 @@
                             <button type="button" class="info-i-btn" onclick="event.stopPropagation(); showGlossary('${env.infoKey}');">i</button>
                           </div>
                         </div>
-                        <div class="luxury-led-cavity floor-amount-box elec-num">${fmt(scaledAmt)} €/an</div>
+                        <div class="luxury-led-cavity floor-amount-box elec-num" style="height:auto; min-height:36px; padding:3px 10px; flex-direction:column; align-items:flex-end; justify-content:center; gap:1px;"><span style="line-height:1.1;">${fmt(scaledAmt)} €/an</span><span style="font-size:8.2px; color:#7dd3fc; opacity:0.9; letter-spacing:0.03em; line-height:1.05;">${fmt(scaledAmt / 365)} €/jour</span></div>
                       </div>
                     `;
                     }).join("")}
@@ -8006,7 +8139,7 @@
           </div>
 
           <div class="cam-workspace">
-            ${pebSubBar}
+            ${appState.camFocusActive ? pebSubBar : ""}
 
             <div class="cam-top-split" style="align-items:stretch;">
               <!-- COLONNE GAUCHE : PETIT ÉCRAN LED DU CAM + DISQUE -->
@@ -8791,21 +8924,9 @@
         const outsideHeaderHtml = `
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; padding:2px 2px 4px;">
             <div>
-              <div style="font-size:9.5px; letter-spacing:0.22em; text-transform:uppercase; color:#f4d58d; font-weight:600;">
-                LA BIOCHIMIE DE LA DÉCISION · PERTES PRIMAIRES (BATTERIES) VS PERTES SECONDAIRES (CAM) · 13,70 € / JOUR
-              </div>
               <h2 style="font-size:17px; font-weight:400; letter-spacing:0.06em; text-transform:uppercase; color:#ffffff; margin-top:2px;">
                 CHARGEZ VOS <span style="color:#6ee7b7; font-weight:700;">6 BATTERIES</span> POUR DÉCIDER EN <span style="color:#f4d58d; font-weight:700;">CLASSE A (BÂTIMENT TROPHÉE)</span>
               </h2>
-            </div>
-
-            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-              <span style="font-size:9.5px; padding:5px 10px; border-radius:999px; background:#030816; border:1px solid ${postureColor}; color:${postureColor}; font-weight:700;">
-                ${postureLabel} (${avgMep.toFixed(1)}/6)
-              </span>
-              <button type="button" class="cockpit-lux-btn" style="padding:6px 11px; font-size:9.5px; border-color:rgba(244,213,141,0.55); color:#f4d58d;" onclick="appState.bioTab='vicam'; renderCockpit();">
-                Simulateur Gains →
-              </button>
             </div>
           </div>
         `;
@@ -9988,7 +10109,23 @@
 
       window.v124ClosePanelMode = function () {
         const chassis = document.getElementById("tehaInnerChassis");
-        if (chassis) chassis.classList.remove("is-panel-only-mode");
+        const panel1 = PANELS_7.find(p => p.id === "revelation") || PANELS_7[0];
+        window.v118State.activePanelId = panel1.id;
+        saveProState();
+        if (typeof appState !== "undefined") {
+          appState.focusView = null;
+          appState.pendingChoiceMode = null;
+        }
+        if (chassis) {
+          chassis.classList.remove("is-panel-only-mode");
+          chassis.classList.remove("is-focus-mode");
+          chassis.classList.remove("is-choice-mode");
+        }
+        document.body.classList.remove("is-panel-7-active");
+        if (typeof setCockpitMode === "function") {
+          setCockpitMode(panel1.cockpitMode);
+        }
+        renderV118Chrome();
         window.scrollTo({ top: 0, behavior: "smooth" });
       };
 
@@ -10003,33 +10140,57 @@
         if (!Array.isArray(prop.reflectionRows) || prop.reflectionRows.length === 0) {
           prop.reflectionRows = [
             {
-              lossCode: "POS-E12 · DEC-04",
+              lossCode: "F · B2",
               lossDesc: "Surfacturation électrique : contrat maintenu alors que la puissance est inférieure à 56 kVA.",
               status: "imm",
-              means: ["Veille", "Clarté"],
-              targetCode: "POS-E01 · DEC-09",
-              targetDesc: "Tarif ajusté < 56 kVA et modèle de performance compris."
+              means: ["Classe Énergie bâtiment (à élever)"],
+              targetPosCode: "C · B3",
+              targetDecCode: "E5 · C5",
+              targetDesc: "Tarif ajusté < 56 kVA."
             },
             {
-              lossCode: "POS-C07 · DEC-11",
+              lossCode: "E · B2",
               lossDesc: "Charges communes non ventilées entre les lots du bâtiment.",
               status: "fac",
-              means: ["Temps", "Énergie"],
-              targetCode: "POS-C02 · DEC-15",
-              targetDesc: "Répartition claire et récupération intégrale."
+              means: ["Classe Brique (à élever)", "Classe Énergie pilote (à élever)"],
+              targetPosCode: "C · B4",
+              targetDecCode: "E5 · C4",
+              targetDesc: "Répartition claire et récupération."
             },
             {
-              lossCode: "POS-T03 · DEC-18",
+              lossCode: "G · B1",
               lossDesc: "Travaux énergétiques planifiés sans arbitrage sur les aides et le phasage fiscal.",
               status: "moy",
-              means: ["Temps", "Argent", "Compétence", "Veille", "Clarté"],
-              targetCode: "POS-T09 · DEC-22",
-              targetDesc: "Phasage optimisé et budget net réduit."
+              means: ["Classe Brique (à élever)", "Classe Énergie bâtiment (à élever)", "Classe Compétence pilote (à élever)"],
+              targetPosCode: "B · B4",
+              targetDecCode: "E6 · C5",
+              targetDesc: "Phasage optimisé."
             }
           ];
         }
+        // Normalize legacy rows to have targetPosCode & targetDecCode
+        prop.reflectionRows.forEach(r => {
+          if (!r.targetPosCode) r.targetPosCode = "C · B3";
+          if (!r.targetDecCode) r.targetDecCode = "E5 · C5";
+        });
         return prop.reflectionRows;
       }
+
+      window.v147UpdateTargetPos = function (rowIdx, val) {
+        const p = getActiveProperty();
+        const rows = ensureV122ReflectionRows(p);
+        if (!rows[rowIdx]) return;
+        rows[rowIdx].targetPosCode = val;
+        saveProState();
+      };
+
+      window.v147UpdateTargetDec = function (rowIdx, val) {
+        const p = getActiveProperty();
+        const rows = ensureV122ReflectionRows(p);
+        if (!rows[rowIdx]) return;
+        rows[rowIdx].targetDecCode = val;
+        saveProState();
+      };
 
       window.v122UpdateRowStatus = function (rowIdx, val) {
         const p = getActiveProperty();
@@ -10061,16 +10222,18 @@
             lossCode: "POS-F05 · DEC-27",
             lossDesc: "Clause d'assurance doublon non repérée faute de relecture des conditions particulières.",
             status: "fac",
-            means: ["Temps", "Clarté"],
-            targetCode: "POS-F01 · DEC-31",
-            targetDesc: "Contrat rationalisé sans perte de garantie."
+            means: ["Classe Brique (à élever)"],
+            targetPosCode: "C · B4",
+            targetDecCode: "E5 · C4",
+            targetDesc: "Contrat rationalisé."
           },
           {
-            lossCode: "POS-P08 · DEC-33",
+            lossCode: "F · B1",
             lossDesc: "Échéancier d'emprunt non réaligné après une évolution réglementaire locale.",
             status: "dif",
-            means: ["Temps", "Argent", "Compétence", "Veille"],
-            targetCode: "POS-P02 · DEC-38",
+            means: ["Classe Énergie pilote (à élever)", "Classe Compétence pilote (à élever)"],
+            targetPosCode: "B · B4",
+            targetDecCode: "E6 · C5",
             targetDesc: "Structure de financement alignée sur la saison."
           }
         ];
@@ -10086,15 +10249,27 @@
         if (!screen) return;
 
         if (panelId === "reflexion") {
-          if (heading) heading.textContent = "4. PANNEAU DE RÉFLEXION — PERTES, STATUT DE RÉCUPÉRATION & MOYENS REQUIS";
+          if (heading) heading.textContent = "4. PANNEAU DE RÉFLEXION — PERTES, STATUT DE RÉCUPÉRATION & ACTION À FAIRE";
           const rows = ensureV122ReflectionRows(p);
-          const allMeans = ["Temps", "Argent", "Énergie", "Compétence", "Veille", "Clarté"];
+          const allClasses = [
+            "Classe Brique (à élever)",
+            "Classe Énergie bâtiment (à élever)",
+            "Classe Énergie pilote (à élever)",
+            "Classe Compétence pilote (à élever)"
+          ];
+          const posOptions = ["A · B4", "B · B4", "C · B4", "C · B3", "D · B3", "E · B2", "F · B2", "G · B1"];
+          const decOptions = ["E6 · C6", "E6 · C5", "E5 · C5", "E5 · C4", "E4 · C4", "E3 · C3", "E2 · C2", "E1 · C1"];
+
           const rowsHtml = rows.map((r, idx) => {
-            const pills = allMeans.map(m => {
+            const checks = allClasses.map(m => {
               const isOn = (r.means || []).includes(m);
-              const extra = m === "Veille" ? " veille" : (m === "Clarté" ? " clarte" : "");
-              return `<span class="v122-pill${isOn ? " is-on" + extra : ""}" onclick="v122ToggleRowMean(${idx}, '${m}')">${m}</span>`;
+              return `<label class="v147-check-item${isOn ? " is-on" : ""}">
+                <input type="checkbox" ${isOn ? "checked" : ""} onchange="v122ToggleRowMean(${idx}, '${m.replace(/'/g, "\\'")}')"/>
+                <span>${m}</span>
+              </label>`;
             }).join("");
+            const posOptsHtml = posOptions.map(c => `<option value="${c}" ${r.targetPosCode === c ? "selected" : ""}>${c}</option>`).join("");
+            const decOptsHtml = decOptions.map(c => `<option value="${c}" ${r.targetDecCode === c ? "selected" : ""}>${c}</option>`).join("");
             return `
               <tr>
                 <td>
@@ -10109,10 +10284,18 @@
                     <option value="dif" ${r.status === "dif" ? "selected" : ""}>Difficilement récupérable</option>
                   </select>
                 </td>
-                <td><div class="v122-pills">${pills}</div></td>
+                <td><div class="v122-pills">${checks}</div></td>
                 <td>
-                  <span class="v122-target-code">${r.targetCode}</span>
-                  <div style="font-size:11px; color:#cbd5e1; line-height:1.38;">${r.targetDesc}</div>
+                  <select class="v147-target-sel v147-target-sel--pos" onchange="v147UpdateTargetPos(${idx}, this.value)">
+                    ${posOptsHtml}
+                  </select>
+                  <div style="font-size:9.5px; color:#94a3b8;">Position cible</div>
+                </td>
+                <td>
+                  <select class="v147-target-sel" onchange="v147UpdateTargetDec(${idx}, this.value)">
+                    ${decOptsHtml}
+                  </select>
+                  <div style="font-size:9.5px; color:#94a3b8;">Décision cible</div>
                 </td>
               </tr>
             `;
@@ -10120,22 +10303,15 @@
 
           screen.innerHTML = `
             <div style="padding:18px; background:#010307; display:flex; flex-direction:column; gap:14px;">
-              <div class="studio-digital-cavity" style="padding:12px 16px; border-radius:11px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-                <div>
-                  <div style="font-size:9px; color:#f4d58d; letter-spacing:0.16em; text-transform:uppercase; font-weight:600;">PANNEAU PRÉALABLE &amp; AUTOMATISÉ · ${p.name}</div>
-                  <div style="font-size:12px; color:#e2e8f0; margin-top:2px;">À chaque perte détectée au fil de votre programme, une ligne s'ajoute ici : qualifiez son <strong>statut de récupération</strong> et les <strong>moyens requis</strong>.</div>
-                </div>
-                <span style="font-size:9.5px; color:#6ee7b7; border:1px solid rgba(52,211,153,0.45); background:rgba(6,44,32,0.55); padding:4px 10px; border-radius:999px;">● Remplissage auto actif</span>
-              </div>
-
               <div class="v122-table-wrap">
                 <table class="v122-ref-table">
                   <thead>
                     <tr>
-                      <th style="width:26%;">Perte détectée (Codes position &amp; décision)</th>
-                      <th style="width:22%;">Statut de récupération</th>
-                      <th style="width:31%;">Moyens requis (à activer)</th>
-                      <th style="width:21%;">Nouvelle cible (Codes)</th>
+                      <th style="width:24%;">Perte détectée (Codes position &amp; décision)</th>
+                      <th style="width:18%;">Statut de récupération</th>
+                      <th style="width:28%;">Action à faire (4 classes à cocher)</th>
+                      <th style="width:15%;">Nouvelle cible · Code de position</th>
+                      <th style="width:15%;">Nouvelle cible · Code de décision</th>
                     </tr>
                   </thead>
                   <tbody>${rowsHtml}</tbody>
@@ -10143,7 +10319,7 @@
               </div>
 
               <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-                <span style="font-size:10px; color:#94a3b8;"><strong>Veille</strong> : changement du marché ou tarif · <strong>Clarté</strong> : compréhension du jargon et du modèle de performance.</span>
+                <span style="font-size:10px; color:#94a3b8;">Le chiffrage des coûts n'est pas effectué ici : il se fait lors du contact avec les experts et du <strong>matching d'altitude</strong> (Tours de Babel).</span>
                 <button type="button" class="cockpit-lux-btn" style="padding:7px 14px; font-size:9.5px;" onclick="v122AddDemoLoss()">+ Simuler un déclic automatique</button>
               </div>
             </div>
@@ -10188,7 +10364,7 @@
                 <div class="v123-card">
                   <div class="v123-card-title">
                     <span style="display:inline-flex; align-items:center; gap:5px;">
-                      Modélisation TEHA<button type="button" class="info-i-btn" onclick="v133OpenModelisationInfoModal()" title="Comprendre la modélisation TEHA™ de votre bâtiment">i</button> de votre bâtiment
+                      Modélisation TEHA de votre bâtiment <button type="button" class="info-i-btn" onclick="v133OpenModelisationInfoModal()" title="Comprendre la modélisation TEHA™ de votre bâtiment">i</button>
                     </span>
                     <span class="elec-num" style="color:#f4d58d; font-size:8.5px;">AUTO</span>
                   </div>
@@ -10351,9 +10527,9 @@
                     </div>
                   </div>
 
-                  <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px;">
+                  <div class="v140-vicam-row" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:clamp(3px, 0.5vw, 6px); width:100%;">
                     ${[25, 50, 75, 100].map(v => `
-                      <button type="button" class="v127-vicam-btn v127-vicam-btn--${v} ${vicam === v ? "is-active" : ""}" style="display:inline-flex; align-items:center; justify-content:center; gap:4px;" onclick="v127SetVicam(${v})"><span>VICAM ${v}</span><button type="button" class="info-i-btn" style="width:13px; height:13px; font-size:8.5px; background:#02040a; color:#f4d58d; border-color:rgba(244,213,141,0.72);" onclick="event.stopPropagation(); v123OpenVicamInfoModal(${v});" title="Comprendre VICAM ${v}">i</button></button>
+                      <button type="button" class="v127-vicam-btn v127-vicam-btn--${v} ${vicam === v ? "is-active" : ""}" style="display:inline-flex; align-items:center; justify-content:center; gap:clamp(2px, 0.35vw, 4px); padding:clamp(5px, 0.6vw, 8px) clamp(2px, 0.4vw, 5px) !important; font-size:clamp(7px, 0.68vw, 9.2px) !important; letter-spacing:clamp(0.01em, 0.05vw, 0.06em) !important; white-space:nowrap; min-width:0; width:100%;" onclick="v127SetVicam(${v})"><span style="white-space:nowrap;">VICAM ${v}</span><span role="button" tabindex="0" class="info-i-btn" style="width:clamp(11px, 0.95vw, 13px); height:clamp(11px, 0.95vw, 13px); font-size:clamp(7px, 0.65vw, 8.5px); background:#02040a; color:#f4d58d; border-color:rgba(244,213,141,0.72); flex-shrink:0;" onclick="event.stopPropagation(); v123OpenVicamInfoModal(${v});" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault(); event.stopPropagation(); v123OpenVicamInfoModal(${v});}" title="Comprendre VICAM ${v}">i</span></button>
                     `).join("")}
                   </div>
                 </div>
@@ -10603,8 +10779,8 @@
             </button>
 
             <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold v125-cta-stacked" style="width:100%; padding:6px 10px !important; min-width:0; gap:1px; text-transform:none;" onclick="v121AddPanelAction('${p.id}')">
-              <span class="cta-line-main" style="font-size:8.8px; letter-spacing:0.02em; text-transform:none;">${p.priceLabel.startsWith("Inclus") ? "Déjà inclus · Saison 2027" : "Accès Saison 2027"}</span>
-              <span class="cta-line-main" style="font-size:8.8px; letter-spacing:0.02em; text-transform:none;"><span class="cta-line-price" style="font-size:9.6px; font-weight:700 !important;">${p.priceLabel}</span></span>
+              <span class="cta-line-main" style="font-family:'Inter',sans-serif; font-size:9px; font-weight:400 !important; letter-spacing:0.03em; text-transform:none;">${p.priceLabel.startsWith("Inclus") ? "Déjà inclus · Saison 2027" : "Accès Saison 2027"}</span>
+              <span class="cta-line-main" style="font-family:'Inter',sans-serif; font-size:9px; font-weight:400 !important; letter-spacing:0.02em; text-transform:none;"><span class="cta-line-price" style="font-family:'Inter',sans-serif; font-size:9.8px; font-weight:400 !important;">${p.priceLabel}</span></span>
             </button>
           </div>
         </div>
@@ -10822,6 +10998,7 @@
           title: "Veille de la réglementation",
           accent: "#38bdf8",
           month: "Décembre 2026",
+          actor: "08 · Administration (Brique) · 11 · Administration énergie",
           info: "Renforcement des exigences PEB Bruxelles & échéances de rénovation minimale.",
           posCode: "F · B2",
           decCode: "E2 · C2",
@@ -10834,6 +11011,7 @@
           title: "Veille de la technologie",
           accent: "#34d399",
           month: "Décembre 2026",
+          actor: "12 · Fabricant · 14 · Ingénieur (Énergie)",
           info: "Nouvelles PAC hybrides compactes adaptées aux immeubles urbains sans local dédié.",
           posCode: "E · B3",
           decCode: "E4 · C3",
@@ -10846,6 +11024,7 @@
           title: "Veille des prix",
           accent: "#f4d58d",
           month: "Décembre 2026",
+          actor: "06 · Analyste du marché · 05 · Fournisseur d'énergie",
           info: "Stabilisation des coûts isolation façade (-4 %) et indexation tarifs gaz/élec (+2,1 %).",
           posCode: "F · B2",
           decCode: "E3 · C2",
@@ -10858,6 +11037,7 @@
           title: "Veille des acteurs",
           accent: "#c084fc",
           month: "Décembre 2026",
+          actor: "02 · Organisme de contrôle · 01 · Consultant énergie",
           info: "Délais moyens certificateurs & auditeurs PEB raccourcis à 18 jours ouvrables.",
           posCode: "D · B4",
           decCode: "E4 · C4",
@@ -10884,22 +11064,197 @@
 
       window.v137MountVeilleInBabel = function () {
         const oled = document.getElementById("oledScreen");
-        if (!oled || !oled.querySelector(".b4-cockpit-wrap")) return;
+        const wrap = oled ? oled.querySelector(".b4-cockpit-wrap") : null;
+        if (!oled || !wrap) return;
         const existing = oled.querySelector("#v137VeilleShell");
         if (existing) existing.remove();
+        const domain = wrap.dataset.domain === "energie" ? "energie" : "brique";
+        const isEnergie = domain === "energie";
         const savedIds = new Set(getSavedVeille().map(x => x.id));
         const shell = document.createElement("div");
         shell.id = "v137VeilleShell";
-        shell.className = "v137-veille-shell";
+        shell.className = "v137-veille-shell " + (isEnergie ? "v137-veille-shell--energie" : "v137-veille-shell--brique");
+        const topBandeau = isEnergie ? `
+          <div class="v145-veille-top-bandeau" aria-hidden="true">
+            <div class="v146-lcd-tv-screen">
+              <svg viewBox="0 0 380 66" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <!-- Panneau solaire réaliste -->
+                  <linearGradient id="v148PvGlass" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#1d4ed8"/>
+                    <stop offset="40%" stop-color="#0f2b6b"/>
+                    <stop offset="78%" stop-color="#091a44"/>
+                    <stop offset="100%" stop-color="#040d24"/>
+                  </linearGradient>
+                  <linearGradient id="v148PvGlare" x1="0" y1="0" x2="0.8" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+                    <stop offset="48%" stop-color="#93c5fd" stop-opacity="0.06"/>
+                    <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="v148Alu" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#64748b"/>
+                    <stop offset="30%" stop-color="#e2e8f0"/>
+                    <stop offset="55%" stop-color="#ffffff"/>
+                    <stop offset="80%" stop-color="#94a3b8"/>
+                    <stop offset="100%" stop-color="#334155"/>
+                  </linearGradient>
+                  <!-- Éolienne réaliste -->
+                  <linearGradient id="v148Blade" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#cbd5e1"/>
+                    <stop offset="45%" stop-color="#ffffff"/>
+                    <stop offset="100%" stop-color="#94a3b8"/>
+                  </linearGradient>
+                  <!-- Borne de recharge réaliste -->
+                  <linearGradient id="v148ChargerBody" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#1e293b"/>
+                    <stop offset="28%" stop-color="#475569"/>
+                    <stop offset="55%" stop-color="#1e293b"/>
+                    <stop offset="100%" stop-color="#090d16"/>
+                  </linearGradient>
+                  <linearGradient id="v148LedGreen" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#a7f3d0"/>
+                    <stop offset="50%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#047857"/>
+                  </linearGradient>
+                  <radialGradient id="v148BoltBg" cx="50%" cy="45%" r="55%">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0.45"/>
+                    <stop offset="65%" stop-color="#065f46" stop-opacity="0.16"/>
+                    <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+
+                <!-- 1. Panneau solaire monocristallin incliné 3D -->
+                <g transform="translate(18,7)">
+                  <!-- Ombre portée -->
+                  <ellipse cx="30" cy="53" rx="22" ry="2.2" fill="rgba(0,0,0,0.65)"/>
+                  <!-- Support métal -->
+                  <rect x="27.5" y="40" width="5" height="12" fill="url(#v148Alu)"/>
+                  <path d="M18 52 L42 52 L39 49 L21 49 Z" fill="#475569" stroke="#1e293b" stroke-width="0.6"/>
+                  <!-- Châssis aluminium épaisseur 3D -->
+                  <polygon points="4,42 15,8 59,8 48,42" fill="#334155" stroke="#94a3b8" stroke-width="0.8"/>
+                  <polygon points="6,40 16,6 60,6 50,40" fill="url(#v148PvGlass)" stroke="#e2e8f0" stroke-width="1.4" stroke-linejoin="round"/>
+                  <!-- Grille cellules monocristallines (4 cols × 3 lignes) -->
+                  <g stroke="#93c5fd" stroke-width="0.55" opacity="0.82">
+                    <line x1="12.6" y1="17.3" x2="56.6" y2="17.3"/>
+                    <line x1="9.3" y1="28.6" x2="53.3" y2="28.6"/>
+                    <line x1="27" y1="6" x2="17" y2="40"/>
+                    <line x1="38" y1="6" x2="28" y2="40"/>
+                    <line x1="49" y1="6" x2="39" y2="40"/>
+                  </g>
+                  <!-- Micro busbars argentés -->
+                  <g stroke="rgba(226,232,240,0.28)" stroke-width="0.35">
+                    <line x1="21.5" y1="6" x2="11.5" y2="40"/>
+                    <line x1="32.5" y1="6" x2="22.5" y2="40"/>
+                    <line x1="43.5" y1="6" x2="33.5" y2="40"/>
+                    <line x1="54.5" y1="6" x2="44.5" y2="40"/>
+                  </g>
+                  <!-- Reflet verre -->
+                  <polygon points="16,6 42,6 24,40 6,40" fill="url(#v148PvGlare)"/>
+                </g>
+
+                <!-- 2. Éolienne tri-pales haute précision avec nacelle -->
+                <g transform="translate(142,3)">
+                  <ellipse cx="0" cy="58" rx="12" ry="2" fill="rgba(0,0,0,0.68)"/>
+                  <!-- Socle béton -->
+                  <path d="M-7 58 L7 58 L5 55 L-5 55 Z" fill="#64748b"/>
+                  <!-- Mât conique métallique ombré -->
+                  <polygon points="-3.6,55 -1.4,21 1.4,21 3.6,55" fill="url(#v148Alu)"/>
+                  <!-- Porte technique à la base -->
+                  <rect x="-1" y="48" width="2" height="5" rx="0.5" fill="#1e293b"/>
+                  <!-- Pale supérieure profilée -->
+                  <path d="M-0.4 21 L-2.1 4 Q-1.5 1.2 0.2 1.8 L1.2 21 Z" fill="url(#v148Blade)" stroke="#64748b" stroke-width="0.35"/>
+                  <!-- Pale bas-droite profilée -->
+                  <path d="M0.6 20.5 L18.5 31.2 Q19.2 33 17 33.4 L-0.4 22.4 Z" fill="url(#v148Blade)" stroke="#64748b" stroke-width="0.35"/>
+                  <!-- Pale bas-gauche profilée -->
+                  <path d="M-0.6 20.5 L-18.5 31.2 Q-19.2 33 -17 33.4 L0.4 22.4 Z" fill="url(#v148Blade)" stroke="#64748b" stroke-width="0.35"/>
+                  <!-- Nacelle / Nez aérodynamique -->
+                  <ellipse cx="0" cy="21" rx="3.4" ry="2.8" fill="url(#v148Alu)" stroke="#475569" stroke-width="0.5"/>
+                  <circle cx="-0.8" cy="20.2" r="1" fill="#ffffff" opacity="0.85"/>
+                </g>
+
+                <!-- 3. Borne de recharge EV ultra-réaliste -->
+                <g transform="translate(222,6)">
+                  <ellipse cx="17" cy="54.5" rx="18" ry="2.1" fill="rgba(0,0,0,0.72)"/>
+                  <!-- Pied métal -->
+                  <rect x="3" y="51" width="28" height="3.5" rx="1.2" fill="#334155" stroke="#64748b" stroke-width="0.5"/>
+                  <!-- Corps biseauté -->
+                  <rect x="5" y="4" width="24" height="47" rx="3.5" fill="url(#v148ChargerBody)" stroke="#64748b" stroke-width="0.9"/>
+                  <!-- Bandeau LED d'état -->
+                  <rect x="9" y="7.5" width="16" height="2.4" rx="1.2" fill="url(#v148LedGreen)"/>
+                  <!-- Écran tactile vitré -->
+                  <rect x="8.5" y="12.5" width="17" height="12" rx="1.8" fill="#020816" stroke="#34d399" stroke-width="0.8"/>
+                  <path d="M17.5 14.8 L14.6 18.8 L17.1 18.8 L16.2 22.4 L19.6 18.2 L17.0 18.2 Z" fill="#6ee7b7"/>
+                  <!-- Lecteur badge RFID -->
+                  <rect x="11" y="28" width="12" height="5" rx="1" fill="#0f172a" stroke="#475569" stroke-width="0.6"/>
+                  <!-- Câble spiralé réaliste + prise Type 2 -->
+                  <path d="M29 19 C36 19 37 31 33 37 C30 41 27 39 27 34" fill="none" stroke="#020617" stroke-width="3.2" stroke-linecap="round"/>
+                  <path d="M29 19 C36 19 37 31 33 37 C30 41 27 39 27 34" fill="none" stroke="#64748b" stroke-width="1" stroke-linecap="round"/>
+                  <rect x="24.8" y="30" width="4.4" height="6.2" rx="1.2" fill="#334155" stroke="#cbd5e1" stroke-width="0.5"/>
+                </g>
+
+                <!-- 4. Symbole d'énergie lumineux -->
+                <g transform="translate(328,33)">
+                  <circle cx="0" cy="0" r="24" fill="url(#v148BoltBg)"/>
+                  <circle cx="0" cy="0" r="16" fill="#021710" stroke="#34d399" stroke-width="1.3"/>
+                  <circle cx="0" cy="0" r="13.2" fill="none" stroke="rgba(167,243,208,0.3)" stroke-width="0.6" stroke-dasharray="2 2"/>
+                  <polygon points="2.5,-10.5 -6.5,1.5 0.5,1.5 -2.5,10.5 7,-1.5 -0.2,-1.5" fill="url(#v148LedGreen)" stroke="#ecfdf5" stroke-width="0.45" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </div>
+          </div>` : `
+          <div class="v145-veille-top-bandeau" aria-hidden="true">
+            <div class="v146-lcd-tv-screen" style="background:#0c0907;">
+              <svg viewBox="0 0 380 42" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="br148A" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#b84a27"/>
+                    <stop offset="50%" stop-color="#943218"/>
+                    <stop offset="100%" stop-color="#611c0c"/>
+                  </linearGradient>
+                  <linearGradient id="br148B" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#a63e20"/>
+                    <stop offset="50%" stop-color="#802813"/>
+                    <stop offset="100%" stop-color="#521609"/>
+                  </linearGradient>
+                  <linearGradient id="br148C" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#c95a36"/>
+                    <stop offset="50%" stop-color="#9e391c"/>
+                    <stop offset="100%" stop-color="#6b210e"/>
+                  </linearGradient>
+                  <pattern id="br148Wall" width="120" height="36" patternUnits="userSpaceOnUse">
+                    <!-- Joint mortier réaliste -->
+                    <rect width="120" height="36" fill="#7c756c"/>
+                    <!-- Rangée 1 (demi-taille : 57×15px) -->
+                    <rect x="1.5" y="1.5" width="57" height="15" rx="1.2" fill="url(#br148A)" stroke="#3d1106" stroke-width="0.5"/>
+                    <rect x="61.5" y="1.5" width="57" height="15" rx="1.2" fill="url(#br148C)" stroke="#3d1106" stroke-width="0.5"/>
+                    <line x1="2.5" y1="2.5" x2="57" y2="2.5" stroke="#f5a68a" stroke-width="0.6" opacity="0.45"/>
+                    <line x1="62.5" y1="2.5" x2="117" y2="2.5" stroke="#f5a68a" stroke-width="0.6" opacity="0.45"/>
+                    <!-- Rangée 2 (quinconce, demi-taille : 57×15px) -->
+                    <rect x="-28.5" y="19.5" width="57" height="15" rx="1.2" fill="url(#br148B)" stroke="#3d1106" stroke-width="0.5"/>
+                    <rect x="31.5" y="19.5" width="57" height="15" rx="1.2" fill="url(#br148A)" stroke="#3d1106" stroke-width="0.5"/>
+                    <rect x="91.5" y="19.5" width="57" height="15" rx="1.2" fill="url(#br148B)" stroke="#3d1106" stroke-width="0.5"/>
+                    <line x1="32.5" y1="20.5" x2="87" y2="20.5" stroke="#f5a68a" stroke-width="0.6" opacity="0.45"/>
+                    <line x1="92.5" y1="20.5" x2="119" y2="20.5" stroke="#f5a68a" stroke-width="0.6" opacity="0.45"/>
+                  </pattern>
+                </defs>
+                <!-- Exactement deux rangées réalistes de briques réduites de moitié -->
+                <rect x="0" y="3" width="380" height="36" fill="url(#br148Wall)"/>
+              </svg>
+            </div>
+          </div>`;
+        const veilleTitle = isEnergie ? "VEILLE DU MARCHÉ ÉNERGIE" : "VEILLE DU MARCHÉ BRIQUE";
+        const accentColor = isEnergie ? "#6ee7b7" : "#fdba74";
         shell.innerHTML = `
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid rgba(147,197,253,0.22); padding-bottom:10px;">
+          ${topBandeau}
+          <div style="position:relative; z-index:1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; border-bottom:1px solid ${isEnergie ? 'rgba(52,211,153,0.28)' : 'rgba(251,146,60,0.32)'}; padding-bottom:10px;">
             <div>
-              <div style="font-size:9px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:#7dd3fc;">PARTIE 2 · CONNEXION TEHA™</div>
-              <div style="font-size:15px; font-weight:500; color:#f8fafc; margin-top:2px;">Veille du marché — 4 écrans LCD mensuels</div>
+              <div style="font-size:9px; font-weight:700; letter-spacing:0.18em; text-transform:uppercase; color:${accentColor};">PARTIE 2 · CONNEXION TEHA™</div>
+              <div style="font-size:16px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#ffffff; margin-top:2px;">${veilleTitle}</div>
+              <div style="font-size:10.5px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:${accentColor}; margin-top:2px;">4 ÉCRANS MENSUELS</div>
             </div>
             <span class="v137-auto-badge">${savedIds.size} alerte(s) sauvegardée(s) dans mon cockpit</span>
           </div>
-          <div class="v137-veille-grid">
+          <div class="v137-veille-grid" style="position:relative; z-index:1;">
             ${VEILLE_DATA.map(v => {
               const isSaved = savedIds.has(v.id);
               return `
@@ -10920,7 +11275,7 @@
                   </thead>
                   <tbody>
                     <tr>
-                      <td style="color:#f1f5f9; max-width:210px;">${v.info}</td>
+                      <td style="color:#f1f5f9; max-width:240px;">${v.info}<div style="margin-top:5px; font-size:9px; color:#f4d58d; font-family:'JetBrains Mono',monospace;">Acteur : ${v.actor}</div></td>
                       <td class="elec-num" style="color:#fda4af;">${v.posCode}</td>
                       <td class="elec-num" style="color:#fde68a;">${v.decCode}</td>
                       <td><div>${v.cam}</div><div style="color:#7dd3fc; font-size:9px;">${v.tcv}</div></td>
@@ -10938,6 +11293,42 @@
           </div>
         `;
         oled.appendChild(shell);
+        if (typeof window.v143SyncVeilleMode === "function") window.v143SyncVeilleMode();
+      };
+
+      window.v143SyncVeilleMode = function () {
+        const oled = document.getElementById("oledScreen");
+        if (!oled) return;
+        const wrap = oled.querySelector("#b4Wrap");
+        const tower = oled.querySelector("#b4Tower");
+        const stage = oled.querySelector("#b4Stage");
+        const cavity = oled.querySelector(".b4-cavity-panel");
+        const footGuide = oled.querySelector(".b4-foot-guide");
+        const shell = oled.querySelector("#v137VeilleShell");
+        const isVeille = !!(oled.querySelector('.b4-tab[data-mode="veille"][aria-selected="true"]'));
+        if (tower) tower.style.display = isVeille ? "none" : "";
+        if (cavity) cavity.style.display = isVeille ? "none" : "";
+        if (footGuide) footGuide.style.display = isVeille ? "none" : "";
+        if (stage) {
+          stage.style.gridTemplateColumns = isVeille ? "1fr" : "454px 22px 984px";
+          stage.style.width = isVeille ? "100%" : "1460px";
+          if (isVeille) stage.style.transform = "none";
+        }
+        if (wrap) {
+          wrap.style.paddingBottom = isVeille ? "0px" : "14px";
+          if (isVeille) wrap.style.height = "auto";
+        }
+        const spacer = stage ? stage.children[1] : null;
+        if (spacer && spacer !== oled.querySelector(".b4-side")) {
+          spacer.style.display = isVeille ? "none" : "";
+        }
+        if (shell) {
+          shell.style.display = isVeille ? "" : "none";
+          shell.style.marginTop = "4px";
+        }
+        if (!isVeille && typeof window.b4FitStage === "function") {
+          window.b4FitStage();
+        }
       };
 
       const origObs = new MutationObserver(() => {
