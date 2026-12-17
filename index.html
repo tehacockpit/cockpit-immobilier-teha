@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEHA™ · Cockpit Immobilier — 7 Panneaux TEHA™ (v119)</title>
+  <title>TEHA™ · Cockpit Immobilier — 7 Panneaux TEHA™ (v120)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,500&family=Manrope:wght@500;700;800&family=Inter:wght@100;200;300;400;500;600;700&family=JetBrains+Mono:wght@200;300;400;500;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -2153,6 +2153,20 @@
       color: #f8fafc;
     }
 
+  
+    /* =====================================================================
+       V120 · MODE CLIENT PROPRE (BOUTONS ADMIN MASQUÉS SUR VERCEL / PUBLIC)
+    ===================================================================== */
+    .v120-admin-only {
+      display: none !important;
+    }
+    body.is-teha-admin .v120-admin-only {
+      display: inline-flex !important;
+    }
+    body.is-teha-admin .v120-admin-only.v120-admin-badge {
+      display: inline-block !important;
+    }
+
   </style>
 </head>
 <body>
@@ -2249,9 +2263,9 @@
               <span style="font-size:9.5px; letter-spacing:0.14em; text-transform:uppercase; color:#f4d58d; font-weight:600;">Espace Pro · 7 Panneaux TEHA™</span>
               <select id="v118PropSelect" class="v118-select" onchange="v118SelectProperty(this.value)" title="Sélectionner le bien à analyser"></select>
               <button type="button" class="cockpit-lux-btn" style="padding:5px 10px; font-size:9px;" onclick="v118AddPropertyPrompt()">+ Ajouter un bien</button>
-              <span id="v118SaveBadge" style="font-size:9px; color:#6ee7b7; padding:3px 8px; border-radius:6px; background:rgba(4,47,36,0.55); border:1px solid rgba(52,211,153,0.4);">● Local · Sauvegardé</span>
+              <span id="v118SaveBadge" class="v120-admin-only v120-admin-badge" style="font-size:9px; color:#6ee7b7; padding:3px 8px; border-radius:6px; background:rgba(4,47,36,0.55); border:1px solid rgba(52,211,153,0.4);">● Local · Sauvegardé</span>
             </div>
-            <div class="v118-pro-group">
+            <div class="v118-pro-group v120-admin-only" id="v120AdminTools">
               <button type="button" class="cockpit-lux-btn" style="padding:5px 10px; font-size:9px;" onclick="v118ExportBackup()">⤓ Export JSON</button>
               <button type="button" class="cockpit-lux-btn" id="v118AdminBtn" style="padding:5px 10px; font-size:9px;" onclick="v118ToggleAdmin()">🔓 Admin</button>
               <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:5px 10px; font-size:9px;" onclick="v118OpenConfigModal()">⚙ Vidéos &amp; Stripe</button>
@@ -8911,6 +8925,48 @@
       } else {
         setTimeout(renderV118Chrome, 0);
       }
+    })();
+  </script>
+
+
+  <!-- =====================================================================
+       V120 · DÉTECTION SESSION ADMIN (?admin=1 ou Ctrl+Shift+A)
+       Par défaut (Vercel / clients) : tous les boutons techniques sont masqués.
+  ===================================================================== -->
+  <script>
+    (function () {
+      const ADMIN_SESSION_KEY = "teha_v120_admin_session";
+
+      function applyAdminVisibility(isOn) {
+        document.body.classList.toggle("is-teha-admin", Boolean(isOn));
+        try {
+          if (isOn) sessionStorage.setItem(ADMIN_SESSION_KEY, "1");
+          else sessionStorage.removeItem(ADMIN_SESSION_KEY);
+        } catch (e) {}
+      }
+
+      // Check URL parameter ?admin=1 or ?admin=0
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("admin") === "1") {
+          applyAdminVisibility(true);
+        } else if (params.get("admin") === "0") {
+          applyAdminVisibility(false);
+        } else if (sessionStorage.getItem(ADMIN_SESSION_KEY) === "1") {
+          applyAdminVisibility(true);
+        }
+      } catch (e) {}
+
+      // Keyboard shortcut: Ctrl+Shift+A (or Cmd+Shift+A on Mac)
+      document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === "A" || e.key === "a")) {
+          e.preventDefault();
+          const next = !document.body.classList.contains("is-teha-admin");
+          applyAdminVisibility(next);
+        }
+      });
+
+      window.v120SetAdminSession = applyAdminVisibility;
     })();
   </script>
 
