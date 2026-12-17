@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEHA™ · Cockpit Immobilier (Index v75 · Tour de Babel Épurée & Liaison Fine)</title>
+  <title>TEHA™ · Cockpit Immobilier — 7 Panneaux TEHA™ (v119)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,500&family=Manrope:wght@500;700;800&family=Inter:wght@100;200;300;400;500;600;700&family=JetBrains+Mono:wght@200;300;400;500;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -2064,6 +2064,95 @@
       .alt-table-row { grid-template-columns: 1fr; }
     }
 
+  
+    /* =====================================================================
+       V118 · ESPACE PRO À 7 PANNEAUX-BOUTIQUES (100% LOCAL & ANTI-PERTE)
+    ===================================================================== */
+    .v118-pro-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 14px; border-radius: 12px;
+      background: linear-gradient(180deg, rgba(10,16,30,0.96) 0%, rgba(4,7,15,0.98) 100%);
+      border: 1px solid rgba(244,213,141,0.36);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.75);
+    }
+    .v118-pro-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .v118-select {
+      padding: 6px 10px; border-radius: 8px;
+      border: 1px solid rgba(244,213,141,0.45);
+      background: #02060f; color: #f8fafc;
+      font-family: inherit; font-size: 11px; cursor: pointer;
+    }
+    .v118-panel-nav {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px; width: 100%;
+    }
+    @media (max-width: 1180px) { .v118-panel-nav { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 680px) { .v118-panel-nav { grid-template-columns: repeat(2, 1fr); } }
+    .v118-pnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 7px 6px; border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, #131926 0%, #070a12 100%);
+      color: #cbd5e1; font-family: inherit; font-size: 9px;
+      cursor: pointer; text-align: center; transition: all 0.16s ease;
+    }
+    .v118-pnav-btn:hover { border-color: rgba(244,213,141,0.65); color: #fff; }
+    .v118-pnav-btn.is-active {
+      border-color: rgba(244,213,141,0.92);
+      background: radial-gradient(95% 85% at 50% 0%, rgba(244,213,141,0.22) 0%, #100d05 100%);
+      color: #fef3c7; box-shadow: 0 0 14px rgba(244,213,141,0.22);
+    }
+    .v118-pnav-price {
+      font-family: "JetBrains Mono", monospace; font-size: 8.2px;
+      color: #f4d58d; opacity: 0.92;
+    }
+    .v118-shop-footer {
+      border-radius: 13px; padding: 14px 18px;
+      background: linear-gradient(135deg, rgba(8,13,26,0.96) 0%, rgba(3,6,14,0.98) 100%);
+      border: 1px solid rgba(244,213,141,0.48);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; box-shadow: 0 10px 26px rgba(0,0,0,0.85);
+    }
+    .v118-input {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid rgba(147,197,253,0.35);
+      background: #02060f; color: #f8fafc; font-family: inherit; font-size: 12px;
+    }
+
+  
+    /* =====================================================================
+       V119 · BANDEAU D'ACCUEIL DISCRET + 7 PANNEAUX TEHA™ (SANS DOUBLON)
+    ===================================================================== */
+    .v119-welcome-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 11px 16px; border-radius: 12px;
+      background: linear-gradient(90deg, rgba(16,22,38,0.92) 0%, rgba(7,11,22,0.96) 55%, rgba(28,20,6,0.88) 100%);
+      border: 1px solid rgba(244,213,141,0.34);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.65);
+    }
+    .v119-welcome-text {
+      display: flex; flex-direction: column; gap: 2px; max-width: 820px;
+    }
+    .v119-welcome-kicker {
+      font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #f4d58d; font-weight: 600;
+    }
+    .v119-welcome-line {
+      font-size: 12px; color: #e2e8f0; line-height: 1.4;
+    }
+    .v118-pnav-kicker {
+      font-family: "JetBrains Mono", monospace; font-size: 7.4px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #93c5fd; opacity: 0.92;
+    }
+    .v118-pnav-btn.is-active .v118-pnav-kicker {
+      color: #fde68a;
+    }
+    .v118-pnav-name {
+      font-size: 9.5px; font-weight: 600; line-height: 1.2;
+      color: #f8fafc;
+    }
+
   </style>
 </head>
 <body>
@@ -2138,148 +2227,45 @@
 
         <div class="teha-lower-body">
 
-          <!-- LES 5 TOUCHES PRINCIPALES DU COCKPIT -->
-          <div class="cockpit-main-keys">
-            <div class="hw-btn" data-mode="trophy" onclick="handleMainKeyClick('trophy')">
-              <div class="hw-single-face">
-                <span class="hw-declic-tag">Déclic PEB</span>
-                <span class="hw-btn-top"><span class="hw-dot"></span><span>BÂTIMENT TROPHÉE</span></span>
-                <span class="hw-btn-sub">Votre bâtiment cesse d'être un coût</span>
-              </div>
-              <div class="hw-split-face">
-                <div class="hw-split-header"><span class="hw-dot"></span><span>PANNEAU TEHA 1 : BÂTIMENT TROPHÉE</span></div>
-                <div class="hw-split-halves">
-                  <button type="button" class="hw-half-btn hw-half-btn--video" data-choice="video" onclick="event.stopPropagation(); selectModeView('trophy', 'video');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/></svg>
-                    <span>VOIR VIDÉO</span>
-                  </button>
-                  <button type="button" class="hw-half-btn hw-half-btn--ui is-chosen" data-choice="ui" onclick="event.stopPropagation(); selectModeView('trophy', 'ui');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
-                    <span>VOIR INTERFACE</span>
-                  </button>
-                  <button type="button" class="hw-half-btn hw-half-btn--calc" data-choice="calc" onclick="event.stopPropagation(); selectModeView('trophy', 'calc');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-                    <span>VOIR CALCUL</span>
-                  </button>
-                </div>
-              </div>
+          <!-- V119 · BANDEAU D'ACCUEIL DISCRET (REMPLACE LES 5 ANCIENS BOUTONS) -->
+          <div class="v119-welcome-bar" id="v119WelcomeBar">
+            <div class="v119-welcome-text">
+              <span class="v119-welcome-kicker">TEHA™ · L'INTELLIGENCE PATRIMONIALE &amp; ÉNERGÉTIQUE</span>
+              <span class="v119-welcome-line">Accédez directement aux <strong>7 Panneaux TEHA™</strong> de votre Cockpit : révélez vos pertes, positionnez vos biens avant d'acheter, chiffrez vos angles morts et décidez à froid.</span>
             </div>
-
-            <div class="hw-btn" id="btnModeQuadrants" data-mode="quadrants" onclick="handleMainKeyClick('quadrants')">
-              <div class="hw-single-face">
-                <span class="hw-declic-tag">Déclic PEB</span>
-                <span class="hw-btn-top"><span class="hw-dot"></span><span>QUADRANTS TEHA</span></span>
-                <span class="hw-btn-sub">Les pilotes patrimoniaux</span>
-              </div>
-              <div class="hw-split-face">
-                <div class="hw-split-header"><span class="hw-dot"></span><span>PANNEAU TEHA 2 : QUADRANTS TEHA</span></div>
-                <div class="hw-split-halves">
-                  <button type="button" class="hw-half-btn hw-half-btn--video" data-choice="video" onclick="event.stopPropagation(); selectModeView('quadrants', 'video');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/></svg>
-                    <span>VOIR VIDÉO</span>
-                  </button>
-                  <button type="button" class="hw-half-btn hw-half-btn--ui" data-choice="ui" onclick="event.stopPropagation(); selectModeView('quadrants', 'ui');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
-                    <span>VOIR INTERFACE</span>
-                  </button>
-                  <button type="button" class="hw-half-btn hw-half-btn--calc" data-choice="calc" onclick="event.stopPropagation(); selectModeView('quadrants', 'calc');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-                    <span>VOIR CALCUL</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="hw-btn" data-mode="cams" onclick="handleMainKeyClick('cams')">
-              <div class="hw-single-face">
-                <span class="hw-declic-tag">Déclic PEB</span>
-                <span class="hw-btn-top"><span class="hw-dot"></span><span>CALCULATEURS D'ANGLES MORTS</span></span>
-                <span class="hw-btn-sub">Les pertes des angles morts</span>
-              </div>
-              <div class="hw-split-face">
-                <div class="hw-split-header"><span class="hw-dot"></span><span>PANNEAU TEHA 3 : CAM</span></div>
-                <div class="hw-split-halves">
-                  <button type="button" class="hw-half-btn hw-half-btn--video" data-choice="video" onclick="event.stopPropagation(); selectModeView('cams', 'video');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/></svg>
-                    <span>VOIR VIDÉO</span>
-                  </button>
-                  <button type="button" class="hw-half-btn hw-half-btn--ui" data-choice="ui" onclick="event.stopPropagation(); selectModeView('cams', 'ui');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
-                    <span>VOIR INTERFACE</span>
-                  </button>
-                  <button type="button" class="hw-half-btn hw-half-btn--calc" data-choice="calc" onclick="event.stopPropagation(); selectModeView('cams', 'calc');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-                    <span>VOIR CALCUL</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="hw-btn" data-mode="babel" onclick="handleMainKeyClick('babel')">
-              <div class="hw-single-face">
-                <span class="hw-declic-tag">Déclic PEB</span>
-                <span class="hw-btn-top"><span class="hw-dot"></span><span>TOURS DE BABEL</span></span>
-                <span class="hw-btn-sub">Les jargons techniques qui industrialisent les pertes</span>
-              </div>
-              <div class="hw-split-face">
-                <div class="hw-split-header"><span class="hw-dot"></span><span>PANNEAU TEHA 4 : TOURS DE BABEL</span></div>
-                <div class="hw-split-halves">
-                  <button type="button" class="hw-half-btn hw-half-btn--video" data-choice="video" onclick="event.stopPropagation(); selectModeView('babel', 'video');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/></svg>
-                    <span>VOIR VIDÉO</span>
-                  </button>
-                  <button type="button" class="hw-half-btn hw-half-btn--ui" data-choice="ui" onclick="event.stopPropagation(); selectModeView('babel', 'ui');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
-                    <span>VOIR INTERFACE</span>
-                  </button>
-                  <button type="button" class="hw-half-btn hw-half-btn--calc" data-choice="calc" onclick="event.stopPropagation(); selectModeView('babel', 'calc');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-                    <span>VOIR CALCUL</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-
-            <div class="hw-btn" data-mode="genesis" onclick="handleMainKeyClick('genesis')">
-              <div class="hw-single-face">
-                <span class="hw-declic-tag">Déclic PEB</span>
-                <span class="hw-btn-top"><span class="hw-dot"></span><span>SAISON PATRIMONIALE</span></span>
-                <span class="hw-btn-sub">Pilotage bio-patrimonial · 13,70 €/jour</span>
-              </div>
-              <div class="hw-split-face">
-                <div class="hw-split-header"><span class="hw-dot"></span><span>PANNEAU TEHA 5 : SAISON PATRIMONIALE</span></div>
-                <div class="hw-split-halves">
-                  <button type="button" class="hw-half-btn hw-half-btn--video" data-choice="video" onclick="event.stopPropagation(); selectModeView('genesis', 'video');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/></svg>
-                    <span>VOIR VIDÉO</span>
-                  </button>
-                  <button type="button" class="hw-half-btn hw-half-btn--ui" data-choice="ui" onclick="event.stopPropagation(); selectModeView('genesis', 'ui');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg>
-                    <span>VOIR INTERFACE</span>
-                  </button>
-                  <button type="button" class="hw-half-btn hw-half-btn--calc" data-choice="calc" onclick="event.stopPropagation(); selectModeView('genesis', 'calc');">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
-                    <span>VOIR CALCUL</span>
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="choice-mode-back-wrap" style="flex-direction:column; align-items:center; gap:12px;">
-            <div id="choiceBreadcrumbBar" style="font-size:10.5px; letter-spacing:0.12em; text-transform:uppercase; color:#94a3b8; display:flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:center;"></div>
-            <div style="display:flex; align-items:center; justify-content:center; gap:10px; flex-wrap:wrap;">
-              <button type="button" class="cockpit-lux-btn" onclick="goBackPreviousStep()" style="padding:9px 18px; font-size:10.5px;">
-                ← Tableau précédent
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:7px 14px; font-size:9.5px;" onclick="v118WatchIntroVideo()">
+                ▶ Introduction (2 min)
               </button>
-              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="goHomeCockpit()" style="padding:9px 18px; font-size:10.5px;">
-                ⌂ Accueil Cockpit (Bâtiment)
+              <button type="button" class="cockpit-lux-btn" style="padding:7px 11px; font-size:9.5px;" onclick="showGlossary('cockpit_concept')" title="Comprendre l'intelligence patrimoniale TEHA™">
+                i · À propos
               </button>
             </div>
           </div>
+
+          <!-- V118 · BARRE ESPACE PRO (MULTI-BIENS, SAUVEGARDE LOCALE & ADMIN) -->
+          <div class="v118-pro-bar" id="v118ProBar">
+            <div class="v118-pro-group">
+              <span style="font-size:9.5px; letter-spacing:0.14em; text-transform:uppercase; color:#f4d58d; font-weight:600;">Espace Pro · 7 Panneaux TEHA™</span>
+              <select id="v118PropSelect" class="v118-select" onchange="v118SelectProperty(this.value)" title="Sélectionner le bien à analyser"></select>
+              <button type="button" class="cockpit-lux-btn" style="padding:5px 10px; font-size:9px;" onclick="v118AddPropertyPrompt()">+ Ajouter un bien</button>
+              <span id="v118SaveBadge" style="font-size:9px; color:#6ee7b7; padding:3px 8px; border-radius:6px; background:rgba(4,47,36,0.55); border:1px solid rgba(52,211,153,0.4);">● Local · Sauvegardé</span>
+            </div>
+            <div class="v118-pro-group">
+              <button type="button" class="cockpit-lux-btn" style="padding:5px 10px; font-size:9px;" onclick="v118ExportBackup()">⤓ Export JSON</button>
+              <button type="button" class="cockpit-lux-btn" id="v118AdminBtn" style="padding:5px 10px; font-size:9px;" onclick="v118ToggleAdmin()">🔓 Admin</button>
+              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:5px 10px; font-size:9px;" onclick="v118OpenConfigModal()">⚙ Vidéos &amp; Stripe</button>
+            </div>
+          </div>
+
+          <!-- NAVIGATION RAPIDE DES 7 PANNEAUX-BOUTIQUES -->
+          <div class="v118-panel-nav" id="v118PanelNav"></div>
 
           <!-- GRAND ÉCRAN CENTRAL OLED NOIR PUR -->
           <div class="oled-screen" id="oledScreen"></div>
+
+          <!-- V118 · PIED DE PANNEAU-BOUTIQUE (VIDÉO + AVANTAGES + PRIX + PAIEMENT DIRECT) -->
+          <div class="v118-shop-footer" id="v118ShopFooter"></div>
 
           <!-- BANDEAU INFÉRIEUR NOIR : PILOTAGE QUOTIDIEN BIO-PATRIMONIAL -->
           <div class="recessed-cavity bottom-pilot-cavity" style="background: radial-gradient(85% 60% at 50% 0%, #0d121d 0%, #05070c 62%, #020306 100%); border-top: 2px solid #000000; border-left: 1.5px solid #000000; border-right: 1px solid rgba(244, 213, 141, 0.34); border-bottom: 1px solid rgba(244, 213, 141, 0.42); box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.98), 0 1px 0 rgba(255, 255, 255, 0.08); padding: 14px 22px 16px;">
@@ -2813,6 +2799,8 @@
       selectedPatrimoineCol: 5,
       selectedPiloteRow: 0,
       selectedPiloteCol: 5,
+      isAdminMode: true,
+      quadrantDrawerOpen: true,
       vicamStage: 50,
       customBuildingCostYear: null,
       mepLevels: { sens: 4, vision: 5, serenite: 3, lucidite: 4, cohesion: 2, vitalite: 6 },
@@ -4074,6 +4062,30 @@
       `;
     }
 
+    function isQuadrantCellFreeExample(which, rowCode, colCode) {
+      const code = `${rowCode}·${colCode}`;
+      if (which === "patrimoine") {
+        return ["F·B1", "E·B2", "C·B4", "A·B6"].includes(code);
+      }
+      return ["E2·C1", "E3·C2", "E4·C4", "E6·C6"].includes(code);
+    }
+
+    function handleQuadrantTileClick(which, r, c, isFree) {
+      if (which === "patrimoine") {
+        appState.selectedPatrimoineRow = r;
+        appState.selectedPatrimoineCol = c;
+      } else {
+        appState.selectedPiloteRow = r;
+        appState.selectedPiloteCol = c;
+      }
+      appState.quadrantDrawerOpen = true;
+      if (appState.focusView && appState.focusView.type === "quadrant_zoom") {
+        renderCockpit();
+        return;
+      }
+      renderCockpit();
+    }
+
     function renderMirrorCell(which, r, c, gridRow, gridCol, rowObj, colCode, colLabel, activeR, activeC, isZoomed) {
       const isPatrimoine = which === "patrimoine";
       const isConf = rowObj.isPos;
@@ -4094,6 +4106,8 @@
       }
 
       const isSel = (activeR === r && activeC === c);
+      const isFree = isQuadrantCellFreeExample(which, rowObj.code, colCode);
+      const isLockedForVisitor = !isFree;
 
       let label = colLabel;
       if (r === 0 && c === 4) {
@@ -4109,7 +4123,6 @@
         tagColor = (c >= 3) ? "#ef4444" : "#ff9494";
       } else if (!isPatrimoine) {
         if (rowObj.code === "E6") {
-          // E. CONQUÊTE : écrit en OR brillant fin, parfaitement lisible y compris sur Athlète (C5) et Champion (C6)
           if (c === 4 || c === 5) {
             tagColor = "#fde047";
             tagStyleExtra = "font-weight:400; background:rgba(28, 16, 2, 0.80); padding:1px 5px; border-radius:4px; border:0.5px solid rgba(253, 224, 71, 0.45);";
@@ -4118,7 +4131,6 @@
             tagStyleExtra = "font-weight:400; text-shadow:0 1px 2px rgba(0,0,0,0.65);";
           }
         } else if (rowObj.code === "E5") {
-          // E. PROGRESSION : écrit en VERT POMME contrasté et lisible sur C1..C3 comme sur C4..C6 (sans gravure)
           if (c >= 3) {
             tagColor = "#a3e635";
             tagStyleExtra = "font-weight:400; background:rgba(4, 24, 10, 0.82); padding:1px 5px; border-radius:4px; border:0.5px solid rgba(163, 230, 53, 0.42);";
@@ -4127,32 +4139,37 @@
             tagStyleExtra = "font-weight:400; text-shadow:0 1px 2px rgba(0,0,0,0.65);";
           }
         } else if (rowObj.code === "E4") {
-          // E. STABILITÉ : écrit en VERT FONCÉ net et lisible sur toute la ligne E4 (C1..C6, sans gravure)
-          if (c >= 3) {
-            tagColor = "#022c16";
-            tagStyleExtra = "font-weight:500;";
-          } else {
-            tagColor = "#022c16";
-            tagStyleExtra = "font-weight:500;";
-          }
+          tagColor = "#022c16";
+          tagStyleExtra = "font-weight:500;";
         } else if (rowObj.code === "E3") {
-          // Alarme : E. STRESS en orange sur toute la ligne E3
           tagColor = (c >= 3) ? "#fb923c" : "#fdba74";
         } else if (rowObj.code === "E2") {
-          // Fatigue chronique : E. ÉPUISEMENT en rouge sur toute la ligne E2
           tagColor = (c >= 3) ? "#ef4444" : "#ff9494";
         } else if (rowObj.code === "E1") {
-          // Effondrement : E. BURNOUT en mauve lumineux sur toute la ligne E1 (y compris zone double crash)
           tagColor = "#f0abfc";
         }
       }
 
-      const onClickJs = isPatrimoine
-        ? `appState.selectedPatrimoineRow=${r}; appState.selectedPatrimoineCol=${c}; openZoomQuadrantModal('patrimoine'); renderCockpit();`
-        : `appState.selectedPiloteRow=${r}; appState.selectedPiloteCol=${c}; openZoomQuadrantModal('pilote'); renderCockpit();`;
+      const lockBadgeHtml = isLockedForVisitor ? `
+        <span title="${appState.isAdminMode ? 'Cadenas visible pour les visiteurs (250 €) · Ouvert pour vous en mode Admin' : 'Position verrouillée · Pass Diagnostic Cadrans (250 €)'}"
+              style="position:absolute; top:3px; right:3px; z-index:5; width:14px; height:14px; border-radius:4px; background:rgba(4,7,15,0.86); border:1px solid rgba(244,213,141,0.75); display:flex; align-items:center; justify-content:center; box-shadow:0 1px 4px rgba(0,0,0,0.85);">
+          <svg width="8.5" height="8.5" viewBox="0 0 24 24" fill="none" stroke="#f4d58d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="11" width="16" height="10" rx="2"/>
+            <path d="M8 11V7a4 4 0 0 1 8 0v4"/>
+          </svg>
+        </span>
+      ` : `
+        <span title="Exemple gratuit ouvert à tous"
+              style="position:absolute; top:3px; right:3px; z-index:5; padding:0 3.5px; border-radius:3px; background:rgba(4,47,36,0.88); border:1px solid rgba(52,211,153,0.75); color:#6ee7b7; font-size:5.8px; font-weight:700; letter-spacing:0.05em;">
+          EX
+        </span>
+      `;
+
+      const onClickJs = `handleQuadrantTileClick('${which}', ${r}, ${c}, ${isFree});`;
 
       return `
         <div class="oled-tile ${tileCls} ${isSel?'is-selected':''}" style="grid-column:${gridCol}/${gridCol+1}; grid-row:${gridRow}/${gridRow+1};" onclick="${onClickJs}">
+          ${lockBadgeHtml}
           <span class="oled-tile-code">${rowObj.code}·${colCode}</span>
           <span class="oled-tile-sub">${label}</span>
           <span class="oled-tile-tag" style="color:${tagColor}; ${tagStyleExtra}">${cellTag}</span>
@@ -4268,96 +4285,118 @@
       if (fv.type === "cam_tcv") {
         const cam = appState.cams[fv.camId] || appState.cams.brique;
         appState.selectedCamId = cam.id;
-        const selAlt = ALTITUDES_6[appState.selectedAltitudeIdx] || ALTITUDES_6[cam.altIdx];
         const isBuilding = cam.entityMode === "building";
         const currentClassCode = "CLASSE " + cam.cls;
 
         const pilotSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10a6 6 0 0 1 12 0v2a6 6 0 0 1-12 0v-2z"/><path d="M6 9.5h12"/><path d="M19.5 12.5c0 2.5-2.2 3.5-5 3.5"/><circle cx="14" cy="16" r="1" fill="currentColor"/><path d="M5 21c1.6-3 4.2-4.2 7-4.2s5.4 1.2 7 4.2"/></svg>`;
         const bldSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`;
 
-        const camCaseExamples = {
+        const camSimpleCases = {
           brique: {
+            typePerte: "Tom a rénové la façade pour qu'elle soit belle, sans isoler l'enveloppe ni récupérer les m² perdus.",
+            coutIndustriel: "Coût : -45 € à -95 €/jour (-16 425 € à -34 675 €/an). La perte s'industrialise parce que le loyer reste plafonné et la décote du bien s'accumule chaque jour.",
+            angleMort: "Tom voit un mur propre, donc il croit avoir valorisé son bien. Il ne voit pas le loyer manqué chaque mois ni la perte de valeur à la revente.",
+            posBienCadranA: "Classe E · Brique non isolée (Zone Rouge du Cadran A)",
+            posDecisionCadranA: "Posture Pompier · Décision esthétique à court terme (Zone Rouge du Cadran A)",
             primaryBats: ["vision", "sens"],
-            batDisplay: "Batterie Vision (2/6 · Désengagement) & Batterie Sens (2/6)",
             batLevels: { sens: 2, vision: 2, serenite: 3, lucidite: 3, cohesion: 3, vitalite: 4 },
-            codeLigne: "PL-E1 · Perte de Ligne (Classe F)",
-            perteLigneVal: "52 €/jour (18 980 €/an)",
-            perteLigneWhy: "Parce que sa batterie Vision était basse (2/6), Tom a piloté à vue et lancé des travaux de façade sans audit d'étanchéité de toiture ni phasage global.",
-            codeCol: "PC-B2 · Perte de Colonne (Brique mal exploitée)",
-            perteColVal: "43 €/jour (15 695 €/an)",
-            perteColWhy: "Il n'a pas pensé à déléguer le diagnostic structurel à l'Expert Bâtiment avant chantier : reprises coûteuses et décote vénale sur le marché.",
-            perteTempsWhy: "95 €/jour (34 675 €/an) de perte cumulée + 18 mois de retard sur le passage en Bâtiment Trophée (Classe A)."
+            solution: "En rechargeant ses batteries Vision et Sens, Tom déplace sa position de décision vers la Zone de Conquête (Classe A) : il isole l'enveloppe, capte 100 % des m² utiles et transforme la perte en +16 425 € à +34 675 €/an."
           },
           energie: {
+            typePerte: "Tom a acheté une chaudière à condensation pour le PEB, mais son compteur est resté bloqué à 56 kVA sans isolation.",
+            coutIndustriel: "Coût : -38 € à -84 €/jour (-13 870 € à -30 660 €/an). La perte s'industrialise parce que l'abonnement de puissance et la surconsommation tombent tous les mois pendant 15 ans.",
+            angleMort: "Tom regarde l'étiquette de sa nouvelle chaudière, pas le contrat de puissance ni les déperditions qui annulent son investissement.",
+            posBienCadranA: "Classe E · Énergie surdimensionnée (Zone Rouge du Cadran A)",
+            posDecisionCadranA: "Posture Pompier · Achat d'équipement sans cap global (Zone Rouge du Cadran A)",
             primaryBats: ["lucidite", "vitalite"],
-            batDisplay: "Batterie Lucidité (2/6 · Désengagement) & Batterie Vitalité (3/6)",
             batLevels: { sens: 3, vision: 3, serenite: 3, lucidite: 2, vitalite: 3, cohesion: 3 },
-            codeLigne: "PL-E2 · Perte de Ligne (Classe E)",
-            perteLigneVal: "46 €/jour (16 790 €/an)",
-            perteLigneWhy: "Avec une batterie Lucidité en zone rouge (2/6), Tom a signé un remplacement de chaudière dans l'urgence sans vérifier le dimensionnement ni la loi d'eau.",
-            codeCol: "PC-C2 · Perte de Colonne (Régulation réactive)",
-            perteColVal: "38 €/jour (13 870 €/an)",
-            perteColWhy: "Il n'a pas délégué le plan de sous-comptage et l'équilibrage hydraulique à un Ingénieur : chaudière surdimensionnée (+40 %) et courts-cycles.",
-            perteTempsWhy: "84 €/jour (30 660 €/an) de surconsommation permanente et de pannes en pleine saison de chauffe."
+            solution: "En rechargeant ses batteries Lucidité et Vitalité, Tom sort de la réaction à chaud et remonte en Zone de Conquête (Classe A) : recalibrage des kVA, isolation prioritaire et +13 870 € à +30 660 €/an récupérés."
           },
           peb: {
+            typePerte: "L'immeuble de Tom reste bloqué en passoire F/G sans plan de sortie vers la Classe A.",
+            coutIndustriel: "Coût : -42 € à -92 €/jour (-15 330 € à -33 580 €/an). La perte s'industrialise parce que les loyers sont gelés par la loi et le taux bancaire majoré (+0,65 %).",
+            angleMort: "Tom ne reçoit pas de facture pour un loyer non indexé : l'argent disparaît en silence chaque mois sans alerte visible.",
+            posBienCadranA: "Classe F · Passoire énergétique (Zone Rouge du Cadran A)",
+            posDecisionCadranA: "Posture Pompier · Attente subie face à la règle PEB (Zone Rouge du Cadran A)",
             primaryBats: ["vision", "serenite"],
-            batDisplay: "Batterie Vision (2/6 · Désengagement) & Batterie Sérénité (2/6)",
             batLevels: { sens: 3, vision: 2, serenite: 2, lucidite: 3, cohesion: 3, vitalite: 3 },
-            codeLigne: "PL-PEB-F · Perte de Ligne (Classe F)",
-            perteLigneVal: "51 €/jour (18 615 €/an)",
-            perteLigneWhy: "Faute de batterie Vision (2/6) et de veille réglementaire (Sérénité 2/6), Tom a ignoré le gel légal d'indexation des loyers appliqué aux passoires F/G.",
-            codeCol: "PC-B1 · Perte de Colonne (Trajectoire Classe A absente)",
-            perteColVal: "41 €/jour (14 965 €/an)",
-            perteColWhy: "Il n'a pas présenté de trajectoire PEB bancable à son Courtier / Banquier : majoration de taux (+0,65 %) et réduction du levier de crédit.",
-            perteTempsWhy: "92 €/jour (33 580 €/an) perdus chaque année tant que le cap Classe A n'est pas verrouillé."
+            solution: "En rechargeant ses batteries Vision et Sérénité, Tom verrouille un cap Classe A bancable : l'indexation des loyers se débloque et +15 330 € à +33 580 €/an reviennent dans son patrimoine."
           },
           lead: {
+            typePerte: "Tom signe des devis de travaux au coup par coup sous la pression, sans calcul de rentabilité ni primes activées.",
+            coutIndustriel: "Coût : -55 € à -115 €/jour (-20 075 € à -41 975 €/an). La perte s'industrialise parce que son capital est immobilisé dans des postes qui ne se compensent pas.",
+            angleMort: "Tom pense avancer parce qu'il signe des travaux, alors qu'il finance des chantiers à perte sans retour sur investissement.",
+            posBienCadranA: "Classe E · Travaux dispersés sans retour (Zone Rouge du Cadran A)",
+            posDecisionCadranA: "Posture Pompier · Décision sous stress et urgence (Zone Rouge du Cadran A)",
             primaryBats: ["serenite", "cohesion"],
-            batDisplay: "Batterie Sérénité (2/6) & Batterie Relation / Cohésion (2/6)",
             batLevels: { sens: 3, vision: 3, serenite: 2, lucidite: 2, cohesion: 2, vitalite: 3 },
-            codeLigne: "PL-E2 · Perte de Ligne (Classe E)",
-            perteLigneVal: "63 €/jour (22 995 €/an)",
-            perteLigneWhy: "En décidant sous pression (Sérénité 2/6), Tom arbitre ses investissements à l'instinct sans comparer le retour sur capital de chaque poste.",
-            codeCol: "PC-C3 · Perte de Colonne (Délégation dispersée)",
-            perteColVal: "52 €/jour (18 980 €/an)",
-            perteColWhy: "Avec une batterie Relation basse (2/6), il subit le jargon des 28 intervenants au lieu de déléguer avec un cahier des charges chiffré.",
-            perteTempsWhy: "115 €/jour (41 975 €/an) immobilisés dans des travaux à faible rendement et des primes non activées."
+            solution: "En rechargeant ses batteries Sérénité et Relation, Tom arbitre chaque euro à froid avec les bons experts : 0 €/j de perte et +20 075 € à +41 975 €/an récupérés en Classe A."
           },
           home: {
+            typePerte: "Tom gère le confort et les charges de son immeuble uniquement quand un locataire se plaint.",
+            coutIndustriel: "Coût : -32 € à -68 €/jour (-11 680 € à -24 820 €/an). La perte s'industrialise par la rotation des locataires, les mois vides et les charges non récupérées.",
+            angleMort: "Tom croit gagner du temps tant que personne n'appelle, alors que l'inconfort et la vacance locative s'installent.",
+            posBienCadranA: "Classe E · Exploitation subie (Zone Rouge du Cadran A)",
+            posDecisionCadranA: "Posture Pompier · Pilotage réactif au jour le jour (Zone Rouge du Cadran A)",
             primaryBats: ["cohesion", "vitalite"],
-            batDisplay: "Batterie Relation / Cohésion (3/6 · Instabilité) & Batterie Vitalité (3/6)",
             batLevels: { sens: 4, vision: 3, serenite: 3, lucidite: 3, cohesion: 3, vitalite: 3 },
-            codeLigne: "PL-E3 · Perte de Ligne (Classe D)",
-            perteLigneVal: "38 €/jour (13 870 €/an)",
-            perteLigneWhy: "En zone d'Instabilité (Classe D), les décomptes de charges et le confort thermique sont gérés au coup par coup dès qu'un occupant se plaint.",
-            codeCol: "PC-C3 · Perte de Colonne (Coordination des usages)",
-            perteColVal: "30 €/jour (10 950 €/an)",
-            perteColWhy: "Absence de délégation claire au Gestionnaire Locatif sur les charges récupérables et la qualité de l'air : rotation des locataires et vacance.",
-            perteTempsWhy: "68 €/jour (24 820 €/an) de vacance locative et de charges non refacturées."
+            solution: "En rechargeant ses batteries Relation et Vitalité, Tom stabilise l'occupation et récupère 100 % des charges : +11 680 € à +24 820 €/an captés en Classe A."
           }
         };
-        const ex = camCaseExamples[cam.id] || camCaseExamples.brique;
 
-        const isSelCurrent = selAlt.code === currentClassCode;
-        const isSelGold = selAlt.tier === "gold";
-        const isSelCalculated = isSelCurrent || isSelGold;
+        const batInlineGuide = {
+          sens: {
+            title: "Batterie 01 · Sens (Direction intérieure)",
+            role: "Donne à Tom le cap patrimonial clair : savoir pourquoi il investit et quelle valeur il construit.",
+            lowEffect: "Quand elle est basse, Tom agit par automatisme ou pour faire joli (ex. façade non isolée) sans viser la Classe A. Sa position de décision reste bloquée en Zone Rouge du Cadran A.",
+            recharge: "Modéliser le coût réel de l'immeuble et sa trajectoire vers le Bâtiment Trophée pour aligner chaque décision sur un gain mesurable."
+          },
+          vision: {
+            title: "Batterie 02 · Vision (Clarté du cap)",
+            role: "Permet à Tom de voir l'ensemble du bâtiment sur 15 ans et d'anticiper les règles PEB et bancaires.",
+            lowEffect: "Quand elle est basse, Tom ne voit que le problème du jour et laisse son bien glisser en passoire énergétique. Sa position de décision reste en Zone Rouge du Cadran A.",
+            recharge: "Lire sa position exacte dans les Quadrants Miroirs TEHA™ et verrouiller les étapes successives vers la Classe A."
+          },
+          serenite: {
+            title: "Batterie 03 · Sérénité (Stabilité émotionnelle)",
+            role: "Permet à Tom de décider à froid, sans céder à la panique d'une panne, d'une amende ou de la pression commerciale.",
+            lowEffect: "Quand elle est basse, le cortisol prend le dessus : Tom signe des devis précipités ou repousse les décisions clés. Sa position de décision chute en Zone Rouge.",
+            recharge: "S'appuyer sur la veille réglementaire et les repères chiffrés du Cockpit pour arbitrer chaque dépense avec calme."
+          },
+          lucidite: {
+            title: "Batterie 04 · Lucidité (Vitesse mentale & clarté)",
+            role: "Permet à Tom de repérer immédiatement les angles morts (compteur kVA, déperditions, charges oubliées).",
+            lowEffect: "Quand elle est basse, Tom confond acheter un appareil (ex. chaudière) avec résoudre la perte. L'hémorragie financière continue en silence.",
+            recharge: "Utiliser les Calculateurs d'Angles Morts (CAM) et l'hygiène cognitive quotidienne (Assiette & Café) pour voir clair avant d'agir."
+          },
+          cohesion: {
+            title: "Batterie 05 · Relation (Cohésion & délégation)",
+            role: "Permet à Tom de dialoguer d'égal à égal avec les corps de métier, experts PEB, banquiers et locataires.",
+            lowEffect: "Quand elle est basse, Tom subit le jargon technique des intervenants ou gère les locataires dans le conflit et la vacance.",
+            recharge: "Décrypter le rôle de chaque acteur dans les Tours de Babel TEHA™ pour déléguer au bon spécialiste sans subir son jargon."
+          },
+          vitalite: {
+            title: "Batterie 06 · Vitalité (Force & endurance)",
+            role: "Donne à Tom l'énergie physique et mentale pour mener sa transformation patrimoniale jusqu'à la Classe A.",
+            lowEffect: "Quand elle est basse, Tom s'épuise à éteindre des incendies (mode Pompier) et abandonne le suivi en cours de route.",
+            recharge: "Installer le rituel quotidien Assiette & Café du pilote pour maintenir ses 6 batteries en zone verte durablement."
+          }
+        };
 
-        const selScreenDiagnostic = isSelCurrent
-          ? `<strong>Position actuelle de Tom (${selAlt.code} · ${selAlt.posture}) :</strong> ${ex.perteLigneWhy} Résultat : une perte mesurée de <strong class="elec-num" style="color:#f87171;">${cam.minDay} € à ${cam.maxDay} €/jour</strong> (${fmt(cam.minDay*365)} € à ${fmt(cam.maxDay*365)} €/an) qui prend sa source dans <strong>${ex.batDisplay}</strong>.`
-          : isSelGold
-          ? `<strong>Objectif Bâtiment Trophée (CLASSE A · 6. CONQUÊTE) :</strong> En rechargeant vos batteries en zone verte/or dans la Saison Patrimoniale, vous éliminez les <strong class="elec-num" style="color:#34d399;">${cam.minDay} € à ${cam.maxDay} €/jour</strong> de pertes (${fmt(cam.minDay*365)} € à ${fmt(cam.maxDay*365)} €/an) et captez la pleine valeur verte + VICAM.`
-          : `<strong>${selAlt.code} (${selAlt.posture}) — Non calculé :</strong> Les montants intermédiaires ne sont pas calculés dans l'aperçu gratuit. Seules votre position actuelle (<strong>${currentClassCode}</strong>) et votre cible (<strong>CLASSE A</strong>) sont chiffrées ici. Rejoignez la Saison Patrimoniale pour simuler toute votre trajectoire.`;
+        const ex = camSimpleCases[cam.id] || camSimpleCases.brique;
+        const activeBatKey = fv.selectedBat || ex.primaryBats[0];
+        const activeBatInfo = batInlineGuide[activeBatKey] || batInlineGuide[ex.primaryBats[0]];
+        const isPrimaryCause = ex.primaryBats.includes(activeBatKey);
 
         screen.innerHTML = `
           <div class="focus-top-bar">
             <div style="display:flex; flex-direction:column; gap:3px;">
-              <div style="font-size:9.5px; letter-spacing:0.2em; text-transform:uppercase; color:#f4d58d;">
-                LES PERTES DES ANGLES MORTS DE TOM · TCV &amp; ALTITUDE TEHA™
+              <div style="font-size:9.5px; letter-spacing:0.18em; text-transform:uppercase; color:#f4d58d;">
+                COMPRENDRE LA PERTE DE TOM · DE L'ANGLE MORT AUX BATTERIES DU PILOTE
               </div>
               <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
                 <span style="font-size:15px; font-weight:400; letter-spacing:0.1em; text-transform:uppercase; color:#ffffff;">
-                  <span style="color:#f4d58d;">CAM ${cam.initial}</span>${cam.rest} — Pilote en <span style="color:#f87171; font-weight:600;">Classe ${cam.cls}</span>
+                  <span style="color:#f4d58d;">CAM ${cam.initial}</span>${cam.rest} — Position du bien : <span style="color:#f87171; font-weight:600;">Classe ${cam.cls}</span>
                 </span>
                 <div style="display:flex; gap:5px; flex-wrap:wrap; margin-left:6px;">
                   ${Object.values(appState.cams).map(c => `
@@ -4368,17 +4407,15 @@
                 </div>
               </div>
             </div>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeFocusView()">
-                ✕ Fermer
-              </button>
-            </div>
+            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeFocusView()">
+              ✕ Fermer
+            </button>
           </div>
 
-          <div class="focus-cam-split" style="grid-template-columns: 1.06fr 1fr;">
-            <!-- COLONNE GAUCHE : LES 6 ALTITUDES DU PILOTE + CAS CONCRET CHIFFRÉ (LIGNE, COLONNE & TEMPS) -->
-            <div style="display:flex; flex-direction:column; gap:12px;">
-              <div class="altitude-staircase" style="min-height:310px;">
+          <div class="focus-cam-split" style="grid-template-columns: 0.94fr 1.16fr;">
+            <!-- COLONNE GAUCHE : VISUEL CLASSE ACTUELLE DE TOM VS CLASSE A -->
+            <div style="display:flex; flex-direction:column; gap:11px;">
+              <div class="altitude-staircase" style="min-height:320px;">
                 ${ALTITUDES_6.map((alt, idx) => {
                   const isGold = alt.tier === "gold";
                   const isCurrent = alt.code === currentClassCode;
@@ -4394,151 +4431,153 @@
                       <span class="stair-sub" style="font-size:7.8px; color:#94a3b8;">${alt.buildingType}</span>
                       <div class="pilot-halo ${haloCls}">${isBuilding ? bldSvg : pilotSvg}</div>
                       ${isCurrent
-                        ? `<div class="flow-chip chip-picam">PERTES · -${cam.minDay} à -${cam.maxDay}€/j</div>`
+                        ? `<div class="flow-chip chip-picam">-${cam.minDay} à -${cam.maxDay} €/j</div>`
                         : isGold
-                        ? `<div class="flow-chip chip-vicam-gold">VICTOIRES · +${cam.minDay} à +${cam.maxDay}€/j</div>`
-                        : `<div class="flow-chip chip-dicam" style="opacity:0.78;">${alt.cylinderLabel} · Non calculé</div>`
+                        ? `<div class="flow-chip chip-vicam-gold">+${cam.minDay} à +${cam.maxDay} €/j</div>`
+                        : `<div class="flow-chip chip-dicam" style="opacity:0.65;">—</div>`
                       }
                     </div>
                   `;
                 }).join("")}
               </div>
 
-              <!-- CAS CONCRET CHIFFRÉ : D'OÙ VIENNENT LES PERTES (LIGNE, COLONNE & POSITION/TEMPS) -->
-              <div class="luxury-led-cavity" style="padding:14px 16px; border-radius:12px; border-color:rgba(244,213,141,0.62); display:flex; flex-direction:column; gap:9px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <span style="font-size:10px; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#f4d58d;">
-                    CAS CONCRET · D'OÙ VIENNENT LES PERTES DE TOM EN CLASSE ${cam.cls}
-                  </span>
-                  <span style="font-size:8.5px; padding:2px 8px; border-radius:999px; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecdd3;">
-                    Cause : ${ex.batDisplay}
-                  </span>
+              <!-- COMPARAISON SIMPLE : POSITION ACTUELLE DE TOM VS CLASSE A -->
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
+                <div style="padding:10px 12px; border-radius:10px; background:rgba(127,29,29,0.28); border:1px solid rgba(248,113,113,0.55);">
+                  <div style="font-size:8.5px; color:#fda4af; text-transform:uppercase; letter-spacing:0.08em;">Position actuelle · Classe ${cam.cls}</div>
+                  <div class="elec-num" style="font-size:14px; color:#f87171; font-weight:600; margin-top:2px;">-${cam.minDay} € à -${cam.maxDay} €/jour</div>
+                  <div style="font-size:10px; color:#fecdd3; margin-top:2px;">Perte répétée 365 jours/an</div>
                 </div>
-
-                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                  <div style="padding:9px 10px; border-radius:8px; background:rgba(45,10,16,0.55); border:1px solid rgba(248,113,113,0.42);">
-                    <div style="font-size:8.5px; font-weight:700; color:#fda4af; text-transform:uppercase; letter-spacing:0.06em;">
-                      1. ${ex.codeLigne}
-                    </div>
-                    <div class="elec-num" style="font-size:11px; color:#f87171; font-weight:600; margin:2px 0;">-${ex.perteLigneVal}</div>
-                    <div style="font-size:10px; color:#fecdd3; line-height:1.4;">${ex.perteLigneWhy}</div>
-                  </div>
-
-                  <div style="padding:9px 10px; border-radius:8px; background:rgba(68,26,12,0.55); border:1px solid rgba(251,146,60,0.45);">
-                    <div style="font-size:8.5px; font-weight:700; color:#fdba74; text-transform:uppercase; letter-spacing:0.06em;">
-                      2. ${ex.codeCol}
-                    </div>
-                    <div class="elec-num" style="font-size:11px; color:#fb923c; font-weight:600; margin:2px 0;">-${ex.perteColVal}</div>
-                    <div style="font-size:10px; color:#ffedd5; line-height:1.4;">${ex.perteColWhy}</div>
-                  </div>
-                </div>
-
-                <div style="padding:8px 10px; border-radius:8px; background:rgba(2,6,16,0.85); border:1px solid rgba(244,213,141,0.32); font-size:10.5px; color:#fef3c7; line-height:1.42;">
-                  <strong>3. Perte de position &amp; de temps :</strong> ${ex.perteTempsWhy}
+                <div style="padding:10px 12px; border-radius:10px; background:linear-gradient(135deg, rgba(122,83,11,0.45) 0%, rgba(212,161,42,0.28) 100%); border:1px solid rgba(255,245,204,0.75);">
+                  <div style="font-size:8.5px; color:#fef08a; text-transform:uppercase; letter-spacing:0.08em;">Objectif de Tom · Classe A</div>
+                  <div class="elec-num" style="font-size:14px; color:#34d399; font-weight:600; margin-top:2px;">0 €/j · +${cam.minDay} à +${cam.maxDay} €/j</div>
+                  <div style="font-size:10px; color:#fef9c3; margin-top:2px;">Pertes stoppées &amp; gain capté</div>
                 </div>
               </div>
             </div>
 
-            <!-- COLONNE DROITE : ÉCRAN DIGITAL + TABLEAU DES 6 CLASSES (CHIFFRÉS UNIQUEMENT SUR CLASSE ACTUELLE & CLASSE A) -->
-            <div style="display:flex; flex-direction:column; gap:11px;">
-              <div class="luxury-led-cavity" style="padding:13px 15px; border-radius:12px; border-color:rgba(244,213,141,0.45);">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:5px;">
-                  <span style="font-size:10px; color:#f4d58d; letter-spacing:0.14em; text-transform:uppercase;">
-                    ÉCRAN DIGITAL · CAM ${cam.initial}${cam.rest} · ${selAlt.code}
-                  </span>
-                  <span class="elec-num" style="font-size:11px; color:${isSelGold?'#fde047':isSelCurrent?'#f87171':'#94a3b8'};">
-                    ${selAlt.posture} · ${isSelCalculated ? selAlt.buildingType : "Non calculé"}
-                  </span>
+            <!-- COLONNE DROITE : CHAÎNE CAUSALE SIMPLE DE LA PERTE DE TOM -->
+            <div class="luxury-led-cavity" style="padding:14px 16px; border-radius:12px; border-color:rgba(244,213,141,0.5); display:flex; flex-direction:column; gap:8.5px;">
+              
+              <!-- 1. TYPE DE PERTE (ORIGINE SECONDAIRE / SYMPTÔME DANS LE BÂTIMENT) -->
+              <div style="padding:9px 12px; border-radius:8px; background:rgba(15,23,42,0.68); border-left:3px solid #f87171;">
+                <div style="font-size:9px; font-weight:700; color:#fda4af; text-transform:uppercase; letter-spacing:0.08em;">
+                  1. Le type de perte (Symptôme dans le bâtiment)
                 </div>
-                <p style="font-size:11.5px; color:#f1f5f9; line-height:1.52;">${selScreenDiagnostic}</p>
+                <div style="font-size:11.5px; color:#ffffff; line-height:1.42; margin-top:2px;">${ex.typePerte}</div>
               </div>
 
-              <div class="luxury-led-cavity" style="padding:13px 14px; border-radius:12px; display:flex; flex-direction:column; gap:7px;">
-                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,0.1);">
-                  <span style="font-size:10.5px; font-weight:500; color:#f4d58d; letter-spacing:0.12em; text-transform:uppercase;">
-                    LES 6 ATTITUDES DU PILOTE · CLASSE ${cam.cls} VS CLASSE A
-                  </span>
-                  <span style="font-size:9px; color:#94a3b8;">Chiffré sur votre position (${cam.cls}) et Classe A</span>
+              <!-- 2. LE COÛT & POURQUOI LA PERTE S'INDUSTRIALISE -->
+              <div style="padding:9px 12px; border-radius:8px; background:rgba(15,23,42,0.68); border-left:3px solid #fb923c;">
+                <div style="font-size:9px; font-weight:700; color:#fdba74; text-transform:uppercase; letter-spacing:0.08em;">
+                  2. Le coût et pourquoi la perte s'industrialise
                 </div>
+                <div style="font-size:11.5px; color:#f1f5f9; line-height:1.42; margin-top:2px;">${ex.coutIndustriel}</div>
+              </div>
 
-                ${ALTITUDES_6.map((alt, idx) => {
-                  const isCurrent = alt.code === currentClassCode;
-                  const isGold = alt.tier === "gold";
-                  const isCalculated = isCurrent || isGold;
-                  const isSel = idx === appState.selectedAltitudeIdx;
-                  const codeColor = isGold ? "#fde047" : isCurrent ? "#f87171" : "#94a3b8";
+              <!-- 3. POURQUOI ON NE LE VOIT PAS (L'ANGLE MORT) -->
+              <div style="padding:9px 12px; border-radius:8px; background:rgba(15,23,42,0.68); border-left:3px solid #eab308;">
+                <div style="font-size:9px; font-weight:700; color:#fde047; text-transform:uppercase; letter-spacing:0.08em;">
+                  3. Pourquoi on ne le voit pas (L'angle mort)
+                </div>
+                <div style="font-size:11.5px; color:#f1f5f9; line-height:1.42; margin-top:2px;">${ex.angleMort}</div>
+              </div>
 
-                  return `
-                    <div class="alt-table-row ${isCurrent ? 'is-current-loss' : ''} ${isGold ? 'is-trophy-gain' : ''} ${isSel ? 'is-selected' : ''}"
-                         style="${!isCalculated ? 'opacity:0.74;' : ''}"
-                         onclick="appState.selectedAltitudeIdx=${idx}; renderCockpit();">
-                      <div style="display:flex; flex-direction:column;">
-                        <strong class="elec-num" style="font-size:11.5px; color:${codeColor};">${alt.code}</strong>
-                        <span style="font-size:8.5px; color:#94a3b8;">${alt.posture}</span>
-                      </div>
+              <!-- 4. ORIGINE PRIMAIRE : LA POSITION DE TOM DANS LE CADRAN A -->
+              <div style="padding:10px 12px; border-radius:8px; background:rgba(15,23,42,0.78); border-left:3px solid #38bdf8; display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <div style="font-size:9px; font-weight:700; color:#7dd3fc; text-transform:uppercase; letter-spacing:0.08em;">
+                    4. Origine primaire : la position de Tom dans le Cadran A
+                  </div>
+                  <button type="button" class="cockpit-lux-btn" style="padding:4px 10px; font-size:8.5px; border-color:rgba(125,211,252,0.6); color:#e0f2fe;" onclick="appState.focusView=null; appState.cockpitMode='quadrants'; appState.cockpitView='ui'; renderCockpit();">
+                    Voir la position dans le Cadran A →
+                  </button>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div style="padding:6px 8px; border-radius:6px; background:rgba(2,6,16,0.75); border:1px solid rgba(248,113,113,0.4);">
+                    <div style="font-size:8px; color:#fda4af; text-transform:uppercase; letter-spacing:0.06em;">Position du bien (Cadran A)</div>
+                    <div style="font-size:10.5px; color:#ffffff; font-weight:500; margin-top:1px;">${ex.posBienCadranA}</div>
+                  </div>
+                  <div style="padding:6px 8px; border-radius:6px; background:rgba(2,6,16,0.75); border:1px solid rgba(248,113,113,0.4);">
+                    <div style="font-size:8px; color:#fda4af; text-transform:uppercase; letter-spacing:0.06em;">Position de décision de Tom</div>
+                    <div style="font-size:10.5px; color:#ffffff; font-weight:500; margin-top:1px;">${ex.posDecisionCadranA}</div>
+                  </div>
+                </div>
+                <div style="font-size:11px; color:#cbd5e1; line-height:1.4;">
+                  Une seule perte ne suffit pas : c'est cette <strong>position de décision de Tom</strong> dans le Cadran A qui déclenche les pertes à la chaîne, et cette position dépend directement du niveau de ses <strong>batteries</strong> ci-dessous.
+                </div>
+              </div>
 
-                      <div style="display:flex; flex-direction:column;">
-                        <span style="font-size:8px; color:#94a3b8; text-transform:uppercase;">Pertes / jour</span>
-                        <span class="elec-num" style="font-size:10.5px; color:${isCurrent ? '#fda4af' : isGold ? '#34d399' : '#64748b'};">
-                          ${isCurrent ? `-${cam.minDay} € à -${cam.maxDay} €/j` : isGold ? "0 €/j (Zéro perte)" : "— Non calculé"}
-                        </span>
-                      </div>
-
-                      <div style="display:flex; flex-direction:column;">
-                        <span style="font-size:8px; color:#94a3b8; text-transform:uppercase;">Gain Classe A</span>
-                        <span class="elec-num" style="font-size:10.5px; color:${isGold ? '#6ee7b7' : '#64748b'};">
-                          ${isGold ? `+${cam.minDay} € à +${cam.maxDay} €/j` : "— Non calculé"}
-                        </span>
-                      </div>
-
-                      <div style="font-size:10px; color:#e2e8f0; line-height:1.35;">
-                        ${isCurrent
-                          ? `<span style="display:inline-block; padding:1px 6px; border-radius:4px; background:#dc2626; color:#fff; font-size:8.5px; font-weight:600; margin-right:5px;">PILOTE : CLASSE ${cam.cls}</span>
-                             <span>Perte annuelle de <strong>-${fmt(cam.minDay*365)} € à -${fmt(cam.maxDay*365)} €/an</strong> due aux pertes de ligne (${ex.codeLigne.split('·')[0].trim()}) et de colonne (${ex.codeCol.split('·')[0].trim()}).</span>`
-                          : isGold
-                          ? `<span style="display:inline-block; padding:1px 6px; border-radius:4px; background:#eab308; color:#05070c; font-size:8.5px; font-weight:700; margin-right:5px;">TROPHÉE CLASSE A</span>
-                             <span>En chargeant vos batteries, vous éliminez vos pertes et gagnez <strong>+${fmt(cam.minDay*365)} € à +${fmt(cam.maxDay*365)} €/an</strong>.</span>`
-                          : `<span style="color:#94a3b8;">Attitude <strong>${alt.posture}</strong> — Palier non calculé dans l'aperçu (accessible dans la Saison Patrimoniale).</span>`
-                        }
-                      </div>
-                    </div>
-                  `;
-                }).join("")}
+              <!-- 5. LA SOLUTION : PASSER EN CLASSE A -->
+              <div style="padding:9px 12px; border-radius:8px; background:rgba(4,47,36,0.52); border-left:3px solid #34d399;">
+                <div style="font-size:9px; font-weight:700; color:#6ee7b7; text-transform:uppercase; letter-spacing:0.08em;">
+                  5. La solution : remonter la position de Tom en Classe A
+                </div>
+                <div style="font-size:11.5px; color:#ecfdf5; line-height:1.42; margin-top:2px;">${ex.solution}</div>
               </div>
             </div>
           </div>
 
-          <!-- SECTION INFÉRIEURE PLEINE LARGEUR : LES BATTERIES DU PILOTE (LA SOURCE PRIMAIRE DE LA CLASSE ${cam.cls}) -->
+          <!-- SECTION INFÉRIEURE : LES 6 BATTERIES DE TOM (100 % INTERACTIVES SUR PLACE SANS SORTIR) -->
           <div style="padding:0 18px 18px; background:#010307;">
-            <div class="luxury-led-cavity" style="padding:14px 16px; border-radius:14px; border-color:rgba(125,211,252,0.5); display:flex; flex-direction:column; gap:11px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                <div>
-                  <div style="font-size:9.5px; letter-spacing:0.18em; text-transform:uppercase; color:#7dd3fc; font-weight:600;">
-                    ORIGINE PRIMAIRE DE LA CLASSE ${cam.cls} · LES BATTERIES DU PILOTE
-                  </div>
-                  <div style="font-size:12px; color:#f1f5f9; margin-top:2px;">
-                    Chaque perte secondaire dans le <strong>CAM ${cam.initial}${cam.rest}</strong> provient d'une batterie descendue en zone basse (ici : <strong style="color:#f4d58d;">${ex.batDisplay}</strong>).
-                  </div>
+            <div class="luxury-led-cavity" style="padding:14px 16px; border-radius:14px; border-color:rgba(125,211,252,0.48); display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                <div style="font-size:12px; color:#f1f5f9;">
+                  <strong style="color:#f4d58d; text-transform:uppercase; letter-spacing:0.1em; font-size:9.5px;">Les 6 Batteries de Tom ·</strong>
+                  Cliquez sur une batterie ci-dessous pour voir son impact sur la position de décision de Tom (sans quitter cet écran) :
                 </div>
-                <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:8px 15px; font-size:10px;" onclick="appState.focusView=null; appState.cockpitMode='genesis'; appState.cockpitView='ui'; appState.bioTab='home'; renderCockpit();">
-                  ⚡ Recharger mes Batteries &amp; Passer en Classe A (13,70 €/jour) →
-                </button>
               </div>
 
               <div class="bio-mep-stage" style="--mep-u: clamp(5.2px, 0.56vw, 7.6px); gap:10px;">
                 ${["sens", "vision", "serenite", "lucidite", "cohesion", "vitalite"].map(bKey => {
                   const isCause = ex.primaryBats.includes(bKey);
+                  const isSelected = activeBatKey === bKey;
                   const lvl = ex.batLevels[bKey] || 3;
                   return `
-                    <div onclick="appState.focusView=null; appState.cockpitMode='genesis'; appState.cockpitView='ui'; appState.bioTab='home'; appState.selectedOfferBattery='${bKey}'; renderCockpit();"
-                         title="Cliquer pour ouvrir cette batterie dans la Saison Patrimoniale"
-                         style="cursor:pointer; position:relative; padding:6px; border-radius:14px; ${isCause ? 'background:rgba(248,113,113,0.14); border:1.5px solid rgba(248,113,113,0.75); box-shadow:0 0 18px rgba(248,113,113,0.25);' : 'border:1px solid transparent;'}">
-                      ${isCause ? `<div style="text-align:center; font-size:8px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#fecdd3; background:#b91c1c; border-radius:6px; padding:2px 4px; margin-bottom:4px;">CAUSE CLASSE ${cam.cls}</div>` : `<div style="height:17px; margin-bottom:4px;"></div>`}
+                    <div onclick="appState.focusView.selectedBat='${bKey}'; renderCockpit();"
+                         onmep-change="appState.focusView.selectedBat='${bKey}'; renderCockpit();"
+                         title="Cliquer pour afficher le détail de cette batterie sur place"
+                         style="cursor:pointer; position:relative; padding:6px; border-radius:14px; transition:all 0.16s ease; ${
+                           isSelected
+                             ? 'background:rgba(244,213,141,0.16); border:1.5px solid #f4d58d; box-shadow:0 0 22px rgba(244,213,141,0.32);'
+                             : isCause
+                             ? 'background:rgba(248,113,113,0.12); border:1.5px solid rgba(248,113,113,0.7);'
+                             : 'border:1px solid rgba(255,255,255,0.08);'
+                         }">
+                      ${isCause
+                        ? `<div style="text-align:center; font-size:8px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#fecdd3; background:#b91c1c; border-radius:6px; padding:2px 4px; margin-bottom:4px;">ORIGINE CLASSE ${cam.cls}</div>`
+                        : `<div style="text-align:center; font-size:8px; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; color:${isSelected ? '#f4d58d' : '#64748b'}; padding:2px 4px; margin-bottom:4px;">${isSelected ? 'SÉLECTIONNÉE' : 'PILOTE TOM'}</div>`
+                      }
                       <mep-battery battery="${bKey}" level="${lvl}"></mep-battery>
                     </div>
                   `;
                 }).join("")}
               </div>
+
+              <!-- TIROIR INTÉGRÉ SUR PLACE : DÉTAIL DE LA BATTERIE SÉLECTIONNÉE -->
+              <div style="padding:12px 15px; border-radius:11px; background:rgba(3,9,22,0.92); border:1px solid ${isPrimaryCause ? 'rgba(248,113,113,0.6)' : 'rgba(244,213,141,0.55)'}; display:grid; grid-template-columns: 1.1fr 1fr; gap:14px; align-items:center;">
+                <div style="display:flex; flex-direction:column; gap:5px;">
+                  <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                    <span style="font-size:13px; font-weight:600; color:#f4d58d;">${activeBatInfo.title}</span>
+                    ${isPrimaryCause ? `<span style="padding:2px 7px; border-radius:5px; background:rgba(185,28,28,0.45); border:1px solid rgba(248,113,113,0.7); color:#fecdd3; font-size:8.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase;">Batterie responsable de cette perte</span>` : ""}
+                  </div>
+                  <div style="font-size:11.5px; color:#e2e8f0; line-height:1.45;">
+                    <strong style="color:#7dd3fc;">Rôle pour Tom :</strong> ${activeBatInfo.role}
+                  </div>
+                  <div style="font-size:11.5px; color:#fecdd3; line-height:1.45;">
+                    <strong style="color:#fda4af;">Impact sur sa position (Cadran A) :</strong> ${activeBatInfo.lowEffect}
+                  </div>
+                </div>
+                <div style="padding:10px 13px; border-radius:9px; background:rgba(4,47,36,0.45); border:1px solid rgba(52,211,153,0.5); display:flex; flex-direction:column; gap:5px;">
+                  <div style="font-size:9px; font-weight:700; color:#6ee7b7; text-transform:uppercase; letter-spacing:0.08em;">
+                    Comment Tom recharge cette batterie
+                  </div>
+                  <div style="font-size:11.5px; color:#ecfdf5; line-height:1.45;">
+                    ${activeBatInfo.recharge}
+                  </div>
+                </div>
+              </div>
+
             </div>
           </div>
         `;
@@ -6362,16 +6401,69 @@
       // 2. DEUX QUADRANTS MIROIRS
       // -------------------------------------------------------------------
       if (appState.cockpitMode === "quadrants") {
-        heading.textContent = "2. QUADRANTS MIROIRS — LA PEB A TRANSFORMÉ INVESTISSEURS ET PROPRIÉTAIRES EN PILOTES PATRIMONIAUX";
+        heading.textContent = "2. QUADRANTS MIROIRS — DIAGNOSTIC DE DOUBLE PERTE (ZONE DU PATRIMOINE × ZONE DE DÉCISION)";
+
+        const patRows = getPatrimoineRowsForRegion(appState.pebRegion);
+        const patCols = ["B1", "B2", "B3", "B4", "B5", "B6"];
+        const patBriqueNames = ["Brique inexploitée", "Brique mal exploitée", "Brique sous-exploitée", "Brique bien exploitée", "Brique avec services", "Brique avec expériences"];
+        const pR = Math.min(appState.selectedPatrimoineRow, patRows.length - 1);
+        const pC = appState.selectedPatrimoineCol;
+        const pRowObj = patRows[pR];
+        const pColCode = patCols[pC];
+        const patCode = `${pRowObj.code}·${pColCode}`;
+        const patIsFree = isQuadrantCellFreeExample("patrimoine", pRowObj.code, pColCode);
+        const patBlockedForVisitor = !patIsFree && !appState.isAdminMode;
+
+        const pilRows = ["E6", "E5", "E4", "E3", "E2", "E1"];
+        const pilUnits = ["Conquête", "Progression", "Stabilité", "Instabilité", "Désengagement", "Effondrement"];
+        const pilCols = ["C1", "C2", "C3", "C4", "C5", "C6"];
+        const pilCompNames = ["Compétences absentes", "Compétences réactives", "Compétences dispersées", "Compétences structurées", "Compétences systémiques", "Compétences de leadership"];
+        const dR = Math.min(appState.selectedPiloteRow, 5);
+        const dC = appState.selectedPiloteCol;
+        const pilRowCode = pilRows[dR];
+        const pilColCode = pilCols[dC];
+        const pilCode = `${pilRowCode}·${pilColCode}`;
+        const pilIsFree = isQuadrantCellFreeExample("pilote", pilRowCode, pilColCode);
+        const pilBlockedForVisitor = !pilIsFree && !appState.isAdminMode;
+
+        const patLineLossPerDay = pRowObj.isPos ? 0 : ((pR - (patRows.filter(x => x.isPos).length - 1)) * 14 + 22);
+        const patColLossPerDay = pC >= 3 ? (pC === 5 ? 0 : (5 - pC) * 12) : ((3 - pC) * 18 + 16);
+        const pilLineLossPerDay = dR <= 2 ? 0 : [0, 0, 0, 38, 64, 92][dR];
+        const pilColLossPerDay = dC >= 3 ? 0 : [78, 54, 34, 0, 0, 0][dC];
 
         screen.innerHTML = `
+          <!-- BARRE SUPÉRIEURE : ACCROCHE DOUBLE PERTE + SÉLECTEUR MODE ADMIN / APERÇU VISITEUR -->
+          <div style="padding:12px 18px 0; background:#010307;">
+            <div class="luxury-led-cavity" style="padding:11px 16px; border-radius:12px; border-color:rgba(244,213,141,0.48); display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
+              <div style="display:flex; flex-direction:column; gap:3px; max-width:940px;">
+                <div style="font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#f4d58d;">
+                  MÉTHODE TEHA™ · DIAGNOSTIC DE DOUBLE PERTE (LIGNE ÉNERGIE × COLONNE BRIQUE / COMPÉTENCE)
+                </div>
+                <div style="font-size:12px; color:#f1f5f9; line-height:1.42;">
+                  Votre bien est placé dans une <strong>Zone de Perte</strong> sur le marché, et vos décisions sont prises depuis une <strong>Zone de Perte</strong> dans votre pilotage. Cliquez sur n'importe quelle case cadenassée ou exemple (<span style="color:#6ee7b7; font-weight:600;">EX</span>) pour lire ses pertes de Ligne et de Colonne sur place.
+                </div>
+              </div>
+
+              <!-- BOUTON ADMIN : VOIR LES CADENAS TOUT EN GARDANT L'ACCÈS COMPLET -->
+              <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                <button type="button"
+                        class="cockpit-lux-btn ${appState.isAdminMode ? 'cockpit-lux-btn--gold' : ''}"
+                        style="padding:6px 12px; font-size:9px;"
+                        onclick="appState.isAdminMode = !appState.isAdminMode; renderCockpit();"
+                        title="Basculer entre votre accès Administrateur (tout ouvrable malgré les cadenas) et l'aperçu Visiteur">
+                  ${appState.isAdminMode ? '🔓 Admin : Cadenas visibles & ouverts' : '🔒 Aperçu Visiteur : Cadenas verrouillés'}
+                </button>
+              </div>
+            </div>
+          </div>
+
           <div class="quadrants-mirror-wrap">
-            <!-- MIROIR GAUCHE : QUADRANT DU PATRIMOINE (Classe brique · Classe énergétique) -->
+            <!-- MIROIR GAUCHE : QUADRANT DU PATRIMOINE (Ligne Énergie × Colonne Brique) -->
             <div>
               <div class="quadrant-centered-header">
-                <div style="font-family:'Inter',sans-serif; font-size:8.5px; font-weight:300; letter-spacing:0.32em; text-transform:uppercase; background:linear-gradient(90deg, #b88928 0%, #f7df94 35%, #fff9db 52%, #dfb448 78%, #9e731c 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:2px;">TEHA™</div>
+                <div style="font-family:'Inter',sans-serif; font-size:8.5px; font-weight:300; letter-spacing:0.32em; text-transform:uppercase; background:linear-gradient(90deg, #b88928 0%, #f7df94 35%, #fff9db 52%, #dfb448 78%, #9e731c 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:2px;">TEHA™ · ZONE DU PATRIMOINE</div>
                 <div class="quadrant-main-name">QUADRANT DU PATRIMOINE</div>
-                <div class="quadrant-paren-sub">(Classe brique · Classe énergétique)</div>
+                <div class="quadrant-paren-sub">(Ligne Énergie · Colonne Brique)</div>
                 <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-top:7px; flex-wrap:wrap;">
                   <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='bruxelles'?'is-active':''}" style="padding:4px 10px; font-size:9px;" onclick="appState.pebRegion='bruxelles'; appState.selectedPatrimoineRow=0; renderCockpit();">Bruxelles</button>
                   <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='wallonie'?'is-active':''}" style="padding:4px 10px; font-size:9px;" onclick="appState.pebRegion='wallonie'; appState.selectedPatrimoineRow=0; renderCockpit();">Wallonie</button>
@@ -6382,47 +6474,117 @@
               ${buildQuadrantHTML("patrimoine", false)}
             </div>
 
-            <!-- MIROIR DROIT : QUADRANT DU PILOTE PATRIMONIAL (Classe compétence · Classe énergétique) -->
+            <!-- MIROIR DROIT : QUADRANT DU PILOTE PATRIMONIAL (Ligne Énergie × Colonne Compétence) -->
             <div>
               <div class="quadrant-centered-header">
-                <div style="font-family:'Inter',sans-serif; font-size:8.5px; font-weight:300; letter-spacing:0.32em; text-transform:uppercase; background:linear-gradient(90deg, #b88928 0%, #f7df94 35%, #fff9db 52%, #dfb448 78%, #9e731c 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:2px;">TEHA™</div>
-                <div class="quadrant-main-name">QUADRANT DU PILOTE PATRIMONIAL</div>
-                <div class="quadrant-paren-sub">(Classe compétence · Classe énergétique)</div>
+                <div style="font-family:'Inter',sans-serif; font-size:8.5px; font-weight:300; letter-spacing:0.32em; text-transform:uppercase; background:linear-gradient(90deg, #b88928 0%, #f7df94 35%, #fff9db 52%, #dfb448 78%, #9e731c 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:2px;">TEHA™ · ZONE DE DÉCISION</div>
+                <div class="quadrant-main-name">QUADRANT DE DÉCISION</div>
+                <div class="quadrant-paren-sub">(Ligne Énergie · Colonne Compétence)</div>
+                <div style="height:29px; display:flex; align-items:center; justify-content:center; margin-top:7px;">
+                  <span style="font-size:9px; color:#94a3b8; letter-spacing:0.06em;">La Ligne Énergie = niveau de vos 6 Batteries</span>
+                </div>
                 <button type="button" class="cockpit-lux-btn quadrant-zoom-corner" onclick="openZoomQuadrantModal('pilote')">⤢ Zoomer</button>
               </div>
               ${buildQuadrantHTML("pilote", false)}
             </div>
           </div>
 
-          <div style="padding:0 18px 16px; display:flex; flex-direction:column; gap:10px;">
-            <div class="luxury-led-cavity" style="padding:12px 16px; border-radius:11px; display:grid; grid-template-columns:repeat(3, 1fr); gap:10px;">
-              <div style="padding:8px 10px; border-radius:8px; background:rgba(45,10,16,0.52); border:1px solid rgba(248,113,113,0.4);">
-                <div style="font-size:9px; font-weight:700; color:#fda4af; letter-spacing:0.08em; text-transform:uppercase;">CODE PL · PERTES DE LIGNE (E1–E3 / PEB E–G)</div>
-                <div style="font-size:10.5px; color:#fecdd3; margin-top:3px; line-height:1.4;">
-                  Pertes d'énergie &amp; d'altitude : ex. <strong>Ligne E2 / PEB F</strong> = <span class="elec-num">-6 400 €/an</span> (gel d'indexation) + <span class="elec-num">-14 200 €/an</span> (surcoût énergie).
+          <!-- TIROIR SUR PLACE : LECTURE DE LA DOUBLE PERTE (ZONE DU PATRIMOINE + ZONE DE DÉCISION) -->
+          <div style="padding:0 18px 16px; display:flex; flex-direction:column; gap:11px; background:#010307;">
+            <div class="luxury-led-cavity" style="padding:14px 16px; border-radius:13px; border-color:rgba(244,213,141,0.52); display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+              
+              <!-- COLONNE 1 : DIAGNOSTIC ZONE DU PATRIMOINE -->
+              <div style="padding:11px 13px; border-radius:10px; background:rgba(6,11,24,0.88); border:1px solid ${pRowObj.isPos && pC >= 3 ? 'rgba(52,211,153,0.55)' : 'rgba(248,113,113,0.55)'}; display:flex; flex-direction:column; gap:7px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <div style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#f4d58d;">
+                    1. Zone du Patrimoine · Code <span class="elec-num" style="color:#ffffff;">${patCode}</span>
+                  </div>
+                  ${!patIsFree
+                    ? `<span style="padding:2px 7px; border-radius:5px; background:rgba(244,213,141,0.16); border:1px solid rgba(244,213,141,0.65); color:#f4d58d; font-size:8.5px; font-weight:600;">${appState.isAdminMode ? '🔒 Cadenas visiteur · Ouvert Admin' : '🔒 Verrouillé · Pass 250 €'}</span>`
+                    : `<span style="padding:2px 7px; border-radius:5px; background:rgba(4,47,36,0.7); border:1px solid rgba(52,211,153,0.65); color:#6ee7b7; font-size:8.5px; font-weight:600;">✓ Exemple gratuit</span>`
+                  }
                 </div>
+
+                ${patBlockedForVisitor ? `
+                  <div style="padding:12px; border-radius:8px; background:rgba(15,23,42,0.85); border:1px dashed rgba(244,213,141,0.55); display:flex; flex-direction:column; gap:7px;">
+                    <div style="font-size:11.5px; color:#f8fafc; line-height:1.45;">
+                      Cette position <strong>${patCode}</strong> fait partie des 70 positions avancées du Cockpit TEHA™. Débloquez la lecture complète de toutes les pertes de <strong>Ligne Énergie</strong> et de <strong>Colonne Brique</strong> pour votre immeuble.
+                    </div>
+                    <div>
+                      <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:6px 12px; font-size:9px;" onclick="openPassDiagnosticModal('${patCode}')">
+                        🔓 Débloquer le Pass Diagnostic Cadrans · 250 € (déductibles) →
+                      </button>
+                    </div>
+                  </div>
+                ` : `
+                  <div style="font-size:11.5px; color:#fecdd3; line-height:1.42;">
+                    <strong style="color:#fda4af;">• Perte de Ligne Énergie (Classe ${pRowObj.code}) :</strong>
+                    ${patLineLossPerDay > 0
+                      ? `<span class="elec-num">-${patLineLossPerDay} €/jour</span> (${fmt(patLineLossPerDay * 365)} €/an) — loyer plafonné par le PEB, taux bancaire majoré et surconsommation permanente.`
+                      : `<span class="elec-num" style="color:#34d399;">0 €/jour</span> — enveloppe énergétique performante, aucune pénalité PEB.`}
+                  </div>
+                  <div style="font-size:11.5px; color:#ffedd5; line-height:1.42;">
+                    <strong style="color:#fdba74;">• Perte de Colonne Brique (${pColCode} · ${patBriqueNames[pC]}) :</strong>
+                    ${patColLossPerDay > 0
+                      ? `<span class="elec-num">-${patColLossPerDay} €/jour</span> (${fmt(patColLossPerDay * 365)} €/an) — tant que le bien n'est pas en <strong>B6</strong>, des m² et des loyers additionnels restent perdus chaque jour.`
+                      : `<span class="elec-num" style="color:#34d399;">0 €/jour</span> — exploitation maximale du bâti en B6 (Bâtiment Trophée).`}
+                  </div>
+                `}
               </div>
-              <div style="padding:8px 10px; border-radius:8px; background:rgba(68,26,12,0.52); border:1px solid rgba(251,146,60,0.42);">
-                <div style="font-size:9px; font-weight:700; color:#fdba74; letter-spacing:0.08em; text-transform:uppercase;">CODE PC · PERTES DE COLONNE (C1–C3 / B1–B3)</div>
-                <div style="font-size:10.5px; color:#ffedd5; margin-top:3px; line-height:1.4;">
-                  Pertes de méthode &amp; d'exploitation : ex. <strong>Colonne C2 / B2</strong> = <span class="elec-num">-18 500 €</span> (taux bancaire) + <span class="elec-num">-28 000 €</span> (décote verte).
+
+              <!-- COLONNE 2 : DIAGNOSTIC ZONE DE DÉCISION -->
+              <div style="padding:11px 13px; border-radius:10px; background:rgba(6,11,24,0.88); border:1px solid ${dR <= 2 && dC >= 3 ? 'rgba(52,211,153,0.55)' : 'rgba(248,113,113,0.55)'}; display:flex; flex-direction:column; gap:7px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <div style="font-size:10px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#7dd3fc;">
+                    2. Zone de Décision · Code <span class="elec-num" style="color:#ffffff;">${pilCode}</span>
+                  </div>
+                  ${!pilIsFree
+                    ? `<span style="padding:2px 7px; border-radius:5px; background:rgba(244,213,141,0.16); border:1px solid rgba(244,213,141,0.65); color:#f4d58d; font-size:8.5px; font-weight:600;">${appState.isAdminMode ? '🔒 Cadenas visiteur · Ouvert Admin' : '🔒 Verrouillé · Pass 250 €'}</span>`
+                    : `<span style="padding:2px 7px; border-radius:5px; background:rgba(4,47,36,0.7); border:1px solid rgba(52,211,153,0.65); color:#6ee7b7; font-size:8.5px; font-weight:600;">✓ Exemple gratuit</span>`
+                  }
                 </div>
-              </div>
-              <div style="padding:8px 10px; border-radius:8px; background:rgba(6,40,24,0.55); border:1px solid rgba(52,211,153,0.42);">
-                <div style="font-size:9px; font-weight:700; color:#6ee7b7; letter-spacing:0.08em; text-transform:uppercase;">CODE PP · POUVOIR &amp; CONQUÊTE (E5/E6 · C5/C6)</div>
-                <div style="font-size:10.5px; color:#d1fae5; margin-top:3px; line-height:1.4;">
-                  Cliquez sur n'importe quelle case des cadrans pour chiffrer sa <strong>Perte de Pouvoir</strong> et voir les gains en <strong>Zone de Conquête</strong>.
-                </div>
+
+                ${pilBlockedForVisitor ? `
+                  <div style="padding:12px; border-radius:8px; background:rgba(15,23,42,0.85); border:1px dashed rgba(244,213,141,0.55); display:flex; flex-direction:column; gap:7px;">
+                    <div style="font-size:11.5px; color:#f8fafc; line-height:1.45;">
+                      Cette position décisionnelle <strong>${pilCode}</strong> est verrouillée en mode découverte. Débloquez l'analyse complète de votre <strong>Ligne Énergie (Batteries)</strong> et de votre <strong>Colonne Compétence</strong> pour 250 €.
+                    </div>
+                    <div>
+                      <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:6px 12px; font-size:9px;" onclick="openPassDiagnosticModal('${pilCode}')">
+                        🔓 Débloquer le Pass Diagnostic Cadrans · 250 € (déductibles) →
+                      </button>
+                    </div>
+                  </div>
+                ` : `
+                  <div style="font-size:11.5px; color:#fecdd3; line-height:1.42;">
+                    <strong style="color:#fda4af;">• Perte de Ligne Énergie (${pilRowCode} · ${pilUnits[dR]}) :</strong>
+                    ${pilLineLossPerDay > 0
+                      ? `<span class="elec-num">-${pilLineLossPerDay} €/jour</span> (${fmt(pilLineLossPerDay * 365)} €/an) — batteries basses : décisions prises dans l'urgence ou le brouillard.`
+                      : `<span class="elec-num" style="color:#34d399;">0 €/jour</span> — batteries rechargées : décisions prises à froid avec lucidité.`}
+                  </div>
+                  <div style="font-size:11.5px; color:#ffedd5; line-height:1.42;">
+                    <strong style="color:#fdba74;">• Perte de Colonne Compétence (${pilColCode} · ${pilCompNames[dC]}) :</strong>
+                    ${pilColLossPerDay > 0
+                      ? `<span class="elec-num">-${pilColLossPerDay} €/jour</span> (${fmt(pilColLossPerDay * 365)} €/an) — travaux signés au coup par coup sans calcul de rentabilité ni maîtrise des 28 acteurs.`
+                      : `<span class="elec-num" style="color:#34d399;">0 €/jour</span> — méthode structurée : chaque euro investi déplace le bien vers la Classe A.`}
+                  </div>
+                `}
               </div>
             </div>
 
+            <!-- BANDEAU BAS : PASS DIAGNOSTIC 250 € + ACCÈS DIRECT AUX BATTERIES & CAM -->
             <div class="luxury-led-cavity" style="padding:10px 16px; border-radius:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
-              <div style="font-size:11px; color:#e2e8f0;">
-                Sélectionnez une case sur le <strong>Quadrant du Patrimoine</strong> ou du <strong>Pilote</strong> pour ouvrir son diagnostic chiffré (Ligne, Colonne, Pouvoir &amp; Résultat).
+              <div style="font-size:11px; color:#e2e8f0; line-height:1.4;">
+                <strong style="color:#f4d58d;">Pass Diagnostic Cadrans (250 €) :</strong> débloque les 78 cases des 2 cadrans + les 6 CAM (intégralement déduits si vous rejoignez ensuite la Saison Patrimoniale).
               </div>
-              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="setCockpitMode('cams')">
-                Ouvrir les CAM &amp; Altitudes →
-              </button>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="cockpit-lux-btn" style="padding:6px 12px; font-size:9px; border-color:rgba(125,211,252,0.55); color:#7dd3fc;" onclick="openPassDiagnosticModal('${patCode} × ${pilCode}')">
+                  🔒 Voir l'offre Pass Diagnostic (250 €)
+                </button>
+                <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="setCockpitMode('cams')">
+                  Chiffrer mes pertes dans les CAM →
+                </button>
+              </div>
             </div>
           </div>
         `;
@@ -8203,6 +8365,60 @@
       openPageVideoModal(mode);
     }
 
+    function openPassDiagnosticModal(codeLabel) {
+      const modal = document.getElementById("infoModal");
+      const card = document.getElementById("modalCardContent");
+      if (!modal || !card) return;
+      card.className = "modal-card";
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid rgba(244,213,141,0.3); padding-bottom:10px;">
+          <div>
+            <div style="font-size:9.5px; letter-spacing:0.18em; text-transform:uppercase; color:#f4d58d;">PASS DIAGNOSTIC · LECTURE COMPLÈTE DES CADRANS</div>
+            <div style="font-size:16px; color:#ffffff; font-weight:400; margin-top:2px;">Débloquer toutes les positions &amp; codes de pertes (${codeLabel || '78 cases'})</div>
+          </div>
+          <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">✕ Fermer</button>
+        </div>
+
+        <div style="font-size:12px; color:#e2e8f0; line-height:1.55;">
+          En accès découverte gratuit, <strong>8 cases exemples</strong> (marquées <span style="color:#6ee7b7; font-weight:600;">EX</span>) sont ouvertes pour illustrer la mécanique de la <strong>Double Perte</strong>. Les 70 autres positions (marquées d'un cadenas <strong style="color:#f4d58d;">🔒</strong>) se débloquent avec le <strong>Pass Diagnostic Cadrans</strong> :
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <div style="padding:11px 13px; border-radius:10px; background:rgba(15,23,42,0.75); border:1px solid rgba(244,213,141,0.45);">
+            <div style="font-size:10px; font-weight:700; color:#f4d58d; text-transform:uppercase; letter-spacing:0.08em;">Pass Diagnostic Cadrans</div>
+            <div class="elec-num" style="font-size:20px; color:#ffffff; font-weight:600; margin-top:3px;">250 € <span style="font-size:10px; color:#94a3b8; font-weight:300;">HTVA · paiement unique</span></div>
+            <ul style="margin-top:8px; padding-left:16px; font-size:11px; color:#cbd5e1; line-height:1.5;">
+              <li>Déverrouillage des <strong>78 cases</strong> des 2 Quadrants Miroirs</li>
+              <li>Lecture complète des pertes de <strong>Ligne Énergie</strong> &amp; <strong>Colonne</strong></li>
+              <li>Accès aux <strong>6 Calculateurs d'Angles Morts (CAM)</strong></li>
+              <li><strong style="color:#34d399;">100 % déduit</strong> si vous rejoignez ensuite la Saison Patrimoniale</li>
+            </ul>
+          </div>
+
+          <div style="padding:11px 13px; border-radius:10px; background:linear-gradient(135deg, rgba(122,83,11,0.42) 0%, rgba(212,161,42,0.22) 100%); border:1px solid rgba(255,245,204,0.7);">
+            <div style="font-size:10px; font-weight:700; color:#fef08a; text-transform:uppercase; letter-spacing:0.08em;">Saison Patrimoniale Complète</div>
+            <div class="elec-num" style="font-size:20px; color:#f4d58d; font-weight:600; margin-top:3px;">13,70 €/jour <span style="font-size:10px; color:#fef9c3; font-weight:300;">(5 000 €/an)</span></div>
+            <ul style="margin-top:8px; padding-left:16px; font-size:11px; color:#fef9c3; line-height:1.5;">
+              <li>Tout le Pass Diagnostic Cadrans inclus</li>
+              <li>Programme complet de rechargement des <strong>6 Batteries</strong></li>
+              <li><strong>Tours de Babel</strong> (28 acteurs) &amp; connexions qualifiées</li>
+              <li>Accompagnement pas-à-pas vers le <strong>Bâtiment Trophée (Classe A)</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:9px; flex-wrap:wrap; margin-top:4px;">
+          <button type="button" class="cockpit-lux-btn" onclick="closeModal(); appState.isAdminMode=true; renderCockpit();">
+            Continuer en Mode Admin (tout déverrouillé)
+          </button>
+          <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal(); handleMainKeyClick('genesis');">
+            Découvrir la Saison Patrimoniale →
+          </button>
+        </div>
+      `;
+      modal.classList.add("is-open");
+    }
+
     function closeModal() {
       document.getElementById("infoModal").classList.remove("is-open");
       if (appState.modalReturnSnapshot) {
@@ -8217,5 +8433,486 @@
       renderCockpit();
     });
   </script>
+
+  <!-- =====================================================================
+       V118 · MOTEUR ESPACE PRO À 7 PANNEAUX-BOUTIQUES (100 % LOCAL)
+  ===================================================================== -->
+  <script>
+    (function () {
+      const STORAGE_KEY = "teha_v118_local_pro_state_v1";
+
+      const PANELS_7 = [
+        {
+          id: "revelation",
+          num: "1",
+          shortTitle: "Panneau de Révélation",
+          fullTitle: "Panneau de Révélation",
+          subtitle: "Bâtiment Trophée & pertes révélées",
+          priceLabel: "250 €/an",
+          cumulLabel: "Base d'entrée Membre",
+          cockpitMode: "trophy",
+          videoNote: "Capsule Tom · Comment révéler les pertes cachées de son immeuble",
+          benefits: "Tableau multi-biens évolutif où vous encodez vos pertes révélées et voyez en miroir le modèle Classe A."
+        },
+        {
+          id: "position",
+          num: "2",
+          shortTitle: "Panneau de Position",
+          fullTitle: "Panneau de Position",
+          subtitle: "Quadrants Miroirs · Marché & Décision",
+          priceLabel: "+ 250 €/an",
+          cumulLabel: "500 €/an avec Révélation",
+          cockpitMode: "quadrants",
+          videoNote: "Capsule Tom · Lire la Double Perte avant ou après achat",
+          benefits: "78 positions (Patrimoine + Décision) pour situer un bien avant d'acheter (ex. E·B3) et détecter ses codes de perte."
+        },
+        {
+          id: "cam",
+          num: "3",
+          shortTitle: "Panneau CAM",
+          fullTitle: "Panneau CAM",
+          subtitle: "Calculateurs d'Angles Morts",
+          priceLabel: "+ 500 €/an",
+          cumulLabel: "1 000 €/an cumulé",
+          cockpitMode: "cams",
+          videoNote: "Capsule Tom · Chiffrer les angles morts avec les disques CAM",
+          benefits: "Relie chaque bien aux disques (Brique, PEB, Énergie, Facture…) pour chiffrer au centime près les pertes cachées."
+        },
+        {
+          id: "reflexion",
+          num: "4",
+          shortTitle: "Panneau de Réflexion",
+          fullTitle: "Panneau de Réflexion",
+          subtitle: "Trajectoires & Bilan gains/pertes",
+          priceLabel: "+ 500 €/an",
+          cumulLabel: "1 500 €/an cumulé",
+          cockpitMode: "reflexion",
+          videoNote: "Capsule Tom · Comparer gains industrialisés vs pertes industrialisées",
+          benefits: "Simule le passage vers la Classe A, les coûts de travaux et le bilan net sur 1 an et 10 ans avant de s'engager."
+        },
+        {
+          id: "engagement",
+          num: "5",
+          shortTitle: "Panneau d'Engagement",
+          fullTitle: "Panneau d'Engagement",
+          subtitle: "Promesse & Cap VICAM",
+          priceLabel: "Inclus",
+          cumulLabel: "Dans votre parcours Cockpit",
+          cockpitMode: "engagement",
+          videoNote: "Capsule Tom · Verrouiller sa propre Promesse chiffrée",
+          benefits: "Formulez votre objectif chiffré personnel et suivez votre progression palier par palier (VICAM 25 % → 100 %)."
+        },
+        {
+          id: "connexion",
+          num: "6",
+          shortTitle: "Panneau de Connexion",
+          fullTitle: "Panneau de Connexion",
+          subtitle: "Mise en relation qualifiée & jargon décrypté",
+          priceLabel: "+ 1 000 €/an",
+          cumulLabel: "Total Cockpit complet : 2 500 €/an",
+          cockpitMode: "babel",
+          videoNote: "Capsule Tom · Tours de Babel, jargon & tickets experts",
+          benefits: "Décryptage des 28 acteurs du bâtiment et ouverture de tickets de mise en relation qualifiée."
+        },
+        {
+          id: "biopat",
+          num: "7",
+          shortTitle: "Panneau Pilotage Bio-Patrimonial",
+          fullTitle: "Panneau de Pilotage Bio-Patrimonial",
+          subtitle: "6 Batteries MEP · Assiette & Café",
+          priceLabel: "Offre séparée",
+          cumulLabel: "2 500 €/an ou séminaire",
+          cockpitMode: "genesis",
+          videoNote: "Capsule · Recharger ses 6 Batteries pour décider à froid",
+          benefits: "Programme séparé pour maintenir sa Ligne Énergie personnelle en Zone de Performance et de Conquête."
+        }
+      ];
+
+      function defaultProState() {
+        return {
+          activePanelId: "revelation",
+          activePropertyId: "prop-tom-1",
+          properties: [
+            {
+              id: "prop-tom-1",
+              name: "Bien #1 · Appartement Bruxelles (Tom)",
+              peb: "F",
+              brique: "B2",
+              targetPeb: "A",
+              targetBrique: "B6",
+              surface: 140,
+              annualLoss: 20600,
+              worksBudget: 65000,
+              annualGainTarget: 28400,
+              promiseText: "Réduire mes pertes PEB et passer ce bien en trajectoire Classe A sur 12 mois.",
+              promiseDate: "",
+              vicamPct: 25
+            }
+          ],
+          videoUrls: {},
+          stripeUrls: {
+            revelation: "",
+            position: "",
+            cam: "",
+            reflexion: "",
+            engagement: "",
+            connexion: "",
+            biopat: "",
+            agence_pro: ""
+          },
+          lastSavedAt: new Date().toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit" })
+        };
+      }
+
+      function loadProState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultProState();
+          const parsed = JSON.parse(raw);
+          return Object.assign(defaultProState(), parsed);
+        } catch (e) {
+          return defaultProState();
+        }
+      }
+
+      window.v118State = loadProState();
+
+      function saveProState() {
+        try {
+          window.v118State.lastSavedAt = new Date().toLocaleTimeString("fr-BE", { hour: "2-digit", minute: "2-digit" });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(window.v118State));
+          const badge = document.getElementById("v118SaveBadge");
+          if (badge) badge.textContent = "● Local · Sauvegardé (" + window.v118State.lastSavedAt + ")";
+        } catch (e) {}
+      }
+
+      function getActiveProperty() {
+        return window.v118State.properties.find(p => p.id === window.v118State.activePropertyId) || window.v118State.properties[0];
+      }
+
+      function fmtEur(n) {
+        return Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
+      }
+
+      window.v118SelectProperty = function (id) {
+        window.v118State.activePropertyId = id;
+        saveProState();
+        renderV118Chrome();
+        if (window.v118State.activePanelId === "reflexion" || window.v118State.activePanelId === "engagement") {
+          renderCustomPanel(window.v118State.activePanelId);
+        }
+      };
+
+      window.v118AddPropertyPrompt = function () {
+        const name = prompt("Nom du nouveau bien (ex. Bien #2 · Immeuble Ixelles) :");
+        if (!name || !name.trim()) return;
+        const id = "prop-" + Date.now();
+        window.v118State.properties.push({
+          id,
+          name: name.trim(),
+          peb: "E",
+          brique: "B3",
+          targetPeb: "A",
+          targetBrique: "B6",
+          surface: 120,
+          annualLoss: 14500,
+          worksBudget: 50000,
+          annualGainTarget: 21000,
+          promiseText: "Positionner et optimiser ce bien avant décision.",
+          promiseDate: "",
+          vicamPct: 25
+        });
+        window.v118State.activePropertyId = id;
+        saveProState();
+        renderV118Chrome();
+        if (window.v118State.activePanelId === "reflexion" || window.v118State.activePanelId === "engagement") {
+          renderCustomPanel(window.v118State.activePanelId);
+        }
+      };
+
+      window.v118ExportBackup = function () {
+        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), data: window.v118State }, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "teha-espace-pro-sauvegarde.json";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      };
+
+      window.v118ToggleAdmin = function () {
+        if (typeof appState !== "undefined") {
+          appState.isAdminMode = !appState.isAdminMode;
+          if (typeof renderCockpit === "function") renderCockpit();
+        }
+        renderV118Chrome();
+      };
+
+      window.v118OpenPanel = function (panelId) {
+        const panel = PANELS_7.find(p => p.id === panelId) || PANELS_7[0];
+        window.v118State.activePanelId = panel.id;
+        saveProState();
+
+        if (panel.id === "reflexion" || panel.id === "engagement") {
+          if (typeof appState !== "undefined") {
+            appState.focusView = null;
+            appState.pendingChoiceMode = null;
+          }
+          renderCustomPanel(panel.id);
+          renderV118Chrome();
+          return;
+        }
+
+        if (typeof setCockpitMode === "function") {
+          setCockpitMode(panel.cockpitMode);
+        }
+        renderV118Chrome();
+      };
+
+      function renderCustomPanel(panelId) {
+        const screen = document.getElementById("oledScreen");
+        const heading = document.getElementById("panelMainHeading");
+        const p = getActiveProperty();
+        if (!screen) return;
+
+        if (panelId === "reflexion") {
+          if (heading) heading.textContent = "4. PANNEAU DE RÉFLEXION — TRAJECTOIRES & BILAN GAINS / PERTES INDUSTRIALISÉS";
+          const tenYrLoss = p.annualLoss * 10;
+          const tenYrGain = p.annualGainTarget * 10;
+          const net10Yr = tenYrGain - p.worksBudget;
+          const paybackYears = p.annualGainTarget > 0 ? (p.worksBudget / p.annualGainTarget).toFixed(1) : "—";
+          screen.innerHTML = `
+            <div style="padding:18px; background:#010307; display:flex; flex-direction:column; gap:14px;">
+              <div class="luxury-led-cavity" style="padding:14px 16px; border-radius:12px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;">
+                <div>
+                  <div style="font-size:9.5px; color:#f4d58d; letter-spacing:0.14em; text-transform:uppercase;">DOSSIER ACTIF · ${p.name}</div>
+                  <div style="font-size:15px; color:#fff; margin-top:2px;">Trajectoire simulée : <span class="elec-num" style="color:#fda4af;">${p.peb}·${p.brique}</span> → <span class="elec-num" style="color:#6ee7b7;">${p.targetPeb}·${p.targetBrique}</span></div>
+                </div>
+                <div style="font-size:11px; color:#cbd5e1;">Surface : <strong class="elec-num" style="color:#fff;">${p.surface} m²</strong></div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px;">
+                <div style="padding:12px; border-radius:10px; background:#050a15; border:1px solid rgba(147,197,253,0.28);">
+                  <label style="font-size:9.5px; color:#93c5fd; text-transform:uppercase; letter-spacing:0.08em;">Perte annuelle actuelle (€/an)</label>
+                  <input type="number" class="v118-input" style="margin-top:6px;" value="${p.annualLoss}" oninput="v118UpdatePropField('annualLoss', Number(this.value))" />
+                </div>
+                <div style="padding:12px; border-radius:10px; background:#050a15; border:1px solid rgba(147,197,253,0.28);">
+                  <label style="font-size:9.5px; color:#93c5fd; text-transform:uppercase; letter-spacing:0.08em;">Budget de travaux estimé (€)</label>
+                  <input type="number" class="v118-input" style="margin-top:6px;" value="${p.worksBudget}" oninput="v118UpdatePropField('worksBudget', Number(this.value))" />
+                </div>
+                <div style="padding:12px; border-radius:10px; background:#050a15; border:1px solid rgba(147,197,253,0.28);">
+                  <label style="font-size:9.5px; color:#93c5fd; text-transform:uppercase; letter-spacing:0.08em;">Gain annuel cible en ${p.targetPeb}·${p.targetBrique} (€/an)</label>
+                  <input type="number" class="v118-input" style="margin-top:6px;" value="${p.annualGainTarget}" oninput="v118UpdatePropField('annualGainTarget', Number(this.value))" />
+                </div>
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px;">
+                <div style="padding:14px; border-radius:11px; background:rgba(68,12,18,0.45); border:1px solid rgba(248,113,113,0.45);">
+                  <div style="font-size:9px; color:#fda4af; text-transform:uppercase; letter-spacing:0.1em;">Pertes industrialisées (10 ans)</div>
+                  <div class="elec-num" style="font-size:20px; color:#fecdd3; margin-top:4px;">-${fmtEur(tenYrLoss)}</div>
+                  <div style="font-size:10.5px; color:#fda4af; margin-top:2px;">Si le bien reste en ${p.peb}·${p.brique}</div>
+                </div>
+                <div style="padding:14px; border-radius:11px; background:rgba(6,44,32,0.48); border:1px solid rgba(52,211,153,0.48);">
+                  <div style="font-size:9px; color:#6ee7b7; text-transform:uppercase; letter-spacing:0.1em;">Bilan net estimé (10 ans)</div>
+                  <div class="elec-num" style="font-size:20px; color:#d1fae5; margin-top:4px;">+${fmtEur(net10Yr)}</div>
+                  <div style="font-size:10.5px; color:#6ee7b7; margin-top:2px;">Gains 10 ans moins budget travaux</div>
+                </div>
+                <div style="padding:14px; border-radius:11px; background:rgba(48,34,6,0.48); border:1px solid rgba(244,213,141,0.52);">
+                  <div style="font-size:9px; color:#f4d58d; text-transform:uppercase; letter-spacing:0.1em;">Retour sur trajectoire</div>
+                  <div class="elec-num" style="font-size:20px; color:#fef3c7; margin-top:4px;">${paybackYears} ans</div>
+                  <div style="font-size:10.5px; color:#f4d58d; margin-top:2px;">Avant de contacter les experts</div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else if (panelId === "engagement") {
+          if (heading) heading.textContent = "5. PANNEAU D'ENGAGEMENT — VOTRE PROMESSE CHIFFRÉE & CAP VICAM";
+          screen.innerHTML = `
+            <div style="padding:18px; background:#010307; display:flex; flex-direction:column; gap:14px;">
+              <div class="luxury-led-cavity" style="padding:16px; border-radius:12px;">
+                <div style="font-size:9.5px; color:#f4d58d; letter-spacing:0.14em; text-transform:uppercase;">MA PROMESSE PATRIMONIALE · ${p.name}</div>
+                <textarea class="v118-input" rows="3" style="margin-top:8px; resize:vertical;" oninput="v118UpdatePropField('promiseText', this.value)">${p.promiseText || ""}</textarea>
+                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:12px;">
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="font-size:10.5px; color:#cbd5e1;">Cap VICAM actuel :</span>
+                    ${[25, 50, 75, 100].map(v => `
+                      <button type="button" class="cockpit-lux-btn ${p.vicamPct===v?'cockpit-lux-btn--gold':''}" style="padding:5px 10px; font-size:9.5px;" onclick="v118UpdatePropField('vicamPct', ${v})">${v}%</button>
+                    `).join("")}
+                  </div>
+                  <div class="elec-num" style="font-size:12px; color:#6ee7b7;">Objectif : ${p.targetPeb}·${p.targetBrique} (+${fmtEur(p.annualGainTarget)}/an)</div>
+                </div>
+                <div style="margin-top:12px; height:12px; border-radius:999px; background:#020612; border:1px solid rgba(244,213,141,0.35); overflow:hidden;">
+                  <div style="width:${p.vicamPct}%; height:100%; background:linear-gradient(90deg, #dc2626 0%, #f59e0b 35%, #10b981 70%, #f4d58d 100%); transition:width 0.25s ease;"></div>
+                </div>
+              </div>
+              <div style="padding:12px 14px; border-radius:10px; background:#040814; border:1px solid rgba(52,211,153,0.35); font-size:11.5px; color:#cbd5e1; line-height:1.5;">
+                Cette promesse est enregistrée uniquement <strong style="color:#6ee7b7;">en local sur votre ordinateur</strong>. Passez ensuite au <strong style="color:#f4d58d;">Panneau 6 (Connexion · Tours de Babel)</strong> pour solliciter un expert qualifié sur votre trajectoire.
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      window.v118UpdatePropField = function (field, val) {
+        const p = getActiveProperty();
+        p[field] = val;
+        saveProState();
+        if (window.v118State.activePanelId === "reflexion" || window.v118State.activePanelId === "engagement") {
+          renderCustomPanel(window.v118State.activePanelId);
+        }
+      };
+
+      window.v118OpenConfigModal = function () {
+        const modal = document.getElementById("infoModal");
+        const card = document.getElementById("modalCardContent");
+        if (!modal || !card) return;
+        card.className = "modal-card";
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid rgba(244,213,141,0.3); padding-bottom:10px;">
+            <div>
+              <div style="font-size:9.5px; color:#f4d58d; letter-spacing:0.16em; text-transform:uppercase;">CONFIGURATION LOCALE · VIDÉOS &amp; LIENS STRIPE</div>
+              <div style="font-size:15px; color:#fff; margin-top:2px;">Collez vos futurs liens quand ils seront prêts</div>
+            </div>
+            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">✕ Fermer</button>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="padding:10px; border-radius:9px; background:rgba(12,32,58,0.42); border:1px solid rgba(147,197,253,0.4); display:grid; grid-template-columns:155px 1fr; gap:8px; align-items:center;">
+              <div>
+                <div style="font-size:10.5px; color:#93c5fd; font-weight:600;">Accueil · Intro</div>
+                <div style="font-size:9px; color:#cbd5e1;">Bouton « Introduction (2 min) »</div>
+              </div>
+              <input type="text" class="v118-input" placeholder="Lien vidéo d'introduction (Loom/YouTube)" value="${(window.v118State.videoUrls.intro || '').replace(/"/g, '&quot;')}" oninput="v118SetUrl('videoUrls','intro',this.value)" />
+            </div>
+            ${PANELS_7.map(p => `
+              <div style="padding:10px; border-radius:9px; background:#030712; border:1px solid rgba(255,255,255,0.1); display:grid; grid-template-columns:145px 1fr 1fr; gap:8px; align-items:center;">
+                <div>
+                  <div style="font-size:10.5px; color:#f4d58d; font-weight:600;">PANNEAU TEHA ${p.num} · ${p.shortTitle}</div>
+                  <div style="font-size:9px; color:#94a3b8;">${p.priceLabel}</div>
+                </div>
+                <input type="text" class="v118-input" placeholder="Lien vidéo (Loom/YouTube)" value="${(window.v118State.videoUrls[p.id] || '').replace(/"/g, '&quot;')}" oninput="v118SetUrl('videoUrls','${p.id}',this.value)" />
+                <input type="text" class="v118-input" placeholder="Lien Stripe (https://buy.stripe.com/...)" value="${(window.v118State.stripeUrls[p.id] || '').replace(/"/g, '&quot;')}" oninput="v118SetUrl('stripeUrls','${p.id}',this.value)" />
+              </div>
+            `).join("")}
+            <div style="padding:10px; border-radius:9px; background:rgba(48,34,6,0.35); border:1px solid rgba(244,213,141,0.45); display:grid; grid-template-columns:145px 1fr; gap:8px; align-items:center;">
+              <div>
+                <div style="font-size:10.5px; color:#fef3c7; font-weight:600;">B2B Agences</div>
+                <div style="font-size:9px; color:#f4d58d;">5 000 €/an min.</div>
+              </div>
+              <input type="text" class="v118-input" placeholder="Lien Stripe Espace Pro Agence (5 000 €)" value="${(window.v118State.stripeUrls.agence_pro || '').replace(/"/g, '&quot;')}" oninput="v118SetUrl('stripeUrls','agence_pro',this.value)" />
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px;">
+            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal(); v118RenderFooter();">Enregistrer &amp; Actualiser</button>
+          </div>
+        `;
+        modal.classList.add("is-open");
+      };
+
+      window.v118SetUrl = function (bucket, key, val) {
+        window.v118State[bucket][key] = val.trim();
+        saveProState();
+      };
+
+      window.v118PayAction = function (panelId) {
+        const p = PANELS_7.find(x => x.id === panelId) || PANELS_7[0];
+        const url = window.v118State.stripeUrls[panelId];
+        if (url && url.startsWith("http")) {
+          window.open(url, "_blank", "noopener");
+          return;
+        }
+        alert(
+          "Emplacement Stripe prêt pour : " + p.fullTitle + " (" + p.priceLabel + ").\n\n" +
+          "Cliquez sur « ⚙ Vidéos & Stripe » en haut à droite pour coller votre lien de paiement Stripe dès qu'il est créé."
+        );
+      };
+
+      window.v118WatchIntroVideo = function () {
+        const url = window.v118State.videoUrls.intro;
+        if (url && url.startsWith("http")) {
+          window.open(url, "_blank", "noopener");
+          return;
+        }
+        alert(
+          "Emplacement prêt pour votre vidéo d'introduction (2 min) :\n" +
+          "Présentation du Cockpit TEHA™ et des 7 Panneaux TEHA™.\n\n" +
+          "Cliquez sur « ⚙ Vidéos & Stripe » en haut à droite pour coller votre lien dès qu'il est prêt."
+        );
+      };
+
+      window.v118WatchVideoAction = function (panelId) {
+        const p = PANELS_7.find(x => x.id === panelId) || PANELS_7[0];
+        const url = window.v118State.videoUrls[panelId];
+        if (url && url.startsWith("http")) {
+          window.open(url, "_blank", "noopener");
+          return;
+        }
+        alert(
+          "Emplacement vidéo prêt pour : " + p.fullTitle + "\n" + p.videoNote + "\n\n" +
+          "Cliquez sur « ⚙ Vidéos & Stripe » en haut à droite pour coller votre lien vidéo dès qu'elle est tournée."
+        );
+      };
+
+      window.v118RenderFooter = function () {
+        const footer = document.getElementById("v118ShopFooter");
+        if (!footer) return;
+        const p = PANELS_7.find(x => x.id === window.v118State.activePanelId) || PANELS_7[0];
+        const hasVid = Boolean(window.v118State.videoUrls[p.id]);
+        const hasStripe = Boolean(window.v118State.stripeUrls[p.id]);
+        footer.innerHTML = `
+          <div style="display:flex; flex-direction:column; gap:4px; max-width:760px;">
+            <div style="font-size:9.5px; letter-spacing:0.16em; text-transform:uppercase; color:#f4d58d; font-weight:600;">
+              PANNEAU TEHA ${p.num}/7 · ${p.fullTitle} · <span style="color:#fff;">${p.cumulLabel}</span>
+            </div>
+            <div style="font-size:12px; color:#f1f5f9; line-height:1.45;">
+              ${p.benefits}
+            </div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:9px;">
+            <button type="button" class="cockpit-lux-btn" style="padding:8px 13px; font-size:9.5px;" onclick="v118WatchVideoAction('${p.id}')">
+              ▶ ${hasVid ? "Voir la vidéo du panneau" : "Vidéo (emplacement prêt)"}
+            </button>
+            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:8px 16px; font-size:10px; font-weight:700;" onclick="v118PayAction('${p.id}')">
+              ${p.priceLabel === "Inclus" ? "Inclus dans votre Cockpit" : "Ajouter ce panneau · " + p.priceLabel + (hasStripe ? " →" : " (Stripe prêt)")}
+            </button>
+          </div>
+        `;
+      };
+
+      function renderV118Chrome() {
+        const sel = document.getElementById("v118PropSelect");
+        if (sel) {
+          sel.innerHTML = window.v118State.properties.map(pr =>
+            `<option value="${pr.id}" ${pr.id===window.v118State.activePropertyId ? "selected" : ""}>${pr.name} (${pr.peb}·${pr.brique})</option>`
+          ).join("");
+        }
+        const adminBtn = document.getElementById("v118AdminBtn");
+        if (adminBtn && typeof appState !== "undefined") {
+          adminBtn.textContent = appState.isAdminMode ? "🔓 Admin (ouvert)" : "🔒 Mode Visiteur";
+          adminBtn.classList.toggle("cockpit-lux-btn--gold", Boolean(appState.isAdminMode));
+        }
+        const nav = document.getElementById("v118PanelNav");
+        if (nav) {
+          nav.innerHTML = PANELS_7.map(p => `
+            <button type="button" class="v118-pnav-btn ${window.v118State.activePanelId===p.id ? "is-active" : ""}" onclick="v118OpenPanel('${p.id}')">
+              <span class="v118-pnav-kicker">PANNEAU TEHA ${p.num}</span>
+              <span class="v118-pnav-name">${p.shortTitle}</span>
+              <span class="v118-pnav-price">${p.priceLabel}</span>
+            </button>
+          `).join("");
+        }
+        const badge = document.getElementById("v118SaveBadge");
+        if (badge && window.v118State.lastSavedAt) {
+          badge.textContent = "● Local · Sauvegardé (" + window.v118State.lastSavedAt + ")";
+        }
+        window.v118RenderFooter();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", renderV118Chrome);
+      } else {
+        setTimeout(renderV118Chrome, 0);
+      }
+    })();
+  </script>
+
 </body>
 </html>
