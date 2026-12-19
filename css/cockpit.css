@@ -1,0 +1,3697 @@
+    :root {
+      --bg-page: #020306;
+      --gold-led: #f4d58d;
+      --gold-warm: #d4af37;
+      --gold-light: #f3d078;
+      --abyss-blue: #020714;
+      --oled-black: #000000;
+      --text-main: #f1f5f9;
+      --text-muted: #8b9bb4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(120% 80% at 50% 0%, #090e18 0%, #020306 65%, #010204 100%);
+      color: var(--text-main);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .elec-num {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 300;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    /* =====================================================================
+       CHÂSSIS MÉTALLIQUE COCKPIT IMMOBILIER
+    ===================================================================== */
+    .workspace-container { max-width: 1580px; margin: 0 auto; padding: 4px 12px 36px; }
+    .teha-outer-bezel {
+      position: relative; width: 100%; border-radius: 24px; padding: 6px;
+      background: linear-gradient(155deg, #1f1e1c 0%, #09090a 38%, #030304 65%, #171614 100%);
+      border: 1.4px solid rgba(232, 198, 112, 0.62);
+      box-shadow:
+        0 38px 90px rgba(0, 0, 0, 0.98),
+        0 0 35px rgba(212, 175, 55, 0.10),
+        inset 0 1px 1px rgba(255, 248, 225, 0.24),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.95);
+    }
+    .teha-inner-chassis {
+      position: relative; width: 100%; border-radius: 18px; display: flex; flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(244, 213, 141, 0.18);
+      background:
+        radial-gradient(110% 45% at 50% 0%, rgba(255, 248, 225, 0.055) 0%, rgba(212, 175, 55, 0.02) 38%, transparent 72%),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0px, rgba(255, 255, 255, 0.012) 1px, transparent 1px, transparent 3px),
+        linear-gradient(180deg, #111112 0%, #070708 42%, #030304 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 -12px 28px rgba(0, 0, 0, 0.95);
+    }
+
+    /* =====================================================================
+       EN-TÊTE DU CHÂSSIS : LOGO TEHA À GAUCHE + MAISONNETTE AU CENTRE + ICÔNES À DROITE
+    ===================================================================== */
+    .top-brand-bar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 8px 18px 6px;
+      gap: 10px;
+    }
+    .teha-custom-wordmark {
+      display: inline-flex;
+      align-items: center;
+      justify-self: start;
+      user-select: none;
+    }
+    .center-cockpit-identity {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+    .maisonnette-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(244, 213, 141, 0.65);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.35);
+    }
+    .engraved-text {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase;
+      color: #8a857c;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.18), 0 -1px 1px rgba(0, 0, 0, 1);
+      user-select: none;
+    }
+    .top-right-utilities {
+      justify-self: end;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .top-util-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(232, 198, 112, 0.56);
+      background: linear-gradient(180deg, #1c1b19 0%, #070708 100%);
+      color: #f0d284;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.88), inset 0 1px 0 rgba(255, 248, 225, 0.18);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+    .top-util-btn:hover {
+      border-color: #fff3c4;
+      color: #fff3c4;
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.48);
+      transform: translateY(-1px);
+    }
+
+    /* =====================================================================
+       CAVITÉ VITRÉE ÉLECTRONIQUE AVEC RAMPE LED ZÉNITHALE
+    ===================================================================== */
+    .luxury-led-cavity {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(95% 65% at 50% 0%, rgba(125, 211, 252, 0.28) 0%, rgba(56, 189, 248, 0.11) 48%, rgba(2, 6, 16, 0.98) 100%);
+      background-color: #020816;
+      border-top: 2px solid #000000;
+      border-left: 1.5px solid #000000;
+      border-right: 1px solid rgba(147, 197, 253, 0.34);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.42);
+      box-shadow:
+        inset 0 6px 14px rgba(0, 0, 0, 0.98),
+        inset 0 1px 18px rgba(125, 211, 252, 0.26),
+        0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+    .luxury-led-cavity::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 10%; right: 10%; height: 1.2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(186, 230, 253, 0.45) 28%, rgba(255, 255, 255, 0.92) 50%, rgba(186, 230, 253, 0.45) 72%, transparent 100%);
+      box-shadow: 0 2px 12px rgba(125, 211, 252, 0.78);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .luxury-led-cavity::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(130deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 32%, transparent 50%),
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 4px 4px, 4px 4px;
+      pointer-events: none;
+    }
+
+    /* CAVITÉ DIGITALE GRILLAGÉE BLEUE (ÉCRAN ÉLECTRONIQUE NET AVEC LED ZÉNITHALE INDIRECTE) */
+    .studio-digital-cavity {
+      position: relative;
+      overflow: hidden;
+      background-color: #020816;
+      background-image:
+        radial-gradient(85% 32% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.05) 55%, transparent 100%),
+        linear-gradient(rgba(56, 189, 248, 0.065) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.065) 1px, transparent 1px);
+      background-size: 100% 100%, 4px 4px, 4px 4px;
+      border-top: 2px solid #000000;
+      border-left: 1.5px solid #000000;
+      border-right: 1px solid rgba(147, 197, 253, 0.34);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.42);
+      box-shadow:
+        inset 0 7px 16px rgba(0, 0, 0, 0.96),
+        inset 0 -3px 10px rgba(0, 0, 0, 0.85),
+        0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+    .studio-digital-cavity::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 12%; right: 12%; height: 1.2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(125, 211, 252, 0.55) 28%, rgba(224, 242, 254, 0.95) 50%, rgba(125, 211, 252, 0.55) 72%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* CADRAN TITRE SUPÉRIEUR VITRÉ LED */
+    .top-title-screen {
+      width: 100%;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: none;
+      border-right: none;
+    }
+    .digital-main-title {
+      position: relative; z-index: 3;
+      font-size: 14.5px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      text-shadow: 0 0 15px rgba(147, 197, 253, 0.62);
+      text-align: center;
+    }
+
+    .teha-lower-body { padding: 13px 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+
+    /* =====================================================================
+       LES 5 TOUCHES MATÉRIELLES PERMANENTES DU COCKPIT
+       (BOUTON UNIFIÉ QUI SE SCINDE EN "VOIR VIDÉO" / "VOIR INTERFACE" AU CLIC)
+    ===================================================================== */
+    .cockpit-main-keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; width: 100%; }
+    .hw-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      min-height: 66px;
+      padding: 0;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(180deg, #161c28 0%, #0a0d14 100%);
+      color: #94a3b8;
+      font-family: inherit;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.18s ease;
+    }
+    .hw-btn:hover { color: #f8fafc; border-color: rgba(125, 211, 252, 0.55); }
+
+    /* Vue fermée (touche unifiée avant sélection) */
+    .hw-single-face {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5px;
+      padding: 7px 9px;
+      text-align: center;
+      width: 100%;
+      height: 100%;
+    }
+    .hw-btn.is-active .hw-single-face {
+      display: none;
+    }
+
+    /* Vue scindée en 2 choix : VOIR VIDÉO | VOIR INTERFACE */
+    .hw-split-face {
+      display: none;
+      grid-template-rows: auto 1fr;
+      width: 100%;
+      height: 100%;
+    }
+    .hw-btn.is-active .hw-split-face {
+      display: grid;
+    }
+    .hw-split-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 4px 6px 3px;
+      font-size: 8.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+      background: rgba(2, 6, 15, 0.75);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .hw-split-halves {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: stretch;
+    }
+    .hw-half-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5px;
+      padding: 5px 3px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 7.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      text-align: center;
+      line-height: 1.15;
+    }
+    .hw-half-btn--video {
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f4d58d;
+      background: rgba(244, 213, 141, 0.06);
+    }
+    .hw-half-btn--video:hover {
+      background: rgba(244, 213, 141, 0.18);
+      color: #fff3c4;
+    }
+    .hw-half-btn--video.is-chosen {
+      background: linear-gradient(180deg, #f0cf88 0%, #c29038 100%);
+      color: #07090e;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    }
+    .hw-half-btn--ui {
+      border-right: 1px solid rgba(255, 255, 255, 0.12);
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.06);
+    }
+    .hw-half-btn--ui:hover {
+      background: rgba(56, 189, 248, 0.18);
+      color: #e0f2fe;
+    }
+    .hw-half-btn--ui.is-chosen {
+      background: radial-gradient(95% 85% at 50% 0%, #38bdf8 0%, #0284c7 100%);
+      color: #04101c;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(224, 242, 254, 0.65);
+    }
+    .hw-half-btn--calc {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.06);
+    }
+    .hw-half-btn--calc:hover {
+      background: rgba(16, 185, 129, 0.18);
+      color: #d1fae5;
+    }
+    .hw-half-btn--calc.is-chosen {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #04130d;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(209, 250, 229, 0.65);
+    }
+
+    .hw-declic-tag {
+      font-family: "Inter", sans-serif;
+      font-size: 9px;
+      font-weight: 200;
+      letter-spacing: 0.2em;
+      background: linear-gradient(90deg, #b88928 0%, #f7df94 35%, #fff7d6 52%, #d4af37 76%, #9e731c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 6px rgba(244, 213, 141, 0.45));
+    }
+    .hw-btn-top { display: flex; align-items: center; justify-content: center; gap: 5px; font-size: 10px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; }
+    .hw-btn-sub { font-size: 8.4px; font-weight: 300; color: #7c8da6; line-height: 1.22; }
+    .hw-btn .hw-dot { width: 5px; height: 5px; border-radius: 50%; background: #475569; flex-shrink: 0; transition: all 0.18s ease; }
+
+    /* État actif : Cadre Bleu Saphir Cockpit Lumineux & Raffiné */
+    .hw-btn.is-active {
+      color: #f8fafc;
+      border-color: rgba(125, 211, 252, 0.85);
+      background: #071324;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(186, 230, 253, 0.35);
+    }
+    .hw-btn.is-active .hw-dot { background: #38bdf8; box-shadow: 0 0 9px #7dd3fc; }
+
+    /* BOUTONS ERGONOMIQUES LUXE DU COCKPIT */
+    .cockpit-lux-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 6px 13px; border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, #19202e 0%, #0b0e16 100%);
+      color: #cbd5e1; font-family: inherit; font-size: 10px; font-weight: 400;
+      letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.16s ease;
+    }
+    .cockpit-lux-btn:hover { border-color: rgba(125, 211, 252, 0.6); color: #ffffff; }
+    .cockpit-lux-btn.is-active {
+      border-color: rgba(125, 211, 252, 0.88);
+      background: radial-gradient(90% 80% at 50% 0%, rgba(56, 189, 248, 0.28) 0%, #071526 100%);
+      color: #f0f9ff;
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(186, 230, 253, 0.4);
+    }
+    .cockpit-lux-btn--gold {
+      border-color: rgba(244, 213, 141, 0.85);
+      background: linear-gradient(180deg, #f0cf88 0%, #c29038 100%);
+      color: #07090e;
+      font-weight: 500;
+    }
+    .cockpit-lux-btn--gold:hover { filter: brightness(1.06); color: #05070c; }
+
+    /* GRAND ÉCRAN OLED */
+    .oled-screen {
+      position: relative; width: 100%; border-radius: 14px; background: var(--oled-black);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 1), 0 8px 22px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+
+    /* PETIT BOUTON "i" DISCRET */
+    .info-i-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 15px; height: 15px; border-radius: 50%;
+      border: 1px solid rgba(244, 213, 141, 0.55);
+      background: rgba(5, 10, 20, 0.9);
+      color: var(--gold-led);
+      font-family: Georgia, serif; font-style: italic; font-size: 9.5px;
+      cursor: pointer; flex-shrink: 0; transition: all 0.15s ease;
+    }
+    .info-i-btn:hover { background: var(--gold-warm); color: #05070c; }
+
+    /* =====================================================================
+       1. BÂTIMENT TROPHÉE
+    ===================================================================== */
+    .locked-cockpit-grid { display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1.15fr); background: #010307; }
+    .center-groove { width: 1px; background: linear-gradient(180deg, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.4) 50%, rgba(212, 175, 55, 0.12) 100%); }
+    .cockpit-col { padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .col-header { padding-bottom: 9px; border-bottom: 1px solid rgba(30, 41, 59, 0.7); display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .col-main-title { font-size: 16px; font-weight: 300; letter-spacing: 0.11em; text-transform: uppercase; color: #f8fafc; }
+    .col-sub-title { font-size: 9.5px; font-weight: 400; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-warm); margin-top: 3px; display: flex; align-items: center; gap: 6px; }
+
+    .building-wrap { width: 100%; max-width: 440px; margin: 0 auto; }
+    .building-body { width: calc(100% - 16px); margin: 0 auto; border-left: 1px solid #243044; border-right: 1px solid #243044; background: #03060d; }
+    .building-floor-row {
+      height: 48px; padding: 0 10px 0 12px; display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; border-bottom: 1px solid #141c2b; background: #04070f; cursor: pointer;
+    }
+    .building-floor-row:hover { background: #070d1a; }
+    .floor-left { display: flex; align-items: center; gap: 8px; }
+    .floor-icon-box { width: 22px; height: 22px; border-radius: 5px; background: #070b14; border: 1px solid #1c2434; color: var(--gold-warm); display: flex; align-items: center; justify-content: center; font-size: 11px; }
+    .floor-label {
+      font-size: 10.5px; font-weight: 200; letter-spacing: 0.08em; color: #e2e8f0;
+      text-transform: uppercase; display: flex; align-items: center; gap: 6px;
+    }
+    .floor-amount-box { width: 124px; height: 29px; border-radius: 6px; padding: 0 10px; display: flex; align-items: center; justify-content: flex-end; font-size: 11.5px; color: #f8fafc; text-shadow: 0 0 12px rgba(147, 197, 253, 0.7); }
+
+    .building-plinth { width: 100%; display: flex; flex-direction: column; align-items: center; }
+    .plinth-step-1 { width: calc(100% - 8px); height: 6px; background: linear-gradient(180deg, #1b2436 0%, #0d131f 100%); border: 1px solid #2b384f; border-bottom: none; }
+    .plinth-step-2 { width: 100%; height: 8px; background: linear-gradient(180deg, #121826 0%, #060910 100%); border: 1px solid #243044; border-top: 1px solid rgba(212, 175, 55, 0.45); border-radius: 0 0 5px 5px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.85); }
+
+    .left-bottom-grid { width: 100%; max-width: 440px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .bottom-flat-box { height: 80px; border-radius: 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 8px; }
+
+    .cam-row-entry {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 4px 6px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease;
+    }
+    .cam-row-entry:hover { background: rgba(15, 23, 42, 0.5); border-color: rgba(244, 213, 141, 0.35); }
+    .cam-cavity-entry { width: 310px; height: 30px; border-radius: 6px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; }
+
+    .vicam-horiz-card { padding: 10px 12px; border-radius: 10px; background: #030712; border: 1px solid rgba(212, 175, 55, 0.35); display: flex; flex-direction: column; gap: 7px; }
+    .vicam-track-wrap { display: flex; align-items: center; gap: 10px; }
+    .vicam-bar-container { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    /* Barre VICAM alignée sur les couleurs des disques : Rouge foncé -> Rouge clair -> Orange foncé -> Vert foncé -> Vert clair -> Doré Or 24K */
+    .vicam-gradient-bar {
+      position: relative; height: 12px; border-radius: 999px;
+      background: linear-gradient(90deg,
+        #63040b 0%,
+        #bd0f1b 20%,
+        #d95b0b 40%,
+        #064726 60%,
+        #5cb81f 80%,
+        #d4a12a 90%,
+        #fff4cc 96%,
+        #c99626 100%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+    .vicam-cursor { position: absolute; top: -4px; width: 0; height: 0; border-left: 6px solid transparent; border-right: 6px solid transparent; border-top: 8px solid #fff3c4; transform: translateX(-50%); filter: drop-shadow(0 0 6px #facc15); transition: left 0.25s ease; }
+    .vicam-ticks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+    .vicam-tick-btn { padding: 3px 2px; border-radius: 5px; border: 1px solid rgba(148, 163, 184, 0.22); background: #050a15; color: #94a3b8; font-family: "JetBrains Mono", monospace; font-size: 8.5px; text-align: center; cursor: pointer; }
+    .vicam-tick-btn.is-active { border-color: #facc15; color: #facc15; background: rgba(250, 204, 21, 0.14); }
+    .vicam-trophy-img-wrap {
+      width: 68px; height: 56px; border-radius: 10px; background: #000000;
+      border: 1px solid rgba(244, 213, 141, 0.55); display: flex; align-items: center; justify-content: center;
+      padding: 3px; box-shadow: 0 0 18px rgba(212, 175, 55, 0.32); flex-shrink: 0;
+    }
+    .vicam-trophy-img-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+    .saison-table-cavity { border-radius: 9px; display: flex; flex-direction: column; overflow: hidden; }
+    .saison-table-header {
+      padding: 5px 10px;
+      border-bottom: 1px solid rgba(244, 213, 141, 0.25);
+      background: #02050d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+    .saison-metal-title {
+      font-family: "Inter", sans-serif;
+      font-size: 9.5px;
+      font-weight: 200;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #b88928 0%, #f7df94 32%, #fff9db 50%, #dfb448 76%, #9e731c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+    }
+    .right-bottom-3cols { min-height: 70px; display: grid; grid-template-columns: repeat(3, 1fr); }
+    .rb-col { padding: 6px 6px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; border-right: 1px solid rgba(56, 189, 248, 0.14); }
+    .rb-col:last-child { border-right: none; }
+
+    /* =====================================================================
+       2. QUADRANTS MIROIRS — ÉCRANS OLED iPHONE RETINA IDENTIQUES EN COULEURS
+       + NOYAU CENTRAL ÉCRAN ÉLECTRONIQUE VITRÉ OR CHAMPAGNE LUMINEUX
+    ===================================================================== */
+    .quadrants-mirror-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 16px 18px 14px;
+      background: #010307;
+      align-items: start;
+    }
+    .quadrant-centered-header {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 14px;
+      border-radius: 11px;
+      margin-bottom: 10px;
+      background: #040812;
+      border: 1px solid rgba(244, 213, 141, 0.32);
+    }
+    .quadrant-main-name {
+      font-size: 13.5px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f8fafc;
+    }
+    .quadrant-paren-sub {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: #f4d58d;
+      margin-top: 2px;
+    }
+    .quadrant-zoom-corner {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .iphone-oled-bezel {
+      position: relative;
+      border-radius: 22px;
+      padding: 13px 15px 15px;
+      background: linear-gradient(180deg, #07090e 0%, #020306 100%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.96),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 0 0 1px rgba(125, 211, 252, 0.16),
+        inset 0 14px 24px -16px rgba(186, 230, 253, 0.34),
+        inset 0 -14px 24px -16px rgba(244, 213, 141, 0.18);
+    }
+    .iphone-matrix-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 68px repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(4, minmax(58px, auto)) 44px repeat(3, minmax(58px, auto));
+      gap: 4px;
+      margin-top: 16px;
+      margin-right: 18px;
+    }
+
+    .zone-header-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 68px repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      margin-right: 18px;
+      align-items: end;
+      font-size: 8.2px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.18;
+    }
+    .zone-two-line {
+      display: flex;
+      flex-direction: column;
+    }
+    .zone-two-line span:first-child {
+      font-size: 7.4px;
+      opacity: 0.9;
+    }
+
+    /* Touches Écran iPhone 18 Ultra-Lisses & Nettes : écriture NOIRE métallique fine très lisible sur toutes les touches */
+    .oled-tile {
+      position: relative;
+      border-radius: 9px;
+      padding: 3px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      z-index: 10;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 1px 3px rgba(0, 0, 0, 0.75);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      color: #05070c;
+    }
+    .oled-tile::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 46%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.02) 100%);
+      pointer-events: none;
+    }
+    .oled-tile:hover { transform: scale(1.03); filter: brightness(1.06); z-index: 20; }
+    .oled-tile.is-selected {
+      outline: 2px solid #ffffff;
+      box-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
+      z-index: 25;
+    }
+
+    .tile-mirror-orange {
+      background: linear-gradient(180deg, #f97316 0%, #ea580c 52%, #c2410c 100%);
+      color: #05070c !important;
+    }
+    .tile-mirror-red {
+      background: linear-gradient(180deg, #b91c1c 0%, #991b1b 52%, #7f1d1d 100%);
+      color: #05070c !important;
+    }
+    .tile-mirror-burnout {
+      background: linear-gradient(180deg, #a8557a 0%, #832952 50%, #591636 100%);
+      border-color: rgba(245, 208, 254, 0.45);
+      color: #05070c !important;
+    }
+    .tile-mirror-grey {
+      background: linear-gradient(180deg, #7c7c87 0%, #656570 52%, #4d4d56 100%);
+      color: #05070c !important;
+    }
+    .tile-mirror-green {
+      background: linear-gradient(180deg, #a3e635 0%, #84cc16 50%, #65a30d 100%);
+      border-color: rgba(236, 252, 203, 0.55);
+      color: #05070c !important;
+    }
+    .tile-mirror-gold {
+      background: linear-gradient(135deg, #c99626 0%, #f5d061 30%, #fff6cc 52%, #e0b243 78%, #a67819 100%);
+      border-color: #fff6cc;
+      color: #05070c !important;
+    }
+
+    .oled-tile-code {
+      position: relative; z-index: 2;
+      font-family: "Inter", sans-serif;
+      font-size: 9.5px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: 0.08em;
+      color: #05070c;
+    }
+    .oled-tile-sub {
+      position: relative; z-index: 2;
+      font-family: "Inter", sans-serif;
+      font-size: 6.9px;
+      font-weight: 400;
+      margin-top: 1.5px;
+      white-space: nowrap;
+      max-width: 97%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #05070c;
+    }
+    .oled-tile-tag {
+      position: relative; z-index: 2;
+      font-family: "Inter", sans-serif;
+      font-size: 6.2px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 1.5px;
+      color: #05070c;
+    }
+
+    /* AXES MÉTALLIQUES SANS BORDURE BEIGE :
+       - Rouge sang foncé métallique avant le noyau (E..G / E3..E1 et B1..B3 / C1..C3)
+       - Vert plante foncé luxe métallique après le noyau (A..D / E6..E4 et B4..B6 / C4..C6)
+       - Séparations nettes alignées exactement avec chaque cellule */
+    .oled-axis-v {
+      grid-column: 4 / 5; grid-row: 1 / 9; margin-top: -18px;
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.14) 55%, rgba(0, 0, 0, 0.35) 100%),
+        linear-gradient(180deg, #137a43 0%, #0d6938 6%, #074725 32%, #032b16 49.5%, #66040b 50.5%, #990a14 82%, #4d0207 100%);
+      border-radius: 0 0 5px 5px; position: relative; z-index: 8; pointer-events: none;
+      border: none;
+      clip-path: polygon(50% 0%, 100% 18px, 100% 100%, 0% 100%, 0% 18px);
+      filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.85));
+    }
+    .oled-axis-v--patrimoine {
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.14) 55%, rgba(0, 0, 0, 0.35) 100%),
+        linear-gradient(180deg, #137a43 0%, #0d6938 6%, #074725 37%, #032b16 57.5%, #66040b 58.5%, #990a14 84%, #4d0207 100%);
+    }
+    .oled-axis-v--patrimoine-flandre {
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.14) 55%, rgba(0, 0, 0, 0.35) 100%),
+        linear-gradient(180deg, #137a43 0%, #0d6938 6%, #074725 46%, #032b16 71.0%, #66040b 72.0%, #990a14 90%, #4d0207 100%);
+    }
+    .oled-axis-v--patrimoine-wallonie {
+      background:
+        linear-gradient(90deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.14) 55%, rgba(0, 0, 0, 0.35) 100%),
+        linear-gradient(180deg, #137a43 0%, #0d6938 6%, #074725 43%, #032b16 66.5%, #66040b 67.5%, #990a14 88%, #4d0207 100%);
+    }
+    .axis-v-cell {
+      grid-column: 4 / 5;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-family: "Inter", sans-serif;
+      text-align: center;
+      padding: 2px 3px;
+      line-height: 1.15;
+      pointer-events: none;
+    }
+    .axis-v-code {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+    }
+    .axis-v-unit {
+      font-size: 6.4px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 2px;
+      background: linear-gradient(90deg, #f7df94 0%, #fffbeb 50%, #f4d58d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+    .axis-v-cell.has-sep {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .oled-axis-h {
+      grid-column: 1 / 8; grid-row: 5 / 6; margin-right: -18px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.06) 35%, rgba(255, 255, 255, 0.02) 62%, rgba(0, 0, 0, 0.32) 100%),
+        linear-gradient(90deg, #4d0207 0%, #990a14 24%, #66040b 47%, #032b16 51%, #074725 76%, #0d6938 94%, #137a43 100%);
+      border-radius: 6px 0 0 6px; z-index: 12;
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) 68px repeat(3, minmax(0, 1fr));
+      gap: 4px; padding-right: 18px; align-items: stretch; position: relative;
+      border: none;
+      clip-path: polygon(
+        0% 0%,
+        calc(100% - 20px) 0%,
+        calc(100% - 16px) 4%,
+        calc(100% - 2px) 44%,
+        100% 50%,
+        calc(100% - 2px) 56%,
+        calc(100% - 16px) 96%,
+        calc(100% - 20px) 100%,
+        0% 100%
+      );
+      filter: drop-shadow(0 0 8px rgba(0, 0, 0, 0.85));
+    }
+    .axis-h-cell {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 2px 2px; line-height: 1.08;
+      position: relative;
+    }
+    .axis-h-cell.has-sep {
+      border-right: 1px solid rgba(255, 255, 255, 0.26);
+    }
+    .axis-h-code { font-family: "Inter", sans-serif; font-size: 8.8px; font-weight: 500; color: #ffffff; letter-spacing: 0.06em; }
+    .axis-h-line1 { font-family: "Inter", sans-serif; font-size: 6px; font-weight: 400; color: #f4d58d; text-transform: uppercase; letter-spacing: 0.08em; margin-top: 1px; }
+    .axis-h-line2 { font-family: "Inter", sans-serif; font-size: 5.9px; font-weight: 300; color: #ffffff; text-transform: uppercase; letter-spacing: 0.02em; white-space: nowrap; max-width: 98%; overflow: hidden; text-overflow: ellipsis; }
+
+    /* NOYAU CENTRAL : ÉCRAN LCD EN CAVITÉ PROFONDE AVEC ANNEAU LUMINEUX CIRCULAIRE ULTRA-FIN */
+    .glass-dome-orb {
+      grid-column: 4 / 5; grid-row: 5 / 6; place-self: center;
+      width: 82px; height: 82px; border-radius: 50%;
+      position: relative;
+      z-index: 40;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.22) 0%, rgba(14, 58, 108, 0.26) 52%, rgba(1, 4, 12, 0.99) 100%);
+      background-color: #020816;
+      /* Bordure bicolore fine de même épaisseur (1.2px) : noir en haut/gauche, bleu glacé en bas/droite */
+      border-top: 1.2px solid #000000;
+      border-left: 1.2px solid #000000;
+      border-right: 1.2px solid rgba(147, 197, 253, 0.68);
+      border-bottom: 1.2px solid rgba(147, 197, 253, 0.68);
+      /* Profondeur de cavité creusée + halo circulaire subtil */
+      box-shadow:
+        inset 0 8px 16px rgba(0, 0, 0, 0.98),
+        inset 0 -4px 10px rgba(0, 0, 0, 0.92),
+        inset 0 0 14px rgba(56, 189, 248, 0.28),
+        0 6px 16px rgba(0, 0, 0, 0.95);
+    }
+    .glass-dome-orb::before {
+      /* Anneau lumineux circulaire complet (360°) 50% plus fin (0.65px) */
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border-radius: 50%;
+      border: 0.65px solid rgba(186, 230, 253, 0.78);
+      box-shadow:
+        0 0 6px rgba(125, 211, 252, 0.65),
+        inset 0 0 5px rgba(125, 211, 252, 0.45);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .glass-dome-orb::after {
+      /* Grille LCD fine + reflet vitré diagonal */
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 34%, transparent 52%),
+        linear-gradient(rgba(56, 189, 248, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.09) 1px, transparent 1px);
+      background-size: 100% 100%, 3.5px 3.5px, 3.5px 3.5px;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* =====================================================================
+       3. LES CAM + ÉCRAN LCD iPHONE NET SANS FLOU + ZOOM INTERACTIF
+    ===================================================================== */
+    .cam-workspace { padding: 14px 16px; background: #010307; display: flex; flex-direction: column; gap: 12px; }
+    .cam-top-split { display: grid; grid-template-columns: 440px 1fr; gap: 16px; align-items: center; }
+
+    .disc-stage-wrap { width: 100%; max-width: 430px; aspect-ratio: 1 / 1; margin: 0 auto; display: flex; align-items: center; justify-content: center; }
+    .sector-group { cursor: pointer; }
+    .sector-group:hover .sector-hover-overlay { opacity: 1; }
+    .sector-hover-overlay { opacity: 0; transition: opacity 0.2s ease; }
+    .point-node { cursor: pointer; }
+    .point-node:hover .pt-halo { opacity: 0.95; transform: scale(1.45); }
+    .pt-halo { transform-box: fill-box; transform-origin: center; transition: all 0.2s ease; }
+    @keyframes activePulse {
+      0%, 100% { transform: scale(1); opacity: 0.95; }
+      50% { transform: scale(1.38); opacity: 0.35; }
+    }
+    .pt-active-ring { transform-box: fill-box; transform-origin: center; animation: activePulse 2s infinite ease-in-out; }
+
+    .altitude-staircase {
+      position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px;
+      min-height: 350px; padding: 14px 10px 24px; border-radius: 16px;
+      border: 1px solid rgba(244, 213, 141, 0.55);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.03) 42%, rgba(0, 0, 0, 0.22) 52%, rgba(255, 255, 255, 0.10) 100%),
+        linear-gradient(90deg,
+          #3d0105 0%,
+          #69030a 25%,
+          #4a0207 49.8%,
+          #022412 50.2%,
+          #084f29 66.5%,
+          #04331a 83.1%,
+          #7a530b 83.5%,
+          #d4a12a 89%,
+          #fff5cc 93.5%,
+          #e0b243 97%,
+          #8c6414 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        0 12px 30px rgba(0, 0, 0, 0.92);
+      align-items: end;
+    }
+    .stair-step {
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 5px;
+      padding: 9px 5px; border-radius: 12px;
+      background: #060911;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.75);
+      cursor: pointer; transition: transform 0.16s ease;
+    }
+    .stair-step:hover { transform: translateY(-2px); }
+    .stair-step--gold-trophy {
+      background: linear-gradient(145deg, #9a6e14 0%, #e5be53 28%, #fff3c4 50%, #d4a12a 74%, #7a530b 100%);
+      border: 1.5px solid #fff3c4;
+    }
+    .stair-step--gold-trophy .stair-title,
+    .stair-step--gold-trophy .stair-sub {
+      color: #09090b !important;
+      font-weight: 600;
+    }
+    .stair-step.is-selected {
+      outline: 2.5px solid #ffffff;
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.85);
+    }
+    .pilot-halo { width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #04070e; }
+    .halo-red { border: 1.5px solid #f43f5e; color: #fda4af; }
+    .halo-green { border: 1.5px solid #10b981; color: #6ee7b7; }
+    .halo-gold { border: 1.5px solid #09090b; background: #141008; color: #f4d58d; }
+
+    .flow-chip { width: 100%; padding: 3.5px 4px; border-radius: 5px; font-family: "JetBrains Mono", monospace; font-size: 8.5px; }
+    .chip-picam { background: #be123c; color: #fff; }
+    .chip-dicam { background: #334155; color: #f1f5f9; }
+    .chip-gicam { background: #047857; color: #fff; }
+    .chip-vicam-gold {
+      background: linear-gradient(135deg, #8c6414 0%, #f3d078 45%, #fff3c4 55%, #b8861e 100%);
+      color: #09090b;
+      font-weight: 700;
+      border: 1px solid #fff3c4;
+    }
+
+    /* =====================================================================
+       4. TOURS DE BABEL PHOTORÉALISTES HD + PLAQUETTES ENCASTRÉES + ÉCRAN LATÉRAL
+    ===================================================================== */
+    .babel-dual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 16px;
+      background: #000000;
+    }
+    /* Quand une tour est agrandie ou sélectionnée : Tour agrandie à GAUCHE + Écran d'information à DROITE */
+    .babel-split-workspace {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 18px;
+      padding: 16px;
+      background: #000000;
+      align-items: stretch;
+    }
+    .babel-visual-stage {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid rgba(244, 213, 141, 0.42);
+      background: #000000;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.96), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .babel-visual-stage--energy {
+      border-color: rgba(52, 211, 153, 0.48);
+    }
+    .babel-hd-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      overflow: hidden;
+    }
+    .babel-hd-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+    }
+    .babel-hd-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      user-select: none;
+    }
+    .babel-wall-hit {
+      cursor: pointer;
+    }
+    /* Plaquette encastrée dans le mur cylindrique, strictement parallèle au texte */
+    .babel-jargon-plaque {
+      cursor: pointer;
+      transition: filter 0.16s ease;
+    }
+    .babel-jargon-plaque:hover .plaque-recess,
+    .babel-jargon-plaque.is-selected .plaque-recess {
+      stroke: #fff3c4;
+      stroke-width: 1.25;
+      filter: brightness(1.38);
+    }
+    .babel-jargon-plaque:hover .plaque-label,
+    .babel-jargon-plaque.is-selected .plaque-label {
+      fill: #ffffff;
+    }
+
+    /* Écran latéral droit (affiché à côté de la tour agrandie) */
+    .babel-side-screen {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      border-radius: 16px;
+    }
+
+    /* Barre inférieure de la tour : Plaquette Veille & Méthode de Calcul */
+    .babel-plaque-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px 12px;
+      background: linear-gradient(180deg, rgba(6, 10, 18, 0.96) 0%, rgba(2, 4, 9, 0.99) 100%);
+      border-top: 1px solid rgba(244, 213, 141, 0.28);
+    }
+    .babel-plaque-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 13px;
+      border-radius: 9px;
+      border: 1px solid rgba(244, 213, 141, 0.75);
+      background: linear-gradient(180deg, #211b10 0%, #0b0905 100%);
+      color: #f4d58d;
+      font-family: inherit;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: all 0.16s ease;
+    }
+    .babel-plaque-btn:hover {
+      background: linear-gradient(180deg, #f3d28e 0%, #c8963e 100%);
+      color: #07090e;
+      border-color: #fff8dc;
+      transform: translateY(-1px);
+    }
+    .babel-plaque-btn--veille {
+      border-color: rgba(56, 189, 248, 0.75);
+      background: linear-gradient(180deg, #0b2239 0%, #050f1c 100%);
+      color: #7dd3fc;
+    }
+    .babel-plaque-btn--veille:hover {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #04101c;
+      border-color: #e0f2fe;
+    }
+    .babel-plaque-btn--calc {
+      border-color: rgba(52, 211, 153, 0.75);
+      background: linear-gradient(180deg, #07291e 0%, #03120d 100%);
+      color: #6ee7b7;
+    }
+    .babel-plaque-btn--calc:hover {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #03120d;
+      border-color: #d1fae5;
+    }
+    .babel-jargon-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(244, 213, 141, 0.45);
+      background: rgba(8, 13, 24, 0.94);
+      color: #f8fafc;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .babel-jargon-chip:hover, .babel-jargon-chip.is-selected {
+      border-color: #fff3d1;
+      background: linear-gradient(180deg, #f0cf88 0%, #c29038 100%);
+      color: #07090e;
+      font-weight: 600;
+    }
+
+
+/* =====================================================================
+   4. PANNEAU 4 : TOURS DE BABEL 14 ÉTAGES ULTRA-RÉALISTE + CAVITÉS COCKPIT
+===================================================================== */
+.b4-cockpit-wrap {
+  --acc: #f4d58d;
+  --acc-rgb: 244, 213, 141;
+  --loss: #ff6b6b;
+  --gain: #34d399;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #010307;
+  padding: 12px 14px 14px;
+}
+.b4-cockpit-wrap[data-domain="energie"] {
+  --acc: #34d399;
+  --acc-rgb: 52, 211, 153;
+}
+.b4-stage {
+  position: relative;
+  width: 1460px;
+  transform-origin: 0 0;
+  display: grid;
+  grid-template-columns: 454px 22px 984px;
+  gap: 0;
+  align-items: start;
+}
+.b4-tw {
+  position: relative;
+  width: 454px;
+  height: 990px;
+  border-radius: 14px;
+  overflow: visible;
+  background: #010307;
+  border: none;
+  box-shadow: none;
+}
+.b4-tw canvas {
+  position: absolute;
+  inset: 0;
+  width: 454px;
+  height: 990px;
+  border-radius: 14px;
+  display: block;
+}
+.b4-tw svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 477px;
+  height: 990px;
+  overflow: visible;
+  display: block;
+  z-index: 6;
+}
+.b4-floor { cursor: pointer; }
+.b4-floor .shape { fill: transparent; }
+.b4-floor .glass-highlight {
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  pointer-events: none;
+}
+.b4-floor.on .glass-highlight { opacity: 1; }
+.b4-floor .balcony-beam {
+  fill: none;
+  stroke: var(--acc);
+  stroke-width: 2.2;
+  stroke-opacity: 0;
+  stroke-linecap: round;
+  transition: stroke-opacity 0.18s ease;
+  filter: drop-shadow(0 0 6px rgba(var(--acc-rgb), 0.95));
+}
+.b4-floor.on .balcony-beam { stroke-opacity: 1; }
+.b4-floor .ln {
+  stroke: var(--acc);
+  stroke-opacity: 0.72;
+  transition: stroke-opacity 0.18s, stroke-width 0.18s;
+}
+.b4-floor.on .ln { stroke-opacity: 1; stroke-width: 2.0; }
+.b4-floor.on .ln.ln-bridge { stroke-opacity: 1; stroke-width: 1.25; filter: drop-shadow(0 0 4px rgba(var(--acc-rgb), 0.9)); }
+.b4-floor .bd {
+  fill: #050912;
+  stroke: var(--acc);
+  stroke-width: 1.6;
+  transition: all 0.18s;
+}
+.b4-floor.on .bd,
+.b4-floor.done .bd {
+  fill: var(--acc);
+}
+.b4-floor .bt {
+  fill: var(--acc);
+  font: 700 11.5px "JetBrains Mono", monospace;
+  transition: fill 0.18s;
+}
+.b4-floor.on .bt,
+.b4-floor.done .bt {
+  fill: #050912;
+}
+.b4-floor .dot {
+  fill: var(--acc);
+  filter: drop-shadow(0 0 5px rgba(var(--acc-rgb), 0.9));
+}
+
+.b4-side { min-width: 0; display: flex; flex-direction: column; }
+.b4-top {
+  min-height: 110px;
+  padding: 14px 0 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.b4-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.b4-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.b4-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(180deg, #1b202b 0%, #0b0e14 100%);
+  color: #cbd5e1;
+  font-family: "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: all 0.18s ease;
+}
+.b4-tab:hover {
+  color: #ffffff;
+  border-color: rgba(244, 213, 141, 0.65);
+}
+.b4-tab[aria-selected="true"] {
+  color: #090b10;
+  border-color: #fff3c4;
+  background: linear-gradient(180deg, #f6d57e 0%, #d89f28 100%);
+  font-weight: 700;
+  box-shadow: 0 0 18px rgba(244, 213, 141, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+}
+.b4-domain-drawer {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  border-radius: 10px;
+  background: rgba(5, 10, 22, 0.92);
+  border: 1px solid rgba(244, 213, 141, 0.32);
+}
+.b4-domain-drawer.is-open {
+  display: inline-flex;
+}
+.b4-dom-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #161c28 0%, #0a0d14 100%);
+  color: #94a3b8;
+  font-family: "Inter", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.b4-dom-btn:hover {
+  color: #ffffff;
+}
+.b4-dom-btn[data-domain="brique"][aria-selected="true"] {
+  color: #fffbeb;
+  border-color: rgba(244, 213, 141, 0.9);
+  background: radial-gradient(95% 85% at 50% 0%, rgba(244, 213, 141, 0.28) 0%, #171208 100%);
+  box-shadow: 0 0 14px rgba(244, 213, 141, 0.25);
+}
+.b4-dom-btn[data-domain="energie"][aria-selected="true"] {
+  color: #ecfdf5;
+  border-color: rgba(52, 211, 153, 0.9);
+  background: radial-gradient(95% 85% at 50% 0%, rgba(52, 211, 153, 0.28) 0%, #041812 100%);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.25);
+}
+.b4-top-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(244, 213, 141, 0.85) 0%, rgba(244, 213, 141, 0.35) 65%, transparent 100%);
+}
+
+/* Cavité digitale grillagée bleue avec éclairage LED indirect du Cockpit TEHA */
+.b4-cavity-panel {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1.2px solid rgba(147, 197, 253, 0.48);
+  box-shadow:
+    inset 0 7px 16px rgba(0, 0, 0, 0.96),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.85),
+    0 0 24px rgba(0, 0, 0, 0.88);
+}
+.b4-ptitle {
+  min-height: 46px;
+  padding: 7px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--acc);
+  background: rgba(2, 6, 16, 0.92);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.24);
+}
+.b4-ptitle-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  text-transform: none;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+.b4-grid {
+  display: grid;
+  grid-template-columns: 40px 124px 148px 142px 184px 134px 134px;
+  align-items: center;
+  column-gap: 8px;
+  padding: 0 24px 0 12px;
+}
+.b4-head {
+  height: 44px;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #93c5fd;
+  background: rgba(1, 5, 14, 0.92);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.28);
+}
+
+/* 48px par ligne = exactement le pas P=48 de chaque balcon */
+.b4-row {
+  height: 48px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.12);
+  font-size: 11.5px;
+  transition: background 0.15s ease;
+}
+.b4-row:nth-child(even) { background: rgba(56, 189, 248, 0.025); }
+.b4-row:last-child { border-bottom: none; }
+.b4-row.on {
+  background: radial-gradient(90% 100% at 50% 50%, rgba(var(--acc-rgb), 0.18) 0%, rgba(7, 19, 36, 0.85) 100%);
+  box-shadow: inset 3px 0 0 var(--acc);
+}
+.b4-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--acc);
+  text-shadow: 0 0 10px rgba(var(--acc-rgb), 0.5);
+}
+.b4-actor {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #f8fafc;
+  line-height: 1.25;
+}
+.b4-actor .info-i-btn {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 5px;
+  margin-top: -1px;
+}
+.b4-jsel {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: #f8fafc;
+  background: #030917 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23f4d58d' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 9px center;
+  border: 1px solid rgba(147, 197, 253, 0.34);
+  border-radius: 6px;
+  padding: 6px 24px 6px 9px;
+  cursor: pointer;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+.b4-jsel.empty {
+  color: var(--acc);
+  border-color: rgba(var(--acc-rgb), 0.55);
+}
+.b4-jsel option { background: #040916; color: #f8fafc; }
+
+
+.b4-model-btn {
+  width: 100%;
+  padding: 4px 6px;
+  border-radius: 7px;
+  border: 1px solid rgba(244, 213, 141, 0.55);
+  background: linear-gradient(180deg, #272b34 0%, #141821 100%);
+  color: #f4d58d;
+  font-family: "Inter", sans-serif;
+  font-size: 8.7px;
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: 0.03em;
+  text-align: center;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(244, 213, 141, 0.22);
+  transition: all 0.16s ease;
+}
+.b4-model-btn:hover:not(:disabled) {
+  border-color: #fff3c4;
+  background: linear-gradient(180deg, #353b48 0%, #1d222e 100%);
+  color: #fff3c4;
+  box-shadow: 0 0 14px rgba(244, 213, 141, 0.35);
+}
+.b4-model-btn:disabled {
+  opacity: 0.88;
+  color: #f4d58d;
+  border-color: rgba(244, 213, 141, 0.38);
+  cursor: not-allowed;
+}
+
+.b4-pg-box {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  height: 34px;
+  align-items: center;
+  background: #01050e;
+  border: 1px solid rgba(147, 197, 253, 0.24);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+.b4-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5px;
+  padding: 0 7px;
+  border-left: 1px solid rgba(147, 197, 253, 0.14);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.b4-cell:first-child { border-left: none; }
+.b4-cell .l { color: var(--loss); }
+.b4-cell .g { color: var(--gain); }
+.b4-mask {
+  display: inline-block;
+  width: 48px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(147, 197, 253, 0.14);
+}
+.b4-foot-guide {
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.b4-step-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  background: #030814;
+  border: 1px solid rgba(147, 197, 253, 0.22);
+  font-size: 11px;
+  line-height: 1.4;
+  color: #94a3b8;
+}
+.b4-step-card i {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1px solid var(--acc);
+  color: var(--acc);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 10.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+    /* =====================================================================
+       BANDEAU INFÉRIEUR "SÉRIE Déclic PEB AVEC TOM" & 4 BOUTONS ORDONNÉS
+    ===================================================================== */
+    .bottom-pilot-cavity { padding: 12px 18px; }
+    .bottom-pilot-row {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+    .bottom-pilot-left {
+      display: flex;
+      align-items: center;
+      flex: 0 0 auto;
+    }
+    .bottom-pilot-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+      padding: 2px 10px;
+    }
+    .coffee-center-halo {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 136px;
+      height: 92px;
+      border-radius: 50%;
+      background: radial-gradient(65% 48% at 50% 18%, rgba(244, 213, 141, 0.28) 0%, rgba(212, 175, 55, 0.08) 55%, transparent 82%);
+    }
+    .coffee-cup-photo {
+      width: 128px;
+      height: 90px;
+      object-fit: contain;
+      flex-shrink: 0;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.95));
+      transition: transform 0.22s ease;
+    }
+    .bottom-pilot-center:hover .coffee-cup-photo {
+      transform: scale(1.04);
+    }
+    .coffee-ritual-caption {
+      font-size: 8.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #f4d58d;
+      margin-top: -2px;
+      text-shadow: 0 0 10px rgba(244, 213, 141, 0.45);
+      white-space: nowrap;
+    }
+    /* Bloc des 2 Panneaux TEHA inférieurs (6. Charger vos batteries & 7. Transposer le déjà prouvé) */
+    .bottom-pilot-right-col {
+      flex: 0 0 auto;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(230px, 1fr));
+      gap: 9px;
+      justify-content: end;
+      align-items: stretch;
+    }
+    .bottom-pilot-right-col .oval-action-btn {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .bottom-pilot-right-col .oval-btn-label {
+      flex: 1;
+      text-align: left;
+    }
+    @media (max-width: 1180px) {
+      .bottom-pilot-row {
+        flex-direction: column;
+        gap: 14px;
+      }
+      .bottom-pilot-center {
+        margin-left: 0;
+        margin-right: 0;
+      }
+    }
+    @media (max-width: 780px) {
+      .bottom-pilot-right-col {
+        grid-template-columns: 1fr;
+        width: 100%;
+      }
+    }
+
+    .video-series-trigger {
+      display: inline-flex; align-items: center; gap: 12px;
+      padding: 7px 14px 7px 9px;
+      border-radius: 14px;
+      border: 1px solid rgba(244, 213, 141, 0.55);
+      background: linear-gradient(180deg, #171f2f 0%, #080c16 100%);
+      cursor: pointer;
+      text-align: left;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      transition: all 0.18s ease;
+    }
+    .video-series-trigger:hover {
+      border-color: #fff3d1;
+      box-shadow: 0 0 22px rgba(244, 213, 141, 0.28);
+      transform: translateY(-1px);
+    }
+    .play-square-btn {
+      width: 46px; height: 46px; border-radius: 11px;
+      border: 1px solid rgba(244, 213, 141, 0.75);
+      background: linear-gradient(180deg, #f0cf88 0%, #c29038 100%);
+      color: #07090e;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .metallic-gold-italic {
+      font-family: "Inter", sans-serif;
+      font-style: italic;
+      font-weight: 200;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      background: linear-gradient(90deg, #b88928 0%, #f5d982 32%, #fff5cc 52%, #d4af37 78%, #9e731c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .oval-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 13px 0 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 213, 141, 0.48);
+      background: linear-gradient(180deg, #1c2330 0%, #0c1018 100%);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: all 0.16s ease;
+    }
+    .oval-action-btn:hover {
+      border-color: #fff3d1;
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(244, 213, 141, 0.28);
+    }
+    .oval-action-btn.is-gold {
+      border-color: #fff3d1;
+      background: linear-gradient(180deg, #f0cf88 0%, #c29038 100%);
+      color: #07090e;
+      font-weight: 600;
+    }
+    /* Pastille icône ronde parfaitement alignée à gauche de chaque bouton inférieur */
+    .oval-icon-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .oval-icon-pill--video {
+      background: linear-gradient(180deg, #f4d58d 0%, #c29038 100%);
+      color: #07090e;
+      box-shadow: 0 0 8px rgba(244, 213, 141, 0.5);
+    }
+    .oval-icon-pill--video-green {
+      background: linear-gradient(180deg, #34d399 0%, #059669 100%);
+      color: #04130d;
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+    }
+    .oval-icon-pill--calc {
+      background: #07090e;
+      color: #f4d58d;
+      border: 1px solid rgba(244, 213, 141, 0.55);
+    }
+    .oval-vid-tag {
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 1.5px 5px;
+      border-radius: 4px;
+      background: rgba(244, 213, 141, 0.16);
+      color: #f4d58d;
+      border: 1px solid rgba(244, 213, 141, 0.35);
+    }
+    .oval-vid-tag--green {
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+
+
+
+    
+    /* =====================================================================
+       LECTEUR VIDÉO FLOTTANT "ÉCRAN COMMS / DÉCLIC PEB" (NE MASQUE JAMAIS L'INTERFACE)
+    ===================================================================== */
+    .pip-video-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 390px;
+      max-width: calc(100vw - 28px);
+      z-index: 95;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #101622 0%, #05070c 100%);
+      border: 1.5px solid rgba(244, 213, 141, 0.72);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.96), 0 0 28px rgba(244, 213, 141, 0.22);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .pip-video-dock.is-open { display: flex; }
+    .pip-video-dock.is-expanded {
+      width: 680px;
+    }
+    .pip-dock-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: radial-gradient(90% 80% at 50% 0%, rgba(56, 189, 248, 0.22) 0%, #070d19 100%);
+      border-bottom: 1px solid rgba(244, 213, 141, 0.3);
+    }
+    .pip-dock-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* MODALES & ZOOM SPLIT */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: #010205;
+      display: none; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .modal-card {
+      width: 100%; max-width: 660px; border-radius: 16px; background: #04070f;
+      border: 1px solid rgba(244, 213, 141, 0.48); padding: 20px; display: flex; flex-direction: column; gap: 13px;
+      max-height: 92vh; overflow-y: auto;
+    }
+    .modal-card--xl { max-width: 1140px; }
+
+    /* BATTERIES MEP — PLEINE LARGEUR D'ÉCRAN SANS TRONCATURE NI DÉFILEMENT */
+    .modal-card--batteries {
+      width: calc(100vw - 24px) !important;
+      max-width: 1860px !important;
+      max-height: 96vh;
+      padding: 14px 20px 16px;
+      gap: 10px;
+    }
+    .mep-modal-stage {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      padding: 6px 2px 6px;
+      width: 100%;
+      overflow: visible;
+      align-items: stretch;
+      --mep-u: clamp(6.4px, 0.72vw, 9.6px);
+    }
+    .mep-modal-stage mep-battery { width: 100%; min-width: 0; }
+    @media (max-width: 1180px) {
+      .mep-modal-stage {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        --mep-u: clamp(6.8px, 1.3vw, 9px);
+      }
+      .modal-card--batteries { overflow-y: auto; }
+    }
+    @media (max-width: 680px) {
+      .mep-modal-stage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        --mep-u: 7.2px;
+      }
+    }
+    .zoom-split-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 1180px) {
+      .locked-cockpit-grid, .quadrants-mirror-wrap, .cam-top-split, .babel-dual-grid, .zoom-split-grid { grid-template-columns: 1fr; }
+      .center-groove { width: 100%; height: 1px; }
+      .cockpit-main-keys { grid-template-columns: repeat(2, 1fr); }
+      .altitude-staircase { grid-template-columns: repeat(2, 1fr); align-items: stretch; }
+      .top-brand-bar { grid-template-columns: 1fr; justify-items: center; }
+      .teha-custom-wordmark, .top-right-utilities { justify-self: center; }
+    }
+  
+    /* =====================================================================
+       PANNEAU 6 INTÉGRÉ : PILOTAGE BIO-PATRIMONIAL (ÉNERGIE + COMPÉTENCE)
+    ===================================================================== */
+    .bio-cockpit-wrap {
+      padding: 14px 18px 18px;
+      background: #010307;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bio-subnav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(3, 8, 20, 0.94);
+      border: 1px solid rgba(244, 213, 141, 0.32);
+    }
+    .bio-subnav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bio-pill-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: linear-gradient(180deg, #182030 0%, #0a0e17 100%);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .bio-pill-sub {
+      font-size: 8.2px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      opacity: 0.88;
+    }
+    .bio-pill-btn:hover { border-color: rgba(244, 213, 141, 0.65); color: #fff; }
+    .bio-pill-btn.is-active {
+      background: linear-gradient(180deg, #f5d484 0%, #c89432 100%);
+      color: #07090e;
+      border-color: #fffbeb;
+      font-weight: 700;
+      box-shadow: 0 0 14px rgba(244, 213, 141, 0.35);
+    }
+    .bio-mep-stage {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 11px;
+      width: 100%;
+      --mep-u: clamp(5.8px, 0.64vw, 8.6px);
+    }
+    .bio-mep-stage mep-battery { width: 100%; min-width: 0; }
+    .bio-2col {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .bio-week-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+    }
+    .bio-day-card {
+      padding: 9px 7px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, #131926 0%, #070a12 100%);
+      color: #cbd5e1;
+      cursor: pointer;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.16s ease;
+    }
+    .bio-day-card:hover { border-color: rgba(244, 213, 141, 0.55); }
+    .bio-day-card.is-active {
+      border-color: #fffbeb;
+      background: radial-gradient(95% 85% at 50% 0%, rgba(244, 213, 141, 0.28) 0%, #151107 100%);
+      box-shadow: 0 0 16px rgba(244, 213, 141, 0.25);
+    }
+    .bio-comp-ladder {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .bio-comp-step {
+      padding: 11px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #050a15;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: all 0.16s ease;
+    }
+    .bio-comp-step.is-active {
+      border-color: #f4d58d;
+      background: radial-gradient(95% 85% at 50% 0%, rgba(244, 213, 141, 0.24) 0%, #0c1220 100%);
+      box-shadow: 0 0 16px rgba(244, 213, 141, 0.25);
+    }
+    @media (max-width: 1180px) {
+      .bio-mep-stage { grid-template-columns: repeat(3, minmax(0, 1fr)); --mep-u: 7.2px; }
+      .bio-2col, .bio-week-grid, .bio-comp-ladder { grid-template-columns: 1fr; }
+    }
+
+    /* ÉCRAN NOIR OLED EXCLUSIF : UNIQUEMENT LES 3 OPTIONS + RETOUR (SANS CADRE QUI DÉBORDE) */
+    .teha-inner-chassis.is-choice-mode {
+      background: #010205 !important;
+      min-height: 82vh;
+      justify-content: center;
+    }
+    .teha-inner-chassis.is-choice-mode .top-brand-bar,
+    .teha-inner-chassis.is-choice-mode .top-title-screen,
+    .teha-inner-chassis.is-choice-mode #oledScreen,
+    .teha-inner-chassis.is-choice-mode .bottom-pilot-cavity {
+      display: none !important;
+    }
+    .teha-inner-chassis.is-choice-mode .teha-lower-body {
+      align-items: center;
+      justify-content: center;
+      padding: 54px 24px;
+    }
+    .teha-inner-chassis.is-choice-mode .cockpit-main-keys {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 660px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .teha-inner-chassis.is-choice-mode .cockpit-main-keys .hw-btn {
+      display: none !important;
+    }
+    .teha-inner-chassis.is-choice-mode .cockpit-main-keys .hw-btn.is-active {
+      display: block !important;
+      width: 100%;
+      min-height: auto;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .teha-inner-chassis.is-choice-mode .hw-split-face {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 213, 141, 0.45);
+      background: #040812;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95);
+    }
+    .teha-inner-chassis.is-choice-mode .hw-split-header {
+      padding: 14px 18px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: #f4d58d;
+      width: 100%;
+    }
+    .teha-inner-chassis.is-choice-mode .hw-split-halves {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+    }
+    .teha-inner-chassis.is-choice-mode .hw-half-btn {
+      padding: 28px 12px;
+      font-size: 11px;
+      gap: 9px;
+    }
+    .teha-inner-chassis.is-choice-mode .hw-half-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+    .choice-mode-back-wrap {
+      display: none;
+      width: 100%;
+      max-width: 660px;
+      margin: 20px auto 0;
+      justify-content: center;
+    }
+    .teha-inner-chassis.is-choice-mode .choice-mode-back-wrap {
+      display: flex;
+    }
+
+    /* MODE FOCUS PLEIN ÉCRAN : MASQUE TOUT LE RESTE DU COCKPIT POUR UNE LECTURE PURE */
+    .teha-inner-chassis.is-focus-mode .top-brand-bar,
+    .teha-inner-chassis.is-focus-mode .top-title-screen,
+    .teha-inner-chassis.is-focus-mode .cockpit-main-keys,
+    .teha-inner-chassis.is-focus-mode .bottom-pilot-cavity {
+      display: none !important;
+    }
+    .teha-inner-chassis.is-focus-mode .teha-lower-body {
+      padding: 12px 14px 14px;
+    }
+    .focus-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 16px;
+      background: radial-gradient(95% 85% at 50% 0%, rgba(125, 211, 252, 0.22) 0%, #040814 100%);
+      border-bottom: 1px solid rgba(244, 213, 141, 0.38);
+    }
+    .focus-cam-split {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 18px;
+      padding: 16px 18px;
+      background: #010307;
+      align-items: start;
+    }
+    .alt-table-row {
+      display: grid;
+      grid-template-columns: 96px 124px 138px 1fr;
+      gap: 8px;
+      align-items: center;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #040813;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .alt-table-row:hover {
+      border-color: rgba(244, 213, 141, 0.55);
+      background: #081022;
+    }
+    .alt-table-row.is-current-loss {
+      border-color: rgba(248, 113, 113, 0.85);
+      background: rgba(127, 29, 29, 0.24);
+      box-shadow: inset 0 0 14px rgba(239, 68, 68, 0.18);
+    }
+    .alt-table-row.is-trophy-gain {
+      border-color: rgba(255, 245, 204, 0.85);
+      background: linear-gradient(135deg, rgba(122, 83, 11, 0.48) 0%, rgba(212, 161, 42, 0.34) 48%, rgba(255, 245, 204, 0.28) 62%, rgba(140, 100, 20, 0.45) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.35);
+    }
+    .alt-table-row.is-selected {
+      outline: 2px solid #ffffff;
+    }
+    @media (max-width: 1180px) {
+      .focus-cam-split { grid-template-columns: 1fr; }
+      .alt-table-row { grid-template-columns: 1fr; }
+    }
+
+  
+    /* =====================================================================
+       V118 · ESPACE PRO À 7 PANNEAUX-BOUTIQUES (100% LOCAL & ANTI-PERTE)
+    ===================================================================== */
+    .v118-pro-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 10px 14px; border-radius: 12px;
+      background: linear-gradient(180deg, rgba(10,16,30,0.96) 0%, rgba(4,7,15,0.98) 100%);
+      border: 1px solid rgba(244,213,141,0.36);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.75);
+    }
+    .v118-pro-group { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .v118-select {
+      padding: 6px 10px; border-radius: 8px;
+      border: 1px solid rgba(244,213,141,0.45);
+      background: #02060f; color: #f8fafc;
+      font-family: inherit; font-size: 11px; cursor: pointer;
+    }
+    .v118-panel-nav {
+      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px; width: 100%;
+    }
+    @media (max-width: 1180px) { .v118-panel-nav { grid-template-columns: repeat(4, 1fr); } }
+    @media (max-width: 680px) { .v118-panel-nav { grid-template-columns: repeat(2, 1fr); } }
+    .v118-pnav-btn {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; padding: 7px 6px; border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(180deg, #131926 0%, #070a12 100%);
+      color: #cbd5e1; font-family: inherit; font-size: 9px;
+      cursor: pointer; text-align: center; transition: all 0.16s ease;
+    }
+    .v118-pnav-btn:hover { border-color: rgba(244,213,141,0.65); color: #fff; }
+    .v118-pnav-btn.is-active {
+      border-color: rgba(125,211,252,0.96);
+      background: radial-gradient(95% 90% at 50% 0%, rgba(56,189,248,0.40) 0%, #0b2a52 55%, #051329 100%);
+      color: #f0f9ff;
+      box-shadow: 0 0 20px rgba(56,189,248,0.38), inset 0 1px 0 rgba(224,242,254,0.65), inset 0 -1px 0 rgba(14,165,233,0.45);
+      transform: translateY(-1px);
+    }
+    .v118-pnav-price {
+      font-family: "JetBrains Mono", monospace; font-size: 8.2px;
+      color: #f4d58d; opacity: 0.92;
+    }
+    .v118-shop-footer {
+      border-radius: 13px; padding: 14px 18px;
+      background: linear-gradient(135deg, rgba(8,13,26,0.96) 0%, rgba(3,6,14,0.98) 100%);
+      border: 1px solid rgba(244,213,141,0.48);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; box-shadow: 0 10px 26px rgba(0,0,0,0.85);
+    }
+    .v118-input {
+      width: 100%; padding: 8px 10px; border-radius: 8px;
+      border: 1px solid rgba(147,197,253,0.35);
+      background: #02060f; color: #f8fafc; font-family: inherit; font-size: 12px;
+    }
+
+  
+    /* =====================================================================
+       V119 · BANDEAU D'ACCUEIL DISCRET + 7 PANNEAUX TEHA™ (SANS DOUBLON)
+    ===================================================================== */
+    .v119-welcome-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 11px 16px; border-radius: 12px;
+      background: linear-gradient(90deg, rgba(16,22,38,0.92) 0%, rgba(7,11,22,0.96) 55%, rgba(28,20,6,0.88) 100%);
+      border: 1px solid rgba(244,213,141,0.34);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.65);
+    }
+    .v119-welcome-text {
+      display: flex; flex-direction: column; gap: 2px; max-width: 820px;
+    }
+    .v119-welcome-kicker {
+      font-size: 8.5px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #f4d58d; font-weight: 600;
+    }
+    .v119-welcome-line {
+      font-size: 12px; color: #e2e8f0; line-height: 1.4;
+    }
+    .v118-pnav-kicker {
+      font-family: "JetBrains Mono", monospace; font-size: 7.4px;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #93c5fd; opacity: 0.92;
+    }
+    .v118-pnav-btn.is-active .v118-pnav-kicker {
+      color: #fde68a;
+    }
+    .v118-pnav-name {
+      font-size: 9.5px; font-weight: 600; line-height: 1.2;
+      color: #f8fafc;
+    }
+
+  
+    /* =====================================================================
+       V120 · MODE CLIENT PROPRE (BOUTONS ADMIN MASQUÉS SUR VERCEL / PUBLIC)
+    ===================================================================== */
+    .v120-admin-only {
+      display: none !important;
+    }
+    body.is-teha-admin .v120-admin-only {
+      display: inline-flex !important;
+    }
+    body.is-teha-admin .v120-admin-only.v120-admin-badge {
+      display: inline-block !important;
+    }
+
+  
+    /* =====================================================================
+       V121 · TITRE FIXE TROPHÉE PATRIMONIAL, EN-TÊTE DE PANNEAU & DOUBLE PERTE
+    ===================================================================== */
+    .v121-top-title-stack {
+      position: relative; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; text-align: center;
+    }
+    .v121-top-subtitle {
+      font-size: 11px; font-weight: 400; letter-spacing: 0.14em; text-transform: uppercase;
+      color: #f4d58d; text-shadow: 0 0 12px rgba(244,213,141,0.4);
+    }
+    .v121-intro-meta {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px;
+    }
+    .v121-loss-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 9px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+      border: 1px solid rgba(248,113,113,0.45);
+      background: rgba(127,29,29,0.28); color: #fecdd3;
+    }
+    .v121-loss-pill--dec {
+      border-color: rgba(244,213,141,0.52);
+      background: rgba(120,80,10,0.28); color: #fef3c7;
+    }
+    /* CHÂSSIS MATÉRIEL ULTRA-LUXE DU PANNEAU ACTIF */
+    .v121-panel-frame {
+      position: relative;
+      border-radius: 20px;
+      padding: 8px;
+      background:
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 3px),
+        linear-gradient(155deg, #121214 0%, #060607 36%, #020203 68%, #0e0e10 100%);
+      border: 1.5px solid rgba(255,255,255,0.14);
+      box-shadow:
+        0 26px 65px rgba(0,0,0,0.98),
+        0 0 32px rgba(56,189,248,0.12),
+        inset 0 1px 1px rgba(224,242,254,0.32),
+        inset 0 -2px 4px rgba(0,0,0,0.95);
+      overflow: hidden;
+    }
+    .v121-panel-frame::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 16px;
+      border: 1px solid rgba(244,213,141,0.28);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .v121-panel-inner {
+      position: relative;
+      border-radius: 13px;
+      overflow: hidden;
+      background: #010308;
+      border: 1.5px solid #000000;
+      box-shadow: inset 0 6px 18px rgba(0,0,0,0.98), inset 0 0 0 1px rgba(125,211,252,0.18);
+    }
+    /* ÉCRAN D'AFFICHAGE ÉLECTRONIQUE LED À GRILLE BLEUE (STYLE COCKPIT LCD) */
+    .v121-panel-header {
+      position: relative;
+      overflow: hidden;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px;
+      margin: 10px 10px 8px 10px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background-color: #020816;
+      background-image:
+        radial-gradient(88% 48% at 50% 0%, rgba(56,189,248,0.24) 0%, rgba(14,116,144,0.08) 54%, transparent 100%),
+        linear-gradient(rgba(56,189,248,0.085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56,189,248,0.085) 1px, transparent 1px);
+      background-size: 100% 100%, 4px 4px, 4px 4px;
+      border-top: 2px solid #000000;
+      border-left: 1.5px solid #000000;
+      border-right: 1px solid rgba(147,197,253,0.44);
+      border-bottom: 1px solid rgba(147,197,253,0.52);
+      box-shadow:
+        inset 0 7px 16px rgba(0,0,0,0.96),
+        inset 0 -3px 10px rgba(0,0,0,0.88),
+        inset 0 1px 16px rgba(56,189,248,0.20),
+        0 1px 0 rgba(255,255,255,0.08);
+    }
+    .v121-panel-header::before {
+      content: "";
+      position: absolute; top: 0; left: 10%; right: 10%; height: 1.4px;
+      background: linear-gradient(90deg, transparent 0%, rgba(125,211,252,0.55) 26%, #e0f2fe 50%, rgba(125,211,252,0.55) 74%, transparent 100%);
+      box-shadow: 0 2px 12px rgba(56,189,248,0.85);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .v121-panel-header::after {
+      content: "";
+      position: absolute; inset: 0;
+      background: linear-gradient(132deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.02) 32%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .v121-panel-header > * {
+      position: relative;
+      z-index: 3;
+    }
+    .v121-panel-bottom-lip {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 6px 16px;
+      background: linear-gradient(180deg, #0b0f18 0%, #04060b 100%);
+      border-top: 1px solid rgba(147,197,253,0.20);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 8.5px; letter-spacing: 0.16em; text-transform: uppercase; color: #7c8da6;
+    }
+    .v121-screw {
+      width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+      background: radial-gradient(circle at 35% 35%, #cbd5e1 0%, #475569 60%, #0f172a 100%);
+      box-shadow: inset 0 1px 1px rgba(0,0,0,0.8), 0 0 2px rgba(255,255,255,0.25);
+    }
+    .v121-panel-header-left {
+      display: flex; flex-direction: column; gap: 3px; max-width: 780px;
+    }
+    .v121-panel-kicker-row {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+    }
+    .v121-panel-kicker {
+      font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 700;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 5px;
+      background: rgba(244,213,141,0.16); color: #f4d58d;
+      border: 1px solid rgba(244,213,141,0.45);
+    }
+    .v121-panel-prop-badge {
+      font-size: 10px; font-weight: 500; color: #7dd3fc;
+      padding: 2px 9px; border-radius: 5px;
+      background: rgba(14,116,144,0.22); border: 1px solid rgba(125,211,252,0.4);
+    }
+    .v121-panel-title {
+      font-size: 16.5px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #ffffff;
+    }
+    .v121-panel-desc {
+      font-size: 11.5px; color: #cbd5e1; line-height: 1.4;
+    }
+    .v121-panel-header-right {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+    }
+    .v121-price-box {
+      display: flex; flex-direction: column; align-items: flex-end; text-align: right;
+    }
+    .v121-price-main {
+      font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700; color: #f4d58d;
+    }
+    .v121-price-sub {
+      font-size: 9px; color: #94a3b8;
+    }
+
+  
+    /* =====================================================================
+       V122 · PANNEAU 4 (RÉFLEXION) & PANNEAU 5 (SAISON) INTÉGRÉS
+    ===================================================================== */
+    .v122-table-wrap {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 1px solid rgba(147,197,253,0.28);
+      background: #020816;
+    }
+    .v122-ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 780px;
+    }
+    .v122-ref-table th {
+      text-align: left;
+      padding: 12px 14px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #93c5fd;
+      background: #01050f;
+      border-bottom: 1px solid rgba(147,197,253,0.28);
+    }
+    .v122-ref-table th:not(:last-child),
+    .v122-ref-table td:not(:last-child) {
+      border-right: 1px solid rgba(125, 211, 252, 0.30);
+      box-shadow: inset -1px 0 6px rgba(56, 189, 248, 0.08);
+    }
+    .v122-ref-table td {
+      padding: 13px 14px;
+      border-bottom: 1px solid rgba(56,189,248,0.12);
+      vertical-align: top;
+      font-size: 11.5px;
+      color: #e2e8f0;
+    }
+    .v122-ref-table tr:last-child td { border-bottom: none; }
+    .v122-loss-code {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(244,63,94,0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244,63,94,0.35);
+      margin-bottom: 4px;
+    }
+    .v122-target-code {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: rgba(16,185,129,0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16,185,129,0.38);
+      margin-bottom: 4px;
+    }
+    .v122-status-sel {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 7px;
+      background: #050b18;
+      color: #f8fafc;
+      border: 1px solid rgba(147,197,253,0.35);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .v122-status-sel.imm { border-color: #10b981; color: #6ee7b7; }
+    .v122-status-sel.fac { border-color: #38bdf8; color: #7dd3fc; }
+    .v122-status-sel.moy { border-color: #f4d58d; color: #fde68a; }
+    .v122-status-sel.dif { border-color: #f43f5e; color: #fda4af; }
+    .v122-pills { display: flex; flex-direction: column; gap: 5px; }
+    .v147-check-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4.5px 9px;
+      border-radius: 7px;
+      border: 1px solid rgba(148,163,184,0.28);
+      background: #050a14;
+      color: #cbd5e1;
+      font-size: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+    .v147-check-item:hover { border-color: rgba(244,213,141,0.58); color: #fff; }
+    .v147-check-item.is-on {
+      background: rgba(244,213,141,0.16);
+      border-color: #f4d58d;
+      color: #fef3c7;
+      font-weight: 500;
+    }
+    .v147-check-item input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      accent-color: #f4d58d;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .v147-target-sel {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 7px;
+      background: #030917;
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 10px;
+      cursor: pointer;
+      margin-bottom: 5px;
+    }
+    .v147-target-sel--pos {
+      color: #fda4af;
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+    .v122-pill {
+      padding: 3.5px 9px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      border: 1px solid rgba(148,163,184,0.28);
+      background: #050a14;
+      color: #94a3b8;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+    }
+    .v122-pill:hover { border-color: rgba(244,213,141,0.55); color: #fff; }
+    .v122-pill.is-on {
+      background: rgba(244,213,141,0.18);
+      border-color: #f4d58d;
+      color: #fef3c7;
+      font-weight: 600;
+    }
+    .v122-pill.is-on.veille {
+      background: rgba(56,189,248,0.18);
+      border-color: #38bdf8;
+      color: #bae6fd;
+    }
+    .v122-pill.is-on.clarte {
+      background: rgba(167,139,250,0.18);
+      border-color: #a78bfa;
+      color: #ddd6fe;
+    }
+    .v122-season-grid {
+      display: grid;
+      grid-template-columns: 270px 1.2fr 0.95fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 1080px) {
+      .v122-season-grid { grid-template-columns: 1fr; }
+    }
+    .v122-house { display: flex; flex-direction: column; align-items: center; }
+    .v122-roof {
+      width: 0; height: 0;
+      border-left: 128px solid transparent;
+      border-right: 128px solid transparent;
+      border-bottom: 52px solid rgba(245,197,24,0.16);
+      position: relative;
+      margin-bottom: -1px;
+    }
+    .v122-roof::after {
+      content: "Coûts : 58 000 €/an";
+      position: absolute; top: 28px; left: -90px; width: 180px;
+      text-align: center; font-size: 9.5px; font-weight: 700; color: #f4d58d;
+      letter-spacing: 0.04em;
+    }
+    .v122-house-walls {
+      width: 242px;
+      border: 2px solid #f4d58d;
+      border-radius: 0 0 12px 12px;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: rgba(244,213,141,0.04);
+      box-shadow: 0 0 24px rgba(244,213,141,0.12);
+    }
+    .v122-cost-tile {
+      background: linear-gradient(145deg, #f9d423 0%, #d4a017 100%);
+      color: #141004;
+      border-radius: 7px;
+      padding: 9px 6px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .v122-cost-tile small {
+      display: block; font-size: 8px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85;
+    }
+    .v122-cost-tile strong {
+      display: block; font-family: "JetBrains Mono", monospace; font-size: 11px; margin-top: 2px;
+    }
+    .v122-season-banner {
+      margin-top: 16px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #b84a0b 0%, #e06d1f 50%, #b84a0b 100%);
+      color: #fff;
+      text-align: center;
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: 0.03em;
+      box-shadow: 0 6px 18px rgba(224,109,31,0.28);
+    }
+
+  
+    /* =====================================================================
+       V123 · PANNEAU DE SAISON — DESIGN ARCHITECTURAL & CADRAN COCKPIT
+    ===================================================================== */
+    .v123-season-shell {
+      padding: 18px;
+      background: #010307;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .v123-season-grid {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.92fr) minmax(300px, 1.18fr) minmax(260px, 0.95fr);
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 1120px) {
+      .v123-season-grid { grid-template-columns: 1fr; }
+    }
+    .v123-card {
+      background: linear-gradient(180deg, #060b16 0%, #02050c 100%);
+      border: 1px solid rgba(147,197,253,0.28);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 10px 28px rgba(0,0,0,0.65);
+    }
+    .v123-card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(147,197,253,0.18);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f4d58d;
+    }
+    .v123-house-wrap {
+      width: 100%;
+      margin: 0 auto;
+    }
+    .v123-roof-svg {
+      width: calc(100% - 8px);
+      height: 44px;
+      display: block;
+      margin: 0 auto;
+    }
+    .v123-building-body {
+      width: calc(100% - 16px);
+      margin: 0 auto;
+      border-left: 1px solid #243044;
+      border-right: 1px solid #243044;
+      background: #03060d;
+    }
+    .v123-floor-row {
+      height: 42px;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid #141c2b;
+    }
+    .v123-floor-row:last-child { border-bottom: none; }
+    .v123-floor-lbl {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+    .v123-floor-val {
+      min-width: 106px;
+      height: 26px;
+      border-radius: 5px;
+      padding: 0 9px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      font-size: 11px;
+      color: #f8fafc;
+      text-shadow: 0 0 10px rgba(147,197,253,0.65);
+    }
+    .v123-total-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: #020816;
+      border: 1px solid rgba(244,213,141,0.38);
+      font-size: 10.5px;
+      color: #cbd5e1;
+    }
+    .v123-gauge-bezel {
+      position: relative;
+      border-radius: 14px;
+      padding: 12px 10px 10px;
+      background: radial-gradient(90% 75% at 50% 10%, #0d1526 0%, #03060c 72%, #010205 100%);
+      border: 1px solid rgba(244,213,141,0.34);
+      box-shadow: inset 0 6px 18px rgba(0,0,0,0.92), 0 1px 0 rgba(255,255,255,0.06);
+      text-align: center;
+    }
+    .v123-select-commit {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 8px;
+      background: #020816;
+      color: #f4d58d;
+      border: 1px solid rgba(244,213,141,0.58);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .v123-season-banner {
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #0b1426 0%, #151208 50%, #0b1426 100%);
+      border: 1px solid rgba(244,213,141,0.42);
+      color: #f4d58d;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+  
+    /* =====================================================================
+       V124 · ASSIETTE UNIQUEMENT PANNEAU 7 + MODE FOCUS PANNEAU SEUL
+    ===================================================================== */
+    .v124-only-panel-7 {
+      display: none !important;
+    }
+    body.is-panel-7-active .v124-only-panel-7 {
+      display: flex !important;
+    }
+    .teha-inner-chassis.is-panel-only-mode .top-brand-bar,
+    .teha-inner-chassis.is-panel-only-mode .top-title-screen,
+    .teha-inner-chassis.is-panel-only-mode #v119WelcomeBar,
+    .teha-inner-chassis.is-panel-only-mode #v118ProBar,
+    .teha-inner-chassis.is-panel-only-mode #v118PanelNav {
+      display: none !important;
+    }
+    .teha-inner-chassis.is-panel-only-mode .teha-lower-body {
+      padding-top: 10px;
+    }
+    .v124-plain-asset {
+      font-family: "Inter", sans-serif;
+      font-size: 9.5px;
+      font-weight: 200;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.88);
+      text-align: right;
+      line-height: 1.3;
+    }
+    .v124-plain-asset .v124-asset-code {
+      color: #f4d58d;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+    }
+    .v124-nav-controls {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .teha-inner-chassis.is-panel-only-mode .v124-nav-controls {
+      display: inline-flex;
+    }
+
+  
+    /* =====================================================================
+       V125 · CARTE D'ACCUEIL HAUT DE GAMME "COCKPIT CONSOLE" + BOUTON PRIX 2 LIGNES
+    ===================================================================== */
+    .v125-hero-card {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) 1px minmax(270px, 0.72fr);
+      gap: 24px;
+      align-items: center;
+      padding: 20px 26px;
+      border-radius: 16px;
+      overflow: hidden;
+      background:
+        radial-gradient(62% 110% at 88% 50%, rgba(212, 175, 55, 0.13) 0%, transparent 62%),
+        radial-gradient(58% 120% at 12% 0%, rgba(56, 189, 248, 0.11) 0%, transparent 58%),
+        linear-gradient(135deg, #070c17 0%, #03060d 55%, #120d05 100%);
+      border: 1px solid rgba(244, 213, 141, 0.42);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 rgba(255, 248, 225, 0.22),
+        inset 0 0 36px rgba(0, 0, 0, 0.75);
+    }
+    .v125-hero-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 8%; right: 8%; height: 1.5px;
+      background: linear-gradient(90deg, transparent 0%, rgba(125,211,252,0.45) 28%, rgba(244,213,141,0.95) 55%, rgba(255,248,220,0.9) 70%, transparent 100%);
+      box-shadow: 0 2px 14px rgba(244,213,141,0.45);
+      pointer-events: none;
+    }
+    @media (max-width: 980px) {
+      .v125-hero-card { grid-template-columns: 1fr; gap: 16px; padding: 18px; }
+      .v125-hero-divider { width: 100% !important; height: 1px !important; }
+    }
+    .v125-hero-divider {
+      width: 1px;
+      height: 100%;
+      min-height: 92px;
+      background: linear-gradient(180deg, transparent 0%, rgba(244,213,141,0.42) 50%, transparent 100%);
+    }
+    .v125-hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #f4d58d;
+      margin-bottom: 6px;
+    }
+    .v125-hero-headline {
+      font-family: "Inter", sans-serif;
+      font-size: 16.5px;
+      font-weight: 300;
+      line-height: 1.38;
+      color: #f8fafc;
+      letter-spacing: 0.01em;
+    }
+    .v125-hero-headline strong {
+      font-weight: 600;
+      background: linear-gradient(90deg, #f7df94 0%, #fffbeb 55%, #e4b94e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .v125-hero-steps {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      margin-top: 9px;
+      font-size: 10.5px;
+      color: #94a3b8;
+      letter-spacing: 0.04em;
+    }
+    .v125-hero-steps span.step-txt { color: #cbd5e1; font-weight: 400; }
+    .v125-hero-steps span.step-dot { color: #f4d58d; opacity: 0.7; }
+    .v125-hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+    }
+    .v125-btn-understand {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(125,211,252,0.48);
+      background: linear-gradient(180deg, #0c1729 0%, #050b16 100%);
+      color: #e0f2fe;
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.65), inset 0 1px 0 rgba(186,230,253,0.22);
+      transition: all 0.18s ease;
+    }
+    .v125-btn-understand:hover {
+      border-color: #bae6fd;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(56,189,248,0.28);
+      transform: translateY(-1px);
+    }
+    .v125-btn-create {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #fff3c4;
+      background: linear-gradient(180deg, #f6d57e 0%, #c99632 100%);
+      color: #07090e;
+      font-family: "Inter", sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 22px rgba(212,175,55,0.28), inset 0 1px 0 rgba(255,255,255,0.65);
+      transition: all 0.18s ease;
+    }
+    .v125-btn-create:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(244,213,141,0.38);
+    }
+    .v125-cta-stacked {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      text-align: left;
+      gap: 2px;
+      padding: 8px 14px !important;
+      line-height: 1.25;
+      min-width: 215px;
+      font-family: "Inter", sans-serif;
+    }
+    .v125-cta-stacked .cta-line-main {
+      font-family: "Inter", sans-serif;
+      font-size: 9px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      text-transform: none;
+    }
+    .v125-cta-stacked .cta-line-price {
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      color: #07090e;
+    }
+
+  
+    /* =====================================================================
+       V126 · RAFFINEMENTS HERO, BOUTONS PERTES ROUGES, DÉCLIC PEB OR & PRIX FINS
+    ===================================================================== */
+    .v125-hero-card {
+      grid-template-columns: minmax(0, 1.55fr) 1px auto !important;
+      gap: 20px !important;
+      padding: 16px 22px !important;
+    }
+    .v125-hero-headline,
+    .v125-hero-steps {
+      font-family: "Inter", sans-serif !important;
+      font-size: 12.2px !important;
+      font-weight: 300 !important;
+      line-height: 1.45 !important;
+      letter-spacing: 0.015em !important;
+      margin-top: 4px !important;
+      color: #e2e8f0 !important;
+      white-space: nowrap;
+    }
+    @media (max-width: 1180px) {
+      .v125-hero-headline,
+      .v125-hero-steps { white-space: normal; }
+    }
+    .v125-hero-actions {
+      width: auto !important;
+      min-width: 228px;
+      align-items: stretch;
+      gap: 8px !important;
+    }
+    .v125-btn-understand,
+    .v125-btn-create {
+      width: 100% !important;
+      padding: 9px 15px !important;
+      font-size: 9.2px !important;
+      letter-spacing: 0.1em !important;
+      white-space: nowrap;
+    }
+    .v126-declic-gold-thin {
+      font-family: "Inter", sans-serif;
+      font-weight: 200;
+      font-style: italic;
+      letter-spacing: 0.16em;
+      background: linear-gradient(90deg, #b88928 0%, #f7df94 30%, #fffdf2 52%, #dfb448 76%, #9e731c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 6px rgba(244,213,141,0.45));
+    }
+    /* Les deux pastilles de pertes en rouge luxe homogène (sans cavité lourde) */
+    .v121-loss-pill,
+    .v121-loss-pill.v121-loss-pill--dec {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 7px;
+      padding: 4.5px 11px !important;
+      border-radius: 999px !important;
+      font-size: 8.8px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.11em !important;
+      text-transform: uppercase;
+      color: #ffe4e6 !important;
+      background: linear-gradient(180deg, rgba(159,18,57,0.38) 0%, rgba(127,29,29,0.28) 100%) !important;
+      border: 1px solid rgba(248,113,113,0.58) !important;
+      box-shadow: 0 2px 10px rgba(159,18,57,0.22) !important;
+    }
+    .v126-red-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #f87171;
+      box-shadow: 0 0 7px rgba(248,113,113,0.9);
+      flex-shrink: 0;
+    }
+    /* Patrimoine actif : plus petit, plus haut, point lumineux + icône bâtiment */
+    .v124-plain-asset {
+      display: inline-flex !important;
+      align-items: center;
+      gap: 6px;
+      font-size: 8.2px !important;
+      font-weight: 200 !important;
+      letter-spacing: 0.12em !important;
+      margin-top: -6px;
+      margin-bottom: 2px;
+      color: rgba(255,255,255,0.84) !important;
+    }
+    .v124-plain-asset .v124-asset-code {
+      font-size: 8.5px !important;
+      font-weight: 400 !important;
+      color: #f4d58d !important;
+    }
+    /* Point lumineux avant le mot PANNEAU */
+    .v126-panel-dot {
+      display: inline-block;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: #7dd3fc;
+      box-shadow: 0 0 7px rgba(125,211,252,0.95);
+      margin-right: 4px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .v118-pnav-btn.is-active .v126-panel-dot {
+      background: #fde68a;
+      box-shadow: 0 0 8px rgba(253,230,138,0.95);
+    }
+    /* Montants NON gras */
+    .v118-pnav-price,
+    .v125-cta-stacked .cta-line-price,
+    .v121-price-main {
+      font-weight: 400 !important;
+    }
+
+  
+    /* =====================================================================
+       V127 · PERTES EN CAVITÉ LUMINEUSE ROUGE SANG + BOUTONS VICAM COLORÉS
+    ===================================================================== */
+    .v121-loss-pill,
+    .v121-loss-pill.v121-loss-pill--dec {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex !important;
+      align-items: center;
+      gap: 7px;
+      padding: 5.5px 13px !important;
+      border-radius: 999px !important;
+      font-size: 8.6px !important;
+      font-weight: 500 !important;
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase;
+      color: #ffe4e6 !important;
+      background-color: #140306 !important;
+      background-image:
+        radial-gradient(90% 85% at 50% 0%, rgba(220, 38, 38, 0.36) 0%, rgba(127, 29, 29, 0.24) 55%, rgba(20, 3, 6, 0.98) 100%) !important;
+      border-top: 1.5px solid #090102 !important;
+      border-left: 1.2px solid #1a0306 !important;
+      border-right: 1px solid rgba(239, 68, 68, 0.52) !important;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.62) !important;
+      box-shadow:
+        inset 0 4px 10px rgba(0, 0, 0, 0.92),
+        inset 0 -1px 8px rgba(185, 28, 28, 0.38),
+        0 0 14px rgba(185, 28, 28, 0.28),
+        0 1px 0 rgba(255, 255, 255, 0.06) !important;
+    }
+    .v121-loss-pill::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 16%; right: 16%; height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(248, 113, 113, 0.72) 35%, rgba(254, 226, 226, 0.95) 50%, rgba(248, 113, 113, 0.72) 65%, transparent 100%);
+      box-shadow: 0 1px 8px rgba(220, 38, 38, 0.9);
+      pointer-events: none;
+    }
+    .v126-red-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #ef4444;
+      box-shadow: 0 0 8px #dc2626, 0 0 14px rgba(220, 38, 38, 0.85);
+      flex-shrink: 0;
+    }
+    /* Boutons de palier VICAM aux couleurs exactes des zones */
+    .v127-vicam-btn {
+      padding: 8px 4px;
+      border-radius: 9px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #f8fafc;
+    }
+    .v127-vicam-btn:hover { transform: translateY(-1px); filter: brightness(1.12); }
+    .v127-vicam-btn--25 {
+      background: linear-gradient(180deg, rgba(185,28,28,0.45) 0%, rgba(127,29,29,0.75) 100%);
+      border-color: rgba(248,113,113,0.55);
+      color: #fecaca;
+    }
+    .v127-vicam-btn--25.is-active {
+      background: linear-gradient(180deg, #ef4444 0%, #991b1b 100%);
+      border-color: #fecaca;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(220,38,38,0.55);
+    }
+    .v127-vicam-btn--50 {
+      background: linear-gradient(180deg, rgba(234,88,12,0.42) 0%, rgba(154,52,18,0.72) 100%);
+      border-color: rgba(251,146,60,0.55);
+      color: #fed7aa;
+    }
+    .v127-vicam-btn--50.is-active {
+      background: linear-gradient(180deg, #fb923c 0%, #c2410c 100%);
+      border-color: #ffedd5;
+      color: #07090e;
+      box-shadow: 0 0 16px rgba(249,115,22,0.52);
+    }
+    .v127-vicam-btn--75 {
+      background: linear-gradient(180deg, rgba(6,95,70,0.65) 0%, rgba(4,47,36,0.88) 100%);
+      border-color: rgba(52,211,153,0.52);
+      color: #a7f3d0;
+    }
+    .v127-vicam-btn--75.is-active {
+      background: linear-gradient(180deg, #059669 0%, #064e3b 100%);
+      border-color: #6ee7b7;
+      color: #ffffff;
+      box-shadow: 0 0 16px rgba(16,185,129,0.52);
+    }
+    .v127-vicam-btn--100 {
+      background: linear-gradient(180deg, rgba(212,175,55,0.34) 0%, rgba(120,83,11,0.68) 100%);
+      border-color: rgba(244,213,141,0.62);
+      color: #fef3c7;
+    }
+    .v127-vicam-btn--100.is-active {
+      background: linear-gradient(180deg, #f6d57e 0%, #c99632 100%);
+      border-color: #fffbeb;
+      color: #07090e;
+      box-shadow: 0 0 18px rgba(244,213,141,0.58);
+    }
+    .v127-btn-video-alt {
+      width: 100%;
+      padding: 9px 15px;
+      border-radius: 10px;
+      border: 1px solid rgba(244,213,141,0.52);
+      background: linear-gradient(180deg, #1b1507 0%, #0c0904 100%);
+      color: #f4d58d;
+      font-family: "Inter", sans-serif;
+      font-size: 9.2px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+    .v127-btn-video-alt:hover {
+      border-color: #fff3c4;
+      box-shadow: 0 0 16px rgba(244,213,141,0.28);
+      transform: translateY(-1px);
+    }
+
+  
+    /* =====================================================================
+       V128 · DEUX BLOCS VIDÉO DISTINCTS DANS LE HERO + FOCUS CAM
+    ===================================================================== */
+    .v128-video-card {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      font-family: "Inter", sans-serif;
+    }
+    .v128-video-card:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .v128-video-card--gold {
+      background: linear-gradient(135deg, #1b1407 0%, #0d0a04 100%);
+      border: 1px solid rgba(244, 213, 141, 0.62);
+      box-shadow: 0 5px 14px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,248,220,0.18);
+    }
+    .v128-video-card--blue {
+      background: linear-gradient(135deg, #0b192c 0%, #040914 100%);
+      border: 1px solid rgba(125, 211, 252, 0.56);
+      box-shadow: 0 5px 14px rgba(0,0,0,0.65), inset 0 1px 0 rgba(186,230,253,0.18);
+    }
+    .v128-vid-thumb {
+      width: 34px;
+      height: 26px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 11px;
+    }
+    .v128-vid-thumb--gold {
+      background: linear-gradient(180deg, #f6d57e 0%, #b88928 100%);
+      color: #07090e;
+      box-shadow: 0 0 10px rgba(244,213,141,0.35);
+    }
+    .v128-vid-thumb--blue {
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      color: #04101c;
+      box-shadow: 0 0 10px rgba(56,189,248,0.35);
+    }
+    .v128-vid-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+    .v128-vid-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.4px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+    .v128-vid-title {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+  
+    /* =====================================================================
+       V129 · BOUTONS VICAM MÉTALLIQUES BRILLANTS & LUXE (SANS %)
+    ===================================================================== */
+    .v127-vicam-btn {
+      position: relative;
+      overflow: hidden;
+      padding: 9px 4px !important;
+      border-radius: 9px !important;
+      font-family: "Inter", sans-serif !important;
+      font-size: 9.2px !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.08em !important;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .v127-vicam-btn::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 48%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.03) 100%);
+      pointer-events: none;
+    }
+    /* VICAM 25 : Rouge foncé luxe métallique brillant */
+    .v127-vicam-btn--25 {
+      background: linear-gradient(180deg, #dc2626 0%, #991b1b 48%, #5c0a0a 100%) !important;
+      border: 1px solid rgba(252,165,165,0.72) !important;
+      color: #fff1f2 !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 12px rgba(127,29,29,0.45) !important;
+    }
+    .v127-vicam-btn--25.is-active {
+      background: linear-gradient(180deg, #ef4444 0%, #b91c1c 48%, #6e0c0c 100%) !important;
+      border-color: #ffffff !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 0 16px rgba(220,38,38,0.65) !important;
+    }
+    /* VICAM 50 : Orange foncé métallique brillant */
+    .v127-vicam-btn--50 {
+      background: linear-gradient(180deg, #ea580c 0%, #c2410c 48%, #7c2d12 100%) !important;
+      border: 1px solid rgba(253,186,116,0.78) !important;
+      color: #fff7ed !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 12px rgba(154,52,18,0.45) !important;
+    }
+    .v127-vicam-btn--50.is-active {
+      background: linear-gradient(180deg, #f97316 0%, #d95b0b 48%, #8a3412 100%) !important;
+      border-color: #ffffff !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 0 16px rgba(249,115,22,0.65) !important;
+    }
+    /* VICAM 75 : Vert foncé métallique brillant */
+    .v127-vicam-btn--75 {
+      background: linear-gradient(180deg, #059669 0%, #065f46 48%, #022c22 100%) !important;
+      border: 1px solid rgba(110,231,183,0.72) !important;
+      color: #ecfdf5 !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 4px 12px rgba(6,95,70,0.45) !important;
+    }
+    .v127-vicam-btn--75.is-active {
+      background: linear-gradient(180deg, #10b981 0%, #047857 48%, #033d2e 100%) !important;
+      border-color: #ffffff !important;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.65), 0 0 16px rgba(16,185,129,0.65) !important;
+    }
+    /* VICAM 100 : Vraie plaque d'OR 24K brillante et métallique */
+    .v127-vicam-btn--100 {
+      background: linear-gradient(135deg, #9a6e14 0%, #f5d061 28%, #fff8d6 50%, #d4a12a 74%, #7a530b 100%) !important;
+      border: 1px solid #fff8d6 !important;
+      color: #140f03 !important;
+      font-weight: 700 !important;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.85), 0 4px 14px rgba(212,175,55,0.45) !important;
+    }
+    .v127-vicam-btn--100.is-active {
+      border-color: #ffffff !important;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.95), 0 0 20px rgba(244,213,141,0.82) !important;
+    }
+
+
+    /* V133 · BOUTONS PANNEAUX OR MÉTALLIQUE BRILLANT & PANNEAU DE FIN + TITRE LCD CHAMPAGNE OR GRAS (+10%) */
+    .v133-panneau-thin {
+      font-family: "Inter", sans-serif;
+      font-size: 7.4px;
+      font-weight: 200;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #94a3b8 0%, #e2e8f0 38%, #ffffff 54%, #cbd5e1 78%, #64748b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+    }
+    .v133-panel-gold-luxe {
+      font-family: "Inter", sans-serif;
+      font-size: 7.4px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+      text-transform: uppercase;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #b38424 0%, #f5d061 28%, #fffdf2 50%, #e2b446 74%, #9a6e14 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 6px rgba(244, 213, 141, 0.36));
+    }
+    .v133-vicam-i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: rgba(0, 0, 0, 0.42);
+      color: #fffbeb;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 8.5px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .v133-vicam-i:hover {
+      background: #ffffff;
+      color: #07090e;
+    }
+    .v127-vicam-btn--100 .v133-vicam-i {
+      border-color: rgba(20, 15, 3, 0.65);
+      background: rgba(20, 15, 3, 0.16);
+      color: #140f03;
+    }
+    .v127-vicam-btn--100 .v133-vicam-i:hover {
+      background: #140f03;
+      color: #fff8d6;
+    }
+
+
+    /* V136 · BARRE SUPÉRIEURE DU CHÂSSIS DU PANNEAU ACTIF */
+    .v136-chassis-topbar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 11px 18px 13px;
+      min-height: 46px;
+      background: transparent;
+    }
+    .teha-inner-chassis.is-panel-only-mode .v136-chassis-topbar {
+      padding: 14px 20px 16px;
+      min-height: 54px;
+    }
+    .v136-engraved-brand {
+      font-family: "Inter", sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.30em;
+      text-transform: uppercase;
+      color: #2f3138;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.14), 0 -1px 1px rgba(0, 0, 0, 0.95);
+      user-select: none;
+      white-space: nowrap;
+    }
+    .v136-close-panel-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 9px;
+      border: 1.2px solid rgba(244, 213, 141, 0.62);
+      background: linear-gradient(180deg, #1b1f29 0%, #090b10 100%);
+      color: #f8fafc;
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 248, 220, 0.18);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .v136-close-panel-btn:hover {
+      border-color: #fda4af;
+      background: linear-gradient(180deg, #4c0519 0%, #1c050a 100%);
+      color: #fff1f2;
+      box-shadow: 0 0 16px rgba(244, 63, 94, 0.42);
+      transform: translateY(-1px);
+    }
+    .v136-close-panel-btn .v136-x {
+      font-size: 12px;
+      line-height: 1;
+      color: #fda4af;
+    }
+
+    /* V137 · BANDEAU AUTO-REMPLI SOUS L'EN-TÊTE DE CHAQUE PANNEAU + VEILLE DU MARCHÉ 4 LCD */
+    .v137-auto-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 10px 8px 10px;
+      padding: 8px 14px;
+      border-radius: 9px;
+      background-color: #020816;
+      background-image:
+        radial-gradient(85% 55% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.05) 55%, transparent 100%),
+        linear-gradient(rgba(56, 189, 248, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+      background-size: 100% 100%, 4px 4px, 4px 4px;
+      border-top: 1.5px solid #000000;
+      border-left: 1.2px solid #000000;
+      border-right: 1px solid rgba(147, 197, 253, 0.34);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.42);
+      box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.94);
+    }
+    .v137-auto-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 500;
+      color: #6ee7b7;
+      background: rgba(6, 78, 59, 0.38);
+      border: 1px solid rgba(52, 211, 153, 0.48);
+      white-space: nowrap;
+    }
+    .v137-zone-i {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: #04070f;
+      color: #f4d58d;
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 8px;
+      line-height: 1;
+      cursor: pointer;
+      margin-left: 3px;
+      vertical-align: middle;
+      pointer-events: auto;
+    }
+    .v137-zone-i:hover {
+      background: #f4d58d;
+      color: #05070c;
+    }
+    /* V137 · VEILLE DU MARCHÉ (4 CAVITÉS LCD LUXE) */
+    .v137-veille-shell {
+      margin: 14px 14px 16px;
+      padding: 18px;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: background 0.25s ease, border-color 0.25s ease;
+    }
+    .v137-veille-shell--brique,
+    .v137-veille-shell--energie {
+      background: linear-gradient(180deg, #05070c 0%, #000000 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 16px 40px rgba(0, 0, 0, 0.95);
+    }
+    .v145-veille-top-bandeau {
+      position: relative;
+      height: 76px;
+      width: 100%;
+      max-width: 390px;
+      margin: 0 auto 4px;
+      border-radius: 11px;
+      padding: 5px;
+      background: linear-gradient(180deg, #1b2029 0%, #07090e 100%);
+      border: 1.5px solid rgba(147, 197, 253, 0.38);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+    .v146-lcd-tv-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: radial-gradient(90% 80% at 50% 0%, #07192b 0%, #020813 60%, #010308 100%);
+      border: 1px solid #000000;
+      box-shadow: inset 0 5px 14px rgba(0, 0, 0, 0.95), inset 0 0 18px rgba(56, 189, 248, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .v146-lcd-tv-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.015) 34%, transparent 50%);
+      pointer-events: none;
+    }
+    .v137-veille-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 1080px) {
+      .v137-veille-grid { grid-template-columns: 1fr; }
+    }
+    .v137-veille-lcd {
+      border-radius: 12px;
+      padding: 13px 14px;
+      background-color: #020816;
+      background-image:
+        radial-gradient(85% 45% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(14, 116, 144, 0.05) 55%, transparent 100%),
+        linear-gradient(rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 4px 4px, 4px 4px;
+      border-top: 2px solid #000000;
+      border-left: 1.5px solid #000000;
+      border-right: 1px solid rgba(147, 197, 253, 0.38);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .v137-veille-meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
+      color: #cbd5e1;
+      background: rgba(1, 5, 14, 0.72);
+      border: 1px solid rgba(147, 197, 253, 0.2);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .v137-veille-meta-table th {
+      text-align: left;
+      padding: 5px 7px;
+      font-size: 8px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: rgba(2, 8, 22, 0.9);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.2);
+    }
+    .v137-veille-meta-table td {
+      padding: 6px 7px;
+      border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+      vertical-align: top;
+    }
+    .v137-veille-meta-table tr:last-child td { border-bottom: none; }
+    .v137-bio-selector-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 6px;
+    }
+    .v137-bio-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 213, 141, 0.4);
+      background: #060b16;
+      color: #cbd5e1;
+      font-size: 9.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .v137-bio-chip:hover, .v137-bio-chip.is-active {
+      background: linear-gradient(180deg, #f5d484 0%, #c89432 100%);
+      color: #07090e;
+      border-color: #fffbeb;
+      font-weight: 700;
+    }
+
+    /* V139 · EXPLORATEUR BATTERIE PAR BATTERIE (GHEDOZANA · NEUROPERFORMANCE) */
+    .v139-detail-shell {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #050a14 0%, #020409 100%);
+      border: 1px solid rgba(244, 213, 141, 0.36);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 12px 30px rgba(0,0,0,0.82);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .v139-bat-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 980px) { .v139-bat-tabs { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 560px) { .v139-bat-tabs { grid-template-columns: repeat(2, 1fr); } }
+    .v139-bat-tab {
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      background: linear-gradient(180deg, #0c1424 0%, #040811 100%);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .v139-bat-tab:hover { border-color: rgba(244, 213, 141, 0.65); color: #fff; }
+    .v139-bat-tab.is-active {
+      background: linear-gradient(180deg, #f5d484 0%, #c89432 100%);
+      color: #07090e;
+      border-color: #fffbeb;
+      font-weight: 700;
+      box-shadow: 0 0 16px rgba(244, 213, 141, 0.35);
+    }
+    .v139-lvl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .v139-lvl-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: #060b16;
+      color: #cbd5e1;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 9.2px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .v139-lvl-btn.is-active {
+      border-color: #f4d58d;
+      background: rgba(244, 213, 141, 0.2);
+      color: #fffbeb;
+      font-weight: 700;
+    }
+    .v139-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      background: #020816;
+    }
+    .v139-matrix th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7dd3fc;
+      background: #01050f;
+      border-bottom: 1px solid rgba(147, 197, 253, 0.26);
+    }
+    .v139-matrix td {
+      padding: 12px;
+      font-size: 11.2px;
+      line-height: 1.45;
+      color: #e2e8f0;
+      border-right: 1px solid rgba(56, 189, 248, 0.12);
+      vertical-align: top;
+    }
+    .v139-matrix td:last-child { border-right: none; }
+    .v139-regen-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, rgba(6, 78, 59, 0.22) 0%, rgba(15, 23, 42, 0.85) 55%, rgba(120, 80, 10, 0.24) 100%);
+      border: 1px solid rgba(244, 213, 141, 0.34);
+    }
+
+    /* V140 · FOCUS PLEIN ÉCRAN EXCLUSIF SUR LES ZOOMS (DISQUE CAM / TCV) */
+    .teha-inner-chassis.is-focus-mode #v119WelcomeBar,
+    .teha-inner-chassis.is-focus-mode #v118ProBar,
+    .teha-inner-chassis.is-focus-mode #v118PanelNav,
+    .teha-inner-chassis.is-focus-mode .v136-chassis-topbar,
+    .teha-inner-chassis.is-focus-mode #v121PanelHeader,
+    .teha-inner-chassis.is-focus-mode #v137AutoStrip,
+    .teha-inner-chassis.is-focus-mode .v121-panel-bottom-lip {
+      display: none !important;
+    }
+    .teha-inner-chassis.is-focus-mode .v121-panel-frame {
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      background: #010307 !important;
+    }
+    .teha-inner-chassis.is-focus-mode .v121-panel-frame::before {
+      display: none !important;
+    }
+    .teha-inner-chassis.is-focus-mode .v121-panel-inner {
+      border: none !important;
+      box-shadow: none !important;
+    }
+    /* V140 · VICAM 4 BOUTONS TOUJOURS SUR UNE LIGNE */
+    .v140-vicam-row > button {
+      min-width: 0 !important;
+      overflow: hidden;
+    }
