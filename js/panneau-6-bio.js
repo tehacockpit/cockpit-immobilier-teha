@@ -1534,6 +1534,10 @@
              style="left:${pos.left}%; width:${pos.width}%; top:${pos.topC2}%;">
           <strong class="v24-res-val v29-bld-val">${a.chip2.txt}</strong>
         </div>
+        <div class="v189-plaque-gng ${a.num <= 3 ? 'v189-plaque-gng--nogo' : 'v189-plaque-gng--go'}"
+             style="left:${(pos.left + pos.width / 2).toFixed(2)}%; top:${(pos.topC2 + 4.8).toFixed(2)}%;">
+          ${a.num <= 3 ? 'NO-GO' : 'GO'}
+        </div>
       `;
     }).join("");
 
@@ -1603,6 +1607,10 @@
         <div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--res v29-bld-res ${a.chip3.cls} v31-clr-${a.clsKey}"
              style="left:${pos.left}%; width:${pos.width}%; top:${pos.topC2}%;">
           <strong class="v24-res-val v29-bld-val">${a.chip3.txt}</strong>
+        </div>
+        <div class="v189-plaque-gng ${a.num <= 3 ? 'v189-plaque-gng--nogo' : 'v189-plaque-gng--go'}"
+             style="left:${(pos.left + pos.width / 2).toFixed(2)}%; top:${(pos.topC2 + 4.8).toFixed(2)}%;">
+          ${a.num <= 3 ? 'NO-GO' : 'GO'}
         </div>
       `;
     }).join("");
@@ -2437,6 +2445,23 @@
           <p>La comptabilité ne voit que les <strong>pertes secondaires</strong> (factures, retards, surcoûts). Le Cockpit TEHA™ agit sur les <strong>pertes primaires</strong> — celles qui naissent dans vos batteries, absentes de vos KPI.</p>
         </div>
 
+        <!-- PORTE GO / NO-GO · BALANCE NARRATIVE -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-radius:12px; background:${storyAfter.id === 'danger' ? 'rgba(127,29,29,0.28)' : 'rgba(6,78,59,0.28)'}; border:1.5px solid ${storyAfter.id === 'danger' ? 'rgba(248,113,113,0.68)' : 'rgba(52,211,153,0.68)'}; box-shadow:inset 0 2px 12px rgba(0,0,0,0.6);">
+          <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:240px;">
+            <span style="display:inline-flex; align-items:center; justify-content:center; padding:3px 7px; border-radius:6px; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; line-height:1.2; color:${storyAfter.id === 'danger' ? '#fca5a5' : '#bef264'}; background:${storyAfter.id === 'danger' ? 'rgba(220,38,38,0.18)' : 'rgba(132,204,22,0.18)'}; border:1px solid ${storyAfter.id === 'danger' ? '#f87171' : '#a3e635'}; box-shadow:0 0 10px ${storyAfter.id === 'danger' ? 'rgba(220,38,38,0.26)' : 'rgba(132,204,22,0.24)'}; white-space:nowrap;">
+              ${storyAfter.id === 'danger' ? 'NO-GO' : 'GO'}
+            </span>
+            <div style="font-size:11px; color:#f1f5f9; line-height:1.45;">
+              <strong style="color:${storyAfter.id === 'danger' ? '#fca5a5' : '#6ee7b7'}; letter-spacing:0.06em; text-transform:uppercase; font-size:9.8px;">CHECK-LIST GO / NO-GO</strong><br/>
+              ${storyAfter.id === 'danger'
+                ? 'Les contraintes perçues dominent vos ressources (<em>DANGERSTORY</em>). <strong>Activez d’abord les 8 interrupteurs biochimiques</strong> ci-dessous pour rééquilibrer la balance avant de trancher.'
+                : 'Balance favorable (<em>' + storyAfter.name + '</em>). La biochimie (<strong>' + storyAfter.bio + '</strong>) suit automatiquement : elle vous sert de lecture, pas de commande.'
+              }
+            </div>
+          </div>
+          <span style="font-size:9px; color:#cbd5e1; padding:4px 9px; border-radius:999px; border:1px solid rgba(255,255,255,0.16); background:rgba(2,6,16,0.65); white-space:nowrap;">Protection · Pas une sanction</span>
+        </div>
+
         <!-- ZONE 1 : LA CHAÎNE DE VÉRITÉ (PERTES PRIMAIRES → PERTES SECONDAIRES) -->
         <div class="studio-digital-cavity" style="padding:11px 16px; border-radius:12px; border:1px solid rgba(244,213,141,0.42); display:grid; grid-template-columns:1fr auto 1fr; gap:12px; align-items:center;">
           <div style="padding:8px 12px; border-radius:9px; background:rgba(127,29,29,0.22); border:1px solid rgba(248,113,113,0.48);">
@@ -2663,9 +2688,12 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:10px;">
             <div>
               <div style="font-size:8.6px; color:#f4d58d; letter-spacing:0.18em; text-transform:uppercase; font-weight:700;">Résultat de la Balance Narrative</div>
-              <h3 style="font-family:'Cinzel',Georgia,serif; font-size:17px; color:#ffffff; font-weight:600; letter-spacing:0.06em; margin-top:2px;">
-                Le Récit Fondateur des Résultats
-              </h3>
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:2px;">
+                <h3 style="font-family:'Cinzel',Georgia,serif; font-size:17px; color:#ffffff; font-weight:600; letter-spacing:0.06em; margin:0;">
+                  Le Récit Fondateur des Résultats
+                </h3>
+                <span class="v189-bat-gng-badge">CHECK-LIST GO / NO-GO</span>
+              </div>
               <p style="font-size:10.5px; color:#cbd5e1; margin-top:2px;">
                 Compare vos batteries <strong>avant</strong> et <strong>après</strong> le défi pour déterminer le récit actif — celui qui déclenche votre <strong>biochimie de décision</strong>.
               </p>
@@ -2714,8 +2742,13 @@
                         : `<span style="font-size:7.6px; color:#64748b; text-transform:uppercase;">Inactif</span>`
                       }
                     </div>
-                    <div style="font-family:'Cinzel',Georgia,serif; font-size:17px; font-weight:700; color:${isActive ? '#ffffff' : '#cbd5e1'}; letter-spacing:0.06em;">
-                      ${st.name}
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                      <div style="font-family:'Cinzel',Georgia,serif; font-size:17px; font-weight:700; color:${isActive ? '#ffffff' : '#cbd5e1'}; letter-spacing:0.06em;">
+                        ${st.name}
+                      </div>
+                      <span class="v187-bat-gng-badge ${st.id === 'danger' ? 'v187-bat-gng-badge--nogo' : 'v187-bat-gng-badge--go'}">
+                        ${st.id === 'danger' ? 'NO-GO' : 'GO'}
+                      </span>
                     </div>
                     <p style="font-size:10.4px; color:#e2e8f0; line-height:1.42; margin-top:5px;">
                       ${st.desc}
@@ -3494,6 +3527,10 @@
 
       return `
         <div class="v72-bat-col" data-bat="${b.key}">
+          <div class="v185-bat-gng-row" style="gap:5px; margin-bottom:4px;">
+            <span class="v189-bat-gng-badge">CHECK-LIST GO / NO-GO</span>
+            <button type="button" class="v88-inline-i-btn" style="margin-left:0; width:16px; height:16px; min-width:16px; font-size:9.5px; border-color:#a3e635; color:#bef264; -webkit-text-fill-color:#bef264;" onclick="v71OpenBatModal('${b.key}')" title="${b.name} : Check-list GO / NO-GO (1–3 = NO-GO · 4–6 = GO)">i</button>
+          </div>
           <div class="v72-bat-top" style="justify-content:center;">
             <button type="button" class="v71-zoom-btn" onclick="v71OpenBatModal('${b.key}')">⌕ ZOOM</button>
           </div>
@@ -3682,8 +3719,9 @@
             <div>
               <div class="v71-ic-head">
                 <div>
-                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">01 · SOCLE QUOTIDIEN TEHA™</span><button type="button" class="v88-inline-i-btn" style="margin-left:0;" onclick="v71OpenBatCardInfo('socle')" title="En savoir plus">i</button></div>
+                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">01 · SOCLE QUOTIDIEN TEHA™</span></div>
                   <div class="v71-ic-sub">Profil quotidien · Batteries avant le défi</div>
+                  <div style="margin-top:5px; display:flex; align-items:center; gap:4px; flex-wrap:nowrap;"><span class="v189-card-gng-badge">CHECK-LIST GO / NO-GO</span><button type="button" class="v88-inline-i-btn" style="margin-left:0; width:15px; height:15px; min-width:15px; font-size:9px; border-color:#a3e635; color:#bef264; -webkit-text-fill-color:#bef264;" onclick="v71OpenBatCardInfo('socle')" title="En savoir plus">i</button></div>
                 </div>
               </div>
               <div class="v71-days-mini" style="margin-top:8px;">
@@ -3706,8 +3744,9 @@
             <div>
               <div class="v71-ic-head">
                 <div>
-                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">02 · BALANCE NARRATIVE TEHA™</span><button type="button" class="v88-inline-i-btn" style="margin-left:0;" onclick="v71OpenBatCardInfo('balance')" title="En savoir plus">i</button></div>
+                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">02 · BALANCE NARRATIVE TEHA™</span></div>
                   <div class="v71-ic-sub">Crée le récit fondateur des résultats</div>
+                  <div style="margin-top:5px; display:flex; align-items:center; gap:4px; flex-wrap:nowrap;"><span class="v189-card-gng-badge">CHECK-LIST GO / NO-GO</span><button type="button" class="v88-inline-i-btn" style="margin-left:0; width:15px; height:15px; min-width:15px; font-size:9px; border-color:#a3e635; color:#bef264; -webkit-text-fill-color:#bef264;" onclick="v71OpenBatCardInfo('balance')" title="En savoir plus">i</button></div>
                 </div>
               </div>
               <div class="v71-ic-body" style="margin-top:8px;">
@@ -3727,8 +3766,9 @@
             <div>
               <div class="v71-ic-head">
                 <div>
-                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">03 · BIOCHIMIE DE LA DÉCISION TEHA™</span><button type="button" class="v88-inline-i-btn" style="margin-left:0;" onclick="v71OpenBatCardInfo('biochimie')" title="En savoir plus">i</button></div>
+                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">03 · BIOCHIMIE DE LA DÉCISION TEHA™</span></div>
                   <div class="v71-ic-sub">Crée l’altitude décisionnelle</div>
+                  <div style="margin-top:5px; display:flex; align-items:center; gap:4px; flex-wrap:nowrap;"><span class="v189-card-gng-badge">LECTURE</span><button type="button" class="v88-inline-i-btn" style="margin-left:0; width:15px; height:15px; min-width:15px; font-size:9px; border-color:#a3e635; color:#bef264; -webkit-text-fill-color:#bef264;" onclick="v71OpenBatCardInfo('biochimie')" title="En savoir plus">i</button></div>
                 </div>
               </div>
               <div class="v71-ic-body" style="margin-top:8px;">
@@ -3749,8 +3789,9 @@
             <div>
               <div class="v71-ic-head">
                 <div>
-                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">04 · ALTITUDE DE LA DÉCISION TEHA™</span><button type="button" class="v88-inline-i-btn" style="margin-left:0;" onclick="v71OpenBatCardInfo('attitude')" title="En savoir plus">i</button></div>
+                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">04 · ALTITUDE DE LA DÉCISION TEHA™</span></div>
                   <div class="v71-ic-sub">Active un modèle de fonctionnement</div>
+                  <div style="margin-top:5px; display:flex; align-items:center; gap:4px; flex-wrap:nowrap;"><span class="v189-card-gng-badge">CHECK-LIST GO / NO-GO</span><button type="button" class="v88-inline-i-btn" style="margin-left:0; width:15px; height:15px; min-width:15px; font-size:9px; border-color:#a3e635; color:#bef264; -webkit-text-fill-color:#bef264;" onclick="v71OpenBatCardInfo('attitude')" title="En savoir plus">i</button></div>
                 </div>
               </div>
               <div class="v71-ic-body" style="margin-top:8px;">
@@ -3771,8 +3812,9 @@
             <div>
               <div class="v71-ic-head">
                 <div>
-                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">05 · CLASSE DE RÉSULTATS TEHA™</span><button type="button" class="v88-inline-i-btn" style="margin-left:0;" onclick="v71OpenBatCardInfo('resultats')" title="En savoir plus">i</button></div>
+                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">05 · CLASSE DE RÉSULTATS TEHA™</span></div>
                   <div class="v71-ic-sub">Produite par le modèle de fonctionnement</div>
+                  <div style="margin-top:5px; display:flex; align-items:center; gap:4px; flex-wrap:nowrap;"><span class="v189-card-gng-badge">BILAN</span><button type="button" class="v88-inline-i-btn" style="margin-left:0; width:15px; height:15px; min-width:15px; font-size:9px; border-color:#a3e635; color:#bef264; -webkit-text-fill-color:#bef264;" onclick="v71OpenBatCardInfo('resultats')" title="En savoir plus">i</button></div>
                 </div>
               </div>
               <div class="v71-ic-body" style="margin-top:8px;">
@@ -4540,6 +4582,22 @@
           </div>
         </div>
 
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-radius:12px; background:${sel.model === 'POMPIER' ? 'rgba(127,29,29,0.28)' : 'rgba(6,78,59,0.28)'}; border:1.5px solid ${sel.model === 'POMPIER' ? 'rgba(248,113,113,0.68)' : 'rgba(52,211,153,0.68)'}; box-shadow:inset 0 2px 12px rgba(0,0,0,0.6);">
+          <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:240px;">
+            <span style="display:inline-flex; align-items:center; justify-content:center; padding:3px 7px; border-radius:6px; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; line-height:1.2; color:${sel.model === 'POMPIER' ? '#fca5a5' : '#bef264'}; background:${sel.model === 'POMPIER' ? 'rgba(220,38,38,0.18)' : 'rgba(132,204,22,0.18)'}; border:1px solid ${sel.model === 'POMPIER' ? '#f87171' : '#a3e635'}; box-shadow:0 0 10px ${sel.model === 'POMPIER' ? 'rgba(220,38,38,0.26)' : 'rgba(132,204,22,0.24)'}; white-space:nowrap;">
+              ${sel.model === 'POMPIER' ? 'NO-GO' : 'GO'}
+            </span>
+            <div style="font-size:11px; color:#f1f5f9; line-height:1.45;">
+              <strong style="color:${sel.model === 'POMPIER' ? '#fca5a5' : '#6ee7b7'}; letter-spacing:0.06em; text-transform:uppercase; font-size:9.8px;">CHECK-LIST GO / NO-GO</strong><br/>
+              ${sel.model === 'POMPIER'
+                ? 'Mode <strong>POMPIER</strong> actif (Classes F–D · Zones 1–3). <strong>Aucune décision patrimoniale structurante</strong> à cette altitude : stabilisez d’abord pour remonter en Architecte ou Champion.'
+                : 'Mode <strong>' + sel.model + '</strong> actif (Classe ' + sel.cls + '). Altitude validée pour planifier, arbitrer à froid et engager votre patrimoine.'
+              }
+            </div>
+          </div>
+          <span style="font-size:9px; color:#cbd5e1; padding:4px 9px; border-radius:999px; border:1px solid rgba(255,255,255,0.16); background:rgba(2,6,16,0.65); white-space:nowrap;">Miroir PEB · Décider à froid</span>
+        </div>
+
         ${buildAltitudeHeroHtml()}
 
         <div class="v24-grid-3" style="gap:14px;">
@@ -4990,11 +5048,15 @@
              style="left:${pos.left}%; width:${pos.width}%; top:${pos.topBlk}%;">
           <span class="v24-cls-big">CLASSE ${a.cls}</span>
         </div>
-        <div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--att ${a.chip1} v31-clr-${a.clsKey}"
-             style="left:${pos.left}%; width:${pos.width}%; top:${pos.topC1}%; font-size:clamp(4.1px, 0.46vw, 6.8px); line-height:1.02; padding:0 2px; box-sizing:border-box; overflow:hidden;">${a.posture}</div>
-        <div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--res v29-bld-res ${a.chip2} v31-clr-${a.clsKey}"
-             style="left:${pos.left}%; width:${pos.width}%; top:${pos.topC2}%; font-size:clamp(3.8px, 0.41vw, 6.0px); line-height:1.08; padding:0 2px; box-sizing:border-box; overflow:hidden;">
-          <strong class="v24-res-val v29-bld-val" style="font-size:inherit; letter-spacing:0.01em; line-height:1.08;">${a.labelHtml}</strong>
+        <div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--att v189-comp-att ${a.chip1} v31-clr-${a.clsKey}"
+             style="left:${pos.left}%; width:${pos.width}%; top:${pos.topC1}%;">${a.posture}</div>
+        <div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--res v29-bld-res v189-comp-res ${a.chip2} v31-clr-${a.clsKey}"
+             style="left:${pos.left}%; width:${pos.width}%; top:${pos.topC2}%;">
+          <strong class="v24-res-val v29-bld-val">${a.labelHtml}</strong>
+        </div>
+        <div class="v189-plaque-gng ${a.n <= 3 ? 'v189-plaque-gng--nogo' : 'v189-plaque-gng--go'}"
+             style="left:${(pos.left + pos.width / 2).toFixed(2)}%; top:${(pos.topC2 + 4.8).toFixed(2)}%;">
+          ${a.n <= 3 ? 'NO-GO' : 'GO'}
         </div>
       `;
     }).join("");
@@ -5184,6 +5246,22 @@
             <span class="v72c-pillar-tag">05 · COORDONNER</span>
             <div class="v72c-pillar-txt">Coordonner les actions et les décisions</div>
           </button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-radius:12px; background:${selN <= 3 ? 'rgba(127,29,29,0.28)' : 'rgba(6,78,59,0.28)'}; border:1.5px solid ${selN <= 3 ? 'rgba(248,113,113,0.68)' : 'rgba(52,211,153,0.68)'}; box-shadow:inset 0 2px 12px rgba(0,0,0,0.6);">
+          <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:240px;">
+            <span style="display:inline-flex; align-items:center; justify-content:center; padding:3px 7px; border-radius:6px; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; line-height:1.2; color:${selN <= 3 ? '#fca5a5' : '#bef264'}; background:${selN <= 3 ? 'rgba(220,38,38,0.18)' : 'rgba(132,204,22,0.18)'}; border:1px solid ${selN <= 3 ? '#f87171' : '#a3e635'}; box-shadow:0 0 10px ${selN <= 3 ? 'rgba(220,38,38,0.26)' : 'rgba(132,204,22,0.24)'}; white-space:nowrap;">
+              ${selN <= 3 ? 'NO-GO' : 'GO'}
+            </span>
+            <div style="font-size:11px; color:#f1f5f9; line-height:1.45;">
+              <strong style="color:${selN <= 3 ? '#fca5a5' : '#6ee7b7'}; letter-spacing:0.06em; text-transform:uppercase; font-size:9.8px;">CHECK-LIST GO / NO-GO</strong><br/>
+              ${selN <= 3
+                ? 'Niveau <strong>C' + selN + '</strong> (inaction, bricolage ou réaction). <strong>Ne signez pas seul</strong> : entourez-vous d’abord d’un Staff à 360° et des corps de métier compétents.'
+                : 'Niveau <strong>C' + selN + '</strong> validé. Vous avez les repères nécessaires pour déléguer, coordonner les actions et sécuriser vos décisions.'
+              }
+            </div>
+          </div>
+          <span style="font-size:9px; color:#cbd5e1; padding:4px 9px; border-radius:999px; border:1px solid rgba(255,255,255,0.16); background:rgba(2,6,16,0.65); white-space:nowrap;">Aéronautique · Staff 360°</span>
         </div>
 
         ${buildCompetenceHeroHtml()}
@@ -5659,9 +5737,38 @@
       </style>
 
       <div class="v24-section-wrap v164-7r-wrap">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px; border-radius:12px; background:${avg < 3.5 ? 'rgba(127,29,29,0.28)' : 'rgba(6,78,59,0.28)'}; border:1.5px solid ${avg < 3.5 ? 'rgba(248,113,113,0.68)' : 'rgba(52,211,153,0.68)'}; box-shadow:inset 0 2px 12px rgba(0,0,0,0.6);">
+          <div style="display:flex; align-items:center; gap:12px; flex:1; min-width:240px;">
+            <span style="display:inline-flex; align-items:center; justify-content:center; padding:3px 7px; border-radius:6px; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; letter-spacing:0.04em; text-transform:uppercase; line-height:1.2; color:${avg < 3.5 ? '#fca5a5' : '#bef264'}; background:${avg < 3.5 ? 'rgba(220,38,38,0.18)' : 'rgba(132,204,22,0.18)'}; border:1px solid ${avg < 3.5 ? '#f87171' : '#a3e635'}; box-shadow:0 0 10px ${avg < 3.5 ? 'rgba(220,38,38,0.26)' : 'rgba(132,204,22,0.24)'}; white-space:nowrap;">
+              ${avg < 3.5 ? 'NO-GO' : 'GO'}
+            </span>
+            <div style="font-size:11px; color:#f1f5f9; line-height:1.45;">
+              <strong style="color:${avg < 3.5 ? '#fca5a5' : '#6ee7b7'}; letter-spacing:0.06em; text-transform:uppercase; font-size:9.8px;">CHECK-LIST GO / NO-GO</strong><br/>
+              ${avg < 3.5
+                ? 'Socle en zone d’alarme (moy. ' + avg.toFixed(1) + '/6). <strong>Ne signez pas de devis ni de contrat aujourd’hui</strong> : récupérez d’abord sur les 7 R.'
+                : 'Socle stabilisé (moy. ' + avg.toFixed(1) + '/6). Vous disposez de la réserve nécessaire pour passer à la Balance Narrative.'
+              }
+            </div>
+          </div>
+          <span style="font-size:9px; color:#cbd5e1; padding:4px 9px; border-radius:999px; border:1px solid rgba(255,255,255,0.16); background:rgba(2,6,16,0.65); white-space:nowrap;">Aéronautique · Sport · Miroir PEB</span>
+        </div>
         <div class="v24-section-head">
-          <h2>01 · Le Socle Énergétique Quotidien — Les 7 R</h2>
+          <h2>01 · Le Socle Quotidien TEHA™ — Les 7 R</h2>
           <p>Classez d’abord votre journée (F → A) puis explorez vos 7 R : <strong>Ma position</strong> reste fixée avec son épingle dorée tant que vous ne cliquez pas sur <strong>« Fixer ici »</strong>. Les niveaux de charge alimentent directement vos <strong>6 Batteries MEP</strong>.</p>
+          <div style="margin-top:10px; padding:10px 14px; border-radius:10px; background:rgba(4,12,28,0.88); border:1px solid rgba(244,213,141,0.34); display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:10px; text-align:left; font-size:10.5px; line-height:1.42; color:#e2e8f0;">
+            <div style="padding:7px 10px; border-radius:8px; background:rgba(2,6,16,0.75); border-left:3px solid #f4d58d;">
+              <strong style="color:#f4d58d; display:block; font-size:9px; letter-spacing:0.08em; text-transform:uppercase;">1. Le Socle Quotidien (7 R) · Recharge</strong>
+              Les 7 leviers qui rechargent et maintiennent vos réserves au quotidien.
+            </div>
+            <div style="padding:7px 10px; border-radius:8px; background:rgba(2,6,16,0.75); border-left:3px solid #6ee7b7;">
+              <strong style="color:#6ee7b7; display:block; font-size:9px; letter-spacing:0.08em; text-transform:uppercase;">2. Les 6 Batteries MEP · Mesure</strong>
+              La jauge de votre énergie disponible au moment où vous décidez.
+            </div>
+            <div style="padding:7px 10px; border-radius:8px; background:rgba(2,6,16,0.75); border-left:3px solid #fca5a5;">
+              <strong style="color:#fca5a5; display:block; font-size:9px; letter-spacing:0.08em; text-transform:uppercase;">3. Le Défi (Balance Narrative) · Teste</strong>
+              Si les 7 R n’ont pas rechargé les batteries, le défi fait basculer en <strong>NO-GO</strong>.
+            </div>
+          </div>
         </div>
 
         ${buildJourneeHeroHtml()}
@@ -5831,277 +5938,978 @@
   }
 
 
-  function buildStaffSectionHtml() {
-    return `
-      <div class="v24-section-wrap">
-        <div class="v24-section-head">
-          <h2>Le Staff des Décideurs de TEHA™</h2>
-          <p>Deux staffs complémentaires pour sécuriser durablement vos deux axes.</p>
-        </div>
-        <div class="v24-grid-2">
-          <div class="studio-digital-cavity v24-col">
-            <div class="v24-col-head is-green">1. Staff de la Régénération</div>
-            <p class="v24-bs" style="font-size:11.5px; line-height:1.5;"><strong>Axe Vertical · Énergie</strong><br/>Protéger et charger les 6 Batteries MEP, stabiliser GEDOSANA™ et éviter le mode Pompier.<br/><em style="color:#a7f3d0;">Outils : Pilot &amp; Food · Storitaste™ · PILOTE HOME™</em></p>
-          </div>
-          <div class="studio-digital-cavity v24-col">
-            <div class="v24-col-head is-gold">2. Staff de la Compétence</div>
-            <p class="v24-bs" style="font-size:11.5px; line-height:1.5;"><strong>Axe Horizontal · Compétence 360°</strong><br/>Passer de l’expert isolé (niveau 4) au système coordonné à 360° (niveaux 5–6).<br/><em style="color:#fde68a;">Outils : Rituels Café · Boucle Brique / Énergie / PEB / Finance</em></p>
-          </div>
-        </div>
-        <div class="v24-staff-grid">
-          ${V24_STAFF.map(s => `
-            <div class="studio-digital-cavity v24-bat-mini" style="justify-content:space-between; gap:8px;">
-              <div>
-                <div style="font-size:10.5px; color:#f4d58d; font-weight:600;">${s.role}</div>
-                <div style="font-size:9.5px; color:#cbd5e1; margin-top:2px;">${s.focus}</div>
-              </div>
-              <button type="button" class="cockpit-lux-btn" style="padding:5px 9px; font-size:8.4px;" onclick="if(window.v150OpenLoungeBookingModal){v150OpenLoungeBookingModal('online','Salle 5 — Staff des Décideurs (${s.role.replace(/'/g, "\\'")})');}">
-                Connecter (Salle 5)
-              </button>
-            </div>
-          `).join("")}
-        </div>
-      </div>
-    `;
+  window.v194StaffState = window.v194StaffState || {
+    staffDiscKey: "regen",
+    staffIdx: { regen: 0, lead: 0 },
+    staffLevels: {
+      regen: [5, 4, 4, 5, 4, 5, 4],
+      lead:  [3, 4, 3, 3, 4, 3]
+    },
+    expDiscKey: "brique",
+    expIdx: { brique: 0, energie: 0, facture: 0, peb: 0 },
+    expLevels: {
+      brique:  [3, 3, 4, 2, 4, 3],
+      energie: [3, 3, 4, 3, 4, 2],
+      facture: [3, 2, 3, 4, 3, 4],
+      peb:     [3, 3, 2, 4, 3, 4]
+    },
+    staffTargets: {
+      regen: [6, 5, 5, 6, 5, 5, 5],
+      lead:  [5, 6, 5, 5, 6, 5]
+    },
+    expTargets: {
+      brique:  [5, 5, 6, 4, 5, 5],
+      energie: [6, 5, 5, 5, 6, 5],
+      facture: [5, 4, 5, 5, 5, 5],
+      peb:     [5, 6, 5, 6, 5, 6]
+    }
+  };
+  if (!window.v194StaffState.staffTargets) {
+    window.v194StaffState.staffTargets = {
+      regen: [6, 5, 5, 6, 5, 5, 5],
+      lead:  [5, 6, 5, 5, 6, 5]
+    };
+  }
+  if (!window.v194StaffState.expTargets) {
+    window.v194StaffState.expTargets = {
+      brique:  [5, 5, 6, 4, 5, 5],
+      energie: [6, 5, 5, 5, 6, 5],
+      facture: [5, 4, 5, 5, 5, 5],
+      peb:     [5, 6, 5, 6, 5, 6]
+    };
+  }
+  if (!window.v194StaffState.staffDiscKey) window.v194StaffState.staffDiscKey = "regen";
+  if (!window.v194StaffState.staffIdx) window.v194StaffState.staffIdx = { regen: 0, lead: 0 };
+  if (!window.v194StaffState.staffLevels) {
+    window.v194StaffState.staffLevels = {
+      regen: [5, 4, 4, 5, 4, 5, 4],
+      lead:  [3, 4, 3, 3, 4, 3]
+    };
+  }
+  if (!window.v194StaffState.expDiscKey) window.v194StaffState.expDiscKey = "brique";
+  if (!window.v194StaffState.expIdx) window.v194StaffState.expIdx = { brique: 0, energie: 0, facture: 0, peb: 0 };
+  if (!window.v194StaffState.expLevels) {
+    window.v194StaffState.expLevels = {
+      brique:  [3, 3, 4, 2, 4, 3],
+      energie: [3, 3, 4, 3, 4, 2],
+      facture: [3, 2, 3, 4, 3, 4],
+      peb:     [3, 3, 2, 4, 3, 4]
+    };
   }
 
+  // ===== 1. LE STAFF DES DÉCIDEURS (HUMANO-ORGANISATIONNEL : SOCLE 7 R · SALLE 5 & LEAD · SALLE 4) =====
+  const V196_STAFF_DISCS = {
+    regen: {
+      key: "regen",
+      btnLabel: "SOCLE 7 R",
+      sub: "Salle 5",
+      title: "DISQUE SOCLE 7 R",
+      roomLabel: "Salle 5 — Staff des Décideurs",
+      coreLine1: "7 R",
+      coreLine2: "SALLE 5",
+      accent: "#34d399",
+      accentLight: "#6ee7b7",
+      accentBg: "rgba(52,211,153,0.16)",
+      accentBorder: "rgba(52,211,153,0.52)",
+      sectors: [
+        {
+          code: "01", name: "REPAS", sub: "Régénération totale",
+          loss: "Pics glycémiques, manque de précurseurs : fatigue post-repas et décisions précipitées.",
+          links: [
+            { name: "Équilibre glycémique", desc: "Repas déséquilibrés → énergie régulière toute la journée" },
+            { name: "Précurseurs neuro", desc: "Carences → soutien dopamine & sérotonine" },
+            { name: "Timing des repas", desc: "Pris à la va-vite → pause vraie hors écran" }
+          ],
+          experts: ["Nutritionniste cognitive", "Chef Pilot & Food", "Spécialiste micronutrition"]
+        },
+        {
+          code: "02", name: "REPOS", sub: "Régénération profonde",
+          loss: "Dette de sommeil, cortisol élevé dès le réveil : manque de recul et erreurs de jugement.",
+          links: [
+            { name: "Sommeil réparateur", desc: "Nuits courtes/fragmentées → réserves reconstruites" },
+            { name: "Rythmes circadiens", desc: "Décalage → lumière naturelle & horaires stables" },
+            { name: "Récupération active", desc: "Enchaînement continu → coupures assumées" }
+          ],
+          experts: ["Coach sommeil & récupération", "Spécialiste rythmes circadiens", "Préparateur physique"]
+        },
+        {
+          code: "03", name: "RÉCONFORT", sub: "Régénération émotionnelle",
+          loss: "Pression sans soupape : décisions de protection, procrastination ou achats compensatoires.",
+          links: [
+            { name: "Sécurité intérieure", desc: "Tension chronique → calme face aux imprévus" },
+            { name: "Décompression saine", desc: "Accumulation → espaces de relâchement réguliers" },
+            { name: "Clarté émotionnelle", desc: "Réaction à chaud → recul avant signature" }
+          ],
+          experts: ["Préparateur mental", "Coach exécutif", "Praticien régulation émotionnelle"]
+        },
+        {
+          code: "04", name: "RELAXATION", sub: "Régénération nerveuse",
+          loss: "Système nerveux en hyper-alerte : nervosité en négociation et usure nerveuse coûteuse.",
+          links: [
+            { name: "Respiration & calme", desc: "Apnée / stress → système nerveux apaisé" },
+            { name: "Environnement sonore", desc: "Bruit subi → design sonore apaisant" },
+            { name: "Micro-pauses", desc: "Saturation → coupures ciblées entre dossiers" }
+          ],
+          experts: ["Musicien / Design sonore", "Instructeur respiration", "Neuroscientifique appliqué"]
+        },
+        {
+          code: "05", name: "RANGEMENT", sub: "Régénération cognitive",
+          loss: "Désordre documentaire et numérique : dossiers oubliés, perte de temps et surcharge mentale.",
+          links: [
+            { name: "Classement dossiers", desc: "Dispersé → accès instantané aux preuves" },
+            { name: "Hygiène numérique", desc: "Notifications constantes → focus protégé" },
+            { name: "Priorisation claire", desc: "Urgences subies → priorités lisibles" }
+          ],
+          experts: ["Assistant exécutif / Secrétariat", "Organisateur patrimonial", "Architecte d’environnement"]
+        },
+        {
+          code: "06", name: "RELATIONS", sub: "Régénération affective",
+          loss: "Tensions, isolement ou conflits : méfiance chronique et difficulté à déléguer.",
+          links: [
+            { name: "Entourage de confiance", desc: "Isolement → pairs décideurs alignés" },
+            { name: "Communication saine", desc: "Frictions → écoute & cadre respecté" },
+            { name: "Alliance durable", desc: "Méfiance → loyauté & sérénité" }
+          ],
+          experts: ["Pairs décideurs TEHA™", "Médiateur / Facilitateur", "Mentor de dirigeant"]
+        },
+        {
+          code: "07", name: "RESSOURCES", sub: "Régénération financière",
+          loss: "Visibilité floue sur la trésorerie : angoisse de manque et arbitrages subis.",
+          links: [
+            { name: "Réserve de sécurité", desc: "Tension de trésorerie → marge lisible" },
+            { name: "Suivi des flux", desc: "Approximatif → pilotage mensuel serein" },
+            { name: "Liberté d’arbitrage", desc: "Décision sous urgence → choix à froid" }
+          ],
+          experts: ["Conseiller gestion de patrimoine", "Directeur financier externe", "Courtier structuration"]
+        }
+      ]
+    },
+    lead: {
+      key: "lead",
+      btnLabel: "LEAD",
+      sub: "Salle 4",
+      title: "DISQUE LEAD",
+      roomLabel: "Salle 4 — LEAD & Gouvernance",
+      coreLine1: "LEAD",
+      coreLine2: "SALLE 4",
+      accent: "#f4d58d",
+      accentLight: "#fff3c4",
+      accentBg: "rgba(244,213,141,0.16)",
+      accentBorder: "rgba(244,213,141,0.58)",
+      sectors: [
+        {
+          code: "01", name: "RÉUNIONS", sub: "Animation & cadence",
+          loss: "Réunions longues sans décision, temps perdu et frustration des équipes.",
+          links: [
+            { name: "Ordre du jour", desc: "Flou → objectifs chiffrés en 30 min" },
+            { name: "Règles de décision", desc: "Débats sans fin → verdict clair et tracé" },
+            { name: "Compte-rendu", desc: "Oral / oublié → actions datées & responsables" }
+          ],
+          experts: ["Coach gouvernance", "Facilitateur réunions", "Directeur de projet"]
+        },
+        {
+          code: "02", name: "PROJETS", sub: "Pilotage & délais",
+          loss: "Dérives de planning, glissements budgétaires et imprévus non anticipés.",
+          links: [
+            { name: "Jalons & livrables", desc: "Flous → feuille de route séquencée" },
+            { name: "Suivi budget", desc: "A posteriori → écarts détectés tôt" },
+            { name: "Gestion des risques", desc: "Réaction tardive → plan B préparé" }
+          ],
+          experts: ["Chef de projet MOA", "Planificateur", "Controller budget"]
+        },
+        {
+          code: "03", name: "COMMUNICATION", sub: "Zéro Tour de Babel",
+          loss: "Malentendus entre les 28 métiers, consignes floues et erreurs d’exécution.",
+          links: [
+            { name: "Langage commun", desc: "Jargon technique → traduction en €/an & €/jour" },
+            { name: "Briefs écrits", desc: "Orals ambigus → attentes claires & validées" },
+            { name: "Alignement parties", desc: "En silo → vision partagée à 360°" }
+          ],
+          experts: ["Coach communication", "Médiateur chantier", "Architecte coordinateur"]
+        },
+        {
+          code: "04", name: "DÉLÉGATION", sub: "Rôles & confiance",
+          loss: "Micro-management épuisant ou délégation aveugle qui coûte cher.",
+          links: [
+            { name: "Choix des acteurs", desc: "Au prix le plus bas → critères qualité & preuves" },
+            { name: "Responsabilisation", desc: "Contrôle permanent → jalons de validation" },
+            { name: "Autonomie Staff", desc: "Dépendance au dirigeant → décisions encadrées" }
+          ],
+          experts: ["Assistant exécutif", "Mentor dirigeant", "Coach délégation"]
+        },
+        {
+          code: "05", name: "NÉGOCIATION", sub: "Contrats & devis",
+          loss: "Devis surévalués, clauses déséquilibrées et pénalités subies.",
+          links: [
+            { name: "Préparation chiffrée", desc: "Au feeling → repères marché & alternatives" },
+            { name: "Arbitrage à froid", desc: "Sous pression → check-list validée" },
+            { name: "Sécurisation contrat", desc: "Accords flous → pénalités & garanties claires" }
+          ],
+          experts: ["Négociateur immobilier", "Avocat droit de la construction", "Architecte"]
+        },
+        {
+          code: "06", name: "GOUVERNANCE", sub: "Vision & arbitrages",
+          loss: "Décisions isolées contradictoires qui freinent la montée vers la Classe A.",
+          links: [
+            { name: "Cap patrimonial", desc: "Court terme → trajectoire Trophée 15 ans" },
+            { name: "Tableau de bord", desc: "Dispersé → Cockpit unique & lisible" },
+            { name: "Transmission", desc: "Personne-clé → processus documenté" }
+          ],
+          experts: ["Board de pairs TEHA™", "Conseiller stratégique", "Notaire / Family office"]
+        }
+      ]
+    }
+  };
 
-  function buildTripleConqueteSectionHtml() {
-    const sel = V24_ALTITUDES[window.v24AltIdx] || V24_ALTITUDES[5];
-    const accentColor = sel.tier === "red" ? "#fca5a5" : sel.tier === "green" ? "#6ee7b7" : "#f4d58d";
+  // ===== 2. LES EXPERTS (100 % TECHNIQUE BÂTIMENT : BRIQUE S1 · ÉNERGIE S2 · FACTURE S2 · PEB S3) =====
+  const V196_EXPERT_DISCS = {
+    brique: {
+      key: "brique",
+      btnLabel: "BRIQUE",
+      sub: "Salle 1",
+      title: "DISQUE BRIQUE",
+      roomLabel: "Salle 1 — Experts Brique",
+      coreLine1: "BRIQUE",
+      coreLine2: "SALLE 1",
+      accent: "#fb923c",
+      accentLight: "#fdba74",
+      accentBg: "rgba(251,146,60,0.16)",
+      accentBorder: "rgba(251,146,60,0.52)",
+      sectors: [
+        {
+          code: "01", name: "TOITURE", sub: "Couverture & isolation",
+          loss: "Déperditions majeures par le haut, infiltrations et vieillissement de la charpente.",
+          links: [
+            { name: "Charpente & structure", desc: "Vétuste / fragile → renforcée et ventilée" },
+            { name: "Couverture & étanchéité", desc: "Fuites / tuiles abîmées → étanchéité durable" },
+            { name: "Isolation combles/toit", desc: "Non isolé (F) → isolation continue (A)" }
+          ],
+          experts: ["Couvreur / Toiturier", "Architecte", "Bureau de stabilité"]
+        },
+        {
+          code: "02", name: "FAÇADES", sub: "Murs & enveloppe",
+          loss: "Parois froides, ponts thermiques et dégradation des revêtements extérieurs.",
+          links: [
+            { name: "Maçonnerie & parement", desc: "Fissures / humidité → assainissement durable" },
+            { name: "Isolation paroi", desc: "Mur nu → ITE ou ITI adaptée au bâti" },
+            { name: "Enduits & joints", desc: "Perméables → protection hydrofuge respirante" }
+          ],
+          experts: ["Façadier", "Architecte", "Ingénieur enveloppe"]
+        },
+        {
+          code: "03", name: "CHÂSSIS", sub: "Menuiseries extérieures",
+          loss: "Courants d’air, condensation et pertes thermiques directes par les vitrages.",
+          links: [
+            { name: "Vitrages", desc: "Simple vitrage → double/triple vitrage performant" },
+            { name: "Dormants & profils", desc: "Pont thermique → rupture thermique & étanchéité" },
+            { name: "Pose & raccords", desc: "Mousse exposée → bandes étanches à l’air" }
+          ],
+          experts: ["Menuisier châssis", "Responsable PEB", "Poseur agréé"]
+        },
+        {
+          code: "04", name: "SOLS & CAVES", sub: "Planchers bas",
+          loss: "Humidité ascensionnelle, froid constant au sol et pertes vers les caves.",
+          links: [
+            { name: "Drainage & humidité", desc: "Remontées capillaires → barrière étanche" },
+            { name: "Isolation sous dalle", desc: "Plancher froid → isolant plafond cave / chape" },
+            { name: "Ventilation cave", desc: "Air stagnant → aération contrôlée" }
+          ],
+          experts: ["Spécialiste humidité", "Entrepreneur gros œuvre", "Architecte"]
+        },
+        {
+          code: "05", name: "ÉTANCHÉITÉ", sub: "Air & nœuds",
+          loss: "Infiltrations d’air parasites qui annulent jusqu’à 30 % des gains d’isolation.",
+          links: [
+            { name: "Membranes & jonctions", desc: "Discontinues → continuité étanche à l’air" },
+            { name: "Traversées techniques", desc: "Percements ouverts → manchettes étanches" },
+            { name: "Test blower-door", desc: "Inconnu → mesure chiffrée & correction" }
+          ],
+          experts: ["Certificateur étanchéité", "Responsable PEB", "Conducteur de chantier"]
+        },
+        {
+          code: "06", name: "CONFORMITÉ", sub: "Sécurité & urbanisme",
+          loss: "Amendement urbanistique, litiges d’assurance ou blocage à la revente.",
+          links: [
+            { name: "Permis & plans", desc: "Non conforme → dossier régularisé" },
+            { name: "Sécurité incendie", desc: "Absence d’équipements → conformité norme" },
+            { name: "Réception travaux", desc: "PV absent → levée de réserves documentée" }
+          ],
+          experts: ["Architecte", "Juriste immobilier", "Organisme de contrôle"]
+        }
+      ]
+    },
+    energie: {
+      key: "energie",
+      btnLabel: "ÉNERGIE",
+      sub: "Salle 2",
+      title: "DISQUE ÉNERGIE",
+      roomLabel: "Salle 2 — Experts Énergie",
+      coreLine1: "ÉNERGIE",
+      coreLine2: "SALLE 2",
+      accent: "#38bdf8",
+      accentLight: "#7dd3fc",
+      accentBg: "rgba(56,189,248,0.16)",
+      accentBorder: "rgba(56,189,248,0.52)",
+      sectors: [
+        {
+          code: "01", name: "CHAUFFAGE", sub: "TCV Thermique",
+          loss: "Écart entre installation énergivore (F–D) et système régulé haute performance (A).",
+          links: [
+            { name: "Production de chaleur", desc: "Chaudière fioul (F/E) → condensation (C) → PAC (A)" },
+            { name: "Distribution", desc: "Tuyaux nus → calorifugeage & équilibrage" },
+            { name: "Émission", desc: "Radiateurs mal réglés → émetteurs basse T°" }
+          ],
+          experts: ["Installateur CVC", "Bureau d’études thermiques", "Technicien régulation"]
+        },
+        {
+          code: "02", name: "VENTILATION", sub: "Air & Santé",
+          loss: "Humidité, moisissures ou pertes thermiques par renouvellement non maîtrisé.",
+          links: [
+            { name: "Renouvellement", desc: "Absence → ventilation mécanique contrôlée" },
+            { name: "Récupération chaleur", desc: "Simple flux → VMC double flux" },
+            { name: "Maintenance & filtres", desc: "Encrassé → entretien & réglage annuel" }
+          ],
+          experts: ["Spécialiste VMC", "Installateur CVC", "Hygiéniste bâtiment"]
+        },
+        {
+          code: "03", name: "EAU CHAUDE", sub: "Sanitaire ECS",
+          loss: "Production surdimensionnée, pertes de stockage et bouclage non isolé.",
+          links: [
+            { name: "Production ECS", desc: "Boiler électrique → thermodynamique / PAC" },
+            { name: "Stockage & boucle", desc: "Ballon nu → isolation renforcée" },
+            { name: "Économiseurs", desc: "Débits excessifs → mitigeurs thermostatiques" }
+          ],
+          experts: ["Plombier chauffagiste", "Installateur solaire thermique", "Bureau d’études"]
+        },
+        {
+          code: "04", name: "ÉLECTRICITÉ", sub: "Installations RGIE",
+          loss: "Non-conformité électrique, consommations fantômes et risques assurantiels.",
+          links: [
+            { name: "Tableau & protections", desc: "Ancien tableau → conformité RGIE" },
+            { name: "Éclairage & veilles", desc: "Halogènes → LED & détection" },
+            { name: "Pilotage / Domotique", desc: "Aucun suivi → mesure intelligente" }
+          ],
+          experts: ["Électricien agréé", "Organisme de contrôle", "Intégrateur domotique"]
+        },
+        {
+          code: "05", name: "SOLAIRE PV", sub: "Autoproduction",
+          loss: "Toiture inexploitée et exposition totale aux hausses tarifaires.",
+          links: [
+            { name: "Étude de potentiel", desc: "Non évalué → orientation & ombrages" },
+            { name: "Panneaux & onduleur", desc: "Absence → installation dimensionnée" },
+            { name: "Stockage & monitoring", desc: "Injection brute → autoconsommation" }
+          ],
+          experts: ["Installateur photovoltaïque", "Bureau d’études énergie", "Conseiller financier"]
+        },
+        {
+          code: "06", name: "RÉGULATION", sub: "Pilotage intelligent",
+          loss: "Chauffage/éclairage actifs en inoccupation, dérives silencieuses.",
+          links: [
+            { name: "Programmation horaire", desc: "Manuel → scénarios présence / absence" },
+            { name: "Sondes & capteurs", desc: "Température globale → pilotage par zone" },
+            { name: "Suivi mensuel", desc: "Aucune alerte → détection d’écarts" }
+          ],
+          experts: ["Intégrateur GTB/domotique", "Technicien CVC", "Energy Manager"]
+        }
+      ]
+    },
+    facture: {
+      key: "facture",
+      btnLabel: "FACTURE ÉNERGIE",
+      sub: "Salle 2",
+      title: "DISQUE FACTURE ÉNERGIE",
+      roomLabel: "Salle 2 — Experts Facture",
+      coreLine1: "FACTURE",
+      coreLine2: "SALLE 2",
+      accent: "#c084fc",
+      accentLight: "#d8b4fe",
+      accentBg: "rgba(192,132,252,0.16)",
+      accentBorder: "rgba(192,132,252,0.52)",
+      sectors: [
+        {
+          code: "01", name: "CONTRATS", sub: "Tarifs & fournisseurs",
+          loss: "Tarif variable subi ou contrat reconduit sans mise en concurrence.",
+          links: [
+            { name: "Type de tarif", desc: "Subi → adapté (fixe / variable / hybride)" },
+            { name: "Échéances", desc: "Reconduction tacite → renégociation" },
+            { name: "Clauses & frais", desc: "Frais cachés → comparaison €/kWh" }
+          ],
+          experts: ["Courtier en énergie", "Energy Manager", "Conseiller financier"]
+        },
+        {
+          code: "02", name: "PUISSANCE", sub: "Compteur & pointes",
+          loss: "Puissance souscrite surdimensionnée ou pénalités de dépassement.",
+          links: [
+            { name: "Calibre compteur", desc: "Trop élevé → ajusté au besoin réel" },
+            { name: "Pointes de charge", desc: "Démarrages simultanés → lissage" },
+            { name: "Tarification horaire", desc: "Mono-horaire → heures creuses" }
+          ],
+          experts: ["Gestionnaire réseau", "Électricien agréé", "Analyste énergie"]
+        },
+        {
+          code: "03", name: "INDEX & RELEVÉS", sub: "Exactitude facturation",
+          loss: "Factures estimées gonflées ou erreurs d’index non contestées.",
+          links: [
+            { name: "Relevé réel", desc: "Estimations → relevés mensuels fiables" },
+            { name: "Contrôle facture", desc: "Paiement aveugle → audit lignes & TVA" },
+            { name: "Historique 12 mois", desc: "Isolé → comparaison année N / N-1" }
+          ],
+          experts: ["Gestionnaire locatif", "Comptable immobilier", "Syndic"]
+        },
+        {
+          code: "04", name: "RÉCUPÉRATION", sub: "Charges locatives",
+          loss: "Charges mal réparties ou non récupérées auprès des occupants.",
+          links: [
+            { name: "Décompte annuel", desc: "Retard / oubli → clôture dans les délais" },
+            { name: "Clés de répartition", desc: "Forfait → comptage individuel" },
+            { name: "Provisions", desc: "Sous-évaluées → réajustement préventif" }
+          ],
+          experts: ["Syndic", "Gestionnaire locatif", "Juriste bail"]
+        },
+        {
+          code: "05", name: "TAXES & PRIMES", sub: "Fiscalité énergétique",
+          loss: "Primes énergie manquées et exonérations ou régimes non activés.",
+          links: [
+            { name: "Primes régionales", desc: "Dossier tardif → dépôt avant délais" },
+            { name: "Déductibilité", desc: "Mal imputé → optimisation fiscale" },
+            { name: "TVA réduite", desc: "Taux plein 21 % → taux réduit éligible" }
+          ],
+          experts: ["Fiscaliste immobilier", "Conseiller primes", "Expert-comptable"]
+        },
+        {
+          code: "06", name: "DÉRIVES", sub: "Veilles & fuites",
+          loss: "Hausses anormales de consommation détectées un an trop tard.",
+          links: [
+            { name: "Comparaison kWh", desc: "Euros seuls → suivi en kWh réels" },
+            { name: "Alerte fuite", desc: "Découverte tardive → contrôle trimestriel" },
+            { name: "Correctif rapide", desc: "Inaction → intervention ciblée" }
+          ],
+          experts: ["Energy Manager", "Installateur CVC", "Plombier"]
+        }
+      ]
+    },
+    peb: {
+      key: "peb",
+      btnLabel: "PEB",
+      sub: "Salle 3",
+      title: "DISQUE PEB",
+      roomLabel: "Salle 3 — Experts PEB",
+      coreLine1: "PEB",
+      coreLine2: "SALLE 3",
+      accent: "#a3e635",
+      accentLight: "#bef264",
+      accentBg: "rgba(163,230,53,0.16)",
+      accentBorder: "rgba(163,230,53,0.52)",
+      sectors: [
+        {
+          code: "01", name: "CERTIFICAT", sub: "Diagnostic initial",
+          loss: "Certificat expiré, erroné ou pénalisant faute de preuves techniques.",
+          links: [
+            { name: "Validité & conformité", desc: "Expiré / absent → certificat conforme" },
+            { name: "Preuves acceptables", desc: "Valeurs par défaut (F/G) → justificatifs" },
+            { name: "Lecture du score", desc: "Chiffre brut → impact valeur & loyer" }
+          ],
+          experts: ["Certificateur PEB agréé", "Responsable PEB", "Auditeur logement"]
+        },
+        {
+          code: "02", name: "AUDIT PAE", sub: "Bouquet de travaux",
+          loss: "Travaux dans le désordre qui bloquent l’accès à la Classe A.",
+          links: [
+            { name: "Priorisation", desc: "Au hasard → ordre optimal énergie / ROI" },
+            { name: "Cohérence bouquets", desc: "Actions isolées → scénario Classe A" },
+            { name: "Simulation gains", desc: "Inconnu → estimation kWh & €/an" }
+          ],
+          experts: ["Auditeur logement agréé", "Bureau d’études thermiques", "Architecte"]
+        },
+        {
+          code: "03", name: "OBLIGATIONS", sub: "Échéances légales",
+          loss: "Amendes administratives, gel des loyers ou décote à la vente.",
+          links: [
+            { name: "Calendrier légal", desc: "Ignoré → jalons régionaux anticipés" },
+            { name: "Indexation loyers", desc: "Bloquée → levée par amélioration PEB" },
+            { name: "Conformité vente", desc: "Décote subie → actif valorisé" }
+          ],
+          experts: ["Juriste immobilier", "Conseiller PEB", "Agent immobilier expert"]
+        },
+        {
+          code: "04", name: "PRIMES", sub: "Financement public",
+          loss: "Perte sèche de subventions par manque de dossier conforme.",
+          links: [
+            { name: "Éligibilité", desc: "Non vérifiée → grille par revenu/bien" },
+            { name: "Devis conformes", desc: "Mentions manquantes → cahier validé" },
+            { name: "Dépôt & suivi", desc: "Hors délai → dossier déposé à temps" }
+          ],
+          experts: ["Conseiller primes", "Auditeur logement", "Architecte"]
+        },
+        {
+          code: "05", name: "BANQUE", sub: "Financement vert",
+          loss: "Conditions de crédit défavorables liées à une mauvaise classe PEB.",
+          links: [
+            { name: "Dossier bancaire", desc: "Devis bruts → plan chiffré PEB & ROI" },
+            { name: "Éco-prêt / taux vert", desc: "Non sollicité → conditions bonifiées" },
+            { name: "Valorisation future", desc: "Actuelle → valeur post-travaux (A)" }
+          ],
+          experts: ["Banquier immobilier", "Courtier crédit", "Expert évaluateur"]
+        },
+        {
+          code: "06", name: "VALEUR VERTE", sub: "Patrimoine & loyer",
+          loss: "Décote patrimoniale et vacance locative face aux biens classés A.",
+          links: [
+            { name: "Position marché", desc: "Biens F/G → attraction réduite" },
+            { name: "Prime de valeur", desc: "Standard → Bâtiment Trophée Classe A" },
+            { name: "Liquidité revente", desc: "Vente longue → actif recherché" }
+          ],
+          experts: ["Expert évaluateur", "Agent immobilier", "Gestionnaire patrimoine"]
+        }
+      ]
+    }
+  };
 
-    const CLS_STYLE_MAP = {
-      F: { color: "#b91c1c", style: "color:#b91c1c; text-shadow:0 0 8px rgba(185,28,28,0.45);", outline: "#b91c1c", bgSel: "rgba(127,29,29,0.32)" },
-      E: { color: "#f87171", style: "color:#f87171; text-shadow:0 0 8px rgba(248,113,113,0.40);", outline: "#f87171", bgSel: "rgba(153,27,27,0.24)" },
-      D: { color: "#ea580c", style: "color:#ea580c; text-shadow:0 0 8px rgba(234,88,12,0.40);", outline: "#ea580c", bgSel: "rgba(154,52,18,0.26)" },
-      C: { color: "#059669", style: "color:#059669; text-shadow:0 0 8px rgba(5,150,105,0.40);", outline: "#059669", bgSel: "rgba(6,78,59,0.30)" },
-      B: { color: "#a3e635", style: "color:#a3e635; text-shadow:0 0 8px rgba(163,230,53,0.40);", outline: "#a3e635", bgSel: "rgba(77,124,15,0.24)" },
-      A: {
-        color: "#f5c518",
-        style: "background:linear-gradient(135deg,#fffdf0 0%,#ffe680 30%,#f5c518 65%,#c99200 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 6px rgba(245,197,24,0.55));",
-        outline: "#f5c518",
-        bgSel: "rgba(180,138,40,0.22)"
-      }
+  const V196_STAFF_ORDER = ["regen", "lead"];
+  const V196_EXPERT_ORDER = ["brique", "energie", "facture", "peb"];
+
+  window.v196SelectStaffDisc = function (key) {
+    if (!V196_STAFF_DISCS[key]) return;
+    window.v194StaffState.staffDiscKey = key;
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "staff") window.renderBioPatrimonialFocus(screen);
+  };
+  window.v196SelectStaffSector = function (idx) {
+    const k = window.v194StaffState.staffDiscKey || "regen";
+    const disc = V196_STAFF_DISCS[k] || V196_STAFF_DISCS.regen;
+    window.v194StaffState.staffIdx[k] = Math.max(0, Math.min(disc.sectors.length - 1, Number(idx) || 0));
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "staff") window.renderBioPatrimonialFocus(screen);
+  };
+  window.v196SetStaffLevel = function (idx, lvl) {
+    const k = window.v194StaffState.staffDiscKey || "regen";
+    const disc = V196_STAFF_DISCS[k] || V196_STAFF_DISCS.regen;
+    const i = Math.max(0, Math.min(disc.sectors.length - 1, Number(idx) || 0));
+    if (k === "regen" && window.v164_7rState && Array.isArray(window.v164_7rState.scores)) {
+      window.v164_7rState.scores[i] = Math.max(1, Math.min(6, Number(lvl) || 4));
+      try { localStorage.setItem("teha_v164_7r_scores", JSON.stringify(window.v164_7rState.scores)); } catch (e) {}
+    } else {
+      if (!Array.isArray(window.v194StaffState.staffLevels[k])) window.v194StaffState.staffLevels[k] = [3,4,3,3,4,3];
+      window.v194StaffState.staffLevels[k][i] = Math.max(1, Math.min(6, Number(lvl) || 3));
+    }
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "staff") window.renderBioPatrimonialFocus(screen);
+  };
+
+  const V200_CODES = ["P1", "P2", "P3", "G4", "G5", "V6"];
+  function v200CodeColor(n) {
+    if (n <= 2) return "#fca5a5";
+    if (n === 3) return "#fdba74";
+    if (n === 4) return "#6ee7b7";
+    if (n === 5) return "#bef264";
+    return "#fde68a";
+  }
+  window.v200SetStaffTarget = function (idx, lvl) {
+    const k = window.v194StaffState.staffDiscKey || "regen";
+    const disc = V196_STAFF_DISCS[k] || V196_STAFF_DISCS.regen;
+    const i = Math.max(0, Math.min(disc.sectors.length - 1, Number(idx) || 0));
+    if (!Array.isArray(window.v194StaffState.staffTargets[k])) window.v194StaffState.staffTargets[k] = [5,5,5,5,5,5,5];
+    window.v194StaffState.staffTargets[k][i] = Math.max(1, Math.min(6, Number(lvl) || 5));
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "staff") window.renderBioPatrimonialFocus(screen);
+  };
+  window.v200SetExpertTarget = function (idx, lvl) {
+    const k = window.v194StaffState.expDiscKey || "brique";
+    const disc = V196_EXPERT_DISCS[k] || V196_EXPERT_DISCS.brique;
+    const i = Math.max(0, Math.min(disc.sectors.length - 1, Number(idx) || 0));
+    if (!Array.isArray(window.v194StaffState.expTargets[k])) window.v194StaffState.expTargets[k] = [5,5,5,5,5,5];
+    window.v194StaffState.expTargets[k][i] = Math.max(1, Math.min(6, Number(lvl) || 5));
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "staff") window.renderBioPatrimonialFocus(screen);
+  };
+
+  window.v196SelectExpertDisc = function (key) {
+    if (!V196_EXPERT_DISCS[key]) return;
+    window.v194StaffState.expDiscKey = key;
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "staff") window.renderBioPatrimonialFocus(screen);
+  };
+  window.v196SelectExpertSector = function (idx) {
+    const k = window.v194StaffState.expDiscKey || "brique";
+    const disc = V196_EXPERT_DISCS[k] || V196_EXPERT_DISCS.brique;
+    window.v194StaffState.expIdx[k] = Math.max(0, Math.min(disc.sectors.length - 1, Number(idx) || 0));
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "staff") window.renderBioPatrimonialFocus(screen);
+  };
+  window.v196SetExpertLevel = function (idx, lvl) {
+    const k = window.v194StaffState.expDiscKey || "brique";
+    const disc = V196_EXPERT_DISCS[k] || V196_EXPERT_DISCS.brique;
+    const i = Math.max(0, Math.min(disc.sectors.length - 1, Number(idx) || 0));
+    if (!Array.isArray(window.v194StaffState.expLevels[k])) window.v194StaffState.expLevels[k] = [3,3,4,3,4,3];
+    window.v194StaffState.expLevels[k][i] = Math.max(1, Math.min(6, Number(lvl) || 3));
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "staff") window.renderBioPatrimonialFocus(screen);
+  };
+
+  // Disque métallique premium (6 anneaux exacts : bordeaux, rouge clair, orange foncé, vert foncé, vert pomme, doré)
+  function v195BuildPremiumDiscSvg(uid, items, activeIdx, scores, coreLine1, coreLine2, accentColor, accentLight, onSelectFn, maxPx) {
+    const cx = 500, cy = 500, rCore = 122, rOuter = 478, rBezel = 489;
+    const count = items.length;
+    const sectorAngle = 360 / count;
+    const startOffset = -90 - sectorAngle / 2;
+
+    const ringDefs = [
+      { idx: 1, code: "P1", r: 162, type: "solid", g0: "#69040c", g1: "#4d0208", g2: "#300105", darkTxt: false },
+      { idx: 2, code: "P2", r: 204, type: "solid", g0: "#bd0f1b", g1: "#9c0913", g2: "#70040c", darkTxt: false },
+      { idx: 3, code: "P3", r: 246, type: "orange", darkTxt: true },
+      { idx: 4, code: "G4", r: 288, type: "solid", g0: "#074f2a", g1: "#04361c", g2: "#022412", darkTxt: false },
+      { idx: 5, code: "G5", r: 330, type: "apple", darkTxt: true },
+      { idx: 6, code: "V6", r: 372, type: "gold", darkTxt: true }
+    ];
+
+    const polar = (r, deg) => {
+      const rad = (deg * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+    };
+    const secPath = (rIn, rOut, a0, a1) => {
+      const p1 = polar(rOut, a0), p2 = polar(rOut, a1), p3 = polar(rIn, a1), p4 = polar(rIn, a0);
+      return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${rOut} ${rOut} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} A ${rIn} ${rIn} 0 0 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)} Z`;
+    };
+    const txtArc = (r, a0, a1, rev) => {
+      const s = rev ? a1 : a0, e = rev ? a0 : a1;
+      const p1 = polar(r, s), p2 = polar(r, e);
+      return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 0 ${rev ? 0 : 1} ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
     };
 
-    const rowsHtml = V24_ALTITUDES.map((a, i) => {
-      const isSel = i === window.v24AltIdx;
-      const st = CLS_STYLE_MAP[a.cls] || CLS_STYLE_MAP.A;
-      const bg = isSel ? st.bgSel : "rgba(2,8,22,0.55)";
-      return `
-        <tr onclick="v24SelectAltitude(${i})" style="cursor:pointer; background:${bg}; ${isSel ? 'outline:1px solid ' + st.outline + ';' : ''} transition:background 0.15s ease;">
-          <td style="padding:10px 12px; font-weight:700; white-space:nowrap;"><span style="${st.style}">Classe ${a.cls}</span></td>
-          <td style="padding:10px 12px; color:#cbd5e1; font-size:10.5px;">${a.model} · ${a.attitude}</td>
-          <td style="padding:10px 12px; color:#f8fafc;">Journée <strong>${a.journee}</strong></td>
-          <td style="padding:10px 12px; color:#f8fafc;">Décision <strong>${a.decisionLabel || a.decision}</strong></td>
-          <td style="padding:10px 12px; color:#f8fafc;">Bâtiment <strong>${a.batiment}</strong></td>
-          <td style="padding:10px 12px; font-weight:700; font-size:10px; letter-spacing:0.06em;"><span style="${st.style}">${a.resultUp}</span></td>
-        </tr>
-      `;
-    }).join("");
+    let defs = `<defs>
+      <pattern id="${uid}_br" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <line x1="0" y1="0" x2="6" y2="0" stroke="rgba(255,255,255,0.045)" stroke-width="0.7"/>
+        <line x1="0" y1="3" x2="6" y2="3" stroke="rgba(0,0,0,0.28)" stroke-width="0.8"/>
+      </pattern>
+      <linearGradient id="${uid}_sh" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11"/><stop offset="40%" stop-color="#ffffff" stop-opacity="0.02"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+      </linearGradient>
+      <linearGradient id="${uid}_rim" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="${accentColor}"/><stop offset="50%" stop-color="#1e293b"/><stop offset="100%" stop-color="${accentLight}"/>
+      </linearGradient>
+      <linearGradient id="${uid}_gl" x1="12%" y1="8%" x2="88%" y2="92%">
+        <stop offset="0%" stop-color="#111622"/><stop offset="50%" stop-color="#06080d"/><stop offset="100%" stop-color="#111622"/>
+      </linearGradient>`;
 
-    return `
-      <div class="v24-section-wrap">
-        <div class="v24-section-head">
-          <h2>La Triple Conquête — Journées → Décisions → Bâtiments</h2>
-          <p>Pour atteindre un <strong>bâtiment à faibles pertes</strong>, il faut des <strong>décisions à faibles pertes</strong> — et ces décisions nécessitent des <strong>journées à faibles pertes</strong>. C’est la Triple Conquête.</p>
-        </div>
+    ringDefs.forEach(rg => {
+      if (rg.type === "gold") {
+        defs += `<linearGradient id="${uid}_rg_${rg.idx}" x1="8%" y1="6%" x2="92%" y2="94%">
+          <stop offset="0%" stop-color="#8c6414"/><stop offset="18%" stop-color="#e8c766"/><stop offset="30%" stop-color="#fff4cc"/>
+          <stop offset="44%" stop-color="#c99626"/><stop offset="65%" stop-color="#7a530b"/><stop offset="82%" stop-color="#e3be59"/><stop offset="100%" stop-color="#6b4808"/>
+        </linearGradient>`;
+      } else if (rg.type === "apple") {
+        defs += `<linearGradient id="${uid}_rg_${rg.idx}" x1="8%" y1="6%" x2="92%" y2="94%">
+          <stop offset="0%" stop-color="#295909"/><stop offset="18%" stop-color="#6cc72c"/><stop offset="30%" stop-color="#d4fcb3"/>
+          <stop offset="44%" stop-color="#4da116"/><stop offset="65%" stop-color="#224a07"/><stop offset="82%" stop-color="#65bd28"/><stop offset="100%" stop-color="#1b3d05"/>
+        </linearGradient>`;
+      } else if (rg.type === "orange") {
+        defs += `<linearGradient id="${uid}_rg_${rg.idx}" x1="8%" y1="6%" x2="92%" y2="94%">
+          <stop offset="0%" stop-color="#7d2f04"/><stop offset="18%" stop-color="#eb7323"/><stop offset="30%" stop-color="#ffd5b3"/>
+          <stop offset="44%" stop-color="#c95308"/><stop offset="65%" stop-color="#6b2602"/><stop offset="82%" stop-color="#e36c1e"/><stop offset="100%" stop-color="#591f01"/>
+        </linearGradient>`;
+      } else {
+        defs += `<linearGradient id="${uid}_rg_${rg.idx}" x1="15%" y1="10%" x2="85%" y2="90%">
+          <stop offset="0%" stop-color="${rg.g0}"/><stop offset="50%" stop-color="${rg.g1}"/><stop offset="100%" stop-color="${rg.g2}"/>
+        </linearGradient>`;
+      }
+    });
 
-        <div class="v24-grid-3">
-          <div class="studio-digital-cavity v24-col">
-            <div class="v24-col-head is-green">1. Conquérir ses Journées</div>
-            <div class="v24-subbox is-green" style="flex:1; justify-content:center; gap:6px;">
-              <div class="v24-bt" style="color:#a7f3d0; line-height:1.35;">Des journées à faibles pertes<br/><span style="color:${accentColor}; font-size:10.5px; font-weight:600;">Classe ${sel.cls} · ${sel.journeeUp}</span></div>
-              <div class="v24-bs">Tout commence ici : stabiliser vos 6 Batteries MEP et votre hygiène de pilotage pour faire monter la classe de vos journées.</div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:6px;">
-              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="width:100%; padding:9px 10px; font-size:9.2px; font-weight:600;" onclick="v154SetBioTab('journee')">
-                Découvrir les journées à faibles pertes →
-              </button>
-              <button type="button" class="cockpit-lux-btn" style="width:100%; padding:7px 10px; font-size:8.6px; border-color:rgba(110,231,183,0.45); color:#a7f3d0;" onclick="v154SetBioTab('balance')">
-                Ouvrir la Balance Narrative →
-              </button>
-            </div>
-          </div>
+    let sectorsMarkup = "", spokesMarkup = "", dotsMarkup = "";
+    items.forEach((lv, idx) => {
+      const sAngle = startOffset + idx * sectorAngle;
+      const eAngle = sAngle + sectorAngle;
+      const midAngle = (sAngle + eAngle) / 2;
+      const normAngle = ((midAngle % 360) + 360) % 360;
+      const isBottom = normAngle > 22 && normAngle < 158;
+      const titleR = isBottom ? 448 : 434;
+      const subR = isBottom ? 412 : 400;
 
-          <div class="studio-digital-cavity v24-col">
-            <div class="v24-col-head is-blue">2. Conquérir ses Décisions</div>
-            <div class="v24-subbox ${sel.tier === 'red' ? 'is-red' : sel.tier === 'green' ? 'is-green' : 'is-gold'}" style="flex:1; justify-content:center; gap:6px;">
-              <div class="v24-bt" style="color:${accentColor}; line-height:1.35;">Des décisions à faibles pertes<br/><span style="color:${accentColor}; font-size:10.5px; font-weight:600;">Classe ${sel.cls} · ${sel.decisionUp}</span></div>
-              <div class="v24-bs">Quand la classe de la journée monte, la biochimie change et la qualité des arbitrages suit automatiquement.</div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:6px;">
-              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="width:100%; padding:9px 10px; font-size:9.2px; font-weight:600;" onclick="v154SetBioTab('biochimie')">
-                La Fabrique des Résultats →
-              </button>
-              <button type="button" class="cockpit-lux-btn" style="width:100%; padding:7px 10px; font-size:8.6px; border-color:rgba(125,211,252,0.5); color:#bae6fd;" onclick="v154SetBioTab('competence')">
-                La Fabrique des Compétences →
-              </button>
-            </div>
-          </div>
+      defs += `<path id="${uid}_s_${idx}" d="${txtArc(titleR, sAngle + 1.6, eAngle - 1.6, isBottom)}"/>`;
+      defs += `<path id="${uid}_u_${idx}" d="${txtArc(subR, sAngle + 1.2, eAngle - 1.2, isBottom)}"/>`;
 
-          <div class="studio-digital-cavity v24-col">
-            <div class="v24-col-head is-gold">3. Conquérir son Bâtiment</div>
-            <div class="v24-subbox is-gold" style="flex:1; justify-content:center; gap:6px;">
-              <div class="v24-bt" style="color:#fde68a; line-height:1.35;">Un bâtiment à faibles pertes<br/><span style="color:${accentColor}; font-size:10.5px; font-weight:600;">Classe ${sel.cls} · ${sel.batimentUp}</span></div>
-              <div class="v24-bs">Des décisions répétées à faibles pertes transforment votre actif en Bâtiment Trophée, soutenu par le Staff des Décideurs.</div>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:6px;">
-              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="width:100%; padding:9px 10px; font-size:8.9px; font-weight:600;" onclick="if(typeof v118OpenPanel==='function'){v118OpenPanel('position');}else{v154SetBioTab('carto');}">
-                Voir la cartographie des pertes primaires →
-              </button>
-              <button type="button" class="cockpit-lux-btn" style="width:100%; padding:7px 10px; font-size:8.5px; border-color:rgba(244,213,141,0.55); color:#fde68a;" onclick="if(typeof v118OpenPanel==='function'){v118OpenPanel('position');}else{v154SetBioTab('carto');}">
-                Voir la cartographie des pertes secondaires →
-              </button>
-            </div>
-          </div>
-        </div>
+      const sp = secPath(rCore, rOuter, sAngle, eAngle);
+      const isSel = idx === activeIdx;
+      const sc = Math.max(1, Math.min(6, Number(scores[idx]) || 3));
 
-        <div class="studio-digital-cavity v24-col" style="padding:14px 16px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <span class="v24-kicker">TABLEAU DE SYNTHÈSE · CLIQUEZ SUR UNE CLASSE POUR ACTIVER LA CHAÎNE</span>
-            <span class="v24-badge" style="color:${accentColor}; border-color:${accentColor};">« ${sel.phrase} »</span>
-          </div>
-          <div style="overflow-x:auto; border-radius:10px; border:1px solid rgba(147,197,253,0.22);">
-            <table style="width:100%; border-collapse:collapse; font-size:11px; text-align:left; min-width:680px;">
-              <thead>
-                <tr style="background:#01050f; color:#93c5fd; font-size:9px; letter-spacing:0.12em; text-transform:uppercase; border-bottom:1px solid rgba(147,197,253,0.24);">
-                  <th style="padding:9px 12px;">Classe</th>
-                  <th style="padding:9px 12px;">Modèles de performance</th>
-                  <th style="padding:9px 12px;">Journée</th>
-                  <th style="padding:9px 12px;">Décision</th>
-                  <th style="padding:9px 12px;">Bâtiment</th>
-                  <th style="padding:9px 12px;">Résultat</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${rowsHtml}
-              </tbody>
-            </table>
-          </div>
-        </div>
+      sectorsMarkup += `<g style="cursor:pointer;" onclick="${onSelectFn}(${idx})">
+        <path d="${sp}" fill="url(#${uid}_gl)"/>
+        <path d="${sp}" fill="url(#${uid}_br)"/>
+        ${isSel ? `<path d="${sp}" fill="${accentColor}" fill-opacity="0.16"/>` : ""}
+        <text fill="${isSel ? accentLight : '#f8fafc'}" font-family="Inter, sans-serif" font-size="${count === 7 ? '24.5' : '26.5'}" font-weight="700" letter-spacing="0.9">
+          <textPath href="#${uid}_s_${idx}" startOffset="50%" text-anchor="middle"><tspan fill="${accentColor}" font-size="19">${lv.code} </tspan>${lv.name}</textPath>
+        </text>
+        <text fill="${accentLight}" font-family="Inter, sans-serif" font-size="19.8" font-weight="600">
+          <textPath href="#${uid}_u_${idx}" startOffset="50%" text-anchor="middle">${lv.sub}</textPath>
+        </text>
+      </g>`;
 
-        <!-- V44 · LE DOUBLE STAFF TEHA™ (2 PANNEAUX LED INTERACTIFS) + ACCÈS PILOTE TEHA™ -->
-        <div class="studio-digital-cavity v24-col" style="padding:18px 18px 16px; border:1px solid rgba(244,213,141,0.38);">
-          <div style="text-align:center; margin-bottom:14px;">
-            <div style="font-size:8.8px; letter-spacing:0.2em; text-transform:uppercase; color:#f4d58d; font-weight:700;">SAISON TEHA™ · 6,85 €/JOUR · 2 500 €/AN</div>
-            <h3 style="font-family:'Cinzel',Georgia,serif; font-size:17px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:#ffffff; margin-top:4px;">
-              Le Double Staff TEHA™ pour vivre des journées à faibles pertes
-            </h3>
-            <p style="font-size:11px; color:#cbd5e1; max-width:680px; margin:5px auto 0; line-height:1.45;">
-              Cliquez sur l’un des deux panneaux ci-dessous pour découvrir comment le Staff des Décideurs sécurise durablement vos journées, vos décisions et votre bâtiment.
-            </p>
-          </div>
+      const pIn = polar(rCore, sAngle), pOut = polar(rOuter, sAngle);
+      spokesMarkup += `<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(2)}" stroke="rgba(255,255,255,0.24)" stroke-width="1.15" pointer-events="none"/>`;
 
-          <div class="v24-grid-2" style="gap:14px;">
-            <div class="luxury-led-cavity v24-clickable" onclick="v154SetBioTab('staff')" style="padding:18px 18px 16px; border-radius:12px; border:1px solid rgba(52,211,153,0.52); display:flex; flex-direction:column; gap:9px; justify-content:space-between; transition:transform 0.16s ease, box-shadow 0.16s ease;">
-              <div>
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-                  <span style="font-size:8.4px; letter-spacing:0.16em; text-transform:uppercase; color:#6ee7b7; font-weight:700;">PANNEAU LED 01 · AXE VERTICAL</span>
-                  <span style="width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 10px #34d399;"></span>
-                </div>
-                <div style="font-family:'Cinzel',Georgia,serif; font-size:15.5px; color:#ecfdf5; font-weight:600; letter-spacing:0.06em;">
-                  STAFF DE LA RÉGÉNÉRATION
-                </div>
-                <p style="font-size:11.2px; color:#cbd5e1; line-height:1.48; margin-top:6px;">
-                  Protéger et charger vos <strong>6 Batteries MEP</strong>, stabiliser votre biochimie <strong>GEDOSANA™</strong> et sortir définitivement du mode Pompier.
-                </p>
-                <div style="font-size:10px; color:#a7f3d0; margin-top:6px;">Pilot &amp; Food · Storitaste™ · PILOTE HOME™</div>
-              </div>
-              <div style="display:flex; justify-content:flex-end; margin-top:4px;">
-                <span class="cockpit-lux-btn" style="padding:6px 12px; font-size:8.8px; border-color:rgba(52,211,153,0.65); color:#6ee7b7;">Entrer dans le Staff Régénération →</span>
-              </div>
-            </div>
+      const normSpoke = ((sAngle % 360) + 360) % 360;
+      const rev = normSpoke > 38 && normSpoke < 142;
 
-            <div class="luxury-led-cavity v24-clickable" onclick="v154SetBioTab('staff')" style="padding:18px 18px 16px; border-radius:12px; border:1px solid rgba(244,213,141,0.58); display:flex; flex-direction:column; gap:9px; justify-content:space-between; transition:transform 0.16s ease, box-shadow 0.16s ease;">
-              <div>
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-                  <span style="font-size:8.4px; letter-spacing:0.16em; text-transform:uppercase; color:#f4d58d; font-weight:700;">PANNEAU LED 02 · AXE HORIZONTAL</span>
-                  <span style="width:7px; height:7px; border-radius:50%; background:#f4d58d; box-shadow:0 0 10px #f4d58d;"></span>
-                </div>
-                <div style="font-family:'Cinzel',Georgia,serif; font-size:15.5px; color:#fffbeb; font-weight:600; letter-spacing:0.06em;">
-                  STAFF DE LA COMPÉTENCE
-                </div>
-                <p style="font-size:11.2px; color:#cbd5e1; line-height:1.48; margin-top:6px;">
-                  Passer de l’expert isolé (niveau 4) au <strong>système coordonné à 360°</strong> (niveaux 5–6) pour arbitrer chaque Décision-Match à froid.
-                </p>
-                <div style="font-size:10px; color:#fde68a; margin-top:6px;">Rituels Café · Boucle Brique / Énergie / PEB / Finance</div>
-              </div>
-              <div style="display:flex; justify-content:flex-end; margin-top:4px;">
-                <span class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:6px 12px; font-size:8.8px; font-weight:600;">Entrer dans le Staff Compétence →</span>
-              </div>
-            </div>
-          </div>
+      ringDefs.forEach(rg => {
+        const pos = polar(rg.r, sAngle);
+        const dStart = (14 / rg.r) * (180 / Math.PI);
+        const dSpan = (70 / rg.r) * (180 / Math.PI);
+        const rLbl = rev ? rg.r - 3.5 : rg.r - 12.5;
+        const isFixed = rg.idx === sc;
+        const isActiveFixed = isSel && isFixed;
 
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid rgba(147,197,253,0.2);">
-            <div style="font-size:10.5px; color:#cbd5e1;">
-              <strong style="color:#f4d58d;">Panneau La Triple Conquête · Saison 2027</strong> : <strong style="color:#ffffff;">6,85 €/jour</strong> (2 500 €/an) · Les partenaires s’inscrivent via le <strong>Cockpit Lounge</strong>.
-            </div>
-            <div style="display:flex; flex-wrap:wrap; gap:8px;">
-              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:8px 15px; font-size:9px; font-weight:700;" onclick="v121AddPanelAction('biopat')">
-                Panneau La Triple Conquête · Saison 2027 (6,85 €/j) →
-              </button>
-              <button type="button" class="cockpit-lux-btn" style="padding:8px 14px; font-size:9px; border-color:rgba(125,211,252,0.55); color:#bae6fd;" onclick="if(typeof v118OpenPanel==='function'){v118OpenPanel('engagement');}">
-                Espace Partenaires · Cockpit Lounge →
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
+        defs += `<path id="${uid}_p_${idx}_${rg.idx}" d="${txtArc(rLbl, sAngle + dStart, sAngle + dStart + dSpan, rev)}"/>`;
+        dotsMarkup += `<g style="cursor:pointer;" onclick="${onSelectFn}(${idx})">
+          ${isFixed ? `<circle cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${isActiveFixed ? 14 : 11.5}" fill="none" stroke="${accentLight}" stroke-width="${isActiveFixed ? 2.6 : 1.8}"/>` : ""}
+          <circle cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${isFixed ? 8.8 : 5.6}" fill="${isFixed ? accentLight : 'url(#' + uid + '_rg_' + rg.idx + ')'}" stroke="${isFixed ? '#070a10' : 'rgba(255,255,255,0.72)'}" stroke-width="${isFixed ? 2 : 1}"/>
+          <text fill="${rg.darkTxt ? '#080a0f' : '#f8fafc'}" font-family="JetBrains Mono, sans-serif" font-size="14.9" font-weight="${isFixed ? '400' : '300'}">
+            <textPath href="#${uid}_p_${idx}_${rg.idx}" startOffset="${rev ? '100%' : '0%'}" text-anchor="${rev ? 'end' : 'start'}">${rg.code}</textPath>
+          </text>
+        </g>`;
+      });
+    });
+
+    defs += `</defs>`;
+    let ringsMarkup = "";
+    for (let i = ringDefs.length - 1; i >= 0; i--) {
+      const rg = ringDefs[i];
+      const stroke = rg.type === "gold" ? ' stroke="rgba(255,243,196,0.68)" stroke-width="1.3"' : ' stroke="rgba(255,255,255,0.28)" stroke-width="1"';
+      ringsMarkup += `<circle cx="${cx}" cy="${cy}" r="${rg.r}" fill="url(#${uid}_rg_${rg.idx})"${stroke} pointer-events="none"/>`;
+    }
+
+    const coreMarkup = `<circle cx="${cx}" cy="${cy}" r="${rCore}" fill="#05070b" stroke="${accentColor}" stroke-width="3.2" pointer-events="none"/>
+      <circle cx="${cx}" cy="${cy}" r="${rCore - 8}" fill="none" stroke="${accentLight}" stroke-opacity="0.35" stroke-width="1" pointer-events="none"/>
+      <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="${accentLight}" font-family="Cinzel, Georgia, serif" font-size="29" font-weight="700" letter-spacing="1.8" pointer-events="none">${coreLine1}</text>
+      <text x="${cx}" y="${cy + 26}" text-anchor="middle" fill="${accentColor}" font-family="JetBrains Mono, monospace" font-size="16" font-weight="500" letter-spacing="1.4" pointer-events="none">${coreLine2}</text>`;
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" style="width:100%; height:100%; max-width:${maxPx || 420}px; max-height:${maxPx || 420}px; display:block; margin:0 auto;">${defs}<circle cx="${cx}" cy="${cy}" r="${rBezel}" fill="#070a10" stroke="url(#${uid}_rim)" stroke-width="3"/>${sectorsMarkup}${ringsMarkup}<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="url(#${uid}_sh)" pointer-events="none"/>${coreMarkup}${spokesMarkup}${dotsMarkup}</svg>`;
   }
 
-  /* ===== V70 · PANNEAU 5 — HUB 4 CARTES (LOGOS OFFICIELS + CAVITÉS DIGITALES QUADRILLAGE BLEU) ===== */
-  window.v68OpenP5Info = function (cardId) {
-    const INFO = {
-      quadrant: {
-        kicker: "CARTE 01 · LIRE SA POSITION DE DÉCISION",
-        title: "Quadrant des Décisions (Pertes & Gains)",
-        color: "#f4d58d",
-        body: "Identifiez depuis quelle zone et quelle position vous décidez. La Zone 5–6 (les 4 cases dorées en haut à droite du cadran 6×6) correspond aux décisions à faibles pertes ; tout le reste correspond à des zones de pertes."
-      },
-      energie: {
-        kicker: "CARTE 02 · AXE VERTICAL",
-        title: "Classe Énergétique (Batteries MEP)",
-        color: "#6ee7b7",
-        body: "Chargez vos 6 Batteries MEP (Sens, Vision, Sérénité, Lucidité, Relation, Vitalité) et pilotez votre Balance Narrative. Objectif : monter et rester en Zone 5–6 pour décider à froid."
-      },
-      competence: {
-        kicker: "CARTE 03 · AXE HORIZONTAL",
-        title: "Classe Compétence (C1 → C6)",
-        color: "#7dd3fc",
-        body: "Personne ne maîtrise seul les 28 acteurs. La compétence d’un propriétaire consiste à savoir qui déléguer, comment choisir son Staff, et comment piloter leurs avis à 360° (Absentes → Limitées → Réactives → Spécialisées → Systémiques → De leadership). Objectif : Zone 5–6."
-      },
-      staff: {
-        kicker: "CARTE 04 · MAINTENIR L'ALTITUDE",
-        title: "Le Double Staff (Zone 5–6)",
-        color: "#f4d58d",
-        body: "Associez le Staff de la régénération (Énergie / Axe vertical) et le Staff des métiers (Compétence à 360° / Axe horizontal) pour maintenir durablement vos décisions dans la Zone 5–6."
-      }
-    };
-    const d = INFO[cardId] || INFO.quadrant;
+  window.v198OpenDiscZoomModal = function (side) {
+    const st = window.v194StaffState || {};
+    const isStaff = side === "staff";
+    const key = isStaff ? (V196_STAFF_DISCS[st.staffDiscKey] ? st.staffDiscKey : "regen") : (V196_EXPERT_DISCS[st.expDiscKey] ? st.expDiscKey : "brique");
+    const disc = isStaff ? V196_STAFF_DISCS[key] : V196_EXPERT_DISCS[key];
+    const scores = isStaff
+      ? ((key === "regen" && window.v164_7rState && Array.isArray(window.v164_7rState.scores)) ? window.v164_7rState.scores : (st.staffLevels[key] || [3,4,3,3,4,3]))
+      : (st.expLevels[key] || [3,3,4,3,4,3]);
+    const activeIdx = Math.max(0, Math.min(disc.sectors.length - 1, Number((isStaff ? st.staffIdx : st.expIdx)[key]) || 0));
+    const onSel = isStaff ? "v196SelectStaffSector" : "v196SelectExpertSector";
+    const svg = v195BuildPremiumDiscSvg("v198zoom_" + side + "_" + key, disc.sectors, activeIdx, scores, disc.coreLine1, disc.coreLine2, disc.accent, disc.accentLight, onSel, 700);
     const modal = document.getElementById("infoModal");
     const content = document.getElementById("modalCardContent");
     if (!modal || !content) return;
     content.className = "modal-card";
-    content.style.maxWidth = "540px";
+    content.style.cssText = "max-width:780px; width:94vw; padding:18px 22px; background:#020816; border:1px solid " + disc.accentBorder + ";";
     content.innerHTML = `
-      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid ${d.color}66; padding-bottom:10px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid rgba(147,197,253,0.2); padding-bottom:10px; margin-bottom:12px;">
         <div>
-          <div style="font-size:9px; color:${d.color}; letter-spacing:0.16em; text-transform:uppercase; font-weight:700;">${d.kicker}</div>
-          <h3 style="font-size:18px; color:#ffffff; margin-top:3px; font-weight:500;">${d.title}</h3>
+          <div style="font-size:9px; color:${disc.accentLight}; letter-spacing:0.16em; text-transform:uppercase; font-weight:700;">ZOOM PLEIN FORMAT · ${disc.roomLabel}</div>
+          <h3 style="font-family:'Cinzel',Georgia,serif; font-size:19px; color:#ffffff; margin-top:2px;">${disc.title}</h3>
         </div>
-        <button type="button" class="cockpit-lux-btn" style="padding:4px 9px;" onclick="closeModal()">✕</button>
+        <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:6px 13px;" onclick="const c=document.getElementById('modalCardContent'); if(c) c.removeAttribute('style'); closeModal();">✕ Fermer</button>
       </div>
-      <p style="font-size:12.5px; color:#e2e8f0; line-height:1.58; margin-top:8px;">${d.body}</p>
-      <div style="display:flex; justify-content:flex-end; margin-top:12px;">
-        <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">Fermer</button>
+      <div style="padding:10px; border-radius:14px;" class="v197-led-top-cavity">
+        ${svg}
       </div>
     `;
     modal.classList.add("is-open");
   };
 
-  function v68BuildHubHtml() {
+  function buildStaffSectionHtml() {
+    const st = window.v194StaffState;
+
+    // 1. Le Staff des Décideurs (gauche : SOCLE 7 R · Salle 5 & LEAD · Salle 4)
+    const sKey = V196_STAFF_DISCS[st.staffDiscKey] ? st.staffDiscKey : "regen";
+    const sDisc = V196_STAFF_DISCS[sKey];
+    const sScores = (sKey === "regen" && window.v164_7rState && Array.isArray(window.v164_7rState.scores))
+      ? window.v164_7rState.scores
+      : (Array.isArray(st.staffLevels[sKey]) ? st.staffLevels[sKey] : [3,4,3,3,4,3]);
+    const sIdx = Math.max(0, Math.min(sDisc.sectors.length - 1, Number(st.staffIdx[sKey]) || 0));
+    const sItem = sDisc.sectors[sIdx];
+    const sLvl = Math.max(1, Math.min(6, Number(sScores[sIdx]) || 4));
+    const sTargets = Array.isArray(st.staffTargets[sKey]) ? st.staffTargets[sKey] : sScores;
+    const sTgt = Math.max(1, Math.min(6, Number(sTargets[sIdx]) || sLvl));
+
+    // 2. Les Experts (droite : BRIQUE S1 · ÉNERGIE S2 · FACTURE S2 · PEB S3)
+    const eKey = V196_EXPERT_DISCS[st.expDiscKey] ? st.expDiscKey : "brique";
+    const eDisc = V196_EXPERT_DISCS[eKey];
+    const eScores = Array.isArray(st.expLevels[eKey]) ? st.expLevels[eKey] : [3,3,4,3,4,3];
+    const eIdx = Math.max(0, Math.min(eDisc.sectors.length - 1, Number(st.expIdx[eKey]) || 0));
+    const eItem = eDisc.sectors[eIdx];
+    const eLvl = Math.max(1, Math.min(6, Number(eScores[eIdx]) || 3));
+    const eTargets = Array.isArray(st.expTargets[eKey]) ? st.expTargets[eKey] : eScores;
+    const eTgt = Math.max(1, Math.min(6, Number(eTargets[eIdx]) || eLvl));
+
+    const sSvg = v195BuildPremiumDiscSvg("v196st_" + sKey, sDisc.sectors, sIdx, sScores, sDisc.coreLine1, sDisc.coreLine2, sDisc.accent, sDisc.accentLight, "v196SelectStaffSector");
+    const eSvg = v195BuildPremiumDiscSvg("v196ex_" + eKey, eDisc.sectors, eIdx, eScores, eDisc.coreLine1, eDisc.coreLine2, eDisc.accent, eDisc.accentLight, "v196SelectExpertSector");
+
+    const sBtnsHtml = V196_STAFF_ORDER.map(k => {
+      const d = V196_STAFF_DISCS[k];
+      const active = k === sKey;
+      return `<button type="button" onclick="v196SelectStaffDisc('${k}')"
+                style="padding:5px 10px; border-radius:7px; font-family:'JetBrains Mono',monospace; font-size:8.2px; font-weight:800; letter-spacing:0.05em; cursor:pointer; transition:all 0.16s ease;
+                       border:1px solid ${active ? d.accent : 'rgba(148,163,184,0.28)'};
+                       background:${active ? d.accentBg : '#070d18'};
+                       color:${active ? d.accentLight : '#cbd5e1'};">
+                ${d.btnLabel} <span style="opacity:0.75; font-weight:600;">(${d.sub})</span>
+              </button>`;
+    }).join("");
+
+    const eBtnsHtml = V196_EXPERT_ORDER.map(k => {
+      const d = V196_EXPERT_DISCS[k];
+      const active = k === eKey;
+      return `<button type="button" onclick="v196SelectExpertDisc('${k}')"
+                style="padding:5px 10px; border-radius:7px; font-family:'JetBrains Mono',monospace; font-size:8.2px; font-weight:800; letter-spacing:0.05em; cursor:pointer; transition:all 0.16s ease;
+                       border:1px solid ${active ? d.accent : 'rgba(148,163,184,0.28)'};
+                       background:${active ? d.accentBg : '#070d18'};
+                       color:${active ? d.accentLight : '#cbd5e1'};">
+                ${d.btnLabel} <span style="opacity:0.75; font-weight:600;">(${d.sub})</span>
+              </button>`;
+    }).join("");
+
+    return `
+      <div class="v24-section-wrap" style="gap:14px;">
+        <div class="v24-section-head" style="text-align:left; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <h2 style="margin:0;">04 · Staff des Décideurs &amp; Experts</h2>
+              <span class="v189-bat-gng-badge">CHECK-LIST GO / NO-GO</span>
+            </div>
+            <p style="margin-top:4px;">Les <strong>Experts</strong> sécurisent votre bâtiment (technique). Le <strong>Staff des Décideurs</strong> sécurise la personne qui signe (énergie &amp; pilotage). Rencontrez-les dans les salles dédiées pour valider vos décisions.</p>
+          </div>
+          <span style="font-size:9px; color:#cbd5e1; padding:4px 10px; border-radius:999px; border:1px solid rgba(244,213,141,0.38); background:#060b14; white-space:nowrap;">Salles 1 à 5 connectées</span>
+        </div>
+
+        <div class="v24-grid-2" style="gap:14px; align-items:stretch;">
+          <!-- PLATEAU 1 : LE STAFF DES DÉCIDEURS (HAUT LED GRILLE BLEUE + BAS ÉCRAN GSM BLEU NUIT LUXE OPAQUE) -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="v197-led-top-cavity" style="border:1px solid ${sDisc.accentBorder};">
+              <div style="min-height:46px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; border-bottom:1px solid rgba(147,197,253,0.18); padding-bottom:8px;">
+                <div>
+                  <div style="font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:${sDisc.accentLight};">1. Le Staff des Décideurs</div>
+                  <div style="font-size:9.8px; color:#bae6fd; margin-top:2px;">Humain &amp; organisation · ${sDisc.title} → <strong style="color:${sDisc.accentLight};">${sDisc.roomLabel}</strong></div>
+                </div>
+                <button type="button" class="v201-disc-zoom-btn" onclick="v198OpenDiscZoomModal('staff')" title="Agrandir le disque">⌕ ZOOM</button>
+              </div>
+
+              <div style="min-height:58px; display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start; align-content:flex-start;">
+                ${sBtnsHtml}
+              </div>
+
+              <div style="height:430px; display:flex; align-items:center; justify-content:center; padding:4px 0;">
+                ${sSvg}
+              </div>
+            </div>
+
+            <div class="v199-deep-cavity">
+              <div class="v197-gsm-bottom-cavity" style="border-color:${sDisc.accentBorder};">
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <strong style="color:${sDisc.accentLight}; font-size:12.5px;">${sItem.code} · ${sItem.name} <span style="color:#94a3b8; font-weight:400; font-size:10px;">(${sItem.sub})</span></strong>
+                  <div style="display:inline-flex; align-items:center; gap:5px; padding:3px 7px; border-radius:7px; background:#02060f; border:1px solid rgba(147,197,253,0.22); font-family:'JetBrains Mono',monospace; font-size:9px;">
+                    <select onchange="v196SetStaffLevel(${sIdx}, Number(this.value))" title="Position actuelle" style="background:transparent; border:none; color:${v200CodeColor(sLvl)}; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; cursor:pointer; outline:none;">
+                      ${[1,2,3,4,5,6].map(n => `<option value="${n}" ${n===sLvl?'selected':''} style="background:#071120; color:#fff;">${V200_CODES[n-1]}</option>`).join("")}
+                    </select>
+                    <span style="color:#94a3b8; font-weight:700;">→</span>
+                    <select onchange="v200SetStaffTarget(${sIdx}, Number(this.value))" title="Position visée" style="background:transparent; border:none; color:${v200CodeColor(sTgt)}; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; cursor:pointer; outline:none;">
+                      ${[1,2,3,4,5,6].map(n => `<option value="${n}" ${n===sTgt?'selected':''} style="background:#071120; color:#fff;">${V200_CODES[n-1]}</option>`).join("")}
+                    </select>
+                  </div>
+                </div>
+                <div style="font-size:10.2px; color:#cbd5e1; line-height:1.42;">
+                  <strong style="color:#fca5a5;">Point de vigilance :</strong> ${sItem.loss}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:5px; padding-top:6px; border-top:1px solid rgba(147,197,253,0.14);">
+                  ${sItem.links.map((lk, li) => `
+                    <div class="v197-gsm-link-row">
+                      <strong style="color:${sDisc.accentLight};">${li+1}. ${lk.name}</strong><span style="color:#cbd5e1;"> — ${lk.desc}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:8px; padding-top:6px; border-top:1px solid rgba(147,197,253,0.14);">
+                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                  ${sItem.experts.map(e => `<span style="padding:3px 8px; border-radius:999px; font-size:9px; color:${sDisc.accentLight}; background:${sDisc.accentBg}; border:1px solid ${sDisc.accentBorder};">${e}</span>`).join("")}
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:6px;">
+                  ${sKey === "regen" ? `<button type="button" class="cockpit-lux-btn" style="padding:5px 10px; font-size:8.4px;" onclick="v154SetBioTab('journee')">Ajuster dans les 7 R →</button>` : ``}
+                  <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:5px 10px; font-size:8.4px;" onclick="if(window.v150OpenLoungeBookingModal){v150OpenLoungeBookingModal('online','${sDisc.roomLabel.replace(/'/g, "\\'")} — ${sItem.name.replace(/'/g, "\\'")}');}">${sDisc.roomLabel} →</button>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PLATEAU 2 : LES EXPERTS (HAUT LED GRILLE BLEUE + BAS ÉCRAN GSM BLEU NUIT LUXE OPAQUE) -->
+          <div style="display:flex; flex-direction:column; gap:12px;">
+            <div class="v197-led-top-cavity" style="border:1px solid ${eDisc.accentBorder};">
+              <div style="min-height:46px; display:flex; justify-content:space-between; align-items:flex-start; gap:8px; border-bottom:1px solid rgba(147,197,253,0.18); padding-bottom:8px;">
+                <div>
+                  <div style="font-size:12px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:${eDisc.accentLight};">2. Les Experts</div>
+                  <div style="font-size:9.8px; color:#bae6fd; margin-top:2px;">100 % technique bâtiment · ${eDisc.title} → <strong style="color:${eDisc.accentLight};">${eDisc.roomLabel}</strong></div>
+                </div>
+                <button type="button" class="v201-disc-zoom-btn" onclick="v198OpenDiscZoomModal('expert')" title="Agrandir le disque">⌕ ZOOM</button>
+              </div>
+
+              <div style="min-height:58px; display:flex; flex-wrap:wrap; gap:6px; align-items:flex-start; align-content:flex-start;">
+                ${eBtnsHtml}
+              </div>
+
+              <div style="height:430px; display:flex; align-items:center; justify-content:center; padding:4px 0;">
+                ${eSvg}
+              </div>
+            </div>
+
+            <div class="v199-deep-cavity">
+              <div class="v197-gsm-bottom-cavity" style="border-color:${eDisc.accentBorder};">
+              <div style="display:flex; flex-direction:column; gap:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                  <strong style="color:${eDisc.accentLight}; font-size:12.5px;">${eItem.code} · ${eItem.name} <span style="color:#94a3b8; font-weight:400; font-size:10px;">(${eItem.sub})</span></strong>
+                  <div style="display:inline-flex; align-items:center; gap:5px; padding:3px 7px; border-radius:7px; background:#02060f; border:1px solid rgba(147,197,253,0.22); font-family:'JetBrains Mono',monospace; font-size:9px;">
+                    <select onchange="v196SetExpertLevel(${eIdx}, Number(this.value))" title="Position actuelle" style="background:transparent; border:none; color:${v200CodeColor(eLvl)}; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; cursor:pointer; outline:none;">
+                      ${[1,2,3,4,5,6].map(n => `<option value="${n}" ${n===eLvl?'selected':''} style="background:#071120; color:#fff;">${V200_CODES[n-1]}</option>`).join("")}
+                    </select>
+                    <span style="color:#94a3b8; font-weight:700;">→</span>
+                    <select onchange="v200SetExpertTarget(${eIdx}, Number(this.value))" title="Position visée" style="background:transparent; border:none; color:${v200CodeColor(eTgt)}; font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; cursor:pointer; outline:none;">
+                      ${[1,2,3,4,5,6].map(n => `<option value="${n}" ${n===eTgt?'selected':''} style="background:#071120; color:#fff;">${V200_CODES[n-1]}</option>`).join("")}
+                    </select>
+                  </div>
+                </div>
+                <div style="font-size:10.2px; color:#cbd5e1; line-height:1.42;">
+                  <strong style="color:#fca5a5;">Source des pertes :</strong> ${eItem.loss}
+                </div>
+                <div style="display:flex; flex-direction:column; gap:5px; padding-top:6px; border-top:1px solid rgba(147,197,253,0.14);">
+                  ${eItem.links.map((lk, li) => `
+                    <div class="v197-gsm-link-row">
+                      <strong style="color:${eDisc.accentLight};">${li+1}. ${lk.name}</strong><span style="color:#cbd5e1;"> — ${lk.desc}</span>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:8px; padding-top:6px; border-top:1px solid rgba(147,197,253,0.14);">
+                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                  ${eItem.experts.map(e => `<span style="padding:3px 8px; border-radius:999px; font-size:9px; color:${eDisc.accentLight}; background:${eDisc.accentBg}; border:1px solid ${eDisc.accentBorder};">${e}</span>`).join("")}
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:6px;">
+                  <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:5px 10px; font-size:8.4px;" onclick="if(window.v150OpenLoungeBookingModal){v150OpenLoungeBookingModal('online','${eDisc.roomLabel.replace(/'/g, "\\'")} — ${eItem.name.replace(/'/g, "\\'")}');}">${eDisc.roomLabel} →</button>
+                </div>
+              </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v69-banner">
+          STAFF DES DÉCIDEURS : SOCLE 7 R (SALLE 5) &amp; LEAD (SALLE 4) · EXPERTS TECHNIQUES : BRIQUE (SALLE 1), ÉNERGIE &amp; FACTURE (SALLE 2), PEB (SALLE 3)
+        </div>
+      </div>
+    `;
+  }
+
+
+function v68BuildHubHtml() {
     const levels = getLevels();
     const avg = (V24_BATTERIES.reduce((s, b) => s + (Math.max(1, Math.min(6, Number(levels[b.key]) || 4))), 0) / 6);
     const avgPct = Math.round((avg / 6) * 100);
@@ -6253,6 +7061,60 @@
           box-shadow:0 4px 12px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.75);
           white-space:nowrap;
         }
+        
+        
+        .v188-apple-badge {
+          display:inline-flex; align-items:center; justify-content:center; gap:5px;
+          padding:3px 8px; border-radius:6px;
+          font-family:'JetBrains Mono',monospace; font-size:7.6px; font-weight:800;
+          letter-spacing:0.06em; text-transform:uppercase; white-space:nowrap;
+          background:rgba(132,204,22,0.18); color:#bef264;
+          border:1px solid rgba(163,230,53,0.78);
+          box-shadow:0 0 10px rgba(132,204,22,0.22);
+        }
+        .v188-comp-gng {
+          position:absolute; transform:translateX(-50%);
+          display:inline-flex; align-items:center; justify-content:center;
+          padding:1px 6px; border-radius:4px;
+          font-family:'JetBrains Mono',monospace; font-size:clamp(5px, 0.52vw, 7.6px); font-weight:800;
+          letter-spacing:0.08em; text-transform:uppercase; white-space:nowrap;
+          pointer-events:none; z-index:4;
+          box-shadow:0 2px 6px rgba(0,0,0,0.75);
+        }
+        .v188-comp-gng--nogo { background:#dc2626; color:#fee2e2; border:1px solid rgba(254,202,202,0.85); }
+        .v188-comp-gng--go { background:#059669; color:#ecfdf5; border:1px solid rgba(167,243,208,0.85); }
+
+        .v187-chk-gng {
+          display:inline-flex; align-items:center; justify-content:center; gap:5px;
+          padding:3px 9px; border-radius:6px;
+          font-family:'JetBrains Mono',monospace; font-size:8.8px; font-weight:800;
+          letter-spacing:0.08em; text-transform:uppercase; white-space:nowrap;
+          background:rgba(5,150,105,0.22); color:#6ee7b7;
+          border:1px solid rgba(52,211,153,0.75);
+          box-shadow:0 0 10px rgba(16,185,129,0.22);
+        }
+        .v187-bat-gng-badge {
+          display:inline-flex; align-items:center; justify-content:center; gap:4px;
+          padding:3px 8px; border-radius:6px;
+          font-family:'JetBrains Mono',monospace; font-size:8.2px; font-weight:800;
+          letter-spacing:0.07em; text-transform:uppercase; white-space:nowrap;
+        }
+        .v187-bat-gng-badge--go { background:#059669; color:#ecfdf5; border:1px solid rgba(167,243,208,0.85); box-shadow:0 0 10px rgba(5,150,105,0.45); }
+        .v187-bat-gng-badge--nogo { background:#dc2626; color:#fee2e2; border:1px solid rgba(254,202,202,0.85); box-shadow:0 0 10px rgba(220,38,38,0.45); }
+        .v185-gng {
+          display:inline-flex; align-items:center; justify-content:center; gap:4px;
+          padding:3px 9px; border-radius:6px;
+          font-family:'JetBrains Mono',monospace; font-size:8.6px; font-weight:800;
+          letter-spacing:0.08em; text-transform:uppercase; white-space:nowrap;
+          box-shadow:0 2px 8px rgba(0,0,0,0.45);
+        }
+        .v185-gng--nogo { background:#dc2626; color:#fee2e2; border:1px solid rgba(254,202,202,0.75); box-shadow:0 0 10px rgba(220,38,38,0.45); }
+        .v185-gng--t { background:#059669; color:#ecfdf5; border:1px solid rgba(167,243,208,0.75); box-shadow:0 0 10px rgba(5,150,105,0.45); }
+        .v185-gng--opt { background:linear-gradient(135deg,#e5be53 0%,#fff3c4 50%,#b88928 100%); color:#1a1102; border:1px solid #fffbeb; box-shadow:0 0 10px rgba(244,213,141,0.5); }
+        .v185-gng--info { background:rgba(30,41,59,0.92); color:#bae6fd; border:1px solid rgba(125,211,252,0.45); }
+        .v185-gng--bilan { background:rgba(120,83,16,0.34); color:#fde68a; border:1px solid rgba(244,213,141,0.55); }
+        .v185-bat-gng-row { display:flex; align-items:center; justify-content:center; gap:5px; width:100%; margin-bottom:2px; }
+
         .v69-banner {
           padding:12px 18px; border-radius:8px; text-align:center;
           font-family:'Cinzel',Georgia,serif; font-size:13.5px; font-weight:700;
@@ -6273,7 +7135,10 @@
             <div class="v69-right">
               <div>
                 <div class="v69-card-top">
-                  <span class="v69-num-badge">01</span>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="v69-num-badge">01</span>
+                    <span class="v187-chk-gng">CHECK-LIST GO / NO-GO</span>
+                  </div>
                   <button type="button" class="v69-info-btn" onclick="event.stopPropagation(); v68OpenP5Info('quadrant')" title="En savoir plus">i</button>
                 </div>
                 <div class="v69-title">QUADRANT DES DÉCISIONS</div>
@@ -6297,7 +7162,10 @@
             <div class="v69-right">
               <div>
                 <div class="v69-card-top">
-                  <span class="v69-num-badge">02</span>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="v69-num-badge">02</span>
+                    <span class="v187-chk-gng">CHECK-LIST GO / NO-GO</span>
+                  </div>
                   <button type="button" class="v69-info-btn" onclick="event.stopPropagation(); v68OpenP5Info('energie')" title="En savoir plus">i</button>
                 </div>
                 <div class="v69-title">CLASSE ÉNERGÉTIQUE</div>
@@ -6319,7 +7187,10 @@
             <div class="v69-right">
               <div>
                 <div class="v69-card-top">
-                  <span class="v69-num-badge">03</span>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="v69-num-badge">03</span>
+                    <span class="v187-chk-gng">CHECK-LIST GO / NO-GO</span>
+                  </div>
                   <button type="button" class="v69-info-btn" onclick="event.stopPropagation(); v68OpenP5Info('competence')" title="En savoir plus">i</button>
                 </div>
                 <div class="v69-title">CLASSE COMPÉTENCE</div>
@@ -6333,23 +7204,26 @@
             </div>
           </div>
 
-          <!-- 04 · LE DOUBLE STAFF -->
+          <!-- 04 · STAFF & EXPERTS -->
           <div class="v69-card" onclick="v154SetBioTab('staff')">
             <div class="v69-icon-cavity">
-              <img src="images/p5_double_staff.webp" alt="Le Double Staff ailes aéronautiques" class="v69-logo-img" />
+              <img src="images/p5_double_staff.webp" alt="Staff & Experts ailes aéronautiques" class="v69-logo-img" />
             </div>
             <div class="v69-right">
               <div>
                 <div class="v69-card-top">
-                  <span class="v69-num-badge">04</span>
+                  <div style="display:flex; align-items:center; gap:6px;">
+                    <span class="v69-num-badge">04</span>
+                    <span class="v187-chk-gng">CHECK-LIST GO / NO-GO</span>
+                  </div>
                   <button type="button" class="v69-info-btn" onclick="event.stopPropagation(); v68OpenP5Info('staff')" title="En savoir plus">i</button>
                 </div>
-                <div class="v69-title">LE DOUBLE STAFF</div>
+                <div class="v69-title">STAFF &amp; EXPERTS</div>
                 <div class="v69-sub">Se maintenir en Zone 5–6</div>
-                <div class="v69-desc"><div>Staff régénération (Énergie) + Staff métiers (Compétence)</div><div>Décisions à faibles pertes</div></div>
+                <div class="v69-desc"><div>Le Staff des Décideurs et Experts de la brique et de l’énergie</div><div>Décisions à faibles pertes</div></div>
               </div>
               <div class="v69-foot">
-                <span class="v69-pill is-gold">DOUBLE STAFF : ZONE 5–6</span>
+                <span class="v69-pill is-gold">STAFF &amp; EXPERTS : ZONE 5–6</span>
                 <span class="v69-open-btn">Ouvrir →</span>
               </div>
             </div>
@@ -6378,8 +7252,8 @@
         <div class="v24-section-wrap">
           <div class="v24-section-head" style="display:flex; justify-content:space-between; align-items:center; text-align:left; flex-wrap:wrap; gap:8px;">
             <div>
-              <h2>01 · Quadrant des Décisions — Pertes &amp; Gains</h2>
-              <p>Quadrant de Décision (Énergie × Compétence) : Zone 5–6 = décisions à faibles pertes · Tout le reste = zones de pertes.</p>
+              <h2>01 · Quadrant des Décisions — CHECK-LIST GO / NO-GO</h2>
+              <p>Avant de décider, vérifiez votre zone : <strong style="color:#fca5a5;">Survie = NO-GO</strong> · <strong style="color:#fca5a5;">Double crash = NO-GO</strong> · <strong style="color:#fca5a5;">Décrochage = NO-GO</strong> · <strong style="color:#6ee7b7;">Performance = GO</strong> · <strong style="color:#f4d58d;">Conquête = GO</strong>.</p>
             </div>
             <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:5px 11px; font-size:8.8px;" onclick="openZoomQuadrantModal('pilote')">
               ⤢ Zoomer
@@ -6448,7 +7322,7 @@
       ],
       staff: [
         { label: "Piloter ses décisions", tab: "triple" },
-        { label: "04 · Double Staff", tab: null }
+        { label: "04 · Staff des Décideurs &amp; Experts", tab: null }
       ]
     };
     const crumbTrail = V170_BREADCRUMBS[tab] || [{ label: "Piloter ses décisions", tab: "triple" }];

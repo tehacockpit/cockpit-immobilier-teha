@@ -202,35 +202,51 @@
       pipExpanded: false,
       cams: {
         brique: {
-          id: "brique", infoKey: "cam_brique", initial: "B", rest: "RIQUE", entityMode: "building",
-          subtitle: "structure, gros œuvre & valorisation bâti", minDay: 45, maxDay: 95, cls: "F", altIdx: 0,
-          tcvs: ["ENVELOPPE", "TOITURE", "PHASAGE", "QUALITÉ", "VÉNALE", "ENTRETIEN", "RÉEMPLOI"],
+          id: "brique", infoKey: "cam_brique", initial: "B", rest: "RIQUE", displayTitle: "TCV BRIQUE", navLabel: "TCV BRIQUE", entityMode: "building",
+          subtitle: "attractivité, design de vie, usage & positionnement de prix", minDay: 45, maxDay: 95, cls: "F", altIdx: 0,
+          tcvs: [
+            "ATTRACTIVITÉ SENSORIELLE",
+            "DESIGN DE VIE",
+            "SITUATION GÉOGRAPHIQUE",
+            "QUALITÉ D'USAGE",
+            "POTENTIEL DE TRANSFORMATION",
+            "FLEXIBILITÉ D'AMÉNAGEMENT",
+            "POSITIONNEMENT DE PRIX"
+          ],
           tcvSubs: [
-            "Isolation des façades, ponts thermiques et étanchéité à l'air",
-            "Performance thermique de la couverture et pertes par le haut",
-            "Ordre logique des travaux sans surcoûts ni reprises",
-            "Durabilité des matériaux et tenue technique du bâti",
-            "Valeur patrimoniale sur le marché et décote d'obsolescence",
-            "Maintenance préventive contre l'usure et les pannes coûteuses",
-            "Valorisation circulaire et préservation des actifs existants"
+            "Lumière, volumes, matières et première impression visuelle",
+            "Circulation intérieure, confort quotidien et art de vivre",
+            "Emplacement, mobilité, services et attractivité du quartier",
+            "Ergonomie des espaces, acoustique et fonctionnalité réelle",
+            "Marge d'évolution du bâti, extension et valorisation future",
+            "Modularité des pièces face aux besoins changeants",
+            "Cohérence valeur/marché, liquidité et prime patrimoniale"
           ]
         },
         energie: {
-          id: "energie", infoKey: "cam_energie", initial: "É", rest: "NERGIE", entityMode: "building",
-          subtitle: "chauffage, ventilation, pompes & compteurs", minDay: 38, maxDay: 84, cls: "E", altIdx: 1,
-          tcvs: ["VENTILATION", "POMPES", "COMPTEURS", "EAU CHAUDE", "ÉCLAIRAGE", "HORAIRES", "SOLAIRE"],
+          id: "energie", infoKey: "cam_energie", initial: "É", rest: "NERGIE", displayTitle: "TCV ÉNERGIE", navLabel: "TCV ÉNERGIE", entityMode: "building",
+          subtitle: "enveloppe, chauffage, clim, ECS, éclairage, ventilation & auxiliaires", minDay: 38, maxDay: 84, cls: "E", altIdx: 1,
+          tcvs: [
+            "ENVELOPPE BÂTIMENT",
+            "CHAUFFAGE",
+            "CLIMATISATION",
+            "EAU CHAUDE SANITAIRE",
+            "ÉCLAIRAGE",
+            "VENTILATION",
+            "AUXILIAIRES"
+          ],
           tcvSubs: [
-            "Débits d'air hygiéniques et récupération de chaleur",
-            "Circulateurs, équilibrage hydraulique et pertes de charge",
-            "Sous-comptage réel par zone et détection des dérives",
-            "Production, bouclage et pertes de stockage sanitaire",
-            "Puissance installée, gestion de présence et lumière naturelle",
-            "Programmation horaire alignée sur l'occupation effective",
-            "Autoproduction photovoltaïque et autoconsommation sur site"
+            "Isolation, ponts thermiques et étanchéité à l'air du bâti",
+            "Production, distribution, émission et régulation thermique",
+            "Refroidissement, confort d'été et efficacité des systèmes",
+            "Production, stockage, bouclage et débits sanitaires",
+            "Puissance installée, LED, présence et lumière naturelle",
+            "Renouvellement d'air hygiénique et récupération de chaleur",
+            "Pompes, circulateurs, ventilateurs et consommations de veille"
           ]
         },
         peb: {
-          id: "peb", infoKey: "cam_peb", initial: "P", rest: "EB", entityMode: "building",
+          id: "peb", infoKey: "cam_peb", initial: "P", rest: "EB", displayTitle: "DISQUE PEB", navLabel: "DISQUE PEB", entityMode: "building",
           subtitle: "classes régionales (Flandre, Bruxelles, Wallonie)", minDay: 42, maxDay: 92, cls: "F", altIdx: 0,
           tcvs: ["MARCHÉ ACHAT", "FINANCEMENT", "MARCHÉ LOCATIF", "LE BAIL", "RENTABILITÉ", "FISCALITÉ", "LA REVENTE"],
           tcvSubs: [
@@ -238,37 +254,22 @@
             "Conditions bancaires, taux verts et capacité d'emprunt",
             "Attractivité locative et vitesse de relocation sans vacance",
             "Indexation légale des loyers selon la classe énergétique",
-            "Rendement net après charges etCAPEX programmés",
+            "Rendement net après charges et CAPEX programmés",
             "Droits, primes régionales et incitants fiscaux mobilisables",
             "Liquidité à la sortie et prime verte face aux biens classés"
           ]
         },
         lead: {
-          id: "lead", infoKey: "cam_lead", initial: "L", rest: "EAD", entityMode: "pilot",
-          subtitle: "leadership, arbitrage & décisions dirigeant", minDay: 55, maxDay: 115, cls: "E", altIdx: 1,
-          tcvs: ["CLARTÉ", "ARBITRAGE", "EXPERTS", "CAPITAL", "VEILLE", "BANQUES", "GOUVERNANCE"],
+          id: "lead", infoKey: "cam_lead", initial: "L", rest: "EAD", displayTitle: "TCV LEAD", navLabel: "TCV LEAD", entityMode: "pilot",
+          subtitle: "communication, réunion, projet, vente, finance & management", minDay: 55, maxDay: 115, cls: "E", altIdx: 1,
+          tcvs: ["COMMUNICATION", "RÉUNION", "PROJET", "VENTE", "FINANCE", "MANAGEMENT"],
           tcvSubs: [
-            "Lecture chiffrée des priorités sans brouillard technique",
-            "Décisions d'investissement classées par retour sur capital",
-            "Pilotage des bureaux d'études et entreprises sans dépendance",
-            "Allocation stratégique de la trésorerie et effet de levier",
-            "Anticipation des échéances légales et seuils réglementaires",
-            "Négociation des lignes de crédit sur trajectoire chiffrée",
-            "Règles de décision stables et suivi des engagements"
-          ]
-        },
-        home: {
-          id: "home", infoKey: "cam_home", initial: "R", rest: "ELATION", entityMode: "pilot",
-          subtitle: "qualité de vie, usages & alignement acteurs", minDay: 30, maxDay: 68, cls: "D", altIdx: 2,
-          tcvs: ["CONFORT", "AIR PUR", "OCCUPATION", "LOCATAIRES", "ERGONOMIE", "CHARGES", "VITALITÉ"],
-          tcvSubs: [
-            "Stabilité thermique été comme hiver sans parois froides",
-            "Renouvellement d'air sain, taux de CO2 et hygrométrie maîtrisés",
-            "Adéquation entre horaires réels d'usage et fonctionnement",
-            "Satisfaction, fidélisation et réduction du turnover locatif",
-            "Simplicité d'utilisation des commandes au quotidien",
-            "Maîtrise des provisions et suppression des régularisations subies",
-            "Énergie mentale et sérénité des occupants et du propriétaire"
+            "Clarté du message, écoute active et transmission sans perte",
+            "Cadre, ordre du jour, décisions actées et suivi court",
+            "Cadrage, jalons, priorisation et coordination d'exécution",
+            "Compréhension du besoin, proposition de valeur et conversion",
+            "Trésorerie, marge, ROI et allocation disciplinée du capital",
+            "Délégation, responsabilisation et fluidité relationnelle"
           ]
         }
       },

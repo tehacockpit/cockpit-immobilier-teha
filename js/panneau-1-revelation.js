@@ -1148,10 +1148,14 @@
                       <span>MODÉLISATION TEHA</span>
                       <button type="button" class="info-i-btn" onclick="showGlossary('brique_model')" title="Comprendre la Modélisation TEHA">i</button>
                     </div>
+                    <div class="v206-tabs">
+                      <button type="button" class="v206-tab-btn ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? '' : 'is-active'}" onclick="v206SetMainTab('costs')">Modélisation des Coûts</button>
+                      <button type="button" class="v206-tab-btn ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? 'is-active' : ''}" onclick="v206SetMainTab('adn')">ADN du Bâtiment</button>
+                    </div>
                   </div>
                 </div>
 
-                <div class="building-wrap" style="margin-top:12px;">
+${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206BuildAdnHtml() : `                <div class="building-wrap" style="margin-top:12px;">
                   <svg viewBox="0 0 440 54" style="width:100%; height:auto; display:block;" preserveAspectRatio="none">
                     <rect x="78" y="3" width="16" height="14" fill="#080c15" stroke="#222b3d" stroke-width="0.9" />
                     <rect x="50" y="9" width="340" height="2" rx="1" fill="#D4AF37" fill-opacity="0.65" />
@@ -1180,7 +1184,7 @@
                     <div class="plinth-step-1"></div>
                     <div class="plinth-step-2"></div>
                   </div>
-                </div>
+                </div>`}
               </div>
 
               <div class="luxury-led-cavity saison-table-cavity" style="width:100%; max-width:440px; margin:0 auto;">
@@ -1375,16 +1379,18 @@
       // 3. CAM (CALCULATEURS D'ANGLES MORTS)
       // -------------------------------------------------------------------
       if (appState.cockpitMode === "cams") {
-        if (heading) heading.textContent = "3. CAM — RÉDUIRE LES PERTES DES ANGLES MORTS ET FINANCER VOTRE BÂTIMENT";
-        const effCam = getEffectiveCam(activeCam);
-        const selAlt = ALTITUDES_6[appState.selectedAltitudeIdx] || ALTITUDES_6[1];
-        const isBuilding = effCam.entityMode === "building";
+        if (!appState.cams[appState.selectedCamId]) {
+          appState.selectedCamId = "energie";
+        }
+        const curCamSafe = appState.cams[appState.selectedCamId];
+        if (appState.selectedTcvIdx >= curCamSafe.tcvs.length) {
+          appState.selectedTcvIdx = 0;
+        }
+        if (heading) heading.textContent = "3. TCV & DISQUES — 10 MODÈLES DE PERFORMANCE & CALCULATEURS";
+        const effCam = getEffectiveCam(curCamSafe);
         const isPeb = effCam.id === "peb";
         const isEnergie = effCam.id === "energie";
-        const camLedTitle = effCam.displayTitle || `CAM ${effCam.initial}${effCam.rest}`;
-        const activeLevierName = effCam.tcvs[appState.selectedTcvIdx] || "";
-        const rawLevierSub = (effCam.tcvSubs && effCam.tcvSubs[appState.selectedTcvIdx]) ? effCam.tcvSubs[appState.selectedTcvIdx] : "";
-        const formattedLevierSub = rawLevierSub ? (rawLevierSub.charAt(0).toUpperCase() + rawLevierSub.slice(1).toLowerCase()) : "";
+        const camLedTitle = effCam.displayTitle || (isPeb ? "DISQUE PEB" : `TCV ${effCam.initial}${effCam.rest}`);
 
         const pebSubBar = isPeb ? `
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:7px 12px; border-radius:9px; background:#050914; border:1px solid rgba(244,213,141,0.3);">
@@ -1395,9 +1401,9 @@
           </div>
         ` : (isEnergie ? `
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:7px 12px; border-radius:9px; background:#050914; border:1px solid rgba(244,213,141,0.3);">
-            <span style="font-size:10px; color:#f4d58d; margin-right:4px;">CAM Énergie :</span>
-            <button type="button" class="cockpit-lux-btn ${appState.energieSub==='installation'?'is-active':''}" onclick="appState.energieSub='installation'; renderCockpit();">CAM Installation</button>
-            <button type="button" class="cockpit-lux-btn ${appState.energieSub==='facture'?'is-active':''}" onclick="appState.energieSub='facture'; renderCockpit();">CAM Facture d'énergie</button>
+            <span style="font-size:10px; color:#f4d58d; margin-right:4px;">TCV Énergie :</span>
+            <button type="button" class="cockpit-lux-btn ${appState.energieSub==='installation'?'is-active':''}" onclick="appState.energieSub='installation'; renderCockpit();">TCV Installation</button>
+            <button type="button" class="cockpit-lux-btn ${appState.energieSub==='facture'?'is-active':''}" onclick="appState.energieSub='facture'; renderCockpit();">TCV Facture d'énergie</button>
           </div>
         ` : "");
 
@@ -1406,23 +1412,20 @@
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               ${appState.camFocusActive ? `
                 <button type="button" class="cockpit-lux-btn" style="border-color:rgba(148,163,184,0.45); color:#cbd5e1;" onclick="appState.camFocusActive=false; renderCockpit();">
-                  ← Tous les CAM
+                  ← Tous les TCV &amp; Disques
                 </button>
                 <button type="button" class="cockpit-lux-btn is-active" style="cursor:default;">
-                  CAM ${activeCam.initial}${activeCam.rest}
+                  ${curCamSafe.navLabel || camLedTitle}
                 </button>
               ` : Object.values(appState.cams).map(c => `
-                <button type="button" class="cockpit-lux-btn ${c.id===activeCam.id?'is-active':''}" onclick="appState.selectedCamId='${c.id}'; appState.camFocusActive=true; renderCockpit();">
-                  CAM ${c.initial}${c.rest}
+                <button type="button" class="cockpit-lux-btn ${c.id===curCamSafe.id?'is-active':''}" onclick="appState.selectedCamId='${c.id}'; appState.selectedTcvIdx=0; appState.camFocusActive=true; renderCockpit();">
+                  ${c.navLabel || c.displayTitle || ('TCV ' + c.initial + c.rest)}
                 </button>
               `).join("")}
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="cockpit-lux-btn" style="border-color:rgba(125,211,252,0.6); color:#7dd3fc;" onclick="openZoomDiscModal()">
-                ⤢ Agrandir le CAM
-              </button>
-              <button type="button" class="cockpit-lux-btn" style="border-color:rgba(244,213,141,0.65); color:#f4d58d;" onclick="openZoomAltitudesModal()">
-                ⤢ Agrandir la TCV
+                ⤢ Agrandir le disque
               </button>
             </div>
           </div>
@@ -1430,8 +1433,8 @@
           <div class="cam-workspace">
             ${appState.camFocusActive ? pebSubBar : ""}
 
-            <div class="cam-top-split" style="align-items:stretch;">
-              <!-- COLONNE GAUCHE : PETIT ÉCRAN LED DU CAM + DISQUE -->
+            <div class="cam-top-split" style="align-items:start;">
+              <!-- COLONNE GAUCHE : DISQUE TCV / DISQUE PEB -->
               <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
                 <div class="luxury-led-cavity" style="padding:9px 14px; border-radius:11px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-color:rgba(125,211,252,0.5);">
                   <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
@@ -1439,54 +1442,24 @@
                     <span style="font-size:9.5px; color:#93c5fd; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${effCam.subtitle}</span>
                   </div>
                   <button type="button" class="cockpit-lux-btn" style="padding:5px 10px; font-size:9px; border-color:rgba(125,211,252,0.6); color:#7dd3fc; flex-shrink:0;" onclick="openZoomDiscModal()">
-                    ⤢ Agrandir CAM
+                    ⤢ Agrandir
                   </button>
                 </div>
 
                 <div class="disc-stage-wrap">
                   ${buildConcentricDiscSVG(effCam)}
                 </div>
-              </div>
-
-              <!-- COLONNE DROITE : PETIT ÉCRAN LED TCV (TRAJECTOIRE DE CRÉATION DE VALEUR) + ESCALIER DES 6 ALTITUDES -->
-              <div style="display:flex; flex-direction:column; gap:10px; justify-content:space-between;">
-                <div class="luxury-led-cavity" style="padding:9px 14px; border-radius:11px; display:flex; align-items:center; justify-content:space-between; gap:10px; border-color:rgba(244,213,141,0.52);">
-                  <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
-                    <span style="font-size:12.5px; font-weight:500; letter-spacing:0.18em; text-transform:uppercase; color:#f4d58d; text-shadow:0 0 12px rgba(244,213,141,0.5);">TCV</span>
-                    <span style="font-size:9.5px; color:#e2e8f0; letter-spacing:0.06em;">Trajectoire de création de valeur</span>
-                  </div>
-                  <button type="button" class="cockpit-lux-btn" style="padding:5px 10px; font-size:9px; border-color:rgba(244,213,141,0.65); color:#f4d58d; flex-shrink:0;" onclick="openZoomAltitudesModal()">
-                    ⤢ Agrandir TCV
-                  </button>
-                </div>
-
-                <div class="altitude-staircase" style="flex:1;">
-                  ${ALTITUDES_6.map((alt, idx) => {
-                    const isGold = alt.tier === "gold";
-                    const haloCls = alt.tier === "red" ? "halo-red" : alt.tier === "green" ? "halo-green" : "halo-gold";
-                    const titleColor = alt.tier === "red" ? "#fda4af" : alt.tier === "green" ? "#6ee7b7" : "#09090b";
-                    const pilotSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 10a6 6 0 0 1 12 0v2a6 6 0 0 1-12 0v-2z"/><path d="M6 9.5h12"/><path d="M19.5 12.5c0 2.5-2.2 3.5-5 3.5"/><circle cx="14" cy="16" r="1" fill="currentColor"/><path d="M5 21c1.6-3 4.2-4.2 7-4.2s5.4 1.2 7 4.2"/></svg>`;
-                    const bldSvg = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>`;
-                    return `
-                      <div class="stair-step ${isGold ? 'stair-step--gold-trophy' : ''} ${idx===appState.selectedAltitudeIdx?'is-selected':''}"
-                           style="margin-bottom:${alt.marginBottom}px;"
-                           onclick="appState.selectedAltitudeIdx=${idx}; renderCockpit();">
-                        <span class="stair-title" style="font-size:10px; color:${titleColor};">${alt.code}</span>
-                        <span class="stair-sub" style="font-size:8.5px; color:#f8fafc;">${alt.posture}</span>
-                        <span class="stair-sub" style="font-size:8px; color:#94a3b8;">${alt.buildingType}</span>
-                        <div class="pilot-halo ${haloCls}">${isBuilding ? bldSvg : pilotSvg}</div>
-                        ${alt.picam !== 0 ? `<div class="flow-chip chip-picam">PERTES · PICAM ${alt.picam}€</div>` : ""}
-                        ${alt.dicam !== 0 ? `<div class="flow-chip chip-dicam">DICAM | ${alt.dicam}€</div>` : ""}
-                        ${alt.gicam !== 0 ? `<div class="flow-chip chip-gicam">${alt.tier === "gold" ? "VICTOIRES" : "GAINS"} · GICAM +${alt.gicam}€</div>` : ""}
-                        ${alt.vicam !== 0 ? `<div class="flow-chip chip-vicam-gold">VICTOIRES · VICAM +${alt.vicam}€</div>` : ""}
-                      </div>
-                    `;
-                  }).join("")}
+                <div style="font-size:9px; color:#94a3b8; text-align:center;">
+                  🔒 Cliquez sur un point du disque pour ouvrir ses <strong>10 Modèles de Performance</strong> (accès par abonnement).
                 </div>
               </div>
-            </div>
 
+              <!-- COLONNE DROITE : LES 10 MODÈLES DE PERFORMANCE (REMPLACE L'ANCIENNE TCV CLASSE F->A) -->
+              <div style="display:flex; flex-direction:column; gap:10px; min-width:0;">
+                ${window.v207BuildModelsPanelHtml(effCam)}
+              </div>
             </div>
+          </div>
         `;
         return;
       }
@@ -1899,3 +1872,292 @@ if (typeof window.v37OpenModelInfo !== "function") {
     modal.classList.add("is-open");
   };
 }
+
+
+/* ===== V206 · PANNEAU 1 — ADN DU BÂTIMENT (ENVELOPPE, MITOYENS, TECHNIQUES, DOCS & TICKET EXPERT) ===== */
+(function () {
+  const LS_KEY = "teha_v206_adn_state";
+  const DEFAULT_ADN = {
+    activeTab: "costs", // "costs" | "adn"
+    adnSub: "enveloppe", // "enveloppe" | "techniques" | "docs" | "couts"
+    ticketsSent: 0,
+    hoursSaved: 0,
+    identite: {
+      nom: "Immeuble de Tom",
+      type: "Maison mitoyenne / Immeuble",
+      surface: 180,
+      volume: 486,
+      annee: 1965
+    },
+    walls: [
+      { id: "toit", name: "Toiture", surface: 75, b: 1.0, u: 0.45 },
+      { id: "facade_av", name: "Façade avant", surface: 55, b: 1.0, u: 1.40 },
+      { id: "facade_ar", name: "Façade arrière", surface: 55, b: 1.0, u: 1.40 },
+      { id: "chassis", name: "Châssis / Vitrage", surface: 26, b: 1.0, u: 2.20 },
+      { id: "mitoyen", name: "Mur mitoyen", surface: 90, b: 0.0, u: 1.20 },
+      { id: "sol", name: "Sol / Cave", surface: 75, b: 0.5, u: 1.10 }
+    ],
+    techniques: {
+      chauffage: "Chaudière gaz condensation (2016) — 24 kW",
+      ecs: "Boiler électrique 200 L (résistance, COP 1)",
+      ventilation: "Naturelle (pas de VMC double flux)",
+      electricite: "Tableau conforme · éclairage LED partiel",
+      solaire: "Aucun panneau PV / thermique"
+    },
+    params: {
+      dj: 2396,
+      tInt: 20,
+      tExtBase: -8,
+      etaInstal: 0.85,
+      prixKwh: 0.12,
+      tauxAir: 0.6
+    },
+    docs: [
+      { name: "Certificat PEB actuel", status: "À joindre" },
+      { name: "Factures énergie (12 mois)", status: "À joindre" },
+      { name: "Photos plaques signalétiques", status: "À joindre" },
+      { name: "Carnet d'entretien PEB Bruxelles", status: "À joindre" }
+    ],
+    customDocName: "",
+    ticketRoom: "Salle 2 — Experts Énergie",
+    ticketQuestion: ""
+  };
+
+  function loadAdn() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        return Object.assign({}, DEFAULT_ADN, parsed, {
+          identite: Object.assign({}, DEFAULT_ADN.identite, parsed.identite || {}),
+          techniques: Object.assign({}, DEFAULT_ADN.techniques, parsed.techniques || {}),
+          params: Object.assign({}, DEFAULT_ADN.params, parsed.params || {})
+        });
+      }
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_ADN));
+  }
+
+  window.v206AdnState = window.v206AdnState || loadAdn();
+  function saveAdn() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(window.v206AdnState)); } catch (e) {}
+  }
+
+  window.v206ComputeAdn = function () {
+    const st = window.v206AdnState;
+    const hT = st.walls.reduce((s, w) => s + (Number(w.u) || 0) * (Number(w.surface) || 0) * (Number(w.b) || 0), 0);
+    const vol = Math.max(20, Number(st.identite.volume) || 486);
+    const hV = 0.34 * vol * (Number(st.params.tauxAir) || 0.6);
+    const H = hT + hV; // W/K
+    const dj = Math.max(100, Number(st.params.dj) || 2396);
+    const eta = Math.max(0.3, Math.min(4.5, Number(st.params.etaInstal) || 0.85));
+    const prix = Math.max(0.01, Number(st.params.prixKwh) || 0.12);
+    const kwhAn = Math.round((H * dj * 24) / (1000 * eta));
+    const euroAn = Math.round(kwhAn * prix);
+    const deltaT = Math.max(5, (Number(st.params.tInt) || 20) - (Number(st.params.tExtBase) || -8));
+    const pKw = Math.round(((H * deltaT) / 1000) * 1.15 * 10) / 10;
+    return { hT: Math.round(hT), hV: Math.round(hV), H: Math.round(H), kwhAn, euroAn, pKw };
+  };
+
+  window.v206SetMainTab = function (tab) {
+    window.v206AdnState.activeTab = tab;
+    saveAdn();
+    if (typeof renderCockpit === "function") renderCockpit();
+  };
+  window.v206SetSubTab = function (sub) {
+    window.v206AdnState.adnSub = sub;
+    saveAdn();
+    if (typeof renderCockpit === "function") renderCockpit();
+  };
+  window.v206UpdateWall = function (idx, field, val) {
+    if (!window.v206AdnState.walls[idx]) return;
+    window.v206AdnState.walls[idx][field] = Number(val) || 0;
+    saveAdn();
+    if (typeof renderCockpit === "function") renderCockpit();
+  };
+  window.v206UpdateField = function (group, key, val, isNum) {
+    window.v206AdnState[group][key] = isNum ? (Number(val) || 0) : val;
+    saveAdn();
+    if (typeof renderCockpit === "function") renderCockpit();
+  };
+  window.v206ToggleDoc = function (idx) {
+    const d = window.v206AdnState.docs[idx];
+    if (!d) return;
+    d.status = d.status === "Prêt" ? "À joindre" : "Prêt";
+    saveAdn();
+    if (typeof renderCockpit === "function") renderCockpit();
+  };
+  window.v206AddDoc = function () {
+    const inp = document.getElementById("v206NewDocInput");
+    const name = inp ? inp.value.trim() : "";
+    if (!name) return;
+    window.v206AdnState.docs.push({ name, status: "Prêt" });
+    saveAdn();
+    if (typeof renderCockpit === "function") renderCockpit();
+  };
+  window.v206GenerateTicket = function () {
+    const st = window.v206AdnState;
+    const c = window.v206ComputeAdn();
+    const roomSel = document.getElementById("v206TicketRoom");
+    const qEl = document.getElementById("v206TicketQuestion");
+    const room = roomSel ? roomSel.value : st.ticketRoom;
+    const q = qEl ? qEl.value.trim() : "";
+    st.ticketRoom = room;
+    st.ticketQuestion = q;
+    st.ticketsSent += 1;
+    st.hoursSaved += 1.5; // ~1h30 économisée par dossier structuré envoyé
+    saveAdn();
+
+    const brief = [
+      `TICKET EXPERT PRÉREMPLI · TEHA™`,
+      `Salle : ${room}`,
+      `Bâtiment : ${st.identite.nom} (${st.identite.surface} m², ${st.identite.volume} m³, année ${st.identite.annee})`,
+      `Enveloppe : H=${c.H} W/K (Transmission ${c.hT} + Ventilation ${c.hV})`,
+      `Estimation chauffage : ${c.kwhAn} kWh/an (${c.euroAn} €/an à ${st.params.prixKwh} €/kWh) · Puissance base : ${c.pKw} kW`,
+      `Techniques : Chauffage [${st.techniques.chauffage}] | ECS [${st.techniques.ecs}] | Ventilation [${st.techniques.ventilation}]`,
+      `Question : ${q || "(À préciser)"}`
+    ].join("\n");
+
+    const card = document.getElementById("modalCardContent");
+    if (card) {
+      card.className = "modal-card modal-card--lg";
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:10.5px; color:#f4d58d; letter-spacing:0.12em;">TICKET EXPERT PRÉREMPLI · PRÊT À ENVOYER</span>
+          <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">✕ Fermer</button>
+        </div>
+        <div style="margin-top:8px; padding:10px 12px; border-radius:8px; background:#020611; border:1px solid rgba(56,189,248,0.4); font-family:'JetBrains Mono',monospace; font-size:10px; color:#e0f2fe; white-space:pre-wrap; line-height:1.5;">${brief}</div>
+        <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span style="font-size:9.5px; color:#bef264;">Temps estimé économisé cumulé : <strong>${st.hoursSaved.toFixed(1)} h</strong> (${st.ticketsSent} ticket${st.ticketsSent>1?'s':''})</span>
+          <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="navigator.clipboard && navigator.clipboard.writeText(\`${brief.replace(/`/g, '')}\`); this.textContent='✓ Copié !';">Copier le brief</button>
+        </div>
+      `;
+      const ov = document.getElementById("modalOverlay");
+      if (ov) ov.classList.add("is-open");
+    }
+    if (typeof renderCockpit === "function") renderCockpit();
+  };
+
+  window.v206BuildAdnHtml = function () {
+    const st = window.v206AdnState;
+    const c = window.v206ComputeAdn();
+    const f = (n) => (typeof fmt === "function" ? fmt(n) : String(n));
+
+    let body = "";
+    if (st.adnSub === "enveloppe") {
+      body = `
+        <div class="v206-box">
+          <div class="v206-grid-3">
+            <label class="v206-field">Surface (m²)<input type="number" value="${st.identite.surface}" onchange="v206UpdateField('identite','surface',this.value,true)" /></label>
+            <label class="v206-field">Volume (m³)<input type="number" value="${st.identite.volume}" onchange="v206UpdateField('identite','volume',this.value,true)" /></label>
+            <label class="v206-field">Année<input type="number" value="${st.identite.annee}" onchange="v206UpdateField('identite','annee',this.value,true)" /></label>
+          </div>
+          <div style="font-size:7.6px; color:#94a3b8; display:grid; grid-template-columns:1.15fr 0.7fr 0.95fr 0.7fr; gap:5px; padding:0 6px; text-transform:uppercase;">
+            <span>Paroi</span><span>m²</span><span>Voisinage (bᵢ)</span><span>U (W/m²K)</span>
+          </div>
+          ${st.walls.map((w, i) => `
+            <div class="v206-wall-row">
+              <strong style="color:#e2e8f0;">${w.name}</strong>
+              <input type="number" step="1" value="${w.surface}" onchange="v206UpdateWall(${i},'surface',this.value)" />
+              <select onchange="v206UpdateWall(${i},'b',this.value)">
+                <option value="1" ${Number(w.b)===1?'selected':''}>Extérieur (1,0)</option>
+                <option value="0.5" ${Number(w.b)===0.5?'selected':''}>Non chauffé (0,5)</option>
+                <option value="0" ${Number(w.b)===0?'selected':''}>Mitoyen (0,0)</option>
+              </select>
+              <input type="number" step="0.05" value="${w.u}" onchange="v206UpdateWall(${i},'u',this.value)" />
+            </div>
+          `).join("")}
+        </div>
+      `;
+    } else if (st.adnSub === "techniques") {
+      body = `
+        <div class="v206-box">
+          <label class="v206-field">Chauffage<input type="text" value="${st.techniques.chauffage}" onchange="v206UpdateField('techniques','chauffage',this.value,false)" /></label>
+          <label class="v206-field">Eau chaude sanitaire (ECS)<input type="text" value="${st.techniques.ecs}" onchange="v206UpdateField('techniques','ecs',this.value,false)" /></label>
+          <label class="v206-field">Ventilation<input type="text" value="${st.techniques.ventilation}" onchange="v206UpdateField('techniques','ventilation',this.value,false)" /></label>
+          <label class="v206-field">Électricité<input type="text" value="${st.techniques.electricite}" onchange="v206UpdateField('techniques','electricite',this.value,false)" /></label>
+          <label class="v206-field">Solaire / PV<input type="text" value="${st.techniques.solaire}" onchange="v206UpdateField('techniques','solaire',this.value,false)" /></label>
+        </div>
+      `;
+    } else if (st.adnSub === "docs") {
+      body = `
+        <div class="v206-box">
+          ${st.docs.map((d, i) => `
+            <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 7px; border-radius:6px; background:rgba(15,23,42,0.55); font-size:8.6px;">
+              <span style="color:#e2e8f0;">${d.name}</span>
+              <button type="button" onclick="v206ToggleDoc(${i})" style="padding:2px 7px; border-radius:999px; font-family:'JetBrains Mono',monospace; font-size:7.6px; cursor:pointer; border:1px solid ${d.status==='Prêt'?'#84cc16':'#64748b'}; background:${d.status==='Prêt'?'rgba(132,204,22,0.2)':'rgba(15,23,42,0.9)'}; color:${d.status==='Prêt'?'#bef264':'#cbd5e1'};">${d.status}</button>
+            </div>
+          `).join("")}
+          <div style="display:flex; gap:5px; margin-top:2px;">
+            <input id="v206NewDocInput" type="text" placeholder="Ajouter photo / fiche technique..." style="flex:1; padding:4px 7px; border-radius:6px; background:#020611; border:1px solid rgba(147,197,253,0.28); color:#f8fafc; font-size:8.6px;" />
+            <button type="button" onclick="v206AddDoc()" style="padding:4px 10px; border-radius:6px; background:rgba(14,116,144,0.45); border:1px solid rgba(56,189,248,0.65); color:#e0f2fe; font-size:8.4px; font-weight:700; cursor:pointer;">+ Ajouter</button>
+          </div>
+          <div style="font-size:7.8px; color:#94a3b8;">Mode prototype local : les fiches et statuts sont sauvegardés dans votre navigateur.</div>
+        </div>
+      `;
+    } else {
+      body = `
+        <div class="v206-box">
+          <div class="v206-grid-3">
+            <label class="v206-field">Degrés-jours (DJ)<input type="number" value="${st.params.dj}" onchange="v206UpdateField('params','dj',this.value,true)" /></label>
+            <label class="v206-field">Prix kWh (€)<input type="number" step="0.01" value="${st.params.prixKwh}" onchange="v206UpdateField('params','prixKwh',this.value,true)" /></label>
+            <label class="v206-field">Rendement global<input type="number" step="0.05" value="${st.params.etaInstal}" onchange="v206UpdateField('params','etaInstal',this.value,true)" /></label>
+          </div>
+          <div class="v206-grid-3">
+            <label class="v206-field">T° intérieure (°C)<input type="number" value="${st.params.tInt}" onchange="v206UpdateField('params','tInt',this.value,true)" /></label>
+            <label class="v206-field">T° ext. base (°C)<input type="number" value="${st.params.tExtBase}" onchange="v206UpdateField('params','tExtBase',this.value,true)" /></label>
+            <label class="v206-field">Air (vol/h)<input type="number" step="0.1" value="${st.params.tauxAir}" onchange="v206UpdateField('params','tauxAir',this.value,true)" /></label>
+          </div>
+          <div style="font-size:7.7px; color:#94a3b8; line-height:1.35;">
+            Hypothèses affichées : H = ${c.hT} (transmission) + ${c.hV} (ventilation) = <strong>${c.H} W/K</strong>. Estimation d’aide à la décision — hors certificat PEB officiel et hors étude EN 12831 pièce par pièce.
+          </div>
+        </div>
+      `;
+    }
+
+    return `
+      <div class="v206-adn-wrap">
+        <div class="v206-kpis">
+          <div class="v206-kpi">
+            <div class="v206-kpi-l">Chauffage estimé</div>
+            <div class="v206-kpi-v" style="color:#fda4af;">${f(c.euroAn)} €/an</div>
+            <div style="font-size:7.5px; color:#94a3b8; font-family:'JetBrains Mono',monospace;">${f(c.kwhAn)} kWh/an</div>
+          </div>
+          <div class="v206-kpi">
+            <div class="v206-kpi-l">Puissance chaudière</div>
+            <div class="v206-kpi-v" style="color:#fde047;">${c.pKw} kW</div>
+            <div style="font-size:7.5px; color:#94a3b8; font-family:'JetBrains Mono',monospace;">H = ${c.H} W/K</div>
+          </div>
+          <div class="v206-kpi">
+            <div class="v206-kpi-l">Temps économisé</div>
+            <div class="v206-kpi-v" style="color:#bef264;">${st.hoursSaved.toFixed(1)} h</div>
+            <div style="font-size:7.5px; color:#94a3b8; font-family:'JetBrains Mono',monospace;">${st.ticketsSent} ticket${st.ticketsSent>1?'s':''}</div>
+          </div>
+        </div>
+
+        <div class="v206-subtabs">
+          <button type="button" class="v206-subtab ${st.adnSub==='enveloppe'?'is-active':''}" onclick="v206SetSubTab('enveloppe')">Enveloppe</button>
+          <button type="button" class="v206-subtab ${st.adnSub==='techniques'?'is-active':''}" onclick="v206SetSubTab('techniques')">Techniques</button>
+          <button type="button" class="v206-subtab ${st.adnSub==='docs'?'is-active':''}" onclick="v206SetSubTab('docs')">Docs & Photos</button>
+          <button type="button" class="v206-subtab ${st.adnSub==='couts'?'is-active':''}" onclick="v206SetSubTab('couts')">Hypothèses</button>
+        </div>
+
+        ${body}
+
+        <div class="v206-box" style="gap:5px;">
+          <div class="v206-grid-2">
+            <select id="v206TicketRoom" style="padding:4px 6px; border-radius:6px; background:#020611; border:1px solid rgba(244,213,141,0.35); color:#fde68a; font-size:8.4px;">
+              <option value="Salle 1 — Experts Brique">Salle 1 — Experts Brique</option>
+              <option value="Salle 2 — Experts Énergie" selected>Salle 2 — Experts Énergie</option>
+              <option value="Salle 3 — Experts PEB">Salle 3 — Experts PEB</option>
+            </select>
+            <input id="v206TicketQuestion" type="text" value="${st.ticketQuestion}" placeholder="Votre question à l'expert..." style="padding:4px 6px; border-radius:6px; background:#020611; border:1px solid rgba(147,197,253,0.28); color:#f8fafc; font-size:8.4px;" />
+          </div>
+          <button type="button" class="v206-ticket-btn" onclick="v206GenerateTicket()">
+            Générer le Ticket Expert prérempli (avec l'ADN du bâtiment) →
+          </button>
+        </div>
+      </div>
+    `;
+  };
+})();

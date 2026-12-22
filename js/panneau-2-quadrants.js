@@ -424,19 +424,19 @@
 
       return `
         <div class="iphone-oled-bezel">
-          <!-- ZONES SUPÉRIEURES SUR 2 LIGNES : RENTABILITÉ/PERFORMANCE SUR B4/C4 (▸) ET CONQUÊTE DANS L'AXE DE B6/C6 (◂) -->
+          <!-- ZONES SUPÉRIEURES SUR 2 LIGNES : DÉCROCHAGE (NO-GO), PERFORMANCE/RENTABILITÉ (GO) ET CONQUÊTE (GO) -->
           <div class="zone-header-grid">
             <div style="grid-column: 1 / 4; color:#fb923c; text-align:left;" class="zone-two-line">
-              <span>◂ ZONE</span>
-              <span style="white-space:nowrap; display:inline-flex; align-items:center;">${isPatrimoine ? "DE DÉCROCHAGE" : "D'APPRENTISSAGE"}<button type="button" class="v137-zone-i" onclick="event.stopPropagation(); showGlossary('${isPatrimoine ? 'zone_decrochage' : 'zone_apprentissage'}')" title="Comprendre cette zone">i</button></span>
+              <span>◂ ZONE ${!isPatrimoine ? '<strong style="background:rgba(220,38,38,0.18);color:#fca5a5;border:1px solid #f87171;padding:1px 5px;border-radius:4px;font-size:7.2px;margin-left:3px;letter-spacing:0.06em;">NO-GO</strong>' : ''}</span>
+              <span style="white-space:nowrap; display:inline-flex; align-items:center;">DE DÉCROCHAGE<button type="button" class="v137-zone-i" onclick="event.stopPropagation(); showGlossary('zone_decrochage')" title="Comprendre cette zone">i</button></span>
             </div>
             <div></div>
             <div style="grid-column: 5 / 7; color:#a3e635; text-align:left;" class="zone-two-line">
-              <span>ZONE ▸</span>
+              <span>ZONE ${!isPatrimoine ? '<strong style="background:rgba(132,204,22,0.18);color:#bef264;border:1px solid #a3e635;padding:1px 5px;border-radius:4px;font-size:7.2px;margin-left:3px;letter-spacing:0.06em;">GO</strong>' : ''} ▸</span>
               <span style="white-space:nowrap; display:inline-flex; align-items:center;">${isPatrimoine ? "DE RENTABILITÉ" : "DE PERFORMANCE"}<button type="button" class="v137-zone-i" onclick="event.stopPropagation(); showGlossary('${isPatrimoine ? 'zone_rentabilite' : 'zone_performance'}')" title="Comprendre cette zone">i</button></span>
             </div>
             <div style="grid-column: 7 / 8; color:#facc15; text-align:right; overflow:hidden;" class="zone-two-line">
-              <span>◂ ZONE</span>
+              <span>${!isPatrimoine ? '<strong style="background:rgba(132,204,22,0.18);color:#bef264;border:1px solid #a3e635;padding:1px 5px;border-radius:4px;font-size:7.2px;margin-right:3px;letter-spacing:0.06em;">GO</strong>' : ''}◂ ZONE</span>
               <span style="font-size:7.3px; letter-spacing:0.03em; white-space:nowrap; display:inline-flex; align-items:center; justify-content:flex-end;">DE CONQUÊTE<button type="button" class="v137-zone-i" onclick="event.stopPropagation(); showGlossary('zone_conquete')" title="Comprendre la Zone de Conquête">i</button></span>
             </div>
           </div>
@@ -446,12 +446,12 @@
           <!-- ZONES INFÉRIEURES SUR 2 LIGNES ("ZONE" EN LIGNE 1) ALIGNÉES À GAUCHE -->
           <div class="zone-header-grid" style="margin-top:8px;">
             <div style="grid-column: 1 / 4; color:#f87171; text-align:left;" class="zone-two-line">
-              <span>◂ ZONE</span>
+              <span>◂ ZONE ${!isPatrimoine ? '<strong style="background:rgba(220,38,38,0.18);color:#fca5a5;border:1px solid #f87171;padding:1px 5px;border-radius:4px;font-size:7.2px;margin-left:3px;letter-spacing:0.06em;">NO-GO</strong>' : ''}</span>
               <span style="white-space:nowrap;">DE DOUBLE CRASH</span>
             </div>
             <div></div>
             <div style="grid-column: 5 / 8; color:#a1a1aa; text-align:left;" class="zone-two-line">
-              <span>ZONE ▸</span>
+              <span>ZONE ${!isPatrimoine ? '<strong style="background:rgba(220,38,38,0.18);color:#fca5a5;border:1px solid #f87171;padding:1px 5px;border-radius:4px;font-size:7.2px;margin-left:3px;letter-spacing:0.06em;">NO-GO</strong>' : ''} ▸</span>
               <span style="white-space:nowrap;">${isPatrimoine ? "MIRAGE" : "DE SURVIE"}</span>
             </div>
           </div>

@@ -13,7 +13,7 @@
       if (appState.energieSub === "facture") {
         return {
           ...cam,
-          displayTitle: "CAM FACTURE D'ÉNERGIE",
+          displayTitle: "TCV FACTURE D'ÉNERGIE",
           subtitle: "consommation réelle, tarifs, indexation & dérives de facture",
           minDay: 41,
           maxDay: 89,
@@ -31,19 +31,27 @@
       }
       return {
         ...cam,
-        displayTitle: "CAM INSTALLATION",
-        subtitle: "chauffage, ventilation, pompes & régulation",
+        displayTitle: "TCV ÉNERGIE",
+        subtitle: "enveloppe, chauffage, clim, ECS, éclairage, ventilation & auxiliaires",
         minDay: 38,
         maxDay: 84,
-        tcvs: ["VENTILATION", "POMPES", "COMPTEURS", "EAU CHAUDE", "ÉCLAIRAGE", "HORAIRES", "SOLAIRE"],
+        tcvs: [
+          "ENVELOPPE BÂTIMENT",
+          "CHAUFFAGE",
+          "CLIMATISATION",
+          "EAU CHAUDE SANITAIRE",
+          "ÉCLAIRAGE",
+          "VENTILATION",
+          "AUXILIAIRES"
+        ],
         tcvSubs: [
-          "Débits d'air hygiéniques et récupération de chaleur",
-          "Circulateurs, équilibrage hydraulique et pertes de charge",
-          "Sous-comptage réel par zone et détection des dérives",
-          "Production, bouclage et pertes de stockage sanitaire",
-          "Puissance installée, gestion de présence et lumière naturelle",
-          "Programmation horaire alignée sur l'occupation effective",
-          "Autoproduction photovoltaïque et autoconsommation sur site"
+          "Isolation, ponts thermiques et étanchéité à l'air du bâti",
+          "Production, distribution, émission et régulation thermique",
+          "Refroidissement, confort d'été et efficacité des systèmes",
+          "Production, stockage, bouclage et débits sanitaires",
+          "Puissance installée, LED, présence et lumière naturelle",
+          "Renouvellement d'air hygiénique et récupération de chaleur",
+          "Pompes, circulateurs, ventilateurs et consommations de veille"
         ]
       };
     }
@@ -69,8 +77,8 @@
       const isPeb = cam.id === "peb";
       const lib = isPeb ? CAM_DISC_LIBRARIES[appState.pebRegion] : CAM_DISC_LIBRARIES.teha;
       const rings = lib.rings;
-      const cx = 500, cy = 500, rCore = 110, rOuter = 476, rBezel = 488, sectorAngle = 360 / 7, startOffset = -90 - sectorAngle / 2;
-      const coreLabel = isPeb ? lib.coreTitle : (cam.displayTitle || `CAM ${cam.initial}${cam.rest}`);
+      const cx = 500, cy = 500, rCore = 110, rOuter = 476, rBezel = 488, numSectors = Math.max(1, cam.tcvs.length), sectorAngle = 360 / numSectors, startOffset = -90 - sectorAngle / 2;
+      const coreLabel = isPeb ? 'DISQUE PEB' : (cam.displayTitle || `TCV ${cam.initial}${cam.rest}`);
 
       let defs = `<defs>
         <clipPath id="core-circle-clip"><circle cx="${cx}" cy="${cy}" r="${rCore}" /></clipPath>
@@ -162,6 +170,7 @@
             ${isPtSelected ? `<circle class="pt-active-ring" cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${(nodeRadiusPt + 6).toFixed(1)}" fill="none" stroke="#ffffff" stroke-width="2" />` : ''}
             <circle class="pt-halo" cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${(nodeRadiusPt + 5).toFixed(1)}" fill="${ring.glowColor || '#ffffff'}" opacity="0" />
             <circle cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${nodeRadiusPt}" fill="${fillAttr}" stroke="rgba(255, 255, 255, 0.9)" stroke-width="1.3" />
+            <text x="${pos.x.toFixed(2)}" y="${(pos.y + 3.0).toFixed(2)}" text-anchor="middle" font-size="7.2" pointer-events="none" style="user-select:none;">🔒</text>
             <text fill="url(#metallic-black-ink)" font-family="Inter, JetBrains Mono, sans-serif" font-size="${labelFontSize}" font-weight="200" letter-spacing="0.8" style="text-rendering: geometricPrecision;">
               <textPath href="#pt-arc-${idx}-${rIdx}" startOffset="${reverseLabel ? '100%' : '0%'}" text-anchor="${reverseLabel ? 'end' : 'start'}">${ptCode}</textPath>
             </text>
@@ -179,7 +188,7 @@
 
       let coreMarkup = `<circle cx="${cx}" cy="${cy}" r="${rCore}" fill="#05070b" stroke="rgba(235, 210, 139, 0.82)" stroke-width="1.6" />
         <text x="${cx}" y="${cy - 4}" text-anchor="middle" fill="#ebd28b" font-family="Cinzel, serif" font-size="16" font-weight="700" letter-spacing="1.4">${coreLabel}</text>
-        <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">7 TCV · 6 Altitudes</text>`;
+        <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#94a3b8" font-family="Inter, sans-serif" font-size="11">${numSectors} Leviers · 6 Altitudes</text>`;
 
       if (isPeb) {
         coreMarkup = `<g clip-path="url(#core-circle-clip)" pointer-events="none">
@@ -199,16 +208,483 @@
       </svg>`;
     }
 
+    window.v207SubUnlocked = window.v207SubUnlocked || false;
+    window.v207PointClicked = window.v207PointClicked || false;
     function selectDiscNode(ev, tcvIdx, ringIdx) {
       if (ev) ev.stopPropagation();
       appState.selectedTcvIdx = tcvIdx;
       appState.selectedAltitudeIdx = Math.min(ringIdx, 5);
+      window.v207PointClicked = true;
       renderCockpit();
     }
+    window.v207ToggleSubDemo = function () {
+      window.v207SubUnlocked = !window.v207SubUnlocked;
+      renderCockpit();
+    };
 
     function openZoomDiscModal() {
       openFocusView({ type: "disc_zoom", returnMode: appState.cockpitMode });
     }
+
+
+    // ===== V203 · PROTOTYPE TCV EAU CHAUDE (ECS) : 6 MODÈLES UNIVERSELS + 4 CALCULATEURS (PICAM / GICAM / DICAM / VICAM) =====
+    window.v203EcsState = window.v203EcsState || {
+      targetIdx: 4, // G5 par défaut
+      openCalc: { mIdx: 0, key: "PICAM" },
+      showSixRings: false,
+      models: [
+        {
+          id: "besoins",
+          code: "#1",
+          title: "Réduction des besoins",
+          sub: "Étanchéité, ponts thermiques & juste dimensionnement du ballon",
+          complement: "Mousseurs économes, mitigeurs thermostatiques et recalibrage du volume utile (éviter un ballon surdimensionné).",
+          coherence: "Réduit aussi la puissance appelée sur le tableau électrique et les pertes de stockage.",
+          room: "Salle 2 — Experts Énergie",
+          refMaxLoss: 950,
+          calcs: {
+            PICAM: { active: true,  label: "Pertes actuelles",   inputs: [["Volume ballon (L)", 300], ["Volume utile réel (L)", 180], ["Prix kWh (€)", 0.28]], fn: (a,b,c) => Math.round(Math.max(0, a - b) * 3.8 * c) },
+            GICAM: { active: true,  label: "Gains potentiels",   inputs: [["Économie eau (m³/an)", 28], ["Prix eau+énergie (€/m³)", 9.5], ["Mitigeurs à poser", 4]], fn: (a,b,c) => Math.round(a * b) },
+            DICAM: { active: false, label: "Pertes évitées",     inputs: [["Dérive débit (%)", 15], ["Coût ECS/an (€)", 1400], ["Mois/an", 12]], fn: (a,b,c) => Math.round(b * (a/100)) },
+            VICAM: { active: false, label: "Victoires cumulées", inputs: [["Durée de vie gagnée (ans)", 3], ["Coût remplacement (€)", 1800], ["Nb logements", 1]], fn: (a,b,c) => Math.round((a * b / 12) * c) }
+          }
+        },
+        {
+          id: "production",
+          code: "#2",
+          title: "Rendement de production",
+          sub: "Efficacité du générateur ECS à la source (boiler élec. vs PAC / thermo.)",
+          complement: "Remplacement d’un boiler résistance (COP 1) par un chauffe-eau thermodynamique ou couplage PAC (COP 2,8 à 3,5).",
+          coherence: "Vérifier l’acoustique et l’extraction d’air (ne pas refroidir un volume chauffé).",
+          room: "Salle 2 — Experts Énergie",
+          refMaxLoss: 1400,
+          calcs: {
+            PICAM: { active: true,  label: "Pertes actuelles",   inputs: [["Conso ECS (kWh/an)", 3800], ["COP actuel", 1.0], ["Prix kWh (€)", 0.30]], fn: (a,b,c) => Math.round(Math.max(0, (a/Math.max(0.5,b) - a/3.0)) * c) },
+            GICAM: { active: true,  label: "Gains potentiels",   inputs: [["Conso ECS (kWh/an)", 3800], ["COP cible", 3.0], ["Prix kWh (€)", 0.30]], fn: (a,b,c) => Math.round(Math.max(0, (a - a/Math.max(1,b))) * c) },
+            DICAM: { active: false, label: "Pertes évitées",     inputs: [["Surcoût tarif annuel (€)", 260], ["Risque panne (€)", 180], ["Nb unités", 1]], fn: (a,b,c) => Math.round((a + b) * c) },
+            VICAM: { active: false, label: "Victoires cumulées", inputs: [["Prime verte (€)", 700], ["Horizon (ans)", 5], ["Gain PEB (€/an)", 120]], fn: (a,b,c) => Math.round(a/Math.max(1,b) + c) }
+          }
+        },
+        {
+          id: "distribution",
+          code: "#3",
+          title: "Rendement de distribution",
+          sub: "Calorifugeage, coudes, fuites & pertes de charge sur la boucle",
+          complement: "Isoler 100 % des tuyaux chauds (murs/caves), raccourcir les bras morts et équilibrer la boucle ECS (en humain : délégation & frictions).",
+          coherence: "Évite la surchauffe des gaines techniques et les risques de légionellose par refroidissement.",
+          room: "Salle 2 — Experts Énergie",
+          refMaxLoss: 1100,
+          calcs: {
+            PICAM: { active: true,  label: "Pertes actuelles",   inputs: [["Longueur non isolée (m)", 18], ["Perte (€/m·an)", 32], ["Vannes nues (nb)", 4]], fn: (a,b,c) => Math.round(a * b + c * 24) },
+            GICAM: { active: false, label: "Gains potentiels",   inputs: [["Longueur à isoler (m)", 18], ["Gain €/m·an", 28], ["Coût isolant (€)", 290]], fn: (a,b,c) => Math.round(a * b) },
+            DICAM: { active: true,  label: "Pertes évitées",     inputs: [["Déperdition cave (%)", 22], ["Facture ECS (€/an)", 1400], ["Mois chauffe", 12]], fn: (a,b,c) => Math.round(b * (a/100)) },
+            VICAM: { active: false, label: "Victoires cumulées", inputs: [["Confort attente (sec)", 25], ["Eau gaspillée (€/an)", 110], ["Nb logements", 1]], fn: (a,b,c) => Math.round(b * c) }
+          }
+        },
+        {
+          id: "regulation",
+          code: "#4",
+          title: "Régulation et automatisation",
+          sub: "Programmation horaire, consigne & arrêt nocturne bouclage",
+          complement: "Horloge sur le circulateur ECS, consigne adaptée et suivi automatisé des températures.",
+          coherence: "Travailler avec #5 Optimisation et le tarif bi-horaire / PV.",
+          room: "Salle 2 — Experts Énergie",
+          refMaxLoss: 750,
+          calcs: {
+            PICAM: { active: true,  label: "Pertes actuelles",   inputs: [["Heures bouclage / j", 24], ["Heures utiles / j", 10], ["Coût horaire/an (€)", 18]], fn: (a,b,c) => Math.round(Math.max(0, a - b) * c) },
+            GICAM: { active: false, label: "Gains potentiels",   inputs: [["Heures coupées / j", 14], ["Éco kWh/an", 950], ["Prix kWh (€)", 0.28]], fn: (a,b,c) => Math.round(b * c) },
+            DICAM: { active: false, label: "Pertes évitées",     inputs: [["Surchauffe (°C)", 5], ["Facture ECS (€/an)", 1200], ["% / °C", 3]], fn: (a,b,c) => Math.round(b * (a * c / 100)) },
+            VICAM: { active: false, label: "Victoires cumulées", inputs: [["Alertes fuites (€/an)", 240], ["Nb capteurs", 2], ["Valorisation (€/an)", 90]], fn: (a,b,c) => Math.round(a + c) }
+          }
+        },
+        {
+          id: "optimisation",
+          code: "#5",
+          title: "Optimisation",
+          sub: "Plages horaires, occupation, anticipation & tarifs creux / PV",
+          complement: "Aligner la chauffe ECS sur les heures de présence réelle, le tarif bi-horaire ou les pics de production solaire.",
+          coherence: "Fonctionne en tandem avec #4 Régulation et #7 Stockage et inertie pour ne pas chauffer à vide.",
+          room: "Salle 2 — Experts Énergie",
+          refMaxLoss: 800,
+          calcs: {
+            PICAM: { active: true,  label: "Pertes actuelles",   inputs: [["Chauffe hors créneau (%)", 30], ["Facture ECS (€/an)", 1400], ["Écart tarif (€/kWh)", 0.08]], fn: (a,b,c) => Math.round(b * (a/100) * 0.6) },
+            GICAM: { active: true,  label: "Gains potentiels",   inputs: [["kWh décalés / an", 1800], ["Écart tarif (€/kWh)", 0.11], ["Bonus PV (€/an)", 95]], fn: (a,b,c) => Math.round(a * b + c) },
+            DICAM: { active: false, label: "Pertes évitées",     inputs: [["Heures pointes / j", 4], ["Surcoût pointe (€/an)", 220], ["Nb logements", 1]], fn: (a,b,c) => Math.round(b * c) },
+            VICAM: { active: false, label: "Victoires cumulées", inputs: [["Auto-consommation (+%)", 18], ["Facture élec. (€/an)", 1600], ["Horizon (ans)", 5]], fn: (a,b,c) => Math.round(b * (a/100) * 0.5) }
+          }
+        },
+        {
+          id: "naturel",
+          code: "#6",
+          title: "Énergies gratuites",
+          sub: "Préchauffage solaire thermique ou couplage photovoltaïque",
+          complement: "Panneaux solaires thermiques ou routeur PV dirigeant le surplus vers le ballon ECS en journée.",
+          coherence: "Nécessite un stockage (#7) et une bonne orientation toiture (voir Disque Brique / Salle 1).",
+          room: "Salle 2 — Experts Énergie",
+          refMaxLoss: 850,
+          calcs: {
+            PICAM: { active: false, label: "Pertes actuelles",   inputs: [["Surplus PV perdu (kWh)", 1400], ["Prix kWh acheté (€)", 0.30], ["Taux perte (%)", 100]], fn: (a,b,c) => Math.round(a * b * (c/100)) },
+            GICAM: { active: true,  label: "Gains potentiels",   inputs: [["Couverture solaire (%)", 45], ["Facture ECS (€/an)", 1400], ["Bonus auto (%)", 10]], fn: (a,b,c) => Math.round(b * (a/100)) },
+            DICAM: { active: false, label: "Pertes évitées",     inputs: [["Exposition hausse (%)", 8], ["Facture ECS (€/an)", 1400], ["Horizon (ans)", 5]], fn: (a,b,c) => Math.round(b * (a/100)) },
+            VICAM: { active: false, label: "Victoires cumulées", inputs: [["Revenu autocons. (€/an)", 380], ["Prime PV/solaire (€)", 900], ["Horizon (ans)", 6]], fn: (a,b,c) => Math.round(a + b/Math.max(1,c)) }
+          }
+        },
+        {
+          id: "stockage",
+          code: "#7",
+          title: "Stockage et inertie",
+          sub: "Ballon tampon, stratification & réserve d’énergie utile",
+          complement: "Isolation renforcée du ballon, bonne stratification thermique et capacité tampon pour absorber le surplus solaire/PAC.",
+          coherence: "Conditionne la rentabilité des énergies gratuites (#6) et évite les démarrages répétés du générateur (#1/#2).",
+          room: "Salle 2 — Experts Énergie",
+          refMaxLoss: 900,
+          calcs: {
+            PICAM: { active: true,  label: "Pertes actuelles",   inputs: [["Pertes statiques (W)", 110], ["Heures / an", 8760], ["Prix kWh (€)", 0.28]], fn: (a,b,c) => Math.round((a / 1000) * b * c) },
+            GICAM: { active: true,  label: "Gains potentiels",   inputs: [["Surplus stocké (kWh/an)", 1200], ["Prix kWh évité (€)", 0.28], ["Bonus tampon (€/an)", 80]], fn: (a,b,c) => Math.round(a * b + c) },
+            DICAM: { active: false, label: "Pertes évitées",     inputs: [["Cycles évités (%)", 25], ["Usure générateur (€/an)", 240], ["Nb ballons", 1]], fn: (a,b,c) => Math.round(b * (a/100) * c) },
+            VICAM: { active: false, label: "Victoires cumulées", inputs: [["Autonomie gagnée (h)", 12], ["Prime isolation (€)", 350], ["Horizon (ans)", 5]], fn: (a,b,c) => Math.round(a * 12 + b/Math.max(1,c)) }
+          }
+        },
+        {
+          id: "coherence",
+          code: "#8",
+          title: "Cohérence inter-systèmes",
+          sub: "Effet domino entre ECS, chauffage, ventilation & PEB",
+          complement: "Aligner le dimensionnement ECS avec le bouquet d’isolation (Enveloppe) et la régulation globale.",
+          coherence: "Un changement de générateur ECS isolé sans vérifier la ventilation ou la PEB déplace la perte.",
+          room: "Salle 3 — Experts PEB",
+          refMaxLoss: 650,
+          calcs: {
+            PICAM: { active: true,  label: "Pertes actuelles",   inputs: [["Travaux mal séquencés (€)", 350], ["Impact PEB (€/an)", 180], ["Nb conflits", 1]], fn: (a,b,c) => Math.round((a + b) * c) },
+            GICAM: { active: false, label: "Gains potentiels",   inputs: [["Synergie bouquet (€/an)", 260], ["Prime cumulée (€)", 600], ["Horizon (ans)", 4]], fn: (a,b,c) => Math.round(a + b/Math.max(1,c)) },
+            DICAM: { active: false, label: "Pertes évitées",     inputs: [["Reprise chantier (€)", 1200], ["Horizon (ans)", 5], ["Risque (%)", 35]], fn: (a,b,c) => Math.round((a/Math.max(1,b)) * (c/100)) },
+            VICAM: { active: false, label: "Victoires cumulées", inputs: [["Gain valeur verte (€)", 4500], ["Horizon (ans)", 10], ["Loyer+ (€/an)", 240]], fn: (a,b,c) => Math.round(a/Math.max(1,b) + c) }
+          }
+        },
+        {
+          id: "cogeneration",
+          code: "#9",
+          title: "Cogénération",
+          sub: "Valoriser deux énergies utiles (chaleur + électricité) d’un seul effort",
+          complement: "Micro-cogénération sur gros besoins collectifs ou récupération de chaleur fatale (air extrait VMC, local technique) vers l’ECS.",
+          coherence: "Rentable uniquement avec un profil de charge régulier et un stockage (#7) adapté.",
+          room: "Salle 2 — Experts Énergie",
+          refMaxLoss: 1000,
+          calcs: {
+            PICAM: { active: false, label: "Pertes actuelles",   inputs: [["Chaleur fatale perdue (kWh)", 2200], ["Prix kWh (€)", 0.24], ["Taux perte (%)", 100]], fn: (a,b,c) => Math.round(a * b * (c/100)) },
+            GICAM: { active: false, label: "Gains potentiels",   inputs: [["Chaleur récupérée (kWh/an)", 1600], ["Élec. coproduite (€/an)", 280], ["Prix kWh (€)", 0.22]], fn: (a,b,c) => Math.round(a * c + b) },
+            DICAM: { active: false, label: "Pertes évitées",     inputs: [["Surcoût double usage (€)", 190], ["Mois actifs", 10], ["Nb logements", 1]], fn: (a,b,c) => Math.round(a * c) },
+            VICAM: { active: false, label: "Victoires cumulées", inputs: [["Auto-production (€/an)", 420], ["Prime cogé (€)", 1500], ["Horizon (ans)", 8]], fn: (a,b,c) => Math.round(a + b/Math.max(1,c)) }
+          }
+        },
+        {
+          id: "maintenance",
+          code: "#10",
+          badge: "Hors score PEB · Obligatoire à Bruxelles",
+          title: "Maintenance structurelle",
+          sub: "Hors score PEB (kWh/m².an) — mais contrôles périodiques obligatoires à Bruxelles",
+          complement: "Simplicité de conception & charge récurrente : gaz tous les 2 ans, mazout/combustibles solides chaque année, carnet d’entretien pour chauffage type 2, clim > 12 kW et ventilation combinée.",
+          coherence: "Formation : hors score PEB, mais impact direct sur les charges annuelles, la conformité légale bruxelloise, l’usure et la couverture assurance.",
+          room: "Salle 2 — Experts Énergie",
+          refMaxLoss: 700,
+          calcs: {
+            PICAM: { active: true,  label: "Pertes actuelles",   inputs: [["Entretien / contrôle (€/an)", 180], ["Pièces d’usure (€/an)", 110], ["Nb circuits", 1]], fn: (a,b,c) => Math.round((a + b) * c) },
+            GICAM: { active: false, label: "Gains potentiels",   inputs: [["Réduction charge (€/an)", 150], ["Système simplifié (ans)", 10], ["Coût évité / an (€)", 90]], fn: (a,b,c) => Math.round(a + c) },
+            DICAM: { active: false, label: "Pertes évitées",     inputs: [["Amende / risque (€)", 650], ["Baisse rendement (%)", 8], ["Facture ECS (€/an)", 1400]], fn: (a,b,c) => Math.round(c * (b/100)) },
+            VICAM: { active: false, label: "Victoires cumulées", inputs: [["Durée vie gagnée (ans)", 4], ["Coût remplacement (€)", 2200], ["Horizon (ans)", 12]], fn: (a,b,c) => Math.round((a * b) / Math.max(1, c)) }
+          }
+        }
+      ]
+    };
+
+    function v203PosInfo(idx) {
+      const codes = ["P1", "P2", "P3", "G4", "G5", "V6"];
+      const colors = ["#f87171", "#fb7185", "#fb923c", "#34d399", "#a3e635", "#fde047"];
+      const i = Math.max(0, Math.min(5, idx));
+      return { code: codes[i], color: colors[i], idx: i };
+    }
+
+    function v203CalcModel(m) {
+      const picamVal = m.calcs.PICAM.active ? m.calcs.PICAM.fn(...m.calcs.PICAM.inputs.map(x => Number(x[1]) || 0)) : 0;
+      const gicamVal = m.calcs.GICAM.active ? m.calcs.GICAM.fn(...m.calcs.GICAM.inputs.map(x => Number(x[1]) || 0)) : 0;
+      const dicamVal = m.calcs.DICAM.active ? m.calcs.DICAM.fn(...m.calcs.DICAM.inputs.map(x => Number(x[1]) || 0)) : 0;
+      const vicamVal = m.calcs.VICAM.active ? m.calcs.VICAM.fn(...m.calcs.VICAM.inputs.map(x => Number(x[1]) || 0)) : 0;
+
+      const totalLoss = picamVal + dicamVal;
+      const totalGain = gicamVal + vicamVal;
+      const ratio = Math.min(1, totalLoss / Math.max(1, m.refMaxLoss));
+
+      let posIdx = 5;
+      if (ratio >= 0.85) posIdx = 0;
+      else if (ratio >= 0.62) posIdx = 1;
+      else if (ratio >= 0.40) posIdx = 2;
+      else if (ratio >= 0.22) posIdx = 3;
+      else if (ratio >= 0.08) posIdx = 4;
+      else posIdx = 5;
+
+      return { picamVal, gicamVal, dicamVal, vicamVal, totalLoss, totalGain, posIdx };
+    }
+
+    window.v203ToggleCalc = function (mIdx, key) {
+      const st = window.v203EcsState;
+      if (st.openCalc && st.openCalc.mIdx === mIdx && st.openCalc.key === key) {
+        st.openCalc = null;
+      } else {
+        st.openCalc = { mIdx, key };
+      }
+      renderCockpit();
+    };
+
+    window.v203UpdateCalcInput = function (mIdx, key, inpIdx, val) {
+      const st = window.v203EcsState;
+      const calc = st.models[mIdx] && st.models[mIdx].calcs[key];
+      if (!calc) return;
+      calc.inputs[inpIdx][1] = Number(val) || 0;
+      calc.active = true;
+      renderCockpit();
+    };
+
+    window.v203ToggleCalcActive = function (mIdx, key) {
+      const st = window.v203EcsState;
+      const calc = st.models[mIdx] && st.models[mIdx].calcs[key];
+      if (!calc) return;
+      calc.active = !calc.active;
+      renderCockpit();
+    };
+
+    window.v203SetTarget = function (val) {
+      window.v203EcsState.targetIdx = Math.max(0, Math.min(5, Number(val) || 4));
+      renderCockpit();
+    };
+
+    window.v203ToggleSixRings = function () {
+      window.v203EcsState.showSixRings = !window.v203EcsState.showSixRings;
+      renderCockpit();
+    };
+
+    function v203BuildEcsPrototypeHtml() {
+      const st = window.v203EcsState;
+      const computed = st.models.map(m => v203CalcModel(m));
+      const grandLoss = computed.reduce((s, c) => s + c.totalLoss, 0);
+      const grandGain = computed.reduce((s, c) => s + c.totalGain, 0);
+      const avgPos = Math.round(computed.reduce((s, c) => s + c.posIdx, 0) / computed.length);
+      const weakestIdx = Math.min(...computed.map(c => c.posIdx));
+      const globalPosIdx = weakestIdx <= 1 ? Math.min(avgPos, 2) : avgPos;
+      const curP = v203PosInfo(globalPosIdx);
+      const tgtP = v203PosInfo(st.targetIdx);
+      const cappedByWeak = weakestIdx <= 1 && avgPos > 2;
+
+      return `
+        <div class="v203-ecs-wrap">
+          <div class="luxury-led-cavity" style="padding:12px 14px; border-radius:12px; border-color:rgba(56,189,248,0.52);">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:9px;">
+              <div>
+                <div style="font-size:11px; color:#f4d58d; letter-spacing:0.13em; text-transform:uppercase; font-weight:700;">
+                  PROTOTYPE · 04 EAU CHAUDE (ECS) — 10 MODÈLES DE PERFORMANCE &amp; 4 CALCULATEURS
+                </div>
+                <div style="font-size:9.8px; color:#bae6fd; margin-top:2px;">
+                  Chaque ligne associe un modèle universel, ce qui le complète et les calculateurs <strong>PICAM · GICAM · DICAM · VICAM</strong>.
+                </div>
+              </div>
+              <button type="button" class="v203-jump-btn" onclick="v203ToggleSixRings()">
+                ${st.showSixRings ? 'Masquer les 6 anneaux' : 'Voir les 6 anneaux F → A'}
+              </button>
+            </div>
+
+            <div class="v203-ecs-kpi-bar">
+              <div class="v203-ecs-kpi">
+                <div class="v203-ecs-kpi-lbl">Pertes calculées (PICAM+DICAM)</div>
+                <div class="v203-ecs-kpi-val" style="color:#fda4af;">-${fmt(grandLoss)} €/an</div>
+                <div style="font-size:8.5px; color:#94a3b8; font-family:'JetBrains Mono',monospace;">-${Math.round(grandLoss/365)} €/jour</div>
+              </div>
+              <div class="v203-ecs-kpi">
+                <div class="v203-ecs-kpi-lbl">Gains activables (GICAM+VICAM)</div>
+                <div class="v203-ecs-kpi-val" style="color:#bef264;">+${fmt(grandGain)} €/an</div>
+                <div style="font-size:8.5px; color:#94a3b8; font-family:'JetBrains Mono',monospace;">+${Math.round(grandGain/365)} €/jour</div>
+              </div>
+              <div class="v203-ecs-kpi">
+                <div class="v203-ecs-kpi-lbl">Position TCV calculée</div>
+                <div class="v203-ecs-kpi-val" style="color:${curP.color};">${curP.code} ${cappedByWeak ? '<span style="font-size:8px; color:#fb923c;">(plafonnée)</span>' : ''}</div>
+                <div style="font-size:8.5px; color:#94a3b8;">Maillon faible : <strong style="color:${v203PosInfo(weakestIdx).color};">${v203PosInfo(weakestIdx).code}</strong></div>
+              </div>
+              <div class="v203-ecs-kpi">
+                <div class="v203-ecs-kpi-lbl">Trajectoire visée</div>
+                <div style="display:flex; align-items:center; gap:5px;">
+                  <span style="color:${curP.color}; font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:800;">${curP.code}</span>
+                  <span style="color:#94a3b8;">→</span>
+                  <select onchange="v203SetTarget(this.value)" style="background:#071120; border:1px solid rgba(244,213,141,0.45); border-radius:5px; color:${tgtP.color}; font-family:'JetBrains Mono',monospace; font-size:12px; font-weight:800; padding:1px 4px; cursor:pointer;">
+                    ${[0,1,2,3,4,5].map(i => `<option value="${i}" ${i===st.targetIdx?'selected':''} style="background:#071120; color:#fff;">${v203PosInfo(i).code}</option>`).join("")}
+                  </select>
+                </div>
+                <div style="font-size:8.5px; color:#94a3b8;">Brief prêt pour la Salle 2</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="v203-ecs-head">
+            <div>1 · Modèle de performance</div>
+            <div>2 · Ce qui le complète &amp; Pilotage</div>
+            <div>3 · Calculateurs &amp; Verdict chiffré</div>
+          </div>
+
+          ${st.models.map((m, mIdx) => {
+            const c = computed[mIdx];
+            const p = v203PosInfo(c.posIdx);
+            const openKey = (st.openCalc && st.openCalc.mIdx === mIdx) ? st.openCalc.key : null;
+            const openObj = openKey ? m.calcs[openKey] : null;
+            const openVal = openObj ? (openKey === "PICAM" ? c.picamVal : openKey === "GICAM" ? c.gicamVal : openKey === "DICAM" ? c.dicamVal : c.vicamVal) : 0;
+
+            return `
+              <div class="v203-ecs-row">
+                <div class="v203-ecs-grid">
+                  <div style="display:flex; flex-direction:column; gap:4px;">
+                    <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span class="v203-pos-pill" style="color:${p.color}; background:rgba(2,6,15,0.9);">${m.code} · ${p.code}</span>${m.badge ? `<span class="v205-peb-badge">${m.badge}</span>` : ``}
+                      <strong style="font-size:11px; color:#f8fafc; line-height:1.25;">${m.title}</strong>
+                    </div>
+                    <div style="font-size:9.6px; color:#93c5fd; line-height:1.35;">${m.sub}</div>
+                  </div>
+
+                  <div style="display:flex; flex-direction:column; gap:4px;">
+                    <div style="font-size:9.6px; color:#e2e8f0; line-height:1.35;">${m.complement}</div>
+                    <div style="font-size:8.9px; color:#fbbf24; line-height:1.3;">⚠ ${m.coherence}</div>
+                    <div>
+                      <button type="button" onclick="if(window.v150OpenLoungeBookingModal){v150OpenLoungeBookingModal('online','${m.room.replace(/'/g, "\\'")} — ECS ${m.code}');}"
+                              style="padding:2px 7px; border-radius:999px; background:rgba(244,213,141,0.1); border:1px solid rgba(244,213,141,0.38); color:#fde68a; font-size:8px; cursor:pointer;">
+                        ${m.room} →
+                      </button>
+                    </div>
+                  </div>
+
+                  <div style="display:flex; flex-direction:column; gap:3px;">
+                    <div class="v203-calc-pills">
+                      ${["PICAM", "GICAM", "DICAM", "VICAM"].map(k => `
+                        <button type="button" class="v203-calc-btn ${openKey === k ? 'is-active' : ''}" onclick="v203ToggleCalc(${mIdx}, '${k}')">
+                          <span class="v203-led ${m.calcs[k].active ? 'is-on' : ''}"></span>${k}
+                        </button>
+                      `).join("")}
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:9px; padding:0 2px;">
+                      <span style="color:#fda4af;">Perte: -${fmt(c.totalLoss)} €/an</span>
+                      <span style="color:#bef264;">Gain: +${fmt(c.totalGain)} €/an</span>
+                    </div>
+                  </div>
+                </div>
+
+                ${openObj ? `
+                  <div class="v203-drawer">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+                      <strong style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#7dd3fc;">
+                        ${openKey} · ${openObj.label} (${m.title})
+                      </strong>
+                      <div style="display:flex; align-items:center; gap:6px;">
+                        <button type="button" onclick="v203ToggleCalcActive(${mIdx}, '${openKey}')"
+                                style="padding:2px 8px; border-radius:999px; font-family:'JetBrains Mono',monospace; font-size:8px; font-weight:700; cursor:pointer;
+                                       border:1px solid ${openObj.active ? '#84cc16' : '#64748b'}; background:${openObj.active ? 'rgba(132,204,22,0.2)' : 'rgba(15,23,42,0.8)'}; color:${openObj.active ? '#bef264' : '#cbd5e1'};">
+                          ${openObj.active ? '● Actif dans le total' : '○ Ignoré (cliquer pour activer)'}
+                        </button>
+                        <button type="button" onclick="v203ToggleCalc(${mIdx}, '${openKey}')" style="background:transparent; border:none; color:#94a3b8; cursor:pointer; font-size:11px;">✕</button>
+                      </div>
+                    </div>
+
+                    <div class="v203-drawer-inputs">
+                      ${openObj.inputs.map((inp, ii) => `
+                        <label>
+                          ${inp[0]}
+                          <input type="number" step="any" value="${inp[1]}" onchange="v203UpdateCalcInput(${mIdx}, '${openKey}', ${ii}, this.value)" />
+                        </label>
+                      `).join("")}
+                    </div>
+
+                    <div class="v203-ticket">
+                      <span style="color:#cbd5e1;">Ticket chiffré <strong style="color:#f4d58d;">${openKey}</strong> :</span>
+                      <span style="color:${(openKey==='PICAM'||openKey==='DICAM') ? '#fda4af' : '#bef264'}; font-weight:800; font-size:10.5px;">
+                        ${(openKey==='PICAM'||openKey==='DICAM') ? '-' : '+'}${fmt(openVal)} €/an · ${(openKey==='PICAM'||openKey==='DICAM') ? '-' : '+'}${Math.round(openVal/365)} €/j
+                      </span>
+                      <span style="color:#94a3b8;">Position modèle : <strong style="color:${p.color};">${p.code}</strong></span>
+                    </div>
+                  </div>
+                ` : ``}
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+
+    // ===== V207 · PANNEAU DES 10 MODÈLES DE PERFORMANCE POUR TOUS LES DISQUES (VERROUILLABLE PAR ABONNEMENT) =====
+    window.v207BuildModelsPanelHtml = function (effCam) {
+      const cam = effCam || getEffectiveCam(appState.cams[appState.selectedCamId] || appState.cams.energie);
+      const safeIdx = Math.min(appState.selectedTcvIdx || 0, Math.max(0, cam.tcvs.length - 1));
+      const levierName = cam.tcvs[safeIdx] || cam.tcvs[0] || "";
+      const rawSub = (cam.tcvSubs && cam.tcvSubs[safeIdx]) ? cam.tcvSubs[safeIdx] : "";
+      const levierSub = rawSub ? (rawSub.charAt(0).toUpperCase() + rawSub.slice(1).toLowerCase()) : "";
+      const discLabel = cam.displayTitle || (cam.id === "peb" ? "DISQUE PEB" : `TCV ${cam.initial}${cam.rest}`);
+      const altCode = (ALTITUDES_6[appState.selectedAltitudeIdx] && ALTITUDES_6[appState.selectedAltitudeIdx].code) ? ALTITUDES_6[appState.selectedAltitudeIdx].code : "CLASSE E";
+      const unlocked = !!window.v207SubUnlocked;
+
+      const modelsHtml = v203BuildEcsPrototypeHtml()
+        .replace(
+          "PROTOTYPE · 04 EAU CHAUDE (ECS) — 10 MODÈLES DE PERFORMANCE &amp; 4 CALCULATEURS",
+          `${discLabel} · 0${safeIdx + 1} ${levierName} — 10 MODÈLES DE PERFORMANCE`
+        )
+        .replace(
+          "Chaque ligne associe un modèle universel, ce qui le complète et les calculateurs <strong>PICAM · GICAM · DICAM · VICAM</strong>.",
+          `${levierSub || "Les 10 modèles universels appliqués à ce levier"} · Point actif : <strong>${altCode}</strong>.`
+        );
+
+      return `
+        <div class="v207-models-wrap">
+          <div class="v207-lock-bar ${unlocked ? 'is-unlocked' : ''}">
+            <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+              <span style="font-size:13px;">${unlocked ? '🔓' : '🔒'}</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; color:${unlocked ? '#bef264' : '#fde68a'}; letter-spacing:0.06em; text-transform:uppercase;">
+                ${unlocked ? 'Modèles débloqués (Accès Abonnement actif)' : 'Modèles de performance — Accessible par abonnement'}
+              </span>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+              ${!unlocked ? `
+                <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:3px 9px; font-size:8.2px;"
+                        onclick="if(typeof openPassDiagnosticModal==='function'){openPassDiagnosticModal('${discLabel} · ${levierName}');}">
+                  🔒 Débloquer par abonnement
+                </button>
+              ` : ''}
+              <button type="button" class="v203-jump-btn" style="padding:3px 8px; font-size:8px;" onclick="v207ToggleSubDemo()">
+                ${unlocked ? 'Verrouiller (aperçu client)' : 'Aperçu débloqué'}
+              </button>
+            </div>
+          </div>
+
+          <div class="v207-models-body ${unlocked ? '' : 'is-locked'}">
+            ${modelsHtml}
+            ${!unlocked ? `
+              <div class="v207-lock-overlay" onclick="if(typeof openPassDiagnosticModal==='function'){openPassDiagnosticModal('${discLabel} · ${levierName}');}">
+                <div class="v207-lock-card">
+                  <div style="font-size:26px; line-height:1;">🔒</div>
+                  <div style="font-family:'Cinzel',Georgia,serif; font-size:15px; color:#f4d58d; font-weight:700; letter-spacing:0.06em;">
+                    ${discLabel} · ${levierName}
+                  </div>
+                  <div style="font-size:11px; color:#e2e8f0; max-width:340px; line-height:1.45;">
+                    Les <strong>10 Modèles de Performance</strong> et les 4 calculateurs (<strong>PICAM · GICAM · DICAM · VICAM</strong>) de chaque point sont accessibles uniquement sur abonnement.
+                  </div>
+                  <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin-top:4px;">
+                    <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:6px 13px; font-size:9px;"
+                            onclick="event.stopPropagation(); if(typeof openPassDiagnosticModal==='function'){openPassDiagnosticModal('${discLabel} · ${levierName}');}">
+                      Voir l'abonnement →
+                    </button>
+                    <button type="button" class="v203-jump-btn" style="padding:6px 11px; font-size:8.6px;"
+                            onclick="event.stopPropagation(); v207ToggleSubDemo();">
+                      Tester (mode débloqué)
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    };
 
     function renderDiscZoomFocus(screen) {
       const cam = getEffectiveCam(appState.cams[appState.selectedCamId] || appState.cams.energie);
@@ -281,8 +757,36 @@
             </div>
           </div>
 
+${true ? `
+          <div style="display:flex; flex-direction:column; gap:11px;">
+            ${window.v207BuildModelsPanelHtml(cam)}
+            ${window.v203EcsState.showSixRings ? `
+              <div class="luxury-led-cavity" style="padding:13px 14px; border-radius:12px; display:flex; flex-direction:column; gap:7px;">
+                <div style="font-size:10px; font-weight:600; color:#f4d58d; letter-spacing:0.12em; text-transform:uppercase;">RÉFÉRENCE · LES 6 ANNEAUX (CLASSE F → CLASSE A)</div>
+                ${ALTITUDES_6.map((alt, idx) => {
+                  const m = altMultipliers[idx];
+                  const dMinLoss = Math.round(cam.minDay * m.lossRatio);
+                  const dMaxLoss = Math.round(cam.maxDay * m.lossRatio);
+                  return `<div class="alt-table-row ${idx === appState.selectedAltitudeIdx ? 'is-selected' : ''}" onclick="appState.selectedAltitudeIdx=${idx}; renderCockpit();">
+                    <strong class="elec-num" style="font-size:11px; color:${alt.tier==='gold'?'#fde047':alt.tier==='red'?'#f87171':'#34d399'};">${alt.code}</strong>
+                    <span class="elec-num" style="font-size:10px; color:${dMaxLoss>0?'#fda4af':'#34d399'};">${dMaxLoss>0?'-'+dMinLoss+' à -'+dMaxLoss+' €/j':'0 €/j'}</span>
+                    <span style="font-size:9.5px; color:#cbd5e1;">${alt.posture}</span>
+                    <span style="font-size:9px; color:#94a3b8;">${alt.buildingType}</span>
+                  </div>`;
+                }).join("")}
+              </div>
+            ` : ``}
+          </div>
+        ` : `
           <!-- DROITE : TABLEAU D'EXPLICATION DU CAM (LEVIER + 6 NIVEAUX) -->
           <div style="display:flex; flex-direction:column; gap:11px;">
+            ${(isEnergie && appState.energieSub !== "facture") ? `
+              <div style="display:flex; justify-content:flex-end;">
+                <button type="button" class="v203-jump-btn" onclick="appState.selectedTcvIdx=3; renderCockpit();">
+                  Ouvrir prototype Modèles + 4 Calculateurs : 04 EAU CHAUDE →
+                </button>
+              </div>
+            ` : ``}
             <div class="luxury-led-cavity" style="padding:14px 16px; border-radius:12px; border-color:rgba(125,211,252,0.5);">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
                 <span style="font-size:11px; color:#f4d58d; letter-spacing:0.14em; text-transform:uppercase;">
@@ -348,6 +852,7 @@
               }).join("")}
             </div>
           </div>
+`}
         </div>
       `;
     }
