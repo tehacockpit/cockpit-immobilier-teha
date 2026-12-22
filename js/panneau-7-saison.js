@@ -695,6 +695,8 @@
     }
 
     function closeModal() {
+      const _mc = document.getElementById("modalCardContent");
+      if (_mc) _mc.removeAttribute("style");
       document.getElementById("infoModal").classList.remove("is-open");
       if (appState.modalReturnSnapshot) {
         const snap = appState.modalReturnSnapshot;

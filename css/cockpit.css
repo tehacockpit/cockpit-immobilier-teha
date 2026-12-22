@@ -2533,8 +2533,7 @@
        V123 · PANNEAU DE SAISON — DESIGN ARCHITECTURAL & CADRAN COCKPIT
     ===================================================================== */
     .v123-season-shell {
-      padding: 18px;
-      background: #010307;
+      padding: 16px 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -3695,3 +3694,969 @@
       min-width: 0 !important;
       overflow: hidden;
     }
+
+/* ===== TEHA v23 · HOTSPOTS INTERACTIFS SUR LES 4 PLANCHES VALIDÉES ===== */
+.teha-v23-staff-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+@media (max-width: 980px) { .teha-v23-staff-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.teha-v23-staff-btn { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 8px 10px; gap: 2px; }
+.teha-v23-step { font-size: 7.8px; letter-spacing: 0.1em; text-transform: uppercase; color: #f4d58d; opacity: 0.92; }
+.teha-v23-label { font-size: 9.8px; font-weight: 700; color: #fff; line-height: 1.22; }
+.teha-v23-staff-btn.cockpit-lux-btn--gold .teha-v23-step,
+.teha-v23-staff-btn.cockpit-lux-btn--gold .teha-v23-label { color: #090b10 !important; }
+.teha-v23-board-card { padding: 12px; border-radius: 14px; border: 1px solid rgba(244,213,141,0.45); background: #05070c; display: flex; flex-direction: column; gap: 10px; }
+.teha-v23-board-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 11px; color: #e2e8f0; }
+.teha-v23-board-stage { position: relative; width: 100%; border-radius: 10px; overflow: hidden; border: 1px solid rgba(244,213,141,0.35); }
+.teha-v23-board-img { display: block; width: 100%; height: auto; }
+.teha-hs {
+  position: absolute;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.18s ease;
+}
+.teha-hs:hover {
+  border-color: rgba(244,213,141,0.88);
+  background: rgba(244,213,141,0.10);
+  box-shadow: 0 0 22px rgba(244,213,141,0.38), inset 0 0 12px rgba(244,213,141,0.14);
+}
+.teha-hs--gold {
+  border-color: rgba(244,213,141,0.52);
+  background: rgba(244,213,141,0.04);
+}
+.teha-hs-drawer {
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: rgba(8,14,26,0.96);
+  border: 1px solid rgba(244,213,141,0.35);
+}
+.teha-bn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: none;
+  flex-direction: column;
+  background: rgba(3,5,9,0.96);
+  backdrop-filter: blur(8px);
+  padding: 14px 18px 24px;
+  overflow-y: auto;
+}
+.teha-bn-overlay.is-open { display: flex; }
+.teha-bn-overlay-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(244,213,141,0.35);
+  margin-bottom: 10px;
+}
+
+/* ===== V24 LUXE · PANNEAU 6 — CAVITÉS LUMINEUSES BLEUES & ALTITUDE DÉCISIONNELLE ===== */
+.v24-p6-root {
+  padding: 14px 16px 18px;
+  background: #010307;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+.v24-hero-cavity {
+  border-radius: 14px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v24-hero-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.v24-kicker {
+  font-size: 8.5px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7dd3fc;
+  font-weight: 600;
+}
+.v24-title {
+  font-size: 13.5px;
+  color: #f8fafc;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.v24-badge {
+  font-size: 9px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(244,213,141,0.5);
+  background: rgba(2,6,16,0.85);
+}
+.v24-alt-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(147,197,253,0.28);
+  background: #020306;
+}
+.v24-alt-img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.v24-alt-hit {
+  position: absolute;
+  background: transparent;
+  border: 1.5px solid transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 6;
+  transition: all 0.18s ease;
+}
+.v24-alt-hit:hover,
+.v24-alt-hit.is-sel {
+  border-color: rgba(244,213,141,0.72);
+  box-shadow: 0 0 18px rgba(244,213,141,0.28);
+}
+.v24-alt-plaque-txt {
+  position: absolute;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  z-index: 4;
+  line-height: 1.05;
+}
+.v24-alt-plaque-txt--blk {
+  height: 3.4%;
+  color: #f8fafc;
+}
+.v24-alt-plaque-txt--blk strong {
+  font-size: clamp(7px, 0.78vw, 11px);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.v24-alt-plaque-txt--blk span {
+  font-size: clamp(5.5px, 0.56vw, 8px);
+  color: #f4d58d;
+  letter-spacing: 0.08em;
+}
+.v24-alt-plaque-txt--chip {
+  height: 3.8%;
+  font-family: "JetBrains Mono", monospace;
+  font-size: clamp(6px, 0.66vw, 9.5px);
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+}
+.v24-alt-plaque-txt--chip.is-gold { color: #1a1204; text-shadow: none; }
+.v24-alt-bottom-bands {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  display: grid;
+  grid-template-columns: 50% 33.3% 16.7%;
+  padding: 5px 0 6px;
+  background: linear-gradient(180deg, transparent 0%, rgba(2,4,8,0.85) 100%);
+  pointer-events: none;
+  z-index: 5;
+}
+.v24-band {
+  text-align: center;
+  font-size: clamp(7px, 0.74vw, 10px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e2e8f0;
+}
+.v24-band--red strong   { color: #fca5a5; }
+.v24-band--green strong { color: #6ee7b7; }
+.v24-band--gold strong  { color: #f4d58d; }
+.v24-alt-diag {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: rgba(2,8,22,0.82);
+  border: 1px solid rgba(147,197,253,0.24);
+}
+.v24-diag-label { font-size: 12px; font-weight: 600; margin-right: 8px; }
+.v24-diag-meta  { font-size: 9.5px; color: #94a3b8; }
+.v24-diag-text  { font-size: 11px; color: #e2e8f0; margin-top: 3px; line-height: 1.4; }
+.v24-diag-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.v24-diag-outcome { font-size: 10.5px; font-weight: 700; letter-spacing: 0.06em; }
+
+.v24-nav {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (max-width: 1100px) { .v24-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px)  { .v24-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.v24-nav-btn {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  padding: 7px 9px; gap: 2px;
+}
+.v24-nav-step { font-size: 7.4px; letter-spacing: 0.08em; text-transform: uppercase; color: #7dd3fc; }
+.v24-nav-lbl  { font-size: 9.2px; font-weight: 600; color: #f8fafc; line-height: 1.2; }
+.v24-nav-btn.cockpit-lux-btn--gold .v24-nav-step,
+.v24-nav-btn.cockpit-lux-btn--gold .v24-nav-lbl { color: #090b10 !important; }
+
+.v24-section-wrap {
+  display: flex; flex-direction: column; gap: 11px;
+}
+.v24-section-head {
+  text-align: center;
+  padding: 4px 8px 6px;
+}
+.v24-section-head h2 {
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #f4d58d;
+}
+.v24-section-head p {
+  font-size: 11px;
+  color: #cbd5e1;
+  margin-top: 2px;
+}
+.v24-grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.v24-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.v24-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 1060px) {
+  .v24-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v24-grid-3 { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .v24-grid-4, .v24-grid-2 { grid-template-columns: 1fr; }
+}
+.v24-col {
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.v24-col--center { justify-content: center; }
+.v24-col.is-hl-col { border-color: #f4d58d !important; box-shadow: 0 0 18px rgba(244,213,141,0.22); }
+.v24-col-head {
+  font-size: 9.8px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-align: center;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(147,197,253,0.22);
+}
+.v24-col-head.is-red   { color: #fca5a5; }
+.v24-col-head.is-green { color: #6ee7b7; }
+.v24-col-head.is-gold  { color: #f4d58d; }
+.v24-col-head.is-blue  { color: #7dd3fc; }
+.v24-subbox {
+  border-radius: 8px;
+  padding: 9px 10px;
+  border: 1px solid rgba(147,197,253,0.18);
+  background: rgba(2,6,16,0.68);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.16s ease;
+}
+.v24-subbox.is-red   { border-color: rgba(248,113,113,0.34); background: rgba(127,29,29,0.18); }
+.v24-subbox.is-green { border-color: rgba(52,211,153,0.34);  background: rgba(6,78,59,0.20); }
+.v24-subbox.is-gold  { border-color: rgba(244,213,141,0.38); background: rgba(180,138,40,0.12); }
+.v24-subbox.is-hl    { border-color: #f4d58d !important; box-shadow: 0 0 14px rgba(244,213,141,0.25); }
+.v24-clickable { cursor: pointer; }
+.v24-clickable:hover { border-color: rgba(244,213,141,0.65); }
+.v24-bt { font-size: 11px; font-weight: 600; color: #f8fafc; }
+.v24-bs { font-size: 9.8px; color: #cbd5e1; line-height: 1.35; }
+.v24-subkicker { font-size: 8.6px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #93c5fd; text-align: center; }
+.v24-micro { font-size: 9.2px; color: #94a3b8; line-height: 1.35; }
+.v24-tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; text-align: center; }
+.v24-tri > div { padding: 6px 4px; border-radius: 6px; border: 1px solid rgba(248,113,113,0.45); background: rgba(127,29,29,0.28); }
+.v24-tri strong { display: block; font-size: 13px; color: #fff; }
+.v24-tri span   { display: block; font-size: 7.5px; color: #fecaca; }
+.v24-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.v24-fmt-chip {
+  font-size: 8.6px; padding: 3px 7px; border-radius: 999px;
+  border: 1px solid rgba(147,197,253,0.28); background: rgba(2,8,22,0.8); color: #cbd5e1; cursor: pointer;
+}
+.v24-fmt-chip.is-on { border-color: #f4d58d; background: rgba(244,213,141,0.24); color: #fff; font-weight: 600; }
+.v24-slider { margin-bottom: 6px; }
+.v24-slider label { display: flex; justify-content: space-between; font-size: 9.6px; color: #e2e8f0; margin-bottom: 2px; }
+.v24-slider input[type="range"] { width: 100%; accent-color: #34d399; cursor: pointer; }
+.v24-scale-svg { width: 100%; max-width: 380px; margin: 0 auto; display: block; }
+.v24-recit { text-align: center; display: flex; flex-direction: column; gap: 5px; align-items: center; }
+.v24-status-pill {
+  padding: 5px 10px; border-radius: 7px; font-size: 9.6px; font-weight: 600; border: 1px solid transparent;
+}
+.v24-status-pill.is-red   { background: rgba(127,29,29,0.42); border-color: #f87171; color: #fecaca; }
+.v24-status-pill.is-green { background: rgba(6,78,59,0.45);   border-color: #34d399; color: #d1fae5; }
+.v24-status-pill.is-gold  { background: rgba(180,138,40,0.25); border-color: #f4d58d; color: #fef08a; }
+.v24-foot {
+  margin-top: auto; text-align: center; font-size: 8.8px; font-weight: 600;
+  padding: 5px 8px; border-radius: 6px; border: 1px solid transparent;
+}
+.v24-foot.is-red   { color: #fecaca; background: rgba(127,29,29,0.28); border-color: rgba(248,113,113,0.42); }
+.v24-foot.is-green { color: #a7f3d0; background: rgba(6,78,59,0.32);   border-color: rgba(52,211,153,0.42); }
+.v24-foot.is-gold  { color: #fef08a; background: rgba(180,138,40,0.2); border-color: rgba(244,213,141,0.5); }
+.v24-bat-strip { border-radius: 12px; padding: 11px 12px; }
+.v24-bat-grid  { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; }
+.v24-staff-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 1060px) { .v24-bat-grid { grid-template-columns: repeat(3, 1fr); } .v24-staff-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .v24-bat-grid, .v24-staff-grid { grid-template-columns: 1fr; } }
+.v24-bat-mini {
+  padding: 8px 9px; border-radius: 8px; background: rgba(2,8,22,0.8);
+  border: 1px solid rgba(147,197,253,0.22); display: flex; flex-direction: column; gap: 4px;
+}
+.v24-bat-mini input[type="range"] { width: 100%; accent-color: #34d399; cursor: pointer; }
+
+/* ===== V26 · CLASSES F→A COLORÉES, ATTITUDES MAJUSCULES, NATURE DES RÉSULTATS & MODÈLES MÉTALLIQUES ===== */
+.v24-alt-plaque-txt--blk {
+  height: 3.6%;
+  justify-content: center;
+}
+.v24-cls-big {
+  font-family: "Oswald", "Cinzel", "Inter", sans-serif;
+  font-size: clamp(8.5px, 1.05vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.v24-cls-f .v24-cls-big {
+  color: #991b1b;
+  text-shadow: 0 0 8px rgba(153,27,27,0.75);
+}
+.v24-cls-e .v24-cls-big {
+  color: #f87171;
+  text-shadow: 0 0 8px rgba(248,113,113,0.65);
+}
+.v24-cls-d .v24-cls-big {
+  color: #ea580c;
+  text-shadow: 0 0 8px rgba(234,88,12,0.65);
+}
+.v24-cls-c .v24-cls-big {
+  color: #059669;
+  text-shadow: 0 0 8px rgba(5,150,105,0.65);
+}
+.v24-cls-b .v24-cls-big {
+  color: #a3e635;
+  text-shadow: 0 0 8px rgba(163,230,53,0.65);
+}
+.v24-cls-a .v24-cls-big {
+  background: linear-gradient(180deg, #fff8d6 0%, #f5d061 38%, #d4a12a 72%, #9e731c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(244,213,141,0.75));
+}
+
+/* 2e bouton : Attitude décisionnelle en MAJUSCULES */
+.v24-alt-plaque-txt--att {
+  height: 3.9%;
+  font-family: "Inter", sans-serif;
+  font-size: clamp(6.2px, 0.72vw, 10.5px);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.85);
+}
+
+/* 3e bouton : 'nature des résultats' en petit, italique, noir + PERTE/GAIN/VICTOIRE en majuscules */
+.v24-alt-plaque-txt--res {
+  height: 4.1%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  line-height: 1.02;
+}
+.v24-res-kicker {
+  font-family: "Inter", sans-serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(4.6px, 0.44vw, 6.8px);
+  letter-spacing: 0.02em;
+  color: #0b0d12;
+  text-shadow: none;
+  text-transform: none;
+  line-height: 1;
+}
+.v24-res-val {
+  font-family: "Inter", sans-serif;
+  font-weight: 800;
+  font-size: clamp(6.2px, 0.72vw, 10.5px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.75);
+  line-height: 1.05;
+}
+.v24-alt-plaque-txt--res.is-gold .v24-res-val {
+  color: #140f03;
+  text-shadow: none;
+}
+
+/* Bandes du bas : 'Modèle de performance' juste au-dessus de la ligne lumineuse continue,
+   et POMPIER / ARCHITECTE / CHAMPION dans l'espace entre la ligne lumineuse et la ligne blanche discontinue */
+.v24-alt-bottom-bands {
+  background: none !important;
+  padding: 0 !important;
+}
+.v24-alt-bottom-bands--top {
+  top: 89.2%;
+  bottom: auto;
+}
+.v24-alt-bottom-bands--gap {
+  top: 93.4%;
+  bottom: auto;
+}
+.v24-band em {
+  font-family: "Cormorant Garamond", "Cinzel", Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(7.5px, 0.92vw, 13px);
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+.v24-band strong {
+  font-family: "Cinzel", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(7.5px, 0.88vw, 12.5px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.v24-band--red em,
+.v24-band--red strong {
+  background: linear-gradient(180deg, #fecaca 0%, #ef4444 45%, #991b1b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(220,38,38,0.6));
+}
+.v24-band--green em,
+.v24-band--green strong {
+  background: linear-gradient(180deg, #d1fae5 0%, #34d399 45%, #047857 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(16,185,129,0.6));
+}
+.v24-band--gold em,
+.v24-band--gold strong {
+  background: linear-gradient(180deg, #fffbeb 0%, #f5d061 45%, #b38424 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 7px rgba(244,213,141,0.7));
+}
+
+/* ===== V27 · CLASSES +GRANDES, "Nature des résultats" AU-DESSUS & LISIBLE, PLURIELS, MODÈLES CENTRÉS ===== */
+.v24-cls-big {
+  font-size: clamp(10.5px, 1.28vw, 18.5px) !important;
+  letter-spacing: 0.09em !important;
+}
+
+/* 3e bouton : 'Nature des résultats' placé AU-DESSUS sans coller à PERTES / GAINS / VICTOIRES */
+.v24-alt-plaque-txt--res {
+  height: 3.9% !important;
+  position: absolute !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: visible !important;
+}
+.v24-res-kicker {
+  position: absolute !important;
+  bottom: 100% !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  margin-bottom: 2px !important;
+  white-space: nowrap !important;
+  font-size: clamp(6.8px, 0.66vw, 9.6px) !important;
+  font-weight: 600 !important;
+  font-style: italic !important;
+  color: #0b0d12 !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+  padding: 0.5px 5px !important;
+  border-radius: 3px !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.15 !important;
+  text-shadow: none !important;
+  z-index: 6 !important;
+}
+.v24-res-val {
+  font-size: clamp(6.8px, 0.78vw, 11.2px) !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.09em !important;
+  line-height: 1 !important;
+}
+
+/* Centrage exact de POMPIER / ARCHITECTE / CHAMPION dans l'espace entre la ligne lumineuse (93.1%) et la ligne blanche discontinue (95.5%) */
+.v24-alt-bottom-bands--top {
+  top: 89.2% !important;
+  bottom: auto !important;
+  align-items: center !important;
+}
+.v24-alt-bottom-bands--gap {
+  top: 93.15% !important;
+  height: 2.35% !important;
+  bottom: auto !important;
+  display: grid !important;
+  grid-template-columns: 50% 33.3% 16.7% !important;
+  align-items: center !important;
+  justify-items: center !important;
+}
+.v24-alt-bottom-bands--gap .v24-band {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.v24-alt-bottom-bands--gap .v24-band strong {
+  font-size: clamp(6.8px, 0.82vw, 11.8px) !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  transform: translateY(-0.5px) !important;
+}
+
+/* ===== V28 · CLASSES FINES MÉTALLIQUES, SUPPRESSION "Nature des résultats", ALIGNEMENT EXACT POMPIER/ARCHITECTE/CHAMPION ===== */
+.v24-cls-big {
+  font-family: "Inter", "Cinzel", sans-serif !important;
+  font-size: clamp(8.5px, 0.96vw, 14px) !important;
+  font-weight: 200 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  line-height: 1 !important;
+}
+.v24-cls-f .v24-cls-big {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 50%, #7f1d1d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(153,27,27,0.55));
+}
+.v24-cls-e .v24-cls-big {
+  background: linear-gradient(180deg, #fecaca 0%, #f87171 50%, #dc2626 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(248,113,113,0.5));
+}
+.v24-cls-d .v24-cls-big {
+  background: linear-gradient(180deg, #fed7aa 0%, #ea580c 52%, #9a3412 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(234,88,12,0.5));
+}
+.v24-cls-c .v24-cls-big {
+  background: linear-gradient(180deg, #6ee7b7 0%, #059669 52%, #065f46 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(5,150,105,0.5));
+}
+.v24-cls-b .v24-cls-big {
+  background: linear-gradient(180deg, #ecfccb 0%, #a3e635 50%, #65a30d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 6px rgba(163,230,53,0.5));
+}
+.v24-cls-a .v24-cls-big {
+  background: linear-gradient(180deg, #fffdf2 0%, #f5d061 42%, #d4a12a 75%, #9e731c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 7px rgba(244,213,141,0.65));
+}
+
+/* 3e bouton : uniquement PERTES / GAINS / VICTOIRES parfaitement centré */
+.v24-alt-plaque-txt--res {
+  height: 3.9% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+.v24-res-val {
+  font-family: "Inter", sans-serif !important;
+  font-size: clamp(6.6px, 0.76vw, 11px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.09em !important;
+  line-height: 1 !important;
+}
+
+/* Labels POMPIER / ARCHITECTE / CHAMPION exactement sur l'axe vertical (95.44%) et centrés dans chaque intervalle des lignes blanches */
+.v24-alt-gap-labels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+}
+.v24-gap-word {
+  position: absolute;
+  top: 95.44%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 1;
+}
+.v24-gap-word strong {
+  font-family: "Cinzel", "Inter", sans-serif;
+  font-weight: 700;
+  font-size: clamp(6.2px, 0.74vw, 10.6px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* ===== V29 · PANNEAU 1 MIROIR — AJUSTEMENT DES LIBELLÉS BÂTIMENT DANS LE 3e BOUTON ===== */
+.v29-bld-res .v29-bld-val {
+  font-size: clamp(6.0px, 0.69vw, 10.1px) !important;
+  letter-spacing: 0.04em !important;
+  white-space: nowrap !important;
+}
+
+/* ===== V36 · POLICE MÉTALLIQUE FINE VERROUILLÉE + TEXTES EN BLANC (2e & 3e BOUTONS) — PANNEAU 1 & PANNEAU 6 ===== */
+.v24-alt-plaque-txt--blk .v24-cls-big,
+.v24-alt-plaque-txt--chip.v24-alt-plaque-txt--att,
+.v24-alt-plaque-txt--chip.v24-alt-plaque-txt--res,
+.v24-alt-plaque-txt--chip.v24-alt-plaque-txt--res .v24-res-val,
+.v24-alt-plaque-txt--chip.v24-alt-plaque-txt--res strong {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-weight: 300 !important;
+  font-style: normal !important;
+  text-transform: uppercase !important;
+  -webkit-font-smoothing: antialiased !important;
+  text-rendering: geometricPrecision !important;
+  line-height: 1.05 !important;
+  display: inline-block !important;
+}
+
+.v24-alt-plaque-txt--blk .v24-cls-big {
+  font-size: clamp(8.8px, 1.0vw, 14.5px) !important;
+  letter-spacing: 0.14em !important;
+  text-shadow: none !important;
+}
+
+.v24-alt-plaque-txt--chip.v24-alt-plaque-txt--att {
+  font-size: clamp(6.3px, 0.72vw, 10.4px) !important;
+  letter-spacing: 0.08em !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.v24-alt-plaque-txt--chip.v24-alt-plaque-txt--res {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.v24-alt-plaque-txt--chip.v24-alt-plaque-txt--res .v24-res-val {
+  font-size: clamp(6.5px, 0.74vw, 10.6px) !important;
+  letter-spacing: 0.08em !important;
+  font-weight: 300 !important;
+}
+
+.v24-alt-plaque-txt--chip.v24-alt-plaque-txt--res.v29-bld-res .v29-bld-val {
+  font-size: clamp(5.8px, 0.66vw, 9.6px) !important;
+  letter-spacing: 0.05em !important;
+  font-weight: 300 !important;
+}
+
+/* --- 2e ET 3e BOUTONS : TOUS EN BLANC MÉTALLIQUE FIN & NET (F → A, PANNEAU 1 & PANNEAU 6) --- */
+.v24-alt-plaque-txt--att,
+.v24-alt-plaque-txt--att.v31-clr-f,
+.v24-alt-plaque-txt--att.v31-clr-e,
+.v24-alt-plaque-txt--att.v31-clr-d,
+.v24-alt-plaque-txt--att.v31-clr-c,
+.v24-alt-plaque-txt--att.v31-clr-b,
+.v24-alt-plaque-txt--att.v31-clr-a,
+.v24-alt-plaque-txt--res .v24-res-val,
+.v24-alt-plaque-txt--res.v31-clr-f .v24-res-val,
+.v24-alt-plaque-txt--res.v31-clr-e .v24-res-val,
+.v24-alt-plaque-txt--res.v31-clr-d .v24-res-val,
+.v24-alt-plaque-txt--res.v31-clr-c .v24-res-val,
+.v24-alt-plaque-txt--res.v31-clr-b .v24-res-val,
+.v24-alt-plaque-txt--res.v31-clr-a .v24-res-val,
+.v24-alt-plaque-txt--res.is-gold.v31-clr-a .v24-res-val {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  filter: none !important;
+}
+
+/* --- 1re PLAQUE (CLASSE F → A) : CONSERVE SES COULEURS MÉTALLIQUES FINES --- */
+.v24-alt-plaque-txt--blk.v24-cls-f .v24-cls-big {
+  background: linear-gradient(180deg, #991b1b 0%, #6b0f0f 48%, #3b0404 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #6b0f0f !important;
+  filter: drop-shadow(0 0 1px rgba(220, 38, 38, 0.55)) !important;
+}
+.v24-alt-plaque-txt--blk.v24-cls-e .v24-cls-big {
+  background: linear-gradient(180deg, #ff7070 0%, #f04444 45%, #c81e1e 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #f04444 !important;
+  filter: drop-shadow(0 0.7px 0 rgba(40, 0, 0, 0.85)) !important;
+}
+.v24-alt-plaque-txt--blk.v24-cls-d .v24-cls-big {
+  background: linear-gradient(180deg, #f97316 0%, #c2410c 52%, #7c2d12 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #c2410c !important;
+  filter: drop-shadow(0 0.7px 0 rgba(255, 224, 185, 0.48)) !important;
+}
+.v24-alt-plaque-txt--blk.v24-cls-c .v24-cls-big {
+  background: linear-gradient(180deg, #10b981 0%, #047857 48%, #022c22 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #047857 !important;
+  filter: drop-shadow(0 0 1px rgba(16, 185, 129, 0.5)) !important;
+}
+.v24-alt-plaque-txt--blk.v24-cls-b .v24-cls-big {
+  background: linear-gradient(180deg, #ecfccb 0%, #bef264 38%, #84cc16 74%, #4d7c0f 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #a3e635 !important;
+  filter: drop-shadow(0 0.7px 0 rgba(20, 40, 0, 0.7)) !important;
+}
+.v24-alt-plaque-txt--blk.v24-cls-a .v24-cls-big {
+  background: linear-gradient(180deg, #fffdf0 0%, #ffe680 30%, #f5c518 65%, #c99200 100%) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: #f5c518 !important;
+  filter: drop-shadow(0 0.7px 0 rgba(60, 35, 0, 0.75)) !important;
+}
+
+/* ===== V37 · BOUTON (i) À CÔTÉ DE POMPIER / ARCHITECTE / CHAMPION (PANNEAU 1 & PANNEAU 6) ===== */
+.v37-gap-i {
+  pointer-events: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: clamp(10px, 1.05vw, 15px) !important;
+  height: clamp(10px, 1.05vw, 15px) !important;
+  margin-left: 5px !important;
+  border-radius: 50% !important;
+  background: rgba(5, 10, 20, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  font-family: Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 700 !important;
+  font-size: clamp(6.5px, 0.68vw, 9.5px) !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  vertical-align: middle !important;
+  flex-shrink: 0 !important;
+  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease !important;
+}
+.v37-gap-i--red {
+  border-color: rgba(248, 113, 113, 0.85) !important;
+  color: #fecaca !important;
+}
+.v37-gap-i--red:hover {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  transform: scale(1.12) !important;
+}
+.v37-gap-i--green {
+  border-color: rgba(52, 211, 153, 0.85) !important;
+  color: #a7f3d0 !important;
+}
+.v37-gap-i--green:hover {
+  background: #059669 !important;
+  color: #ffffff !important;
+  transform: scale(1.12) !important;
+}
+.v37-gap-i--gold {
+  border-color: rgba(244, 213, 141, 0.9) !important;
+  color: #fef08a !important;
+}
+.v37-gap-i--gold:hover {
+  background: #d4af37 !important;
+  color: #07090e !important;
+  transform: scale(1.12) !important;
+}
+
+/* V152 · Curseurs A1 -> A6 (style image_871800) */
+.studio-digital-cavity input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fef3c7;
+  border: 2.5px solid #0b0f17;
+  box-shadow: 0 0 0 1.5px #ebd28b, 0 0 10px rgba(235, 210, 139, 0.75);
+  cursor: pointer;
+}
+.studio-digital-cavity input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fef3c7;
+  border: 2.5px solid #0b0f17;
+  box-shadow: 0 0 0 1.5px #ebd28b, 0 0 10px rgba(235, 210, 139, 0.75);
+  cursor: pointer;
+}
+
+/* V154 · Grille simple dans le panneau à grillage bleu + cavité individuelle par Interrupteur Biochimique */
+.v154-switches-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding-top: 6px;
+}
+.v154-switch-cavity {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 13px 14px 12px;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.22s ease;
+  background: radial-gradient(92% 60% at 50% 0%, #06152c 0%, #020814 58%, #010308 100%);
+  border-top: 2px solid #000000;
+  border-left: 1.8px solid #000000;
+  border-right: 1px solid rgba(125, 211, 252, 0.34);
+  border-bottom: 1.2px solid rgba(125, 211, 252, 0.48);
+  box-shadow:
+    inset 0 9px 18px rgba(0, 0, 0, 0.96),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.90),
+    inset 0 1px 12px rgba(56, 189, 248, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.v154-switch-cavity::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 12%; right: 12%; height: 1.2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(125, 211, 252, 0.55) 30%, rgba(224, 242, 254, 0.9) 50%, rgba(125, 211, 252, 0.55) 70%, transparent 100%);
+  box-shadow: 0 1px 8px rgba(56, 189, 248, 0.55);
+  pointer-events: none;
+}
+.v154-switch-cavity.is-on {
+  background: radial-gradient(92% 60% at 50% 0%, rgba(20, 48, 16, 0.95) 0%, rgba(6, 18, 6, 0.98) 62%, #020803 100%);
+  border-top: 2px solid #000000;
+  border-left: 1.8px solid #000000;
+  border-right: 1px solid var(--sw-col, #a3e635);
+  border-bottom: 1.4px solid var(--sw-col, #a3e635);
+  box-shadow:
+    inset 0 8px 16px rgba(0, 0, 0, 0.92),
+    inset 0 1px 14px rgba(163, 230, 53, 0.18),
+    0 0 14px rgba(163, 230, 53, 0.22);
+}
+.v154-switch-cavity.is-on::before {
+  background: linear-gradient(90deg, transparent 0%, var(--sw-col, #a3e635) 50%, transparent 100%);
+  box-shadow: 0 1px 8px var(--sw-col, #a3e635);
+}
+@media (max-width: 1180px) {
+  .v154-switches-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .v154-switches-grid { grid-template-columns: 1fr; }
+}
+
+/* V157 · Cavités individuelles 100% opaques & lisses (sans aucune transparence sur la grille) */
+.v156-story-cavity {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 15px 15px 14px;
+  border-radius: 13px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+  /* 100% opaque (opacity: 1) pour masquer complètement le grillage du panneau parent */
+  opacity: 1;
+  background: #040914;
+  background-color: #040914;
+  background-image: none;
+  border-top: 2px solid #000000;
+  border-left: 1.8px solid #000000;
+  border-right: 1px solid rgba(125, 211, 252, 0.28);
+  border-bottom: 1.2px solid rgba(125, 211, 252, 0.42);
+  box-shadow:
+    inset 0 10px 20px rgba(0, 0, 0, 0.96),
+    inset 0 -3px 10px rgba(0, 0, 0, 0.90),
+    0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.v156-story-cavity > * {
+  position: relative;
+  z-index: 2;
+}
+.v156-story-cavity:not(.is-active) > * {
+  opacity: 0.62;
+}
+.v156-story-cavity::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 12%; right: 12%; height: 1.2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(125, 211, 252, 0.42) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 3;
+}
+.v156-story-cavity::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  /* Reflet vitré très léger style écran iPhone OLED (sans aucune grille) */
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 34%, transparent 52%);
+  pointer-events: none;
+  z-index: 1;
+}
+.v156-story-cavity.is-active {
+  opacity: 1;
+  border-top: 2px solid #000000;
+  border-left: 1.8px solid #000000;
+  border-right: 1px solid var(--st-col, #a3e635);
+  border-bottom: 1.5px solid var(--st-col, #a3e635);
+  box-shadow:
+    inset 0 9px 18px rgba(0, 0, 0, 0.90),
+    inset 0 1px 16px rgba(255, 255, 255, 0.06),
+    0 0 18px rgba(0, 0, 0, 0.85);
+}
+.v156-story-cavity.is-active::before {
+  background: linear-gradient(90deg, transparent 0%, var(--st-col, #a3e635) 50%, transparent 100%);
+  box-shadow: 0 1px 9px var(--st-col, #a3e635);
+}
+.v156-story-cavity.is-danger.is-active {
+  background: #22080a;
+  background-color: #22080a;
+}
+.v156-story-cavity.is-build.is-active {
+  background: #1f1706;
+  background-color: #1f1706;
+}
+.v156-story-cavity.is-conquest.is-active {
+  background: #0a2011;
+  background-color: #0a2011;
+}

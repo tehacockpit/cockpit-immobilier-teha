@@ -32,7 +32,7 @@
           num: "2",
           shortTitle: "PANNEAU DE LA<br/>CARTOGRAPHIE DES PERTES TEHA™",
           fullTitle: "PANNEAU DE LA CARTOGRAPHIE DES PERTES TEHA™",
-          subtitle: "Zones de pertes & Zone 5–6 · Résultat des trajectoires (CAM)",
+          subtitle: "Quadrant du Patrimoine (Ligne Énergie · Colonne Brique)",
           priceLabel: "0,68 €/jour · 250 €/an",
           cumulLabel: "",
           cockpitMode: "quadrants",
@@ -42,9 +42,9 @@
         {
           id: "cam",
           num: "3",
-          shortTitle: "PANNEAU DES<br/>CALCULATEURS TEHA™",
-          fullTitle: "PANNEAU DES CALCULATEURS TEHA™",
-          subtitle: "Calculateurs d'Angles Morts",
+          shortTitle: "PANNEAU DES<br/>MODÈLES DE PERFORMANCE TEHA™",
+          fullTitle: "PANNEAU DES MODÈLES DE PERFORMANCE TEHA™",
+          subtitle: "Modèles de performance & écarts (vs Classe A)",
           priceLabel: "1,37 €/jour · 500 €/an",
           cumulLabel: "",
           cockpitMode: "cams",
@@ -52,23 +52,11 @@
           benefits: "Relie chaque bien aux disques (Brique, PEB, Énergie, Facture…) pour chiffrer au centime près les pertes cachées."
         },
         {
-          id: "reflexion",
-          num: "4",
-          shortTitle: "PANNEAU DE<br/>LA CONVERSION TEHA™",
-          fullTitle: "PANNEAU DE LA CONVERSION TEHA™",
-          subtitle: "Conversion des pertes en enveloppe",
-          priceLabel: "1,37 €/jour · 500 €/an",
-          cumulLabel: "",
-          cockpitMode: "reflexion",
-          videoNote: "Capsule Tom · Comparer gains industrialisés vs pertes industrialisées",
-          benefits: "Simule le passage vers la Classe A, les coûts de travaux et le bilan net sur 1 an et 10 ans avant de s'engager."
-        },
-        {
           id: "connexion",
-          num: "5",
-          shortTitle: "PANNEAU DE<br/>LA CONNEXION TEHA™",
-          fullTitle: "PANNEAU DE LA CONNEXION TEHA™",
-          subtitle: "Mise en relation qualifiée & jargon décrypté",
+          num: "4",
+          shortTitle: "PANNEAU DES<br/>JARGONS &amp; DE VEILLE TEHA™",
+          fullTitle: "PANNEAU DES JARGONS & DE VEILLE TEHA™",
+          subtitle: "Décryptage du jargon, veille prix/tech/normes & connexion qualifiée",
           priceLabel: "2,74 €/jour · 1 000 €/an",
           cumulLabel: "",
           cockpitMode: "babel",
@@ -77,15 +65,27 @@
         },
         {
           id: "biopat",
-          num: "6",
-          shortTitle: "PANNEAU DU<br/>STAFF DES DÉCIDEURS TEHA™",
-          fullTitle: "PANNEAU DU STAFF DES DÉCIDEURS TEHA™",
-          subtitle: "Pilotage Bio-Patrimonial · 6 Batteries MEP, Pilot & Food, Pilot & Coffee",
-          priceLabel: "Offre Partenaire",
+          num: "5",
+          shortTitle: "PANNEAU DE<br/>PILOTER SES DÉCISIONS TEHA™",
+          fullTitle: "PILOTER SES DÉCISIONS",
+          subtitle: "Repérer sa zone · Charger ses batteries · Élever sa compétence · Tenir la Zone 5–6 avec le Double Staff",
+          priceLabel: "6,85 €/jour · 2 500 €/an",
           cumulLabel: "",
           cockpitMode: "genesis",
-          videoNote: "Capsule · Recharger ses 6 Batteries pour décider à froid",
-          benefits: "Programme séparé pour maintenir sa Ligne Énergie personnelle en Zone de Performance et de Conquête."
+          videoNote: "Capsule · Repérer sa zone, charger ses batteries et tenir la Zone 5–6",
+          benefits: "Repérer sa zone de décision (5–6), charger ses 6 Batteries MEP, élever sa compétence face aux 28 acteurs et activer le Double Staff."
+        },
+        {
+          id: "reflexion",
+          num: "6",
+          shortTitle: "PANNEAU DE<br/>LA CONVERSION TEHA™",
+          fullTitle: "PANNEAU DE LA CONVERSION TEHA™",
+          subtitle: "Conversion des pertes en enveloppe",
+          priceLabel: "1,37 €/jour · 500 €/an",
+          cumulLabel: "",
+          cockpitMode: "reflexion",
+          videoNote: "Capsule Tom · Comparer gains industrialisés vs pertes industrialisées",
+          benefits: "Une fois toutes les pertes identifiées, priorisez leur conversion vers la Classe A avant de rencontrer les experts."
         },
         {
           id: "engagement",
@@ -407,7 +407,7 @@
         if (!screen) return;
 
         if (panelId === "reflexion") {
-          if (heading) heading.textContent = "4. PANNEAU DE LA CONVERSION TEHA™ — PERTES, STATUT, POSITIONS CIBLES & RECOMMANDATIONS";
+          if (heading) heading.textContent = "6. PANNEAU DE LA CONVERSION TEHA™ — PERTES, STATUT, POSITIONS CIBLES & RECOMMANDATIONS";
           const rows = ensureV122ReflectionRows(p);
           const posOptions = ["A · B4", "B · B4", "C · B4", "C · B3", "D · B3", "E · B2", "F · B2", "G · B1"];
           const decOptions = ["E6 · C6", "E6 · C5", "E5 · C5", "E5 · C4", "E4 · C4", "E3 · C3", "E2 · C2", "E1 · C1"];
@@ -746,6 +746,7 @@
     window.v121RenderPanelHeader = function (panelsList, activeProp) {
       const hdr = document.getElementById("v121PanelHeader");
       if (!hdr || !panelsList) return;
+      window.v84LastPanelsRef = panelsList;
       const activeId = (window.v118State && window.v118State.activePanelId) || "revelation";
       const p = panelsList.find(x => x.id === activeId) || panelsList[0];
       const cleanCode = activeProp ? (activeProp.peb + "·" + activeProp.brique) : "F·B2";
@@ -761,7 +762,7 @@
             <div style="display:inline-grid; grid-template-columns:max-content; max-width:100%; margin-top:4px; gap:4px;">
               <div class="v121-panel-title" style="font-family:'Cinzel','Cormorant Garamond',Georgia,serif; font-size:22px; font-weight:700; letter-spacing:0.12em; line-height:1.18; background:linear-gradient(125deg,#a67819 0%,#e6c25b 24%,#fff8db 46%,#f4d58d 66%,#fffbeb 80%,#b38424 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 2px 12px rgba(244,213,141,0.38)); white-space:normal;">${p.fullTitle}</div>
               ${p.id === "biopat"
-                ? `<div class="v121-panel-desc" style="width:0; min-width:100%; font-size:14.5px; font-weight:400; line-height:1.32; color:#e0f2fe; letter-spacing:0.01em; text-align:left; text-transform:none;">Relier l'assiette, le café et le patrimoine</div>`
+                ? `<div class="v121-panel-desc" style="width:0; min-width:100%; font-size:14.5px; font-weight:400; line-height:1.32; color:#e0f2fe; letter-spacing:0.01em; text-align:left; text-transform:none;">Le Staff des Décideurs pour aligner ses Journées, ses Décisions et ses Bâtiments en Classe A</div>`
                 : `<div class="v121-panel-desc" style="width:0; min-width:100%; font-size:10.6px; font-weight:300; line-height:1.38; color:#cbd5e1; text-align:left;">${p.benefits}</div>`}
             </div>
           </div>
@@ -795,9 +796,10 @@
               </span>
             </button>
 
-            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold v125-cta-stacked" style="width:100%; padding:6px 10px !important; min-width:0; gap:1px; text-transform:none;" onclick="v121AddPanelAction('${p.id}')">
-              <span class="cta-line-main" style="font-family:'Inter',sans-serif; font-size:9px; font-weight:400 !important; letter-spacing:0.03em; text-transform:none;">${p.priceLabel.startsWith("Inclus") ? "Déjà inclus · Saison 2027" : "Accès Saison 2027"}</span>
-              <span class="cta-line-main" style="font-family:'Inter',sans-serif; font-size:9px; font-weight:400 !important; letter-spacing:0.02em; text-transform:none;"><span class="cta-line-price" style="font-family:'Inter',sans-serif; font-size:9.8px; font-weight:400 !important;">${p.priceLabel}</span></span>
+            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold v125-cta-stacked" style="width:100%; padding:6px 10px !important; min-width:0; gap:1.5px; text-transform:none;" onclick="v121AddPanelAction('${p.id}')">
+              <span class="cta-line-main" style="font-family:'Inter',sans-serif; font-size:8.6px; font-weight:500 !important; letter-spacing:0.02em; text-transform:none;">${p.priceLabel.startsWith("Inclus") ? "Déjà inclus dans mon cockpit TEHA™" : "Ajouter ce panneau à mon cockpit TEHA™"}</span>
+              <span class="cta-line-main" style="font-family:'Inter',sans-serif; font-size:8.6px; font-weight:400 !important; letter-spacing:0.03em; text-transform:none;">Saison Patrimoniale 2027</span>
+              <span class="cta-line-main" style="font-family:'Inter',sans-serif; font-size:9px; font-weight:400 !important; letter-spacing:0.02em; text-transform:none;"><span class="cta-line-price" style="font-family:'Inter',sans-serif; font-size:9.6px; font-weight:600 !important;">${p.priceLabel}</span></span>
             </button>
             <button type="button" class="cockpit-lux-btn" style="width:100%; justify-content:flex-start; text-align:left; padding:5px 10px; font-size:8.4px; font-weight:400; letter-spacing:0.04em; text-transform:none; border-color:rgba(125,211,252,0.48); color:#bae6fd; background:linear-gradient(180deg, rgba(12,26,48,0.95) 0%, rgba(4,10,22,0.98) 100%);" onclick="v149OpenBlackBoxModal('${p.id}')" title="Ouvrir la Boîte Noire TEHA™ et vérifier le ROI de ce panneau">
               Vérifier le ROI · La Boîte Noire
@@ -811,7 +813,7 @@
         const autoMap = {
           revelation: {
             k: "PANNEAU DE LA RÉVÉLATION & SAISON · PILOTE AUTOMATIQUE ACTIF",
-            t: "En haut : votre Bâtiment Trophée et son miroir Classe A. En bas (empilé verticalement) : votre tableau de bord de la Saison et vos paliers VICAM (25 % → 100 %)."
+            t: "1. En haut : le Bâtiment Trophée de Tom et ses pertes. 2. Au milieu : les Classes Patrimoniales (F → A). 3. En bas : votre Tableau de bord de la Saison et vos paliers VICAM."
           },
           position: {
             k: "PANNEAU DE LA CARTOGRAPHIE DES PERTES · ALTIMÈTRE 1–6",
@@ -830,8 +832,8 @@
             t: "Matching d'altitude avec les 28 acteurs, décryptage du jargon (Phraséologie TEHA™) et tickets experts pré-encodés (Ticket expert pré-encodé : 3 coordonnées + photos)."
           },
           biopat: {
-            k: "PANNEAU DU STAFF DES DÉCIDEURS TEHA™ · RÉSERVE DE CARBURANT & BRIEFING GO / NO-GO",
-            t: "Contrôlez votre réserve de carburant (6 Batteries MEP), faites votre Briefing GO / NO-GO (3 min avant) et consignez le Débriefing (2 min après) dans la Boîte Noire."
+            k: "PANNEAU 5 · PILOTER SES DÉCISIONS · OBJECTIF ZONE 5–6",
+            t: "01. Repérez votre zone (5–6 = faibles pertes) · 02. Chargez vos batteries (axe vertical) · 03. Élevez votre compétence (axe horizontal) · 04. Maintenez le cap avec le Double Staff."
           },
           engagement: {
             k: "PANNEAU DU COCKPIT LOUNGE TEHA™ · EN LIGNE & PRÉSENTIEL · 5 UNIVERS",
@@ -839,14 +841,140 @@
           }
         };
         const info = autoMap[p.id] || autoMap.revelation;
-        autoStripEl.innerHTML = `
-          <div style="display:flex; flex-direction:column; gap:2px; min-width:0; flex:1;">
-            <div style="font-size:8.6px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#f4d58d;">${info.k}</div>
-            <div style="font-size:11px; color:#e2e8f0; line-height:1.35;">${info.t}</div>
-          </div>
-          <span class="v137-auto-badge"><span style="width:6px; height:6px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span>Remplissage auto actif</span>
-        `;
+        const v84PanelMeta = {
+          position:  { scope: "pos",  key: "main", title: "Panneau 2 · Cartographie des pertes",   fillLabel: "Remplissage mixte (auto + manuel)", fillColor: "#a3e635", fillBg: "rgba(77,124,15,0.20)", fillBd: "rgba(163,230,53,0.58)" },
+          cam:       { scope: "cam",  key: "main", title: "Panneau 3 · Modèles de performance",    fillLabel: "Remplissage mixte (auto + manuel)", fillColor: "#a3e635", fillBg: "rgba(77,124,15,0.20)", fillBd: "rgba(163,230,53,0.58)" },
+          connexion: { scope: "conn", key: "main", title: "Panneau 4 · Jargons & Veille",          fillLabel: "Remplissage mixte (auto + manuel)", fillColor: "#a3e635", fillBg: "rgba(77,124,15,0.20)", fillBd: "rgba(163,230,53,0.58)" },
+          biopat:    { scope: "bat",  key: "sens", title: "Panneau 5 · Piloter ses décisions",     fillLabel: "Remplissage mixte (auto + manuel)", fillColor: "#a3e635", fillBg: "rgba(77,124,15,0.20)", fillBd: "rgba(163,230,53,0.58)" },
+          reflexion: { scope: "refl", key: "main", title: "Panneau 6 · Conversion patrimoniale",   fillLabel: "Remplissage mixte (auto + manuel)", fillColor: "#a3e635", fillBg: "rgba(77,124,15,0.20)", fillBd: "rgba(163,230,53,0.58)" }
+        };
+
+        const pm = v84PanelMeta[p.id];
+        if (pm) {
+          const isConvTotal = (p.id === "reflexion");
+          const stats = (typeof window.v79ComputeDashboardLosses === "function")
+            ? window.v79ComputeDashboardLosses()
+            : { buckets: {}, totalLoss: 0, totalGain: 0 };
+          const allBuckets = Object.values(stats.buckets || {});
+          const totalCount = allBuckets.reduce((s, b) => s + (Number(b && b.count) || 0), 0);
+          const bucket = (stats.buckets && stats.buckets[p.id]) || { loss: 0, gain: 0, count: 0 };
+
+          const lossYear = isConvTotal
+            ? Math.max(0, Number(stats.totalLoss) || 0)
+            : Math.max(0, Number(bucket.loss) || 0);
+          const lossDay  = Math.round(lossYear / 365);
+          const vicamVal = isConvTotal
+            ? Math.max(0, Number(stats.totalGain) || 0)
+            : Math.max(0, Number(bucket.gain) || 0);
+          const potYear  = Math.max(0, lossYear - Math.min(lossYear, vicamVal));
+          const potDay   = Math.round(potYear / 365);
+          const countVal = isConvTotal ? totalCount : (Number(bucket.count) || 0);
+
+          const lblLoss = isConvTotal ? "Total des pertes des angles morts démasquées" : "Pertes des angles morts démasquées";
+          const lblPot  = isConvTotal ? "Total du potentiel des pertes convertibles" : "Potentiel de pertes convertibles";
+          const lblConv = isConvTotal ? "Total des pertes déjà converties en valeur patrimoniale" : "Pertes déjà converties en valeur patrimoniale";
+          const fmtE = n => Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
+
+          autoStripEl.innerHTML = `
+            <div style="width:100%; display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
+                <div style="display:flex; flex-direction:column; gap:2px; min-width:0; flex:1;">
+                  <div style="font-size:8.6px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#f4d58d;">${info.k}</div>
+                  <div style="font-size:10.6px; color:#cbd5e1; line-height:1.3;">${info.t}</div>
+                </div>
+                <span class="v137-auto-badge" style="background:linear-gradient(180deg, rgba(20,38,8,0.88) 0%, rgba(7,16,4,0.94) 100%); border:1px solid ${pm.fillBd}; box-shadow:inset 0 1px 0 rgba(217,249,157,0.22), 0 0 12px rgba(132,204,22,0.18); padding:4.5px 12px; gap:7px;">
+                  <span style="width:5.5px; height:5.5px; border-radius:50%; background:#a3e635; box-shadow:0 0 8px #a3e635; flex-shrink:0;"></span>
+                  <span style="font-family:'Inter',sans-serif; font-size:8.6px; font-weight:300; letter-spacing:0.12em; text-transform:uppercase; background:linear-gradient(90deg, #84cc16 0%, #d9f99d 32%, #f7fee7 50%, #a3e635 76%, #65a30d 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">${pm.fillLabel}</span>
+                </span>
+              </div>
+
+              <div style="display:grid; grid-template-columns:auto repeat(3, minmax(140px, 1fr)); gap:8px; align-items:stretch;">
+                <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold"
+                        style="padding:9px 14px; font-size:9px; font-weight:700; letter-spacing:0.06em; white-space:nowrap; display:inline-flex; align-items:center; gap:7px;"
+                        onclick="v84OpenPanelCamCalc('${p.id}')">
+                  <span>Calculateur d'angles morts</span>
+                  <span>→</span>
+                </button>
+
+                <div style="padding:7px 10px; border-radius:8px; background:linear-gradient(180deg, rgba(115,10,16,0.42) 0%, rgba(58,4,8,0.58) 100%); border:1px solid rgba(185,28,28,0.85); box-shadow:inset 0 1px 0 rgba(239,68,68,0.28); display:flex; flex-direction:column; justify-content:center;">
+                  <span style="font-size:7.4px; text-transform:uppercase; letter-spacing:0.07em; color:#ef4444; font-weight:600;">${lblLoss}</span>
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:2px;">
+                    <strong class="elec-num" style="font-size:12.5px; color:#dc2626; text-shadow:0 0 8px rgba(185,28,28,0.55);">${lossYear > 0 ? '-' + fmtE(lossYear) + '/an' : '0 €/an'}</strong>
+                    <span class="elec-num" style="font-size:9px; color:#ef4444;">${lossDay > 0 ? '-' + fmtE(lossDay) + '/j' : '0 €/j'}</span>
+                  </div>
+                </div>
+
+                <div style="padding:7px 10px; border-radius:8px; background:linear-gradient(180deg, rgba(51,65,85,0.42) 0%, rgba(30,41,59,0.55) 100%); border:1px solid rgba(148,163,184,0.52); display:flex; flex-direction:column; justify-content:center;">
+                  <span style="font-size:7.4px; text-transform:uppercase; letter-spacing:0.07em; color:#cbd5e1; font-weight:600;">${lblPot}</span>
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:2px;">
+                    <strong class="elec-num" style="font-size:12.5px; color:#e2e8f0;">${potYear > 0 ? fmtE(potYear) + '/an' : '0 €/an'}</strong>
+                    <span class="elec-num" style="font-size:9px; color:#94a3b8;">${potDay > 0 ? fmtE(potDay) + '/j' : '0 €/j'}</span>
+                  </div>
+                </div>
+
+                <div style="padding:7px 10px; border-radius:8px; background:linear-gradient(180deg, rgba(161,116,24,0.34) 0%, rgba(92,64,11,0.44) 100%); border:1px solid rgba(244,213,141,0.78); box-shadow:inset 0 1px 0 rgba(255,248,220,0.22); display:flex; flex-direction:column; justify-content:center;">
+                  <span style="font-size:7.4px; text-transform:uppercase; letter-spacing:0.07em; color:#f4d58d; font-weight:600;">${lblConv}</span>
+                  <div style="display:flex; align-items:baseline; justify-content:space-between; gap:6px; margin-top:2px;">
+                    <strong class="elec-num" style="font-size:12.5px; color:#fde68a; text-shadow:0 0 8px rgba(244,213,141,0.45);">${vicamVal > 0 ? '+' + fmtE(vicamVal) : '0 €'}</strong>
+                    <span style="font-size:8.2px; color:#fef3c7;">${countVal > 0 ? countVal + ' calcul(s)' : 'À initier'}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          autoStripEl.innerHTML = `
+            <div style="display:flex; flex-direction:column; gap:2px; min-width:0; flex:1;">
+              <div style="font-size:8.6px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#f4d58d;">${info.k}</div>
+              <div style="font-size:11px; color:#e2e8f0; line-height:1.35;">${info.t}</div>
+            </div>
+            <span class="v137-auto-badge"><span style="width:6px; height:6px; border-radius:50%; background:#10b981; box-shadow:0 0 8px #10b981;"></span>Remplissage automatique</span>
+          `;
+        }
       }
+    };
+
+    window.v84RefreshPanelStrip = function () {
+      const hdrFn = window.v121RenderPanelHeader;
+      if (typeof hdrFn === "function" && window.v118State) {
+        const sel = document.getElementById("v118PanelNav");
+        if (sel && typeof window.v118OpenPanel === "function") {
+          const activeId = window.v118State.activePanelId || "revelation";
+          const st = window.v118State;
+          const props = Array.isArray(st.properties) ? st.properties : [];
+          const activeProp = props.find(x => x.id === st.activePropertyId) || props[0];
+          if (typeof window.v84LastPanelsRef !== "undefined") {
+            hdrFn(window.v84LastPanelsRef, activeProp);
+          }
+        }
+      }
+    };
+
+    window.v84OpenPanelCamCalc = function (panelId) {
+      const MAP = {
+        position:  { scope: "pos",  key: "main", title: "PANNEAU 2 · CARTOGRAPHIE DES PERTES" },
+        cam:       { scope: "cam",  key: "main", title: "PANNEAU 3 · MODÈLES DE PERFORMANCE" },
+        connexion: { scope: "conn", key: "main", title: "PANNEAU 4 · JARGONS & VEILLE" },
+        biopat:    { scope: "bat",  key: "sens", title: "PANNEAU 5 · PILOTER SES DÉCISIONS" },
+        reflexion: { scope: "refl", key: "main", title: "PANNEAU 6 · CONVERSION PATRIMONIALE" }
+      };
+      const cfg = MAP[panelId] || MAP.position;
+      const modal = document.getElementById("infoModal");
+      const content = document.getElementById("modalCardContent");
+      if (!modal || !content || typeof window.v78BuildCamCalcHtml !== "function") return;
+      content.className = "modal-card";
+      content.style.cssText = "width:min(94vw, 880px); max-width:none; padding:20px 24px; display:flex; flex-direction:column; gap:12px; overflow:auto;";
+      content.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid rgba(244,213,141,0.38); padding-bottom:10px;">
+          <div>
+            <div style="font-size:9px; color:#f4d58d; letter-spacing:0.16em; text-transform:uppercase; font-weight:700;">SYNCHRONISÉ AVEC LE PANNEAU 1 · RÉVÉLATION TEHA™</div>
+            <h3 style="font-family:'Cinzel',Georgia,serif; font-size:18px; color:#ffffff; margin-top:2px; font-weight:700;">${cfg.title}</h3>
+          </div>
+          <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:6px 12px; font-size:9.5px;" onclick="const c=document.getElementById('modalCardContent'); if(c) c.removeAttribute('style'); closeModal();">✕ Fermer</button>
+        </div>
+        ${window.v78BuildCamCalcHtml(cfg.scope, cfg.key, cfg.title)}
+      `;
+      modal.classList.add("is-open");
     };
 
     window.v121AddPanelAction = function (panelId) {
@@ -983,25 +1111,85 @@
       }
     };
   
-    // V127 · Mise à jour fluide & interactive du cadran VICAM (Panneau 7)
+    // V83 · Statut d'abonnement du Panneau 1 & calcul automatique VICAM réel
+    window.v83IsPanel1Subscribed = function () {
+      const st = window.v118State || {};
+      if (st.subscribedPanels && typeof st.subscribedPanels.revelation === "boolean") {
+        return st.subscribedPanels.revelation;
+      }
+      if (typeof st.isSubscribed === "boolean") return st.isSubscribed;
+      try {
+        return localStorage.getItem("teha_v83_panel1_subscribed") === "1";
+      } catch (e) {
+        return false;
+      }
+    };
+
+    window.v83SetPanel1Subscribed = function (flag) {
+      const isOn = Boolean(flag);
+      if (window.v118State) {
+        if (!window.v118State.subscribedPanels || typeof window.v118State.subscribedPanels !== "object") {
+          window.v118State.subscribedPanels = {};
+        }
+        window.v118State.subscribedPanels.revelation = isOn;
+        if (typeof saveProState === "function") saveProState();
+      }
+      try {
+        localStorage.setItem("teha_v83_panel1_subscribed", isOn ? "1" : "0");
+      } catch (e) {}
+      if (typeof window.v79RefreshSeasonDashboard === "function") {
+        window.v79RefreshSeasonDashboard();
+      }
+    };
+
+    window.v83ComputeVicamMetrics = function (totalAnnual, totalGain) {
+      const costs = Math.max(0, Number(totalAnnual) || 0);
+      const recovered = Math.max(0, Number(totalGain) || 0);
+      const rawPct = costs > 0 ? (recovered / costs) * 100 : 0;
+      const pct = Math.max(0, Math.min(100, Math.round(rawPct)));
+      const pctLabel = rawPct >= 100 ? "100" : (rawPct > 0 ? rawPct.toFixed(1).replace(".", ",") : "0");
+      const tier = pct >= 100 ? 100 : (pct >= 75 ? 75 : (pct >= 50 ? 50 : (pct >= 25 ? 25 : 0)));
+      return { costs, recovered, rawPct, pct, pctLabel, tier };
+    };
+
+    // V127 / V83 · Mise à jour du cadran VICAM :
+    // - Non abonné : clic libre (25 / 50 / 75 / 100) qui déplace l'aiguille manuellement
+    // - Abonné Panneau 1 : aiguille pilotée automatiquement par le VICAM réel (pertes récupérées / coûts totaux)
     window.v127SetVicam = function (val) {
+      if (window.v83IsPanel1Subscribed()) {
+        // Mode abonné : l'aiguille suit automatiquement le VICAM réel calculé
+        if (typeof window.v79RefreshSeasonDashboard === "function") {
+          window.v79RefreshSeasonDashboard();
+        }
+        return;
+      }
       const pct = Math.max(0, Math.min(100, Number(val) || 25));
       const angle = -90 + (pct / 100) * 180;
       const needle = document.getElementById("v127NeedleGroup");
       if (needle) needle.setAttribute("transform", `rotate(${angle} 150 155)`);
       const lbl = document.getElementById("v127ReadoutLabel");
+      const subEl = document.getElementById("v127ReadoutSub");
       const pEl = document.getElementById("v127ReadoutPct");
       const colMain = pct <= 25 ? "#f87171" : pct <= 50 ? "#fb923c" : pct <= 75 ? "#34d399" : "#f4d58d";
       const colSub  = pct <= 25 ? "#fca5a5" : pct <= 50 ? "#fdba74" : pct <= 75 ? "#6ee7b7" : "#fef3c7";
       if (lbl) { lbl.textContent = "VICAM " + pct; lbl.style.color = colMain; }
       if (pEl) { pEl.textContent = pct + " %"; pEl.style.color = colSub; }
-      // Met à jour l'état actif des 4 boutons + opacité des zones SVG
+      // Met à jour le montant équivalent en €/an et €/j selon les coûts totaux du bâtiment
+      if (subEl && typeof window.v80LoadMyBuilding === "function") {
+        const b = window.v80LoadMyBuilding();
+        const totalAnnual = (Number(b.env5)||0) + (Number(b.env4)||0) + (Number(b.env3)||0) + (Number(b.env2)||0) + (Number(b.env1)||0);
+        const rec = Math.round(totalAnnual * (pct / 100));
+        const fmtE = n => Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
+        subEl.textContent = fmtE(rec) + "/an (" + fmtE(Math.round(rec / 365)) + "/j)";
+      }
+      // Met à jour l'état actif des 4 boutons
       [25, 50, 75, 100].forEach(v => {
         const b = document.querySelector(`.v127-vicam-btn--${v}`);
         if (b) b.classList.toggle("is-active", v === pct);
       });
-      // Persiste sans couper l'animation SVG
-      const prop = (window.v118State && window.v118State.properties || []).find(x => x.id === window.v118State.activePropId);
+      // Persiste la simulation manuelle (clé activePropertyId corrigée)
+      const activeId = window.v118State && (window.v118State.activePropertyId || window.v118State.activePropId);
+      const prop = (window.v118State && window.v118State.properties || []).find(x => x.id === activeId);
       if (prop) {
         prop.vicamPct = pct;
         if (typeof saveProState === "function") saveProState();
@@ -1320,17 +1508,176 @@
       );
     };
 
-    // V150 · Tableau de bord de la Saison (VICAM) empilé verticalement sous le Panneau 1
+    // V80 · Tableau de bord de ma Saison Patrimoniale
+    //       1. Modélisation TEHA de mon bâtiment (MAN · identique au bâtiment de Tom + modal d'encodage)
+    //       2. Les pertes de mes angles morts (i) (AUTO · identique aux pertes de Tom + cavités lumineuses)
+    //       3. Paliers VICAM (25 % → 100 %) (i) (AUTO · bouton "Suivre mes VICAM" uniquement)
+    window.v80LoadMyBuilding = function () {
+      try {
+        const raw = localStorage.getItem("teha_v80_my_building");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") return parsed;
+        }
+      } catch (e) {}
+      return {
+        env5: 36000, note5: "",
+        env4: 14000, note4: "",
+        env3: 15000, note3: "",
+        env2: 10000, note2: "",
+        env1: 5000,  note1: ""
+      };
+    };
+
+    window.v80OpenBuildingModal = function () {
+      const b = window.v80LoadMyBuilding();
+      const modal = document.getElementById("infoModal");
+      const content = document.getElementById("modalCardContent");
+      if (!modal || !content) return;
+      const fields = [
+        { k: "5", label: "5 · EXPANSION (€/an)", val: b.env5, note: b.note5, ph: "Ex. réserve développement, extension, aménagements..." },
+        { k: "4", label: "4 · TRAVAUX ÉNERGIE / PEB (€/an)", val: b.env4, note: b.note4, ph: "Ex. isolation, PAC, châssis, panneaux solaires..." },
+        { k: "3", label: "3 · TRAVAUX BRIQUE (€/an)", val: b.env3, note: b.note3, ph: "Ex. toiture, façade, gros œuvre, entretien..." },
+        { k: "2", label: "2 · CHARGES (€/an)", val: b.env2, note: b.note2, ph: "Ex. électricité, gaz, eau, assurance, syndic..." },
+        { k: "1", label: "1 · PRÊT HYPOTHÉCAIRE (€/an)", val: b.env1, note: b.note1, ph: "Ex. mensualités crédit, taux, durée restante..." }
+      ];
+      content.className = "modal-card";
+      content.style.maxWidth = "640px";
+      content.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid rgba(244,213,141,0.42); padding-bottom:10px;">
+          <div>
+            <div style="font-size:9px; color:#f4d58d; letter-spacing:0.16em; text-transform:uppercase; font-weight:700;">SAISIE MANUELLE (MAN) · MON BÂTIMENT</div>
+            <h3 style="font-size:18px; color:#ffffff; margin-top:3px; font-weight:500;">Modélisation TEHA de mon bâtiment</h3>
+          </div>
+          <button type="button" class="cockpit-lux-btn" style="padding:4px 9px;" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:11.5px; color:#cbd5e1; line-height:1.48; margin:0;">
+          Encodez vos coûts annuels réels pour les 5 enveloppes. Les montants <strong>par jour</strong> se calculent automatiquement et s’affichent en bleu dans votre maison.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:9px; max-height:58vh; overflow-y:auto; padding-right:4px;">
+          ${fields.map(f => `
+            <div style="padding:10px 12px; border-radius:9px; background:rgba(2,8,22,0.88); border:1px solid rgba(147,197,253,0.26); display:grid; grid-template-columns:150px minmax(0,1fr); gap:10px; align-items:center;">
+              <div>
+                <label style="display:block; font-size:9px; font-weight:700; color:#f4d58d; letter-spacing:0.06em; margin-bottom:4px;">${f.label}</label>
+                <input id="v80_env_${f.k}" type="number" min="0" step="100" value="${Number(f.val) || 0}" class="v118-input" style="font-family:'JetBrains Mono',monospace; font-size:12px;" />
+              </div>
+              <div>
+                <label style="display:block; font-size:8.5px; color:#93c5fd; margin-bottom:4px;">Note / détail (facultatif)</label>
+                <input id="v80_note_${f.k}" type="text" value="${String(f.note || '').replace(/"/g, '&quot;')}" placeholder="${f.ph}" class="v118-input" style="font-size:11px;" />
+              </div>
+            </div>
+          `).join("")}
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:8px; border-top:1px solid rgba(255,255,255,0.08);">
+          <button type="button" class="cockpit-lux-btn" onclick="closeModal()">Annuler</button>
+          <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="font-weight:700;" onclick="v80SaveMyBuilding()">Enregistrer ma modélisation</button>
+        </div>
+      `;
+      modal.classList.add("is-open");
+    };
+
+    window.v80SaveMyBuilding = function () {
+      const data = {
+        env5: Math.max(0, Number((document.getElementById("v80_env_5") || {}).value) || 0),
+        note5: ((document.getElementById("v80_note_5") || {}).value || "").trim(),
+        env4: Math.max(0, Number((document.getElementById("v80_env_4") || {}).value) || 0),
+        note4: ((document.getElementById("v80_note_4") || {}).value || "").trim(),
+        env3: Math.max(0, Number((document.getElementById("v80_env_3") || {}).value) || 0),
+        note3: ((document.getElementById("v80_note_3") || {}).value || "").trim(),
+        env2: Math.max(0, Number((document.getElementById("v80_env_2") || {}).value) || 0),
+        note2: ((document.getElementById("v80_note_2") || {}).value || "").trim(),
+        env1: Math.max(0, Number((document.getElementById("v80_env_1") || {}).value) || 0),
+        note1: ((document.getElementById("v80_note_1") || {}).value || "").trim()
+      };
+      try {
+        localStorage.setItem("teha_v80_my_building", JSON.stringify(data));
+      } catch (e) {}
+      closeModal();
+      window.v79RefreshSeasonDashboard();
+    };
+
+    window.v79ComputeDashboardLosses = function () {
+      let camLedger = {};
+      try {
+        camLedger = window.v78CamLedger || JSON.parse(localStorage.getItem("teha_v78_cam_ledger") || "{}");
+      } catch (e) {}
+
+      const buckets = {
+        position:  { loss: 0, gain: 0, count: 0 },
+        cam:       { loss: 0, gain: 0, count: 0 },
+        connexion: { loss: 0, gain: 0, count: 0 },
+        biopat:    { loss: 0, gain: 0, count: 0 },
+        reflexion: { loss: 0, gain: 0, count: 0 }
+      };
+
+      Object.keys(camLedger).forEach(k => {
+        const ent = camLedger[k];
+        if (!ent || typeof ent !== "object") return;
+        const p = Math.max(0, Number(ent.picam) || 0);
+        const d = Math.max(0, Number(ent.dicam) || 0);
+        const g = Math.max(0, Number(ent.gicam) || 0);
+        const v = Math.max(0, Number(ent.vicam) || 0);
+        const totL = p + d;
+        const totG = g + v;
+        if (totL <= 0 && totG <= 0) return;
+
+        let target = "biopat";
+        if (k.startsWith("pos:")) target = "position";
+        else if (k.startsWith("cam:")) target = "cam";
+        else if (k.startsWith("conn:") || k.startsWith("babel:")) target = "connexion";
+        else if (k.startsWith("refl:") || k.startsWith("conv:")) target = "reflexion";
+        else target = "biopat";
+
+        buckets[target].loss += totL;
+        buckets[target].gain += totG;
+        buckets[target].count += 1;
+      });
+
+      const totalLoss = Object.values(buckets).reduce((s, b) => s + b.loss, 0);
+      const totalGain = Object.values(buckets).reduce((s, b) => s + b.gain, 0);
+      return { buckets, totalLoss, totalGain };
+    };
+
+    window.v79RefreshSeasonDashboard = function () {
+      const host = document.getElementById("v79SeasonDashboardRoot");
+      if (!host) return;
+      host.outerHTML = window.v150BuildSeasonDashboardHtml();
+    };
+
     window.v150BuildSeasonDashboardHtml = function () {
       const st = window.v118State || {};
       const props = Array.isArray(st.properties) ? st.properties : [];
-      const p = props.find(x => x.id === st.activePropertyId) || props[0] || { name: "bâtiment de Tom", vicamPct: 25 };
+      const p = props.find(x => x.id === st.activePropertyId) || props[0] || { name: "mon bâtiment", vicamPct: 25 };
+
+      const myBld = window.v80LoadMyBuilding();
+      const myEnvelopes = [
+        { num: "5", name: "EXPANSION", infoKey: "env_5", amount: Number(myBld.env5) || 0, note: myBld.note5 || "" },
+        { num: "4", name: "TRAVAUX ÉNERGIE / PEB", infoKey: "env_4", amount: Number(myBld.env4) || 0, note: myBld.note4 || "" },
+        { num: "3", name: "TRAVAUX BRIQUE", infoKey: "env_3", amount: Number(myBld.env3) || 0, note: myBld.note3 || "" },
+        { num: "2", name: "CHARGES", infoKey: "env_2", amount: Number(myBld.env2) || 0, note: myBld.note2 || "" },
+        { num: "1", name: "PRÊT HYPOTHÉCAIRE", infoKey: "env_1", amount: Number(myBld.env1) || 0, note: myBld.note1 || "" }
+      ];
+      const totalAnnual = myEnvelopes.reduce((s, e) => s + e.amount, 0);
+      const totalDaily = Math.round(totalAnnual / 365);
+
+      const dStats = window.v79ComputeDashboardLosses();
+      const isSub = window.v83IsPanel1Subscribed();
+      const vMetrics = window.v83ComputeVicamMetrics(totalAnnual, dStats.totalGain);
       const vicam = [25, 50, 75, 100].includes(Number(p.vicamPct)) ? Number(p.vicamPct) : 25;
-      const totalAnnual = 58000;
-      const recoverable = Math.round(totalAnnual * (vicam / 100));
-      const angle = -90 + (vicam / 100) * 180;
+      const displayPct = isSub ? vMetrics.pct : vicam;
+      const displayLabel = isSub ? ("VICAM " + vMetrics.pctLabel + " %") : ("VICAM " + vicam);
+      const recoverable = isSub ? vMetrics.recovered : Math.round(totalAnnual * (vicam / 100));
+      const activeTier = isSub ? vMetrics.tier : vicam;
+      const angle = -90 + (displayPct / 100) * 180;
       const fmtE = n => Math.round(Number(n) || 0).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " €";
-      let cleanName = String(p.name || "bâtiment de Tom").replace(/^Bien\s*#?\d+\s*[·:\-]?\s*/i, "").replace(/[()]/g, "").trim() || "bâtiment de Tom";
+
+      const lossRows = [
+        { num: "1", title: "PERTES DE", accent: "LECTURE", sub: "Acheter, vendre ou exploiter sans situer sa zone de perte", panelId: "position", panelTag: "Panneau TEHA™ 2", b: dStats.buckets.position },
+        { num: "2", title: "PERTES DE", accent: "MODÈLE DE PERFORMANCE", sub: "Écarts de trajectoire, surconsommations et primes oubliées (vs Classe A)", panelId: "cam", panelTag: "Panneau TEHA™ 3", b: dStats.buckets.cam },
+        { num: "3", title: "PERTES DE", accent: "JARGON & DE VEILLE", sub: "Modèle caché derrière le jargon, prix, technologies & normes", panelId: "connexion", panelTag: "Panneau TEHA™ 4", b: dStats.buckets.connexion },
+        { num: "4", title: "PERTES DE", accent: "DÉCISION", sub: "Décider sous fatigue ou pression (mode Pompier)", panelId: "biopat", panelTag: "Panneau TEHA™ 5", b: dStats.buckets.biopat },
+        { num: "5", title: "PERTES DE", accent: "CONVERSION", sub: "Travaux mal phasés et devis sans retour sur investissement", panelId: "reflexion", panelTag: "Panneau TEHA™ 6", b: dStats.buckets.reflexion }
+      ];
 
       let ticksSvg = "";
       for (let i = 0; i <= 100; i += 5) {
@@ -1350,76 +1697,168 @@
       }
 
       return `
-        <div class="v123-season-shell" style="margin-top:16px; border-top:1px solid rgba(244,213,141,0.34); padding-top:14px;">
-          <div style="font-size:10px; color:#f4d58d; letter-spacing:0.16em; text-transform:uppercase; font-weight:700; margin-bottom:10px;">
-            Tableau de bord de la Saison — Trésorerie d'identité VICAM
+        <div id="v79SeasonDashboardRoot" class="studio-digital-cavity v24-hero-cavity v123-season-shell" style="margin:0 12px 14px 12px; padding:14px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px;">
+            <div style="font-size:10.5px; color:#f4d58d; letter-spacing:0.16em; text-transform:uppercase; font-weight:700;">
+              Tableau de bord de ma Saison Patrimoniale
+            </div>
+            <span style="font-size:9px; color:#93c5fd; padding:3px 9px; border-radius:999px; border:1px solid rgba(125,211,252,0.35); background:rgba(2,8,22,0.75);">
+              Synchronisé avec vos Calculateurs d'angles morts
+            </span>
           </div>
-          <div class="v123-season-grid">
-            <div class="v123-card">
+
+          <div class="v123-season-grid" style="grid-template-columns: minmax(290px, 0.96fr) minmax(360px, 1.24fr) minmax(250px, 0.86fr);">
+            <!-- 1. GAUCHE : MODÉLISATION TEHA DE MON BÂTIMENT (MAN · IDENTIQUE AU BÂTIMENT DE TOM) -->
+            <div class="v123-card" style="padding:14px 16px;">
               <div class="v123-card-title">
-                <span>Modélisation TEHA de votre bâtiment</span>
-                <span class="elec-num" style="color:#f4d58d; font-size:8.5px;">AUTO</span>
+                <span style="display:inline-flex; align-items:center; gap:6px;">
+                  <span>Modélisation TEHA de mon bâtiment</span>
+                  <button type="button" class="info-i-btn" onclick="if(typeof showGlossary==='function'){showGlossary('brique_model');}" title="Comprendre la Modélisation TEHA">i</button>
+                </span>
+                <span class="elec-num" style="color:#7dd3fc; font-size:8.5px;">MAN</span>
               </div>
-              <div class="v123-building-body">
-                <div class="v123-floor-row"><span class="v123-floor-lbl"><span class="floor-icon-box">⚡</span>Charges</span><span class="studio-digital-cavity v123-floor-val elec-num">24 000 €/an · 65,75 €/j</span></div>
-                <div class="v123-floor-row"><span class="v123-floor-lbl"><span class="floor-icon-box">🏦</span>Prêts</span><span class="studio-digital-cavity v123-floor-val elec-num">20 000 €/an · 54,79 €/j</span></div>
-                <div class="v123-floor-row"><span class="v123-floor-lbl"><span class="floor-icon-box">🛠️</span>Travaux</span><span class="studio-digital-cavity v123-floor-val elec-num">9 000 €/an · 24,66 €/j</span></div>
-                <div class="v123-floor-row"><span class="v123-floor-lbl"><span class="floor-icon-box">📈</span>Expansion</span><span class="studio-digital-cavity v123-floor-val elec-num">5 000 €/an · 13,70 €/j</span></div>
+
+              <div class="building-wrap" style="margin-top:4px; max-width:100%;">
+                <svg viewBox="0 0 440 54" style="width:100%; height:auto; display:block;" preserveAspectRatio="none">
+                  <rect x="78" y="3" width="16" height="14" fill="#080c15" stroke="#222b3d" stroke-width="0.9" />
+                  <rect x="50" y="9" width="340" height="2" rx="1" fill="#D4AF37" fill-opacity="0.65" />
+                  <polygon points="52,11 388,11 440,49 0,49" fill="#0b101b" stroke="#222b3d" stroke-width="1" />
+                  <rect x="0" y="49" width="440" height="4" fill="#121826" stroke="#273145" stroke-width="0.75" />
+                </svg>
+                <div class="building-body">
+                  ${myEnvelopes.map(env => `
+                    <div class="building-floor-row" onclick="v80OpenBuildingModal()" title="${env.note ? env.note.replace(/"/g, '&quot;') : 'Cliquer pour modifier ce poste'}">
+                      <div class="floor-left">
+                        <div class="floor-icon-box">✉</div>
+                        <div class="floor-label">
+                          <span class="elec-num" style="color:#f3d078;">${env.num}</span>
+                          <span>${env.name}</span>
+                          <button type="button" class="info-i-btn" onclick="event.stopPropagation(); showGlossary('${env.infoKey}');">i</button>
+                        </div>
+                      </div>
+                      <div class="luxury-led-cavity floor-amount-box elec-num" style="height:auto; min-height:36px; padding:3px 10px; flex-direction:column; align-items:flex-end; justify-content:center; gap:1px;">
+                        <span style="line-height:1.1; color:#ffffff;">${fmtE(env.amount)}/an</span>
+                        <span style="font-size:8.2px; color:#7dd3fc; opacity:0.95; letter-spacing:0.03em; line-height:1.05;">${fmtE(Math.round(env.amount / 365))}/jour</span>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+                <div class="building-plinth">
+                  <div class="plinth-step-1"></div>
+                  <div class="plinth-step-2"></div>
+                </div>
               </div>
-              <div class="v123-total-strip">
-                <span style="text-transform:uppercase; letter-spacing:0.1em; font-size:9px; color:#93c5fd;">Total des coûts</span>
-                <strong class="elec-num" style="font-size:13px; color:#f4d58d;">58 000 €/an · 158,90 €/j</strong>
+
+              <div class="v123-total-strip" style="margin-top:4px; align-items:center;">
+                <div>
+                  <span style="display:block; text-transform:uppercase; letter-spacing:0.08em; font-size:8px; color:#93c5fd;">Total des coûts</span>
+                  <strong class="elec-num" style="font-size:12px; color:#ffffff;">${fmtE(totalAnnual)}/an</strong>
+                  <span class="elec-num" style="font-size:9px; color:#7dd3fc; margin-left:6px;">${fmtE(totalDaily)}/jour</span>
+                </div>
+                <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:6px 11px; font-size:8.6px; font-weight:700; white-space:nowrap;" onclick="v80OpenBuildingModal()">
+                  Encoder / Modéliser
+                </button>
               </div>
             </div>
 
-            <div class="v123-card">
+            <!-- 2. MILIEU : LES PERTES DE MES ANGLES MORTS (AUTO · IDENTIQUE AUX PERTES DE TOM) -->
+            <div class="v123-card" style="padding:14px 16px;">
               <div class="v123-card-title">
-                <span>Paliers VICAM (25 % → 100 %)</span>
+                <span style="display:inline-flex; align-items:center; gap:6px;">
+                  <span>Les pertes de mes angles morts</span>
+                  <button type="button" class="info-i-btn" onclick="if(typeof showGlossary==='function'){showGlossary('cam_model');}" title="Comprendre les pertes des angles morts">i</button>
+                </span>
                 <span class="elec-num" style="color:#f4d58d; font-size:8.5px;">AUTO</span>
               </div>
+
+              <div style="display:flex; flex-direction:column; gap:6px; flex:1; justify-content:center;">
+                ${lossRows.map(loss => `
+                  <div class="cam-row-entry" onclick="if(typeof v118OpenPanel==='function'){v118OpenPanel('${loss.panelId}');}">
+                    <div style="min-width:0;">
+                      <div style="font-size:10.5px; color:#f8fafc; letter-spacing:0.05em; display:flex; align-items:center; gap:5px;">
+                        <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                          <span style="color:#d4af37;">${loss.num}. ${loss.title}</span> <strong style="color:#ffffff; font-weight:500;">${loss.accent}</strong>
+                        </span>
+                      </div>
+                      <div style="font-size:8.6px; color:#8b9bb4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                        ${loss.sub}
+                      </div>
+                    </div>
+                    <div class="luxury-led-cavity cam-cavity-entry" style="width:225px; min-width:205px;">
+                      <span class="elec-num" style="font-size:9.8px; color:${loss.b.loss > 0 ? '#fda4af' : '#f8fafc'}; text-shadow:0 0 10px rgba(147,197,253,0.55);">
+                        ${loss.b.loss > 0 ? fmtE(Math.round(loss.b.loss / 365)) + '/jour' : '0 €/jour'}
+                      </span>
+                      <span style="font-size:8.6px; color:#f4d58d; font-weight:500; white-space:nowrap;">
+                        ${loss.panelTag} →
+                      </span>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="v123-total-strip" style="margin-top:4px; gap:10px;">
+                <div>
+                  <span style="display:block; text-transform:uppercase; letter-spacing:0.08em; font-size:7.8px; color:#f4d58d;">Potentiel des pertes à convertir en valeur patrimoniale</span>
+                  <strong class="elec-num" style="font-size:12px; color:#f87171;">${dStats.totalLoss > 0 ? fmtE(dStats.totalLoss) + '/an' : '0 €/an'}</strong>
+                  <span class="elec-num" style="font-size:9px; color:#7dd3fc; margin-left:5px;">(${fmtE(Math.round(dStats.totalLoss / 365))}/jour)</span>
+                </div>
+                <div style="text-align:right; flex-shrink:0;">
+                  <span style="display:block; text-transform:uppercase; letter-spacing:0.08em; font-size:7.8px; color:#6ee7b7;">Réduit / VICAM</span>
+                  <strong class="elec-num" style="font-size:12px; color:#6ee7b7;">${dStats.totalGain > 0 ? '+' + fmtE(dStats.totalGain) : '0 €'}</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. DROITE : PALIERS VICAM (25 % → 100 %) (i) (DÉMO CLIQUABLE SI NON ABONNÉ / AUTO RÉEL SI ABONNÉ) -->
+            <div class="v123-card" style="padding:14px 16px;">
+              <div class="v123-card-title">
+                <span style="display:inline-flex; align-items:center; gap:6px;">
+                  <span>Paliers VICAM (25 % → 100 %)</span>
+                  <button type="button" class="info-i-btn" onclick="if(typeof v123OpenVicamInfoModal==='function'){v123OpenVicamInfoModal();}" title="Comprendre les paliers VICAM">i</button>
+                </span>
+                <span class="elec-num" style="color:${isSub ? '#6ee7b7' : '#f4d58d'}; font-size:8.5px;" title="${isSub ? 'Aiguille pilotée automatiquement par vos pertes récupérées en VICAM par rapport aux coûts totaux de votre bâtiment.' : 'Mode découverte : cliquez sur 25, 50, 75 ou 100 pour simuler.'}">${isSub ? 'AUTO · ABONNÉ' : 'DÉMO'}</span>
+              </div>
               <div class="v123-gauge-bezel">
-                <svg viewBox="0 0 300 185" id="v127SeasonGaugeSvg" style="width:100%; max-width:320px; height:auto; display:block; margin:0 auto;">
-                  <path d="M 40 155 A 110 110 0 0 1 72.22 77.22" fill="none" stroke="#dc2626" stroke-width="18" style="cursor:pointer;" onclick="v127SetVicam(25)"/>
-                  <path d="M 72.22 77.22 A 110 110 0 0 1 150 45" fill="none" stroke="#ea580c" stroke-width="18" style="cursor:pointer;" onclick="v127SetVicam(50)"/>
-                  <path d="M 150 45 A 110 110 0 0 1 227.78 77.22" fill="none" stroke="#059669" stroke-width="18" style="cursor:pointer;" onclick="v127SetVicam(75)"/>
-                  <path d="M 227.78 77.22 A 110 110 0 0 1 260 155" fill="none" stroke="#d4a12a" stroke-width="18" style="cursor:pointer;" onclick="v127SetVicam(100)"/>
+                <svg viewBox="0 0 320 232" id="v127SeasonGaugeSvg" style="width:100%; max-width:305px; height:auto; display:block; margin:0 auto;">
+                  <path d="M 40 155 A 110 110 0 0 1 72.22 77.22" fill="none" stroke="#dc2626" stroke-width="18" style="cursor:${isSub ? 'default' : 'pointer'};" ${isSub ? '' : 'onclick="v127SetVicam(25)"'}/>
+                  <path d="M 72.22 77.22 A 110 110 0 0 1 150 45" fill="none" stroke="#ea580c" stroke-width="18" style="cursor:${isSub ? 'default' : 'pointer'};" ${isSub ? '' : 'onclick="v127SetVicam(50)"'}/>
+                  <path d="M 150 45 A 110 110 0 0 1 227.78 77.22" fill="none" stroke="#059669" stroke-width="18" style="cursor:${isSub ? 'default' : 'pointer'};" ${isSub ? '' : 'onclick="v127SetVicam(75)"'}/>
+                  <path d="M 227.78 77.22 A 110 110 0 0 1 260 155" fill="none" stroke="#d4a12a" stroke-width="18" style="cursor:${isSub ? 'default' : 'pointer'};" ${isSub ? '' : 'onclick="v127SetVicam(100)"'}/>
                   ${ticksSvg}
+                  <g style="cursor:${isSub ? 'default' : 'pointer'};" ${isSub ? '' : 'onclick="v127SetVicam(100)"'} title="Objectif 100 % : Conquérir le Trophée Patrimonial">
+                    <rect x="234" y="162" width="80" height="64" rx="10" fill="#000000" stroke="rgba(244,213,141,0.85)" stroke-width="1.6"/>
+                    <image href="images/teha_img_08.webp" x="239" y="166" width="70" height="56" preserveAspectRatio="xMidYMid meet"/>
+                  </g>
                   <g id="v127NeedleGroup" transform="rotate(${angle} 150 155)" style="transition: transform 0.5s ease;">
                     <polygon points="146,155 150,48 154,155" fill="#fffbeb" stroke="#0f172a" stroke-width="0.6"/>
                   </g>
                   <circle cx="150" cy="155" r="11" fill="#d4af37" stroke="#fff8d6" stroke-width="1.5"/>
                 </svg>
-                <div style="text-align:center; margin-top:-4px;">
-                  <span id="v127ReadoutLabel" class="elec-num" style="font-size:16px; color:${vicam <= 25 ? '#f87171' : vicam <= 50 ? '#fb923c' : vicam <= 75 ? '#34d399' : '#f4d58d'};">VICAM ${vicam}</span>
+                <div style="text-align:center; margin-top:-38px; padding-right:84px;">
+                  <span id="v127ReadoutLabel" class="elec-num" style="font-size:15.5px; color:${displayPct <= 25 ? '#f87171' : displayPct <= 50 ? '#fb923c' : displayPct <= 75 ? '#34d399' : '#f4d58d'};">${displayLabel}</span>
+                  <div id="v127ReadoutSub" class="elec-num" style="font-size:9.8px; color:#7dd3fc; margin-top:2px;">${fmtE(recoverable)}/an (${fmtE(Math.round(recoverable / 365))}/j)</div>
                 </div>
               </div>
-              <div class="v140-vicam-row" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:4px; margin-top:6px;">
-                ${[25, 50, 75, 100].map(v => `<button type="button" class="v127-vicam-btn v127-vicam-btn--${v} ${vicam === v ? "is-active" : ""}" style="padding:5px 2px; font-size:8.5px;" onclick="v127SetVicam(${v})">VICAM ${v}</button>`).join("")}
+              <div style="font-size:8.6px; color:${isSub ? '#6ee7b7' : '#94a3b8'}; text-align:center; margin-top:2px; line-height:1.3;">
+                ${isSub
+                  ? `<strong>${vMetrics.pctLabel} %</strong> des coûts et charges couverts (${fmtE(vMetrics.recovered)} / ${fmtE(vMetrics.costs)})`
+                  : `Simulation libre : cliquez sur 25, 50, 75 ou 100 pour déplacer l'aiguille`}
               </div>
-            </div>
-
-            <div class="v123-card">
-              <div class="v123-card-title">
-                <span>Trésorerie d'identité : VICAM</span>
-                <span class="elec-num" style="color:#f4d58d; font-size:8.5px;">AUTO</span>
+              <div class="v140-vicam-row" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:4px; margin-top:4px;">
+                ${[25, 50, 75, 100].map(v => `<button type="button" ${isSub ? 'disabled' : ''} class="v127-vicam-btn v127-vicam-btn--${v} ${activeTier === v ? "is-active" : ""}" style="padding:5px 2px; font-size:8.2px; ${isSub ? 'opacity:0.72; cursor:not-allowed;' : ''}" ${isSub ? '' : `onclick="v127SetVicam(${v})"`}>VICAM ${v}</button>`).join("")}
               </div>
-              <div class="studio-digital-cavity" style="padding:12px 14px; border-radius:10px;">
-                <div style="font-size:9px; color:#93c5fd; text-transform:uppercase;">Récupérable estimé (cible)</div>
-                <div class="elec-num" style="font-size:19px; font-weight:700; color:#6ee7b7; margin-top:3px;">${fmtE(recoverable)}/an</div>
-                <div class="elec-num" style="font-size:10.5px; color:#7dd3fc;">soit ${fmtE(Math.round(recoverable / 365))}/jour</div>
-              </div>
-              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="width:100%; padding:10px 14px; font-size:9.2px; font-weight:700; margin-top:10px;" onclick="alert('Engagement de saison enregistré : VICAM ${vicam} pour ${cleanName}.')">
-                VALIDER MON ENGAGEMENT VICAM ${vicam}
+              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="width:100%; padding:9px 12px; font-size:9px; font-weight:700; margin-top:6px;" onclick="if(typeof v123OpenVicamInfoModal==='function'){v123OpenVicamInfoModal();}">
+                Suivre mes VICAM
               </button>
             </div>
           </div>
+
           <div class="v123-season-banner">
             Vivez la saison patrimoniale et transformez votre bâtiment qui coûte en bâtiment trophée
           </div>
         </div>
       `;
     };
-
 
     // V151 · Accès calendrier / présentiel réservé aux membres et experts
     window.v150OpenMemberGateModal = function (titleLabel) {

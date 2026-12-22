@@ -1125,13 +1125,23 @@
         const vicamYear = Math.round((bYear * appState.vicamStage) / 100);
 
         screen.innerHTML = `
-          <div class="locked-cockpit-grid">
-            <section class="cockpit-col">
+          <div class="studio-digital-cavity v24-hero-cavity" style="margin:12px 12px 10px 12px; padding:14px 16px;">
+            <div class="v24-hero-head">
+              <div>
+                <div class="v24-kicker">RÉVÉLATION TEHA™ · COÛTS DU BÂTIMENT VS PERTES DES ANGLES MORTS</div>
+                <div class="v24-title">Le Bâtiment Trophée de Tom — Comparer les coûts et les pertes quotidiennes</div>
+              </div>
+              <span class="v24-badge" style="color:#f4d58d; border-color:rgba(244,213,141,0.55);">
+                ${fmt(bDay)} €/j coûts · ${minTotalDay} € à ${maxTotalDay} €/j pertes
+              </span>
+            </div>
+            <div class="locked-cockpit-grid" style="grid-template-columns:minmax(0, 1fr) minmax(0, 1.15fr); gap:16px; background:transparent;">
+            <section class="cockpit-col v123-card" style="padding:16px 18px;">
               <div>
                 <div class="col-header">
                   <div>
                     <h2 class="col-main-title" style="display:flex; align-items:center; gap:7px;">
-                      <span>LE BÂTIMENT TROPHÉE DE TOM</span>
+                      <span>LES COÛTS DU BÂTIMENT DE TOM</span>
                       <button type="button" class="info-i-btn" onclick="showGlossary('trophy_building')" title="Qu'est-ce qu'un Bâtiment Trophée ?">i</button>
                     </h2>
                     <div class="col-sub-title">
@@ -1191,38 +1201,41 @@
               </div>
             </section>
 
-            <div class="center-groove"></div>
-
-            <section class="cockpit-col">
+            <section class="cockpit-col v123-card" style="padding:16px 18px;">
               <div>
                 <div class="col-header">
                   <div>
                     <h2 class="col-main-title">LES PERTES DES ANGLES MORTS DE TOM</h2>
                     <div class="col-sub-title">
-                      <span style="background: linear-gradient(90deg, #b88928 0%, #f7df94 38%, #fff7d6 54%, #d4af37 80%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 500; letter-spacing: 0.14em;">DÉCLIC PEB · CLIQUEZ POUR VOIR LES 6 ALTITUDES DU PILOTE</span>
+                      <span>Des pertes et des écarts invisibles en comptabilité, en Excel et en KPI</span>
                       <button type="button" class="info-i-btn" onclick="showGlossary('cam_model')">i</button>
                     </div>
                   </div>
                 </div>
 
                 <div style="display:flex; flex-direction:column; gap:5px; margin-top:8px;">
-                  ${Object.values(appState.cams).map(cam => `
-                    <div class="cam-row-entry" onclick="appState.selectedCamId='${cam.id}'; appState.selectedAltitudeIdx=${cam.altIdx}; openFocusView({ type: 'cam_tcv', camId: '${cam.id}', returnMode: 'trophy' });">
+                  ${[
+                    { num: "1", title: "PERTES DE", accent: "LECTURE", sub: "Acheter, vendre ou exploiter sans situer sa zone de perte", panelId: "position", panelTag: "Panneau TEHA™ 2", range: "45 € à 95 €/jour" },
+                    { num: "2", title: "PERTES DE", accent: "MODÈLE DE PERFORMANCE", sub: "Écarts de trajectoire, surconsommations et primes oubliées (vs Classe A)", panelId: "cam", panelTag: "Panneau TEHA™ 3", range: "38 € à 84 €/jour" },
+                    { num: "3", title: "PERTES DE", accent: "JARGON & DE VEILLE", sub: "Modèle caché derrière le jargon, prix, technologies & normes", panelId: "connexion", panelTag: "Panneau TEHA™ 4", range: "55 € à 115 €/jour" },
+                    { num: "4", title: "PERTES DE", accent: "DÉCISION", sub: "Décider sous fatigue ou pression (mode Pompier)", panelId: "biopat", panelTag: "Panneau TEHA™ 5", range: "30 € à 68 €/jour" },
+                    { num: "5", title: "PERTES DE", accent: "CONVERSION", sub: "Travaux mal phasés et devis sans retour sur investissement", panelId: "reflexion", panelTag: "Panneau TEHA™ 6", range: "42 € à 92 €/jour" }
+                  ].map(loss => `
+                    <div class="cam-row-entry" onclick="if(typeof v118OpenPanel==='function'){v118OpenPanel('${loss.panelId}');}">
                       <div style="min-width:0;">
                         <div style="font-size:11px; color:#f8fafc; letter-spacing:0.06em; display:flex; align-items:center; gap:6px;">
-                          <span><span style="color:#d4af37;">CAM ${cam.initial}</span>${cam.rest}</span>
-                          <button type="button" class="info-i-btn" onclick="event.stopPropagation(); showGlossary('${cam.infoKey}');">i</button>
+                          <span><span style="color:#d4af37;">${loss.num}. ${loss.title}</span> <strong style="color:#ffffff; font-weight:500;">${loss.accent}</strong></span>
                         </div>
                         <div style="font-size:9px; color:#8b9bb4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
-                          ${cam.subtitle}
+                          ${loss.sub}
                         </div>
                       </div>
                       <div class="luxury-led-cavity cam-cavity-entry">
                         <span class="elec-num" style="font-size:10.5px; color:#f8fafc; text-shadow:0 0 10px rgba(147,197,253,0.65);">
-                          ${cam.minDay} € à ${cam.maxDay} €/jour
+                          ${loss.range}
                         </span>
-                        <span style="font-size:9.5px; color:#94a3b8;">
-                          Pilote : <span style="color:#f87171; font-weight:600;">Classe ${cam.cls}</span>
+                        <span style="font-size:9px; color:#f4d58d; font-weight:500;">
+                          ${loss.panelTag} →
                         </span>
                       </div>
                     </div>
@@ -1290,6 +1303,8 @@
               </div>
             </section>
           </div>
+          </div>
+          ${typeof window.v156BuildTcvHtml === "function" ? window.v156BuildTcvHtml() : ""}
           ${typeof window.v150BuildSeasonDashboardHtml === "function" ? window.v150BuildSeasonDashboardHtml() : ""}
         `;
         return;
@@ -1299,7 +1314,7 @@
       // 2. DEUX QUADRANTS MIROIRS
       // -------------------------------------------------------------------
       if (appState.cockpitMode === "quadrants") {
-        if (heading) heading.textContent = "2. QUADRANTS MIROIRS — DIAGNOSTIC DE DOUBLE PERTE (ZONE DU PATRIMOINE × ZONE DE DÉCISION)";
+        if (heading) heading.textContent = "2. CARTOGRAPHIE DES PERTES DU PATRIMOINE — QUADRANT DU PATRIMOINE (ÉNERGIE × BRIQUE)";
 
         const patRows = getPatrimoineRowsForRegion(appState.pebRegion);
         const patCols = ["B1", "B2", "B3", "B4", "B5", "B6"];
@@ -1313,7 +1328,7 @@
         const patBlockedForVisitor = !patIsFree && !appState.isAdminMode;
 
         const pilRows = ["E6", "E5", "E4", "E3", "E2", "E1"];
-        const pilUnits = ["Conquête", "Progression", "Stabilité", "Instabilité", "Désengagement", "Effondrement"];
+        const pilUnits = ["Conquête", "Maîtrise", "Stabilité", "Instabilité", "Désengagement", "Effondrement"];
         const pilCols = ["C1", "C2", "C3", "C4", "C5", "C6"];
         const pilCompNames = ["Compétences absentes", "Compétences réactives", "Compétences dispersées", "Compétences structurées", "Compétences systémiques", "Compétences de leadership"];
         const dR = Math.min(appState.selectedPiloteRow, 5);
@@ -1330,13 +1345,14 @@
         const pilColLossPerDay = dC >= 3 ? 0 : [78, 54, 34, 0, 0, 0][dC];
 
         screen.innerHTML = `
-          <div class="quadrants-mirror-wrap">
+          <div class="quadrants-mirror-wrap" style="grid-template-columns:1fr; max-width:920px; margin:0 auto;">
             <!-- MIROIR GAUCHE : QUADRANT DU PATRIMOINE (Classe Énergie × Classe Brique) -->
             <div>
               <div class="quadrant-centered-header">
                 <div style="font-family:'Inter',sans-serif; font-size:8.5px; font-weight:300; letter-spacing:0.32em; text-transform:uppercase; background:linear-gradient(90deg, #b88928 0%, #f7df94 35%, #fff9db 52%, #dfb448 78%, #9e731c 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:2px;">TEHA™ · ZONE DU PATRIMOINE</div>
                 <div class="quadrant-main-name">QUADRANT DU PATRIMOINE</div>
                 <div class="quadrant-paren-sub">(Ligne Énergie · Colonne Brique)</div>
+                <div style="font-size:10.5px; color:#cbd5e1; margin-top:3px;">Cartographier la position de votre patrimoine avant d'agir</div>
                 <div style="display:flex; align-items:center; justify-content:center; gap:6px; margin-top:7px; flex-wrap:wrap;">
                   <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='bruxelles'?'is-active':''}" style="padding:4px 10px; font-size:9px;" onclick="appState.pebRegion='bruxelles'; appState.selectedPatrimoineRow=0; renderCockpit();">Bruxelles</button>
                   <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='wallonie'?'is-active':''}" style="padding:4px 10px; font-size:9px;" onclick="appState.pebRegion='wallonie'; appState.selectedPatrimoineRow=0; renderCockpit();">Wallonie</button>
@@ -1345,24 +1361,13 @@
                 <button type="button" class="cockpit-lux-btn quadrant-zoom-corner" onclick="openZoomQuadrantModal('patrimoine')">⤢ Zoomer</button>
               </div>
               ${buildQuadrantHTML("patrimoine", false)}
-            </div>
-
-            <!-- MIROIR DROIT : QUADRANT DU PILOTE PATRIMONIAL (Ligne Énergie × Colonne Compétence) -->
-            <div>
-              <div class="quadrant-centered-header">
-                <div style="font-family:'Inter',sans-serif; font-size:8.5px; font-weight:300; letter-spacing:0.32em; text-transform:uppercase; background:linear-gradient(90deg, #b88928 0%, #f7df94 35%, #fff9db 52%, #dfb448 78%, #9e731c 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom:2px;">TEHA™ · ZONE DE DÉCISION</div>
-                <div class="quadrant-main-name">QUADRANT DE DÉCISION</div>
-                <div class="quadrant-paren-sub">(Ligne Énergie · Colonne Compétence)</div>
-                <div style="height:29px; display:flex; align-items:center; justify-content:center; margin-top:7px;">
-                  <span style="font-size:9px; color:#94a3b8; letter-spacing:0.06em;">La Ligne Énergie = niveau de vos 6 Batteries</span>
-                </div>
-                <button type="button" class="cockpit-lux-btn quadrant-zoom-corner" onclick="openZoomQuadrantModal('pilote')">⤢ Zoomer</button>
+              <div style="margin-top:12px; padding:11px 14px; border-radius:10px; background:linear-gradient(90deg, rgba(127,29,29,0.22) 0%, rgba(2,8,22,0.92) 55%, rgba(6,78,59,0.22) 100%); border:1px solid rgba(244,213,141,0.38); font-size:11px; color:#e2e8f0; line-height:1.48; text-align:center;">
+                <strong style="color:#fda4af;">Tant que votre position ne change pas, elle industrialise automatiquement une perte d’écart face à la Classe A</strong>
+                (ex. loyer plafonné, charges subies). Convertir une perte d’écart en trésorerie permet de financer le changement de position vers les <strong style="color:#6ee7b7;">gains</strong> et les <strong style="color:#fde68a;">victoires</strong> (loyer supérieur, actif autofinancé).
               </div>
-              ${buildQuadrantHTML("pilote", false)}
             </div>
-          </div>
 
-          
+                      </div>
         `;
         return;
       }
@@ -1593,59 +1598,81 @@
     });
 
 
-/* ===== V156 · VIDÉO 2 (BÂTIMENT TROPHÉE) & MODULE INTERACTIF TCV (CLASSES F → A) DANS LE PANNEAU 1 ===== */
+/* ===== V156 / V29 · VIDÉO 2 (BÂTIMENT TROPHÉE) & MODULE INTERACTIF TCV (MIROIR EXACT DU PANNEAU 6) ===== */
 (function () {
   window.v156SelectedTcv = window.v156SelectedTcv || "A";
 
   const V156_TCV_CLASSES = [
     {
-      code: "F", band: "Basse altitude", bandColor: "#f87171", border: "rgba(248,113,113,0.55)", bg: "linear-gradient(180deg, rgba(127,29,29,0.58) 0%, rgba(28,8,10,0.92) 100%)",
-      posture: "Inertie", building: "Bâtiment gouffre",
-      badges: [{ k: "PICAM", v: "- 500 €*", c: "#ef4444" }, { k: "DICAM", v: "- 600 €*", c: "#94a3b8" }],
-      why: "Le bâtiment pompe l'énergie, la trésorerie et le mental. Face à l'ampleur des problèmes, l'inertie s'installe et les pertes s'accumulent sans réaction.",
+      code: "F", clsKey: "f", model: "POMPIER", tier: "red", band: "Basse altitude", bandColor: "#fca5a5",
+      border: "rgba(248,113,113,0.55)",
+      posture: "Effondrement", postureUp: "EFFONDREMENT",
+      building: "Bâtiment gouffre", buildingUp: "BÂTIMENT GOUFFRE",
+      chip1Cls: "is-red", chip2Cls: "is-grey",
+      why: "Le bâtiment pompe l'énergie, la trésorerie et le mental. Face à l'ampleur des problèmes, l'inaction s'installe et les pertes s'accumulent sans réaction.",
       gap: "Perte d'écart maximale face à la Classe A : chaque mois sans pilotage industrialise des coûts subis et une dévalorisation du bien.",
-      next: "Sortir de l'inertie en posant les premières mesures dans la Cartographie des Pertes."
+      next: "Sortir de l'inaction en posant les premières mesures dans la Cartographie des Pertes."
     },
     {
-      code: "E", band: "Basse altitude", bandColor: "#f87171", border: "rgba(248,113,113,0.48)", bg: "linear-gradient(180deg, rgba(153,27,27,0.48) 0%, rgba(26,9,10,0.92) 100%)",
-      posture: "Réaction", building: "Bâtiment brasier",
-      badges: [{ k: "PICAM", v: "- 500 €*", c: "#ef4444" }, { k: "DICAM", v: "- 600 €*", c: "#94a3b8" }],
-      why: "Il y a toujours une panne ou une urgence à éteindre. Le propriétaire agit en Pompier (CORTISOL++™) : il répare sans jamais traiter la cause racine.",
+      code: "E", clsKey: "e", model: "POMPIER", tier: "red", band: "Basse altitude", bandColor: "#fca5a5",
+      border: "rgba(248,113,113,0.48)",
+      posture: "Désengagement", postureUp: "DÉSENGAGEMENT",
+      building: "Bâtiment fantôme", buildingUp: "BÂTIMENT FANTÔME",
+      chip1Cls: "is-red", chip2Cls: "is-grey",
+      why: "Par peur de dépenser, de se tromper ou d'affronter les problèmes, le propriétaire reporte et évite d'agir. Le bien devient fantôme : les dégradations avancent en silence.",
+      gap: "L'évitement laisse les pertes s'accumuler sans visibilité et prépare des urgences beaucoup plus coûteuses.",
+      next: "Affronter le réel avec un premier état des lieux chiffré pour sortir du report."
+    },
+    {
+      code: "D", clsKey: "d", model: "POMPIER", tier: "red", band: "Basse altitude", bandColor: "#fdba74",
+      border: "rgba(251,146,60,0.5)",
+      posture: "Instabilité", postureUp: "INSTABILITÉ",
+      building: "Bâtiment brasier", buildingUp: "BÂTIMENT BRASIER",
+      chip1Cls: "is-red", chip2Cls: "is-grey",
+      why: "Il y a toujours une panne ou une urgence à éteindre. Le propriétaire agit en Pompier (CORTISOL++™) : il réagit à chaud et répare sans traiter la cause racine.",
       gap: "Les réparations réactives coûtent plus cher et laissent les angles morts intacts.",
-      next: "Arrêter l'urgence permanente en passant d'une réaction ponctuelle à un diagnostic structuré."
-    },
-    {
-      code: "D", band: "Basse altitude", bandColor: "#fb923c", border: "rgba(251,146,60,0.5)", bg: "linear-gradient(180deg, rgba(154,52,18,0.42) 0%, rgba(24,10,6,0.92) 100%)",
-      posture: "Dispersion", building: "Bâtiment mirage",
-      badges: [{ k: "PICAM", v: "- 500 €*", c: "#ef4444" }, { k: "DICAM", v: "- 600 €*", c: "#94a3b8" }],
-      why: "On agit ponctuellement en croyant améliorer le bien, mais sans vision d'ensemble on déplace souvent le problème ou on crée de nouvelles pertes ailleurs.",
-      gap: "Les efforts dispersés donnent l'illusion d'avancer tout en maintenant une perte d'écart élevée.",
       next: "Hiérarchiser les trajectoires de création de valeur grâce au Calculateur des Angles Morts (CAM)."
     },
     {
-      code: "C", band: "Transition", bandColor: "#4ade80", border: "rgba(74,222,128,0.48)", bg: "linear-gradient(180deg, rgba(6,78,59,0.5) 0%, rgba(5,20,15,0.92) 100%)",
-      posture: "Tension", building: "Bâtiment parasite",
-      badges: [{ k: "DICAM", v: "- 600 €*", c: "#94a3b8" }, { k: "GICAM", v: "+ 500 €*", c: "#22c55e" }],
+      code: "C", clsKey: "c", model: "ARCHITECTE", tier: "green", band: "Transition", bandColor: "#6ee7b7",
+      border: "rgba(74,222,128,0.48)",
+      posture: "Stabilité", postureUp: "STABILITÉ",
+      building: "Bâtiment parasite", buildingUp: "BÂTIMENT PARASITE",
+      chip1Cls: "is-grey", chip2Cls: "is-green",
       why: "En apparence tout fonctionne, mais le bien consomme en continu du temps, de l'attention et de la trésorerie qui pourraient financer la croissance.",
       gap: "Perte d'écart discrète : le bien n'est plus un gouffre, mais il freine encore la performance globale.",
       next: "Automatiser la veille et déléguer la préparation grâce au Cockpit Lounge (30 min qualifiées)."
     },
     {
-      code: "B", band: "Transition", bandColor: "#34d399", border: "rgba(52,211,153,0.58)", bg: "linear-gradient(180deg, rgba(6,95,70,0.56) 0%, rgba(5,22,17,0.92) 100%)",
-      posture: "Flexibilité", building: "Bâtiment système",
-      badges: [{ k: "DICAM", v: "- 600 €*", c: "#94a3b8" }, { k: "GICAM", v: "+ 500 €*", c: "#22c55e" }],
+      code: "B", clsKey: "b", model: "ARCHITECTE", tier: "green", band: "Transition", bandColor: "#6ee7b7",
+      border: "rgba(52,211,153,0.58)",
+      posture: "Maîtrise", postureUp: "MAÎTRISE",
+      building: "Bâtiment système", buildingUp: "BÂTIMENT SYSTÈME",
+      chip1Cls: "is-grey", chip2Cls: "is-green",
       why: "Le bâtiment cesse d'être une dépense pure : il produit, stocke et pilote sa consommation. L'environnement devient un allié et la valeur patrimoniale progresse.",
       gap: "Dernier palier avant la pleine maîtrise : il reste à convertir les angles morts du quotidien en levier de conquête.",
       next: "Aligner le décideur en Zone de Génie (5–6) pour transformer le système en modèle de performance."
     },
     {
-      code: "A", band: "Haute altitude", bandColor: "#f4d58d", border: "rgba(244,213,141,0.78)", bg: "linear-gradient(180deg, rgba(161,115,24,0.48) 0%, rgba(20,15,5,0.95) 100%)",
-      posture: "Triple conquête", building: "Bâtiment trophée",
-      badges: [{ k: "GICAM", v: "+ 500 €*", c: "#22c55e" }, { k: "VICAM", v: "+ 600 €*", c: "#d4a12a" }],
+      code: "A", clsKey: "a", model: "CHAMPION", tier: "gold", band: "Haute altitude", bandColor: "#f4d58d",
+      border: "rgba(244,213,141,0.78)",
+      posture: "Triple conquête", postureUp: "TRIPLE CONQUÊTE",
+      building: "Bâtiment trophée", buildingUp: "BÂTIMENT TROPHÉE",
+      chip1Cls: "is-green", chip2Cls: "is-gold",
       why: "La Classe A devient un modèle de performance du quotidien. Chaque angle mort éliminé (charges, prêt, travaux, expansion) est converti en valeur patrimoniale.",
       gap: "Référence optimale : tout écart sous la Classe A révèle immédiatement une perte d'écart à récupérer.",
       next: "Maintenir le Pilote dans sa Zone de Génie décisionnelle (Zone 5–6) à chaque Décision-Match."
     }
+  ];
+
+  // Coordonnées % identiques au Panneau 6 (altitude_decideur_teha.webp)
+  const V29_PLAQUE_POS = [
+    { left: 2.7,  width: 13.7, topBlk: 64.0, topC1: 68.8, topC2: 74.0, hitTop: 48, hitH: 34 },
+    { left: 19.5, width: 13.4, topBlk: 59.3, topC1: 64.0, topC2: 69.2, hitTop: 42, hitH: 35 },
+    { left: 36.2, width: 13.4, topBlk: 53.0, topC1: 57.7, topC2: 62.9, hitTop: 36, hitH: 35 },
+    { left: 52.6, width: 13.2, topBlk: 46.2, topC1: 51.0, topC2: 56.2, hitTop: 29, hitH: 35 },
+    { left: 68.8, width: 13.2, topBlk: 38.9, topC1: 43.7, topC2: 48.9, hitTop: 22, hitH: 35 },
+    { left: 85.4, width: 12.6, topBlk: 31.3, topC1: 36.1, topC2: 41.3, hitTop: 14, hitH: 36 }
   ];
 
   window.v156OpenTrophyVideoModal = function () {
@@ -1691,32 +1718,62 @@
     const selCode = window.v156SelectedTcv || "A";
     const sel = V156_TCV_CLASSES.find(c => c.code === selCode) || V156_TCV_CLASSES[5];
 
-    const hotspots = [
-      { code: "F", left: 0.0, width: 16.6, top: 40, height: 42 },
-      { code: "E", left: 16.6, width: 16.8, top: 34, height: 44 },
-      { code: "D", left: 33.4, width: 16.6, top: 27, height: 44 },
-      { code: "C", left: 50.0, width: 16.8, top: 20, height: 44 },
-      { code: "B", left: 66.8, width: 16.4, top: 13, height: 44 },
-      { code: "A", left: 83.2, width: 16.8, top: 5, height: 46 }
-    ].map(h => {
-      const active = h.code === sel.code;
-      return `<button type="button" onclick="v156SelectTcvClass('${h.code}')" title="Classe ${h.code}" aria-label="Sélectionner Classe ${h.code}" style="position:absolute; left:${h.left}%; width:${h.width}%; top:${h.top}%; height:${h.height}%; background:transparent; border:${active ? '2px solid rgba(244,213,141,0.55)' : 'none'}; border-radius:10px; cursor:pointer; padding:0; box-shadow:${active ? '0 0 18px rgba(244,213,141,0.28)' : 'none'}; transition:all 0.16s ease;"></button>`;
+    const overlays = V156_TCV_CLASSES.map((a, i) => {
+      const pos = V29_PLAQUE_POS[i];
+      const isSel = a.code === sel.code;
+      return `
+        <button type="button" class="v24-alt-hit ${isSel ? "is-sel" : ""}"
+                style="left:${pos.left - 0.6}%; top:${pos.hitTop}%; width:${pos.width + 1.2}%; height:${pos.hitH}%;"
+                onclick="v156SelectTcvClass('${a.code}')"
+                title="Classe ${a.code} · ${a.postureUp} · ${a.buildingUp} (${a.model})"
+                aria-label="Classe ${a.code} ${a.postureUp}"></button>
+        <div class="v24-alt-plaque-txt v24-alt-plaque-txt--blk v24-cls-${a.clsKey}"
+             style="left:${pos.left}%; width:${pos.width}%; top:${pos.topBlk}%;">
+          <span class="v24-cls-big">CLASSE ${a.code}</span>
+        </div>
+        <div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--att ${a.chip1Cls} v31-clr-${a.clsKey}"
+             style="left:${pos.left}%; width:${pos.width}%; top:${pos.topC1}%;">${a.postureUp}</div>
+        <div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--res v29-bld-res ${a.chip2Cls} v31-clr-${a.clsKey}"
+             style="left:${pos.left}%; width:${pos.width}%; top:${pos.topC2}%;">
+          <strong class="v24-res-val v29-bld-val">${a.buildingUp}</strong>
+        </div>
+      `;
     }).join("");
 
     return `
-      <section id="v156TcvSection" style="margin:12px 12px 10px 12px; padding:10px; border-radius:12px; background:#03050a; border:1px solid rgba(244,213,141,0.34); box-shadow:0 10px 28px rgba(0,0,0,0.65);">
-        <div style="position:relative; width:100%; border-radius:10px; overflow:hidden; line-height:0;">
-          <img src="images/tcv_altitude_teha.webp" alt="Classes Patrimoniales TEHA F à A" style="width:100%; height:auto; display:block;" />
-          ${hotspots}
+      <section id="v156TcvSection" class="studio-digital-cavity v24-hero-cavity" style="margin:0 12px 10px 12px;">
+        <div class="v24-hero-head">
+          <div>
+            <div class="v24-kicker">INGÉNIERIE MIROIR · CLASSE ${sel.code} → MODÈLE ${sel.postureUp} → ${sel.buildingUp}</div>
+            <div class="v24-title">Classes Patrimoniales — De l'effondrement (F) à la triple conquête (A)</div>
+          </div>
+          <span class="v24-badge" style="color:${sel.bandColor}; border-color:${sel.border};">
+            Classe ${sel.code} · ${sel.posture} · ${sel.model}
+          </span>
         </div>
 
-        <div style="margin-top:10px; padding:12px 14px; border-radius:10px; background:rgba(8,14,26,0.94); border:1px solid ${sel.border}; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:start;">
-          <div>
-            <div style="font-size:9px; color:${sel.bandColor}; letter-spacing:0.14em; text-transform:uppercase; font-weight:700;">Classe ${sel.code} · ${sel.band}</div>
-            <div style="font-family:'Cinzel',Georgia,serif; font-size:15.5px; color:#fff; margin-top:2px;">${sel.building} — <span style="color:#f4d58d;">${sel.posture}</span></div>
-            <p style="font-size:11px; color:#cbd5e1; margin-top:6px; line-height:1.5;">${sel.why}</p>
+        <div class="v24-alt-stage">
+          <img src="images/altitude_decideur_teha.webp" alt="Classes Patrimoniales TEHA F à A" class="v24-alt-img" />
+          ${overlays}
+          <div class="v24-alt-bottom-bands v24-alt-bottom-bands--top">
+            <div class="v24-band v24-band--red"><em>Modèle de performance</em></div>
+            <div class="v24-band v24-band--green"><em>Modèle de performance</em></div>
+            <div class="v24-band v24-band--gold"><em>Modèle de performance</em></div>
           </div>
-          <div style="display:flex; flex-direction:column; gap:7px; font-size:10.5px; line-height:1.45;">
+          <div class="v24-alt-gap-labels">
+            <div class="v24-gap-word v24-band--red" style="left:25.75%;"><strong>POMPIER</strong><button type="button" class="v37-gap-i v37-gap-i--red" onclick="event.stopPropagation(); v37OpenModelInfo('pompier')" title="En savoir plus sur le modèle Pompier" aria-label="Information modèle Pompier">i</button></div>
+            <div class="v24-gap-word v24-band--green" style="left:66.85%;"><strong>ARCHITECTE</strong><button type="button" class="v37-gap-i v37-gap-i--green" onclick="event.stopPropagation(); v37OpenModelInfo('architecte')" title="En savoir plus sur le modèle Architecte" aria-label="Information modèle Architecte">i</button></div>
+            <div class="v24-gap-word v24-band--gold" style="left:91.69%;"><strong>CHAMPION</strong><button type="button" class="v37-gap-i v37-gap-i--gold" onclick="event.stopPropagation(); v37OpenModelInfo('champion')" title="En savoir plus sur le modèle Champion" aria-label="Information modèle Champion">i</button></div>
+          </div>
+        </div>
+
+        <div class="v24-alt-diag" style="border-color:${sel.border}; display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; align-items:start;">
+          <div>
+            <div style="font-size:9px; color:${sel.bandColor}; letter-spacing:0.14em; text-transform:uppercase; font-weight:700;">Classe ${sel.code} · ${sel.band} · ${sel.model}</div>
+            <div style="font-family:'Cinzel',Georgia,serif; font-size:15px; color:#fff; margin-top:2px;">${sel.building} — <span style="color:#f4d58d;">${sel.posture}</span></div>
+            <p style="font-size:11px; color:#cbd5e1; margin-top:5px; line-height:1.48;">${sel.why}</p>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:7px; font-size:10.5px; line-height:1.42;">
             <div style="padding:7px 10px; border-radius:7px; background:rgba(127,29,29,0.22); border-left:3px solid ${sel.bandColor}; color:#e2e8f0;">
               <strong style="color:${sel.bandColor};">Perte d'écart :</strong> ${sel.gap}
             </div>
@@ -1725,7 +1782,19 @@
             </div>
           </div>
         </div>
-      </section>
+                <div style="margin-top:10px; padding:10px 14px; border-radius:10px; background:linear-gradient(90deg, rgba(6,78,59,0.28) 0%, rgba(2,8,22,0.9) 50%, rgba(180,138,40,0.24) 100%); border:1px solid rgba(244,213,141,0.45); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="font-size:11.5px; color:#f8fafc; letter-spacing:0.03em;">
+              <strong style="color:#6ee7b7;">Journée de Classe A</strong>
+              <span style="color:#f4d58d; margin:0 6px;">→</span>
+              <strong style="color:#bae6fd;">Décision de Classe A</strong>
+              <span style="color:#f4d58d; margin:0 6px;">→</span>
+              <strong style="color:#fde68a;">Bâtiment de Classe A</strong>
+            </div>
+            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:6px 13px; font-size:9px; font-weight:600;" onclick="if(typeof v118OpenPanel==='function'){v118OpenPanel('biopat');}">
+              Comprendre La Triple Conquête →
+            </button>
+          </div>
+</section>
     `;
   };
 
@@ -1741,7 +1810,12 @@
       const wrap = document.createElement("div");
       wrap.innerHTML = window.v156BuildTcvHtml();
       if (wrap.firstElementChild) {
-        screen.insertBefore(wrap.firstElementChild, screen.firstChild);
+        const seasonEl = screen.querySelector(".v123-season-shell");
+        if (seasonEl) {
+          screen.insertBefore(wrap.firstElementChild, seasonEl);
+        } else {
+          screen.appendChild(wrap.firstElementChild);
+        }
       }
     } catch (e) {}
   }
@@ -1758,3 +1832,70 @@
     setTimeout(v156InjectTcvIfPanel1, 80);
   });
 })();
+
+/* ===== V37 · INFOBULLE MODÈLES DE PERFORMANCE (POMPIER / ARCHITECTE / CHAMPION) ===== */
+if (typeof window.v37OpenModelInfo !== "function") {
+  window.v37OpenModelInfo = function (modelKey) {
+    const MODELS = {
+      pompier: {
+        title: "Modèle POMPIER",
+        classes: "Classes F · E · D — Basse altitude",
+        color: "#fca5a5",
+        border: "rgba(248, 113, 113, 0.55)",
+        summary: "Le mode Pompier fonctionne en réaction : face à une urgence ou une perte visible, il intervient à chaud pour éteindre le problème et tenter de réparer ce qui ne va pas.",
+        points: [
+          "Priorité : se protéger et corriger les dégâts immédiats.",
+          "Effet fréquent : les causes profondes et les angles morts restent en place.",
+          "Objectif : sortir de l'urgence permanente pour reprendre la main."
+        ]
+      },
+      architecte: {
+        title: "Modèle ARCHITECTE",
+        classes: "Classes C · B — Transition",
+        color: "#6ee7b7",
+        border: "rgba(52, 211, 153, 0.55)",
+        summary: "Le mode Architecte fonctionne par l'action structurée : il prend du recul, planifie les étapes, coordonne les ressources et exécute avec méthode.",
+        points: [
+          "Priorité : planifier, sécuriser et exécuter dans le bon ordre.",
+          "Effet : les décisions deviennent cohérentes et les gains s'installent.",
+          "Objectif : stabiliser le système avant de viser la pleine conquête."
+        ]
+      },
+      champion: {
+        title: "Modèle CHAMPION",
+        classes: "Classe A — Haute altitude",
+        color: "#f4d58d",
+        border: "rgba(244, 213, 141, 0.75)",
+        summary: "Le mode Champion repose sur le changement d'identité : il ne se contente pas de réparer ou d'améliorer, il adopte une nouvelle posture pour conquérir la meilleure version.",
+        points: [
+          "Priorité : aligner son identité, son énergie et ses décisions sur la Classe A.",
+          "Effet : chaque écart est détecté tôt et converti en levier de valeur.",
+          "Objectif : maintenir ce standard durablement au quotidien."
+        ]
+      }
+    };
+    const m = MODELS[modelKey] || MODELS.pompier;
+    const modal = document.getElementById("infoModal");
+    const content = document.getElementById("modalCardContent");
+    if (!modal || !content) return;
+    content.className = "modal-card";
+    content.style.maxWidth = "560px";
+    content.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid ${m.border}; padding-bottom:10px;">
+        <div>
+          <div style="font-size:9px; color:${m.color}; letter-spacing:0.16em; text-transform:uppercase; font-weight:600;">${m.classes}</div>
+          <h3 style="font-size:18px; color:#ffffff; margin-top:3px; font-weight:500;">${m.title}</h3>
+        </div>
+        <button type="button" class="cockpit-lux-btn" style="padding:4px 9px;" onclick="closeModal()">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:#e2e8f0; line-height:1.58; margin-top:4px;">${m.summary}</p>
+      <div style="display:flex; flex-direction:column; gap:7px; padding:12px 14px; border-radius:10px; background:rgba(2,8,22,0.82); border:1px solid ${m.border}; font-size:11.5px; color:#cbd5e1; line-height:1.45;">
+        ${m.points.map(pt => `<div>• ${pt}</div>`).join("")}
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
+        <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">Fermer</button>
+      </div>
+    `;
+    modal.classList.add("is-open");
+  };
+}

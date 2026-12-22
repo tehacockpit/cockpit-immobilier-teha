@@ -67,13 +67,13 @@
       ];
 
       const pilRows = ["E6", "E5", "E4", "E3", "E2", "E1"];
-      const pilRowNames = ["Conquête", "Progression", "Stabilité", "Instabilité", "Désengagement", "Effondrement"];
+      const pilRowNames = ["Conquête", "Maîtrise", "Stabilité", "Instabilité", "Désengagement", "Effondrement"];
       const pilCols = ["C1", "C2", "C3", "C4", "C5", "C6"];
       const pilLabels = [
         "Compétences absentes",
+        "Compétences limitées",
         "Compétences réactives",
-        "Compétences dispersées",
-        "Compétences structurées",
+        "Compétences spécialisées",
         "Compétences systémiques",
         "Compétences de leadership"
       ];
@@ -357,7 +357,7 @@
         ? getPatrimoineRowsForRegion(appState.pebRegion)
         : [
             { code: "E6", unit: "CONQUÊTE",      isPos: true,  pebTag: "E. CONQUÊTE" },
-            { code: "E5", unit: "PROGRESSION",   isPos: true,  pebTag: "E. PROGRESSION" },
+            { code: "E5", unit: "MAÎTRISE",      isPos: true,  pebTag: "E. MAÎTRISE" },
             { code: "E4", unit: "STABILITÉ",     isPos: true,  pebTag: "E. STABILITÉ" },
             { code: "E3", unit: "INSTABILITÉ",   isPos: false, pebTag: "E. STRESS" },
             { code: "E2", unit: "DÉSENGAGEMENT", isPos: false, pebTag: "E. ÉPUISEMENT" },
@@ -368,11 +368,11 @@
       const axisLine1 = isPatrimoine ? "BRIQUE" : "COMPÉTENCE";
       const axisLine2 = isPatrimoine
         ? ["inexploitée", "mal exploitée", "sous-exploitée", "bien exploitée", "avec services", "avec expériences"]
-        : ["absentes", "réactives", "dispersées", "structurées", "systémiques", "de leadership"];
+        : ["absentes", "limitées", "réactives", "spécialisées", "systémiques", "de leadership"];
 
       const tileSubLabels = isPatrimoine
         ? ["B. inexploitée", "B. mal exploitée", "B. sous-exploitée", "B. bien exploitée", "B. avec services", "B. avec expériences"]
-        : ["C. absentes", "C. réactives", "C. dispersées", "C. structurées", "C. systémiques", "C. de leadership"];
+        : ["C. absentes", "C. limitées", "C. réactives", "C. spécialisées", "C. systémiques", "C. de leadership"];
 
       const activeR = isPatrimoine ? Math.min(appState.selectedPatrimoineRow, rows.length - 1) : Math.min(appState.selectedPiloteRow, 5);
       const activeC = isPatrimoine ? appState.selectedPatrimoineCol : appState.selectedPiloteCol;
@@ -490,7 +490,7 @@
       const isCrashPeb = (isPatrimoine && rowObj.pebTag === "E. CRASH PEB");
 
       let tileCls = "tile-mirror-orange";
-      if (r === 0 && (c === 4 || c === 5)) {
+      if ((r === 0 && (c === 4 || c === 5)) || (!isPatrimoine && r === 1 && (c === 4 || c === 5))) {
         tileCls = "tile-mirror-gold";
       } else if (isE1Burnout) {
         tileCls = "tile-mirror-burnout";
@@ -508,9 +508,11 @@
 
       let label = colLabel;
       if (r === 0 && c === 4) {
-        label = isPatrimoine ? "Bâtiment trophée" : "Athlète";
+        label = isPatrimoine ? "Bâtiment trophée" : "Champion";
       } else if (r === 0 && c === 5) {
         label = isPatrimoine ? "Bâtiment trophée" : "Champion";
+      } else if (!isPatrimoine && r === 1 && (c === 4 || c === 5)) {
+        label = "Athlète";
       }
 
       const cellTag = rowObj.pebTag;
@@ -528,7 +530,10 @@
             tagStyleExtra = "font-weight:400; text-shadow:0 1px 2px rgba(0,0,0,0.65);";
           }
         } else if (rowObj.code === "E5") {
-          if (c >= 3) {
+          if (c === 4 || c === 5) {
+            tagColor = "#fde047";
+            tagStyleExtra = "font-weight:400; background:rgba(28, 16, 2, 0.80); padding:1px 5px; border-radius:4px; border:0.5px solid rgba(253, 224, 71, 0.45);";
+          } else if (c >= 3) {
             tagColor = "#a3e635";
             tagStyleExtra = "font-weight:400; background:rgba(4, 24, 10, 0.82); padding:1px 5px; border-radius:4px; border:0.5px solid rgba(163, 230, 53, 0.42);";
           } else {
