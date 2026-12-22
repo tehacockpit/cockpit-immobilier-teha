@@ -4660,3 +4660,49 @@
   background: #0a2011;
   background-color: #0a2011;
 }
+
+
+/* ===== V169 · MODE FOCUS SOUS-PAGE PANNEAU 5 (RÉDUCTION CHARGE COGNITIVE) ===== */
+body.is-p5-subpage-focus .top-brand-bar,
+body.is-p5-subpage-focus .top-title-screen,
+body.is-p5-subpage-focus #v119WelcomeBar,
+body.is-p5-subpage-focus #v118ProBar,
+body.is-p5-subpage-focus #v118PanelNav,
+body.is-p5-subpage-focus .v136-chassis-topbar,
+body.is-p5-subpage-focus #v121PanelHeader,
+body.is-p5-subpage-focus #v137AutoStrip,
+body.is-p5-subpage-focus .v121-panel-bottom-lip,
+body.is-p5-subpage-focus .bottom-pilot-cavity {
+  display: none !important;
+}
+
+body.is-p5-subpage-focus .workspace-container {
+  padding-top: 8px !important;
+  padding-bottom: 16px !important;
+}
+
+body.is-p5-subpage-focus .teha-outer-bezel {
+  padding: 6px !important;
+}
+
+body.is-p5-subpage-focus .teha-inner-chassis {
+  padding: 6px !important;
+  gap: 0 !important;
+}
+
+body.is-p5-subpage-focus .teha-lower-body {
+  padding: 0 !important;
+  gap: 0 !important;
+}
+
+body.is-p5-subpage-focus .v121-panel-frame {
+  margin-top: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.is-p5-subpage-focus .v121-panel-inner {
+  border-radius: 12px !important;
+}

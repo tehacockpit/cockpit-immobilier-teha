@@ -1474,8 +1474,12 @@
 
   window.v154SetBioTab = function (tab) {
     window.v154BioTab = tab;
+    if (document.body) {
+      document.body.classList.toggle("is-p5-subpage-focus", tab !== "triple");
+    }
     const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
     if (screen) window.renderBioPatrimonialFocus(screen);
+    try { window.scrollTo({ top: 0, behavior: "instant" }); } catch (e) { window.scrollTo(0, 0); }
   };
 
   window.v154SetBatteryLevel = function (key, val) {
@@ -2429,7 +2433,7 @@
       <div class="v24-section-wrap" style="gap:14px;">
         <!-- TITRE PUISSANT -->
         <div class="v24-section-head">
-          <h2>Balance Narrative (Contrainte vs Ressources) &amp; 8 Interrupteurs TEHA™</h2>
+          <h2>Balance Narrative (Contraintes perçues vs Ressources perçues) &amp; 8 Interrupteurs TEHA™</h2>
           <p>La comptabilité ne voit que les <strong>pertes secondaires</strong> (factures, retards, surcoûts). Le Cockpit TEHA™ agit sur les <strong>pertes primaires</strong> — celles qui naissent dans vos batteries, absentes de vos KPI.</p>
         </div>
 
@@ -2561,16 +2565,18 @@
                 <line x1="92" y1="58" x2="48" y2="116" stroke="#e8c362" stroke-width="1.25" stroke-dasharray="3 1.5"/>
                 <line x1="92" y1="58" x2="136" y2="116" stroke="#e8c362" stroke-width="1.25" stroke-dasharray="3 1.5"/>
                 <rect x="58" y="94" width="68" height="22" rx="4" fill="url(#v61WeightRed)" stroke="#fca5a5" stroke-width="1"/>
-                <text x="92" y="108" text-anchor="middle" fill="#ffe4e6" font-family="Inter,sans-serif" font-size="9" font-weight="300" letter-spacing="0.06em">contraintes</text>
+                <text x="92" y="103" text-anchor="middle" fill="#ffe4e6" font-family="Inter,sans-serif" font-size="8.2" font-weight="600" letter-spacing="0.04em">CONTRAINTES</text>
+                <text x="92" y="112" text-anchor="middle" fill="#fecaca" font-family="Inter,sans-serif" font-size="7.4" font-weight="400" letter-spacing="0.05em">PERÇUES</text>
                 <path d="M44,116 L140,116 Q92,142 44,116 Z" fill="url(#v59PanRed)" stroke="#fca5a5" stroke-width="1.15"/>
-                <text x="92" y="154" text-anchor="middle" fill="url(#v61MetalThin)" font-family="Inter,sans-serif" font-size="11" font-weight="200" letter-spacing="2.2">DÉFI</text>
+                <text x="92" y="154" text-anchor="middle" fill="url(#v61MetalThin)" font-family="Inter,sans-serif" font-size="11" font-weight="200" letter-spacing="2.2">LE DÉFI</text>
               </g>
 
               <g id="v24BnRightPan" transform="translate(${(-(108 - Math.cos(effectiveAngle * Math.PI / 180) * 108)).toFixed(1)}, ${(Math.sin(effectiveAngle * Math.PI / 180) * 108).toFixed(1)})" style="transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);">
                 <line x1="308" y1="58" x2="264" y2="116" stroke="#e8c362" stroke-width="1.25" stroke-dasharray="3 1.5"/>
                 <line x1="308" y1="58" x2="352" y2="116" stroke="#e8c362" stroke-width="1.25" stroke-dasharray="3 1.5"/>
                 <rect x="274" y="94" width="68" height="22" rx="4" fill="url(#v61WeightGreen)" stroke="#6ee7b7" stroke-width="1"/>
-                <text x="308" y="108" text-anchor="middle" fill="#d1fae5" font-family="Inter,sans-serif" font-size="9" font-weight="300" letter-spacing="0.06em">ressources</text>
+                <text x="308" y="103" text-anchor="middle" fill="#d1fae5" font-family="Inter,sans-serif" font-size="8.2" font-weight="600" letter-spacing="0.04em">RESSOURCES</text>
+                <text x="308" y="112" text-anchor="middle" fill="#a7f3d0" font-family="Inter,sans-serif" font-size="7.4" font-weight="400" letter-spacing="0.05em">PERÇUES</text>
                 <path d="M260,116 L356,116 Q308,142 260,116 Z" fill="url(#v59PanGreen)" stroke="#6ee7b7" stroke-width="1.15"/>
                 <text x="308" y="154" text-anchor="middle" fill="url(#v61MetalThin)" font-family="Inter,sans-serif" font-size="10.2" font-weight="200" letter-spacing="1.8">BATTERIES MEP</text>
               </g>
@@ -3368,16 +3374,16 @@
         title: "Active un modèle de fonctionnement",
         color: "#fb923c",
         body: "Votre <strong>altitude décisionnelle</strong> (Classes F → A) active directement un modèle de fonctionnement : <strong>Pompier</strong> (réaction & protection), <strong>Architecte</strong> (plan & action) ou <strong>Champion</strong> (identité & conquête).",
-        cta: "Voir la Fabrique des Résultats →",
-        action: "closeModal(); v154SetBioTab('resultats');"
+        cta: "Ouvrir Altitude Décisionnelle →",
+        action: "closeModal(); v154SetBioTab('altitude');"
       },
       resultats: {
         kicker: "ÉTAPE 05 · CLASSE DE RÉSULTATS",
         title: "Produite par le modèle de fonctionnement",
         color: "#a3e635",
         body: "Chaque modèle de fonctionnement produit sa classe de résultats : <strong>Pertes</strong> (Zones 1–3 · F–D, mode Pompier), <strong>Gains</strong> (Zone 4 · C–B, mode Architecte) ou <strong>Victoires</strong> (Zone 5–6 · Classe A, mode Champion).",
-        cta: "Voir le Quadrant des Décisions →",
-        action: "closeModal(); v154SetBioTab('carto');"
+        cta: "Ouvrir 05 · Classe de résultats →",
+        action: "closeModal(); v154SetBioTab('classe_resultats');"
       }
     };
     const d = MAP[cardKey] || MAP.socle;
@@ -3593,7 +3599,7 @@
         @media (max-width: 640px)  { .v71-cards-4 { grid-template-columns:1fr; } }
         .v71-info-card {
           position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:10px;
-          padding:14px 15px 13px 17px; border-radius:12px; overflow:hidden;
+          padding:14px 10px 13px 12px; border-radius:12px; overflow:hidden;
           background-color:#040d1d;
           background-image:
             radial-gradient(88% 58% at 50% 0%, rgba(56,189,248,0.16) 0%, rgba(14,70,115,0.06) 58%, rgba(2,6,15,0.97) 100%),
@@ -3621,7 +3627,7 @@
           box-shadow:inset 0 3px 14px rgba(0,0,0,0.88), 0 0 20px rgba(56,189,248,0.16), 0 14px 28px rgba(0,0,0,0.8);
         }
         .v71-ic-head { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; padding-bottom:7px; border-bottom:1px solid rgba(147,197,253,0.16); }
-        .v71-ic-title { font-family:'Cinzel',Georgia,serif; font-size:11.6px; font-weight:700; letter-spacing:0.05em; line-height:1.35;
+        .v71-ic-title { font-family:'Cinzel',Georgia,serif; font-size:clamp(6.8px, 0.56vw, 8.2px); font-weight:700; letter-spacing:0.01em; line-height:1.25; white-space:nowrap;
           background:linear-gradient(125deg, #d4a12a 0%, #f7df94 42%, #fff8db 62%, #d4a12a 100%);
           -webkit-background-clip:text; -webkit-text-fill-color:transparent;
           display:inline;
@@ -3656,11 +3662,10 @@
 
       <div class="v71-wrap">
         <div class="v71-head">
-          <h2>LES 6 BATTERIES MEP · L’ACTIF PRIMAIRE</h2>
-          <p>Les pertes primaires (Batteries MEP) industrialisent les pertes secondaires (Finances · Matériel · Temps · Relations) — Pilotez vos batteries avant votre patrimoine</p>
+          <h2>LES 6 BATTERIES MEP</h2>
+          <div style="font-size:13px; font-weight:400; color:#f4d58d; letter-spacing:0.06em; margin-top:4px;">Votre ingénierie intérieure qui fabrique les résultats</div>
+          <p>Dans un bâtiment, l’ingénieur conçoit le modèle de performance une fois pour toutes (lu sur le disque).<br/>Chez l’humain, les modèles de performance sont recalculés <strong>à tout moment</strong> : ce sont vos batteries qui activent, qui désactivent — et qui décident si vous perdez ou si vous gagnez.</p>
         </div>
-
-        ${buildAltitudeHeroHtml()}
 
         <div id="v72BatPageStage" class="v72-bat-stage">
           ${colsHtml}
@@ -3668,8 +3673,8 @@
 
         <div class="v71-cards-cavity">
           <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:8px 13px; margin-bottom:10px; border-radius:9px; background:rgba(4,12,28,0.88); border:1px solid rgba(244,213,141,0.34); font-size:9.4px; color:#cbd5e1; letter-spacing:0.03em;">
-            <span style="color:#f4d58d; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;">⚡ La Fabrique des Résultats</span>
-            <span>Les <strong>6 Batteries MEP</strong> ci-dessus en sont la <strong>grille de lecture</strong> sur 6 dimensions (niveau d’énergie, modèle actif, pertes / gains primaires et secondaires).</span>
+            <span style="color:#f4d58d; font-weight:700; letter-spacing:0.1em; text-transform:uppercase;">⚡ Comment ces résultats naissent — La Fabrique des Résultats</span>
+            <span>Du socle quotidien à la classe de résultats, voici le mécanisme que vos <strong>6 batteries</strong> rendent lisible <strong>à tout moment</strong> :</span>
           </div>
           <div class="v71-cards-5">
           <!-- 01 · SOCLE QUOTIDIEN -->
@@ -3677,17 +3682,18 @@
             <div>
               <div class="v71-ic-head">
                 <div>
-                  <div><span class="v71-ic-title">01 · SOCLE D’ÉNERGIE QUOTIDIEN</span><button type="button" class="v88-inline-i-btn" onclick="v71OpenBatCardInfo('socle')" title="En savoir plus">i</button></div>
+                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">01 · SOCLE QUOTIDIEN TEHA™</span><button type="button" class="v88-inline-i-btn" style="margin-left:0;" onclick="v71OpenBatCardInfo('socle')" title="En savoir plus">i</button></div>
                   <div class="v71-ic-sub">Profil quotidien · Batteries avant le défi</div>
                 </div>
               </div>
               <div class="v71-days-mini" style="margin-top:8px;">
-                <div><strong>Lundi :</strong>Sens</div>
-                <div><strong>Mardi :</strong>Vision</div>
-                <div><strong>Mercredi :</strong>Sérénité</div>
-                <div><strong>Jeudi :</strong>Lucidité</div>
-                <div><strong>Vendredi :</strong>Relation</div>
-                <div><strong>Samedi :</strong>Vitalité</div>
+                <div><strong>01 · Repas</strong>Totale</div>
+                <div><strong>02 · Repos</strong>Profonde</div>
+                <div><strong>03 · Réconfort</strong>Émotionnelle</div>
+                <div><strong>04 · Relaxation</strong>Nerveuse</div>
+                <div><strong>05 · Rangement</strong>Cognitive</div>
+                <div><strong>06 · Relations</strong>Affective</div>
+                <div style="grid-column:span 3;"><strong>07 · Ressources</strong>Régénération financière</div>
               </div>
             </div>
             <div class="v71-ic-foot">
@@ -3700,7 +3706,7 @@
             <div>
               <div class="v71-ic-head">
                 <div>
-                  <div><span class="v71-ic-title">02 · BALANCE NARRATIVE</span><button type="button" class="v88-inline-i-btn" onclick="v71OpenBatCardInfo('balance')" title="En savoir plus">i</button></div>
+                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">02 · BALANCE NARRATIVE TEHA™</span><button type="button" class="v88-inline-i-btn" style="margin-left:0;" onclick="v71OpenBatCardInfo('balance')" title="En savoir plus">i</button></div>
                   <div class="v71-ic-sub">Crée le récit fondateur des résultats</div>
                 </div>
               </div>
@@ -3721,7 +3727,7 @@
             <div>
               <div class="v71-ic-head">
                 <div>
-                  <div><span class="v71-ic-title">03 · BIOCHIMIE DE LA DÉCISION</span><button type="button" class="v88-inline-i-btn" onclick="v71OpenBatCardInfo('biochimie')" title="En savoir plus">i</button></div>
+                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">03 · BIOCHIMIE DE LA DÉCISION TEHA™</span><button type="button" class="v88-inline-i-btn" style="margin-left:0;" onclick="v71OpenBatCardInfo('biochimie')" title="En savoir plus">i</button></div>
                   <div class="v71-ic-sub">Crée l’altitude décisionnelle</div>
                 </div>
               </div>
@@ -3738,12 +3744,12 @@
             </div>
           </div>
 
-          <!-- 04 · ATTITUDE DÉCISIONNELLE -->
+          <!-- 04 · ALTITUDE DÉCISIONNELLE -->
           <div class="v71-info-card">
             <div>
               <div class="v71-ic-head">
                 <div>
-                  <div><span class="v71-ic-title">04 · ALTITUDE DÉCISIONNELLE</span><button type="button" class="v88-inline-i-btn" onclick="v71OpenBatCardInfo('attitude')" title="En savoir plus">i</button></div>
+                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">04 · ALTITUDE DE LA DÉCISION TEHA™</span><button type="button" class="v88-inline-i-btn" style="margin-left:0;" onclick="v71OpenBatCardInfo('attitude')" title="En savoir plus">i</button></div>
                   <div class="v71-ic-sub">Active un modèle de fonctionnement</div>
                 </div>
               </div>
@@ -3756,7 +3762,7 @@
               </div>
             </div>
             <div class="v71-ic-foot">
-              <button type="button" class="v71-page-btn" onclick="v154SetBioTab('resultats')">Page →</button>
+              <button type="button" class="v71-page-btn" onclick="v154SetBioTab('altitude')">Page →</button>
             </div>
           </div>
 
@@ -3765,7 +3771,7 @@
             <div>
               <div class="v71-ic-head">
                 <div>
-                  <div><span class="v71-ic-title">05 · CLASSE DE RÉSULTATS</span><button type="button" class="v88-inline-i-btn" onclick="v71OpenBatCardInfo('resultats')" title="En savoir plus">i</button></div>
+                  <div style="display:flex; align-items:center; flex-wrap:nowrap; gap:4px;"><span class="v71-ic-title">05 · CLASSE DE RÉSULTATS TEHA™</span><button type="button" class="v88-inline-i-btn" style="margin-left:0;" onclick="v71OpenBatCardInfo('resultats')" title="En savoir plus">i</button></div>
                   <div class="v71-ic-sub">Produite par le modèle de fonctionnement</div>
                 </div>
               </div>
@@ -3778,7 +3784,7 @@
               </div>
             </div>
             <div class="v71-ic-foot">
-              <button type="button" class="v71-page-btn" onclick="v154SetBioTab('carto')">Page →</button>
+              <button type="button" class="v71-page-btn" onclick="v154SetBioTab('classe_resultats')">Page →</button>
             </div>
           </div>
         </div></div>
@@ -3849,102 +3855,889 @@
     });
   };
 
+  /* ===== V171 · DOUBLE DISQUE BIOCHIMIQUE EMPILÉ (P1–P3 / G4–G5 / V6 + PANNEAUX FACE-À-FACE + POLICES AGRANDIES) ===== */
+  const V168_ALTITUDES = [
+    {
+      idx: 1, side: "cortisol", code: "P1", name: "Survie critique", shortDesc: "Paralysie / Subir",
+      bio: "CORTISOL++™ (critique)", color: "#4d0208", gradStart: "#69040c", gradMid: "#4d0208", gradEnd: "#300105",
+      glow: "#d91626", textDark: false, r: 200,
+      nature: "Paralysie, subir, burn-out ou réaction de panique",
+      consequence: "Gaspillage maximal → Pertes maximales (PICAM / JICAM / DICAM)"
+    },
+    {
+      idx: 2, side: "cortisol", code: "P2", name: "Survie passive", shortDesc: "Évitement / Reporter",
+      bio: "CORTISOL++™ (forte)", color: "#9c0913", gradStart: "#bd0f1b", gradMid: "#9c0913", gradEnd: "#70040c",
+      glow: "#ff3b49", textDark: false, r: 280,
+      nature: "Évitement, procrastination et laisser-aller silencieux",
+      consequence: "Ressources non exploitées → Pertes fortes"
+    },
+    {
+      idx: 3, side: "cortisol", code: "P3", name: "Survie réactive", shortDesc: "Décision à chaud",
+      bio: "CORTISOL++™ (active)", color: "#d95b0b", metallic: "orange",
+      glow: "#ff9c54", textDark: true, r: 360,
+      nature: "Urgence permanente, décisions à chaud sous stress",
+      consequence: "Gaspillage opérationnel → Pertes actives"
+    },
+    {
+      idx: 4, side: "gedosana", code: "G4", name: "Stabilisation", shortDesc: "Transition (T)",
+      bio: "Transition (T) · Équilibre", color: "#04361c", gradStart: "#074f2a", gradMid: "#04361c", gradEnd: "#022412",
+      glow: "#17b566", textDark: false, r: 200,
+      nature: "Structurer, planifier et contenir l’hémorragie",
+      consequence: "Valorisation partielle → Pertes freinées, gains partiels"
+    },
+    {
+      idx: 5, side: "gedosana", code: "G5", name: "Performance", shortDesc: "Maîtrise / Déléguer",
+      bio: "GEDOSANA™ (élevée)", color: "#54ab1d", metallic: "appleGreen",
+      glow: "#9cf257", textDark: true, r: 280,
+      nature: "Optimiser, arbitrer à froid et déléguer 360°",
+      consequence: "Faibles pertes d’écart → Gains élevés (VICAM)"
+    },
+    {
+      idx: 6, side: "gedosana", code: "V6", name: "Croisière optimale", shortDesc: "Conquête / Classe A",
+      bio: "GEDOSANA™ (optimale)", color: "#c99626", metallic: "gold",
+      glow: "#ffe680", textDark: true, r: 360,
+      nature: "Anticiper sur 15 ans et industrialiser les gains",
+      consequence: "Point zéro de l’écart → Bâtiment Trophée (Classe A)"
+    }
+  ];
+
+  const V168_BATTERIES = [
+    {
+      code: "01", name: "SENS",
+      cortisolShort: "Baisse de motivation",
+      cortisolEffect: "Baisse significative de la motivation, perte de désir et d’engagement.",
+      cortisolBody: "Le cortisol chronique émousse le circuit de la récompense et oriente l’énergie vers la protection immédiate plutôt que vers la projection.",
+      cortisolDecision: "Procrastination coûteuse : vous laissez traîner un audit PEB ou un dossier de primes pendant des mois, laissant les pertes s’accumuler.",
+      gedosanaHormone: "Dopamine",
+      sansRule: "Pas de dopamine → Pas de motivation → Pas d’action → Pas de résultat",
+      gedosanaEffect: "Projection vers le Bâtiment Trophée, désir d’agir et poursuite de l’objectif jusqu’au bout.",
+      gedosanaDecision: {
+        4: "Vous reprenez en main votre dossier patrimonial et planifiez la première étape concrète.",
+        5: "Vous lancez avec élan les travaux les plus rentables en suivant un cap clair.",
+        6: "Votre vision Classe A nourrit une discipline constante : chaque perte identifiée devient un levier d’autofinancement."
+      }
+    },
+    {
+      code: "02", name: "VISION",
+      cortisolShort: "Vision en tunnel",
+      cortisolEffect: "Rétrécissement du champ attentionnel, focalisation excessive sur les détails et perte de la vision globale.",
+      cortisolBody: "En mode alerte prolongé, le cerveau privilégie le détail immédiat perçu comme menaçant au détriment de la planification à long terme (cortex préfrontal).",
+      cortisolDecision: "Mauvaise priorité : vous négociez 150 € sur une petite finition pendant 3 heures tout en oubliant une déperdition majeure sur l’enveloppe ou la régulation.",
+      gedosanaHormone: "Noradrénaline",
+      sansRule: "Pas de noradrénaline → Pas de vigilance → Perte de la vision d’ensemble",
+      gedosanaEffect: "Vigilance calibrée, focus chirurgical et capacité à garder une lecture stratégique à 360°.",
+      gedosanaDecision: {
+        4: "Vous reprenez de la hauteur pour cartographier vos 6 trajectoires techniques sans vous noyer dans les détails.",
+        5: "Vous anticipez les dérapages de budget et hiérarchisez vos investissements selon leur retour réel.",
+        6: "Vous pilotez votre patrimoine avec une vision d’ensemble sur 15 ans, chaque arbitrage rapprochant l’actif de la Classe A."
+      }
+    },
+    {
+      code: "03", name: "SÉRÉNITÉ",
+      cortisolShort: "Instabilité émotionnelle",
+      cortisolEffect: "Anxiété, irritabilité, colère ou découragement face aux imprévus et à la pression.",
+      cortisolBody: "Sur-activation de l’amygdale et baisse de régulation du cortex préfrontal : les émotions prennent le dessus sur la capacité de recul.",
+      cortisolDecision: "Décision à chaud : face à un devis imprévu ou à une remarque d’entrepreneur, vous réagissez impulsivement (blocage, conflit ou accord précipité).",
+      gedosanaHormone: "Sérotonine & GABA",
+      sansRule: "Pas de sérotonine → Pas de stabilité émotionnelle → Décisions biaisées → Leadership affaibli | Pas de GABA → Pas de calme intérieur → Surcharge → Effondrement sous la pression",
+      gedosanaEffect: "Calme intérieur sous pression (GABA) et stabilité émotionnelle / leadership naturel (Sérotonine).",
+      gedosanaDecision: {
+        4: "Vous imposez un délai de recul avant de signer ou de répondre sous le coup de la tension.",
+        5: "Vous négociez sereinement avec les entrepreneurs et la banque, chiffres en main.",
+        6: "Votre stabilité émotionnelle sécurise l’ensemble des 28 acteurs du projet et maintient une exécution fluide."
+      }
+    },
+    {
+      code: "04", name: "LUCIDITÉ",
+      cortisolShort: "Doute & biais",
+      cortisolEffect: "Montée du doute, perte de confiance en soi et en autrui, baisse de vitesse et de précision d’analyse.",
+      cortisolBody: "La charge de cortisol prolongée réduit l’efficacité de la mémoire de travail et amplifie les biais cognitifs.",
+      cortisolDecision: "Paralysie ou erreur d’arbitrage : vous hésitez sur des chiffres pourtant clairs, ou vous signez un devis technique mal compris par fatigue mentale.",
+      gedosanaHormone: "Acétylcholine",
+      sansRule: "Pas d’acétylcholine → Pas de décision stratégique → Perte d’opportunité",
+      gedosanaEffect: "Cognition aiguisée, précision d’analyse et vitesse de décision stratégique.",
+      gedosanaDecision: {
+        4: "Vous décryptez clairement vos devis et les écarts réels par rapport aux recommandations PEB.",
+        5: "Vous repérez vite les angles morts techniques et arbitrez avec justesse entre coût et rendement.",
+        6: "Vous transformez des données complexes en décisions patrimoniales nettes à fort effet de levier (VICAM)."
+      }
+    },
+    {
+      code: "05", name: "COHÉSION",
+      cortisolShort: "Isolement social",
+      cortisolEffect: "Méfiance exacerbée, isolement émotionnel et social, difficulté à faire confiance.",
+      cortisolBody: "Le mode survie pousse le système nerveux à percevoir les interlocuteurs comme des risques potentiels plutôt que comme des alliés.",
+      cortisolDecision: "Délégation cassée : vous gérez tout seul face aux corps de métier au lieu de vous appuyer sur un réseau fiable → devis subis et erreurs d’exécution.",
+      gedosanaHormone: "Ocytocine",
+      sansRule: "Pas d’ocytocine → Pas de lien humain → Perte de la confiance → Isolement stratégique",
+      gedosanaEffect: "Confiance, appartenance, loyauté et capacité à fédérer les professionnels autour d’un cap.",
+      gedosanaDecision: {
+        4: "Vous identifiez clairement les acteurs fiables et posez des attentes transparentes.",
+        5: "Vous déléguez les tâches techniques avec confiance tout en gardant un pilotage clair.",
+        6: "Vous orchestrez une alliance solide et loyale autour de votre Bâtiment Trophée Classe A."
+      }
+    },
+    {
+      code: "06", name: "VITALITÉ",
+      cortisolShort: "Épuisement",
+      cortisolEffect: "Fatigue physique et mentale, sentiment d’épuisement, perte du plaisir dans l’effort.",
+      cortisolBody: "Un cortisol chronique perturbe le sommeil, bloque la récupération biologique et vide progressivement les réserves métaboliques.",
+      cortisolDecision: "Abandon prématuré : vous lâchez prise avant d’aller au bout des démarches administratives ou de la mise en conformité Classe A.",
+      gedosanaHormone: "Endorphines & Adrénaline",
+      sansRule: "Pas d’endorphines → Pas de plaisir dans l’effort → Fatigue → Abandon prématuré | Pas d’adrénaline → Pas d’énergie immédiate",
+      gedosanaEffect: "Endurance et résistance (Endorphines) + énergie immédiate de passage à l’action (Adrénaline).",
+      gedosanaDecision: {
+        4: "Vous protégez votre récupération (sommeil, pauses) pour stopper l’hémorragie d’énergie.",
+        5: "Vous passez rapidement à l’action sur les dossiers prioritaires sans vous épuiser.",
+        6: "Votre endurance durable vous permet de mener le projet jusqu’à la livraison finale en Classe A."
+      }
+    }
+  ];
+
+  window.v168BioState = window.v168BioState || {
+    sync: true,
+    cortisolBattery: 0,
+    gedosanaBattery: 0,
+    cortisolAlt: 2,
+    gedosanaAlt: 6
+  };
+
+  function v168Polar(cx, cy, r, angleDeg) {
+    const rad = (angleDeg * Math.PI) / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+  function v168SectorPath(cx, cy, rInner, rOuter, startAngle, endAngle) {
+    const p1 = v168Polar(cx, cy, rOuter, startAngle);
+    const p2 = v168Polar(cx, cy, rOuter, endAngle);
+    const p3 = v168Polar(cx, cy, rInner, endAngle);
+    const p4 = v168Polar(cx, cy, rInner, startAngle);
+    return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${rOuter} ${rOuter} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} A ${rInner} ${rInner} 0 0 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)} Z`;
+  }
+  function v168TextArc(cx, cy, r, startAngle, endAngle, reverse) {
+    const a1 = reverse ? endAngle : startAngle;
+    const a2 = reverse ? startAngle : endAngle;
+    const p1 = v168Polar(cx, cy, r, a1);
+    const p2 = v168Polar(cx, cy, r, a2);
+    return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 0 ${reverse ? 0 : 1} ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+  }
+
+  function v168BuildDiscSvg(uid, side, ringList, activeBattery, activeAlt, coreLine1, coreLine2, coreStroke) {
+    const cx = 500, cy = 500, rCore = 122, rOuter = 478, rBezel = 489;
+    const sectorAngle = 60, startOffset = -120;
+
+    let defs = `<defs>
+      <pattern id="${uid}-brushed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <line x1="0" y1="0" x2="6" y2="0" stroke="rgba(255,255,255,0.045)" stroke-width="0.7"/>
+        <line x1="0" y1="3" x2="6" y2="3" stroke="rgba(0,0,0,0.28)" stroke-width="0.8"/>
+      </pattern>
+      <linearGradient id="${uid}-sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11"/>
+        <stop offset="40%" stop-color="#ffffff" stop-opacity="0.02"/>
+        <stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+      </linearGradient>
+      <linearGradient id="${uid}-rim" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#475569"/>
+        <stop offset="50%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#64748b"/>
+      </linearGradient>
+      <linearGradient id="${uid}-glass" x1="12%" y1="8%" x2="88%" y2="92%">
+        <stop offset="0%" stop-color="#111622"/>
+        <stop offset="50%" stop-color="#06080d"/>
+        <stop offset="100%" stop-color="#111622"/>
+      </linearGradient>`;
+
+    ringList.forEach(rg => {
+      if (rg.metallic === "gold") {
+        defs += `<linearGradient id="${uid}-rg-${rg.idx}" x1="8%" y1="6%" x2="92%" y2="94%">
+          <stop offset="0%" stop-color="#8c6414"/><stop offset="18%" stop-color="#e8c766"/><stop offset="30%" stop-color="#fff4cc"/>
+          <stop offset="44%" stop-color="#c99626"/><stop offset="65%" stop-color="#7a530b"/><stop offset="82%" stop-color="#e3be59"/><stop offset="100%" stop-color="#6b4808"/>
+        </linearGradient>`;
+      } else if (rg.metallic === "appleGreen") {
+        defs += `<linearGradient id="${uid}-rg-${rg.idx}" x1="8%" y1="6%" x2="92%" y2="94%">
+          <stop offset="0%" stop-color="#295909"/><stop offset="18%" stop-color="#6cc72c"/><stop offset="30%" stop-color="#d4fcb3"/>
+          <stop offset="44%" stop-color="#4da116"/><stop offset="65%" stop-color="#224a07"/><stop offset="82%" stop-color="#65bd28"/><stop offset="100%" stop-color="#1b3d05"/>
+        </linearGradient>`;
+      } else if (rg.metallic === "orange") {
+        defs += `<linearGradient id="${uid}-rg-${rg.idx}" x1="8%" y1="6%" x2="92%" y2="94%">
+          <stop offset="0%" stop-color="#7d2f04"/><stop offset="18%" stop-color="#eb7323"/><stop offset="30%" stop-color="#ffd5b3"/>
+          <stop offset="44%" stop-color="#c95308"/><stop offset="65%" stop-color="#6b2602"/><stop offset="82%" stop-color="#e36c1e"/><stop offset="100%" stop-color="#591f01"/>
+        </linearGradient>`;
+      } else {
+        defs += `<linearGradient id="${uid}-rg-${rg.idx}" x1="15%" y1="10%" x2="85%" y2="90%">
+          <stop offset="0%" stop-color="${rg.gradStart}"/><stop offset="50%" stop-color="${rg.gradMid}"/><stop offset="100%" stop-color="${rg.gradEnd}"/>
+        </linearGradient>`;
+      }
+    });
+
+    let sectorsMarkup = "", spokesMarkup = "", pointsMarkup = "";
+    V168_BATTERIES.forEach((bat, idx) => {
+      const sAngle = startOffset + idx * sectorAngle;
+      const eAngle = sAngle + sectorAngle;
+      const midAngle = (sAngle + eAngle) / 2;
+      const normAngle = ((midAngle % 360) + 360) % 360;
+      const isBottom = normAngle > 22 && normAngle < 158;
+      const titleRadius = isBottom ? 446 : 434;
+      const subRadius = isBottom ? 412 : 402;
+
+      defs += `<path id="${uid}-sec-${idx}" d="${v168TextArc(cx, cy, titleRadius, sAngle + 2.0, eAngle - 2.0, isBottom)}" />`;
+      defs += `<path id="${uid}-sub-${idx}" d="${v168TextArc(cx, cy, subRadius, sAngle + 1.0, eAngle - 1.0, isBottom)}" />`;
+
+      const sp = v168SectorPath(cx, cy, rCore, rOuter, sAngle, eAngle);
+      const isSel = idx === activeBattery;
+      const subLabel = side === "cortisol" ? bat.cortisolShort : bat.gedosanaHormone;
+
+      sectorsMarkup += `<g class="v168-sector-group" onclick="v168BioSelectBattery('${side}', ${idx})">
+        <path d="${sp}" fill="url(#${uid}-glass)" />
+        <path d="${sp}" fill="url(#${uid}-brushed)" />
+        <path class="v168-sector-hover" d="${sp}" fill="rgba(255,255,255,0.06)" />
+        ${isSel ? `<path d="${sp}" fill="${side === 'cortisol' ? 'rgba(239,68,68,0.18)' : 'rgba(235,210,139,0.18)'}" />` : ""}
+        <text fill="${isSel ? '#fff3c4' : '#f8fafc'}" font-family="Inter, sans-serif" font-size="25" font-weight="800" letter-spacing="1.2">
+          <textPath href="#${uid}-sec-${idx}" startOffset="50%" text-anchor="middle"><tspan fill="#ebd28b" font-size="18.5">${bat.code} </tspan>${bat.name}</textPath>
+        </text>
+        <text fill="${side === 'cortisol' ? '#fca5a5' : '#bef264'}" font-family="Inter, sans-serif" font-size="16" font-style="italic" font-weight="600">
+          <textPath href="#${uid}-sub-${idx}" startOffset="50%" text-anchor="middle">${subLabel}</textPath>
+        </text>
+      </g>`;
+
+      const pIn = v168Polar(cx, cy, rCore, sAngle);
+      const pOut = v168Polar(cx, cy, rOuter, sAngle);
+      spokesMarkup += `<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(2)}" stroke="rgba(255,255,255,0.24)" stroke-width="1.2" pointer-events="none"/>`;
+
+      const normSpoke = ((sAngle % 360) + 360) % 360;
+      const rev = normSpoke > 38 && normSpoke < 142;
+
+      ringList.forEach(rg => {
+        const pos = v168Polar(cx, cy, rg.r, sAngle);
+        const deltaStartDeg = (18 / rg.r) * (180 / Math.PI);
+        const deltaSpanDeg = (86 / rg.r) * (180 / Math.PI);
+        const rLabel = rev ? rg.r - 4.5 : rg.r - 14.5;
+        const isPtSelected = idx === activeBattery && rg.idx === activeAlt;
+
+        defs += `<path id="${uid}-pt-${idx}-${rg.idx}" d="${v168TextArc(cx, cy, rLabel, sAngle + deltaStartDeg, sAngle + deltaStartDeg + deltaSpanDeg, rev)}" />`;
+
+        pointsMarkup += `<g class="v168-point-node" onclick="v168BioSelectPoint(event, '${side}', ${idx}, ${rg.idx})">
+          ${isPtSelected ? `<circle class="v168-pt-pulse" cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="18" fill="none" stroke="#ffffff" stroke-width="2.4"/>` : ""}
+          <circle class="v168-pt-halo" cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="15" fill="${rg.glow}" opacity="0"/>
+          <circle cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${isPtSelected ? 11 : 8.5}" fill="url(#${uid}-rg-${rg.idx})" stroke="rgba(255,255,255,0.92)" stroke-width="${isPtSelected ? 2.4 : 1.4}"/>
+          <text fill="${rg.textDark ? '#080a0f' : '#f8fafc'}" font-family="JetBrains Mono, sans-serif" font-size="16" font-weight="800">
+            <textPath href="#${uid}-pt-${idx}-${rg.idx}" startOffset="${rev ? '100%' : '0%'}" text-anchor="${rev ? 'end' : 'start'}">${rg.code}</textPath>
+          </text>
+        </g>`;
+      });
+    });
+
+    defs += `</defs>`;
+    let ringsMarkup = "";
+    for (let i = ringList.length - 1; i >= 0; i--) {
+      const rg = ringList[i];
+      const stroke = rg.metallic === "gold" ? ' stroke="rgba(255,243,196,0.65)" stroke-width="1.3"' : ' stroke="rgba(255,255,255,0.28)" stroke-width="1.1"';
+      ringsMarkup += `<circle cx="${cx}" cy="${cy}" r="${rg.r}" fill="url(#${uid}-rg-${rg.idx})"${stroke} pointer-events="none"/>`;
+    }
+    const coreMarkup = `<circle cx="${cx}" cy="${cy}" r="${rCore}" fill="#05070b" stroke="${coreStroke}" stroke-width="2.8" pointer-events="none"/>
+      <text x="${cx}" y="${cy - 6}" text-anchor="middle" fill="${coreStroke}" font-family="Cinzel, Georgia, serif" font-size="22.5" font-weight="700" letter-spacing="1.2" pointer-events="none">${coreLine1}</text>
+      <text x="${cx}" y="${cy + 24}" text-anchor="middle" fill="#e2e8f0" font-family="Inter, sans-serif" font-size="16" font-weight="700" pointer-events="none">${coreLine2}</text>`;
+
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" style="width:100%; height:100%; display:block;">${defs}<circle cx="${cx}" cy="${cy}" r="${rBezel}" fill="#070a10" stroke="url(#${uid}-rim)" stroke-width="2.5"/>${sectorsMarkup}${ringsMarkup}<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="url(#${uid}-sheen)" pointer-events="none"/>${coreMarkup}${spokesMarkup}${pointsMarkup}</svg>`;
+  }
+
+  window.v168BioSelectBattery = function (side, idx) {
+    const st = window.v168BioState;
+    if (st.sync) {
+      st.cortisolBattery = idx;
+      st.gedosanaBattery = idx;
+    } else if (side === "cortisol") {
+      st.cortisolBattery = idx;
+    } else {
+      st.gedosanaBattery = idx;
+    }
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "biochimie") window.renderBioPatrimonialFocus(screen);
+  };
+
+  window.v168BioSelectPoint = function (ev, side, idx, altIdx) {
+    if (ev) ev.stopPropagation();
+    const st = window.v168BioState;
+    if (st.sync) {
+      st.cortisolBattery = idx;
+      st.gedosanaBattery = idx;
+    } else if (side === "cortisol") {
+      st.cortisolBattery = idx;
+    } else {
+      st.gedosanaBattery = idx;
+    }
+    if (side === "cortisol") st.cortisolAlt = altIdx;
+    else st.gedosanaAlt = altIdx;
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "biochimie") window.renderBioPatrimonialFocus(screen);
+  };
+
+  window.v168BioApplyAltitude = function (altIdx) {
+    const st = window.v168BioState;
+    if (altIdx <= 3) st.cortisolAlt = altIdx;
+    else st.gedosanaAlt = altIdx;
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "biochimie") window.renderBioPatrimonialFocus(screen);
+  };
+
+  window.v168BioToggleSync = function () {
+    const st = window.v168BioState;
+    st.sync = !st.sync;
+    if (st.sync) st.gedosanaBattery = st.cortisolBattery;
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "biochimie") window.renderBioPatrimonialFocus(screen);
+  };
+
   function buildBiochimiePageHtml() {
-    const t = window.v65LedgerTotals();
-    const b = computeBalance();
-    const isCortisolActive = b.mode === "pompier";
-    const h = V66_GEDOSANA[window.v66SelHormIdx || 0];
-    const vis = window.v66BioVisual === "roue" ? "images/roue_gedosana_teha.webp" : "images/fleur_gedosana_teha.webp";
+    const st = window.v168BioState;
+    const cAlt = V168_ALTITUDES.find(a => a.idx === st.cortisolAlt) || V168_ALTITUDES[1];
+    const gAlt = V168_ALTITUDES.find(a => a.idx === st.gedosanaAlt) || V168_ALTITUDES[5];
+    const cBat = V168_BATTERIES[st.cortisolBattery] || V168_BATTERIES[0];
+    const gBat = V168_BATTERIES[st.gedosanaBattery] || V168_BATTERIES[0];
+
+    const cSvg = v168BuildDiscSvg("v168cort", "cortisol", V168_ALTITUDES.slice(0, 3), st.cortisolBattery, st.cortisolAlt, "CORTISOL++™", "Frein · Survie", "#fca5a5");
+    const gSvg = v168BuildDiscSvg("v168gedo", "gedosana", V168_ALTITUDES.slice(3, 6), st.gedosanaBattery, st.gedosanaAlt, "GEDOSANA™", "Moteur · Valeur", "#ebd28b");
+    const gBadgeBg = gAlt.metallic === "gold"
+      ? "linear-gradient(135deg,#8c6414,#fff4cc,#c99626)"
+      : (gAlt.metallic === "appleGreen" ? "linear-gradient(135deg,#295909,#6cc72c)" : gAlt.color);
 
     return `
-      <div class="v24-section-wrap" style="gap:14px;">
-        <div class="v24-section-head">
-          <h2>La Biochimie de la Décision</h2>
-          <p>Le récit fondateur allume la chimie interne qui prépare votre décision : <strong>CORTISOL++™</strong> (survie) ou <strong>GEDOSANA™</strong> (performance).</p>
+      <style>
+        .v168-wrap { display:flex; flex-direction:column; gap:16px; }
+        .v168-card { background:rgba(11,15,23,0.96); border:1px solid rgba(235,210,139,0.28); border-radius:16px; box-shadow:0 18px 42px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,248,225,0.08); }
+        .v168-top { padding:12px 18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+        .v172-duo { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:16px; align-items:stretch; }
+        @media (max-width: 1080px) { .v172-duo { grid-template-columns:1fr; } }
+        .v172-horm-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
+        @media (max-width: 640px) { .v172-horm-grid { grid-template-columns:1fr; } }
+        .v168-pair-row { display:grid; grid-template-columns:minmax(0, 1.04fr) minmax(0, 0.96fr); gap:16px; align-items:stretch; }
+        @media (max-width: 1080px) { .v168-pair-row { grid-template-columns:1fr; } }
+        .v168-sector-group { cursor:pointer; }
+        .v168-sector-hover { opacity:0; transition:opacity 0.2s ease; }
+        .v168-sector-group:hover .v168-sector-hover { opacity:1; }
+        .v168-point-node { cursor:pointer; }
+        .v168-pt-halo { transform-box:fill-box; transform-origin:center; transition:all 0.2s ease; }
+        .v168-point-node:hover .v168-pt-halo { opacity:0.95; transform:scale(1.45); }
+        @keyframes v168Pulse { 0%, 100% { transform:scale(1); opacity:0.95; } 50% { transform:scale(1.42); opacity:0.3; } }
+        .v168-pt-pulse { transform-box:fill-box; transform-origin:center; animation:v168Pulse 1.9s infinite ease-in-out; }
+        .v168-row { cursor:pointer; transition:background 0.16s ease; }
+        .v168-row:hover { background:rgba(235,210,139,0.08); }
+        .v168-row.is-sel { background:rgba(235,210,139,0.14); box-shadow:inset 3px 0 0 #ebd28b; }
+      </style>
+
+      <div class="v24-section-wrap v168-wrap">
+        <!-- EN-TÊTE -->
+        <div class="v168-card v168-top">
+          <div>
+            <div style="font-family:'Cinzel',Georgia,serif; font-size:16.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:#ebd28b;">
+              TEHA™ · Biochimie de la Décision
+            </div>
+            <div style="font-size:11.5px; color:#cbd5e1; margin-top:3px; line-height:1.45;">
+              La <strong style="color:#fff3c4;">Balance Narrative</strong> compare les <strong style="color:#fca5a5;">contraintes perçues</strong> aux <strong style="color:#bef264;">ressources perçues</strong> (vos 6 Batteries MEP).
+              Les ressources extérieures (trésorerie, experts, Staff, délégation) n’entrent pas sur la balance : elles agissent en amont sur la charge cognitive et émotionnelle pour protéger ou recharger vos batteries.
+            </div>
+          </div>
         </div>
 
-        <!-- BANDEAU DE STATUT ACTIF RELIÉ À LA BALANCE -->
-        <div class="studio-digital-cavity" style="padding:12px 16px; border-radius:12px; border:1px solid ${isCortisolActive ? 'rgba(248,113,113,0.55)' : 'rgba(52,211,153,0.5)'}; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <div style="font-size:11.5px; color:#e2e8f0;">
-            État de votre Balance Narrative : <strong style="color:${isCortisolActive ? '#fca5a5' : '#6ee7b7'};">${b.badge}</strong>
-            ${t.hasData ? `<span style="color:#94a3b8;"> · Pertes actives : ${window.v65FmtEur(t.activeLossTotal)} · Converties VICAM : ${window.v65FmtEur(t.vicamTotal)}</span>` : ""}
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="cockpit-lux-btn" style="padding:5px 10px; font-size:8.4px;" onclick="v154SetBioTab('balance')">← Balance Narrative</button>
-            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:5px 10px; font-size:8.4px;" onclick="v154SetBioTab('resultats')">Voir La Fabrique des Résultats →</button>
-          </div>
+        <!-- ==================== PARTIE 1 : LES 2 BALANCES NARRATIVES (DISTRESS VS EUSTRESS) ==================== -->
+        <div style="display:flex; align-items:center; gap:10px; padding:0 4px;">
+          <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#ebd28b; padding:3px 9px; border-radius:6px; border:1px solid rgba(235,210,139,0.4); background:rgba(120,83,16,0.22);">Partie 1</span>
+          <span style="font-size:13px; font-weight:600; color:#f8fafc;">Deux Balances Narratives : ce qui déclenche la biochimie de survie ou de performance</span>
         </div>
 
-        <!-- 2 GRANDES COLONNES : GEDOSANA™ VS CORTISOL++™ -->
-        <div class="v24-grid-2" style="gap:14px; align-items:stretch;">
-          <!-- GAUCHE : GEDOSANA™ (FLEUR / ROUE INTERACTIVE) -->
-          <div class="studio-digital-cavity" style="padding:16px; border-radius:14px; border:1px solid rgba(52,211,153,0.48); display:flex; flex-direction:column; gap:12px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid rgba(52,211,153,0.25); padding-bottom:8px;">
+        <div class="v172-duo">
+          <!-- CARTE GAUCHE : DISTRESS / CORTISOL++™ / POMPIER -->
+          <div class="v168-card" style="padding:18px 20px; border-color:rgba(239,68,68,0.48); background:linear-gradient(180deg, rgba(28,7,10,0.96), rgba(11,15,23,0.98)); display:flex; flex-direction:column; align-items:center; gap:12px;">
+            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:10px; border-bottom:1px solid rgba(239,68,68,0.25);">
               <div>
-                <div style="font-size:8.6px; color:#6ee7b7; letter-spacing:0.16em; text-transform:uppercase; font-weight:700;">RÉGÉNÉRATION HAUTE DU MEP</div>
-                <h3 style="font-size:18px; color:#ecfdf5; font-weight:600; margin-top:2px;">GEDOSANA™</h3>
-                <div style="font-size:10px; color:#a7f3d0;">Biochimie de la performance (8 hormones &amp; neurotransmetteurs)</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.14em; color:#fca5a5; font-weight:700;">Distress · Stress subi</div>
+                <div style="font-family:'Cinzel',Georgia,serif; font-size:18px; font-weight:700; color:#fff; margin-top:2px;">CORTISOL++™ · <span style="color:#fca5a5;">Survie</span></div>
               </div>
-              <div style="display:flex; gap:4px;">
-                <button type="button" class="cockpit-lux-btn ${window.v66BioVisual!=='roue'?'is-active':''}" style="padding:4px 9px; font-size:8.2px;" onclick="v66SetBioVisual('fleur')">Fleur</button>
-                <button type="button" class="cockpit-lux-btn ${window.v66BioVisual==='roue'?'is-active':''}" style="padding:4px 9px; font-size:8.2px;" onclick="v66SetBioVisual('roue')">Roue détaillée</button>
-              </div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; padding:4px 11px; border-radius:999px; background:#7f1d1d; border:1px solid rgba(248,113,113,0.62); color:#fee2e2;">POMPIER · P1 → P3</span>
             </div>
 
-            <div style="text-align:center;">
-              <img src="${vis}" alt="GEDOSANA™" style="width:100%; max-width:340px; border-radius:12px; border:1px solid rgba(244,213,141,0.35); box-shadow:0 12px 32px rgba(0,0,0,0.82); display:block; margin:0 auto;" />
-            </div>
+            <!-- Balance penchée vers le plateau ROUGE (Contrainte perçue > Ressources perçues) -->
+            <svg viewBox="0 0 380 210" style="width:100%; max-width:390px; display:block; filter:drop-shadow(0 10px 22px rgba(0,0,0,0.85));" aria-label="Balance Narrative en mode survie : Contrainte perçue supérieure aux ressources perçues">
+              <defs>
+                <linearGradient id="v173GoldRed" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#5c410d"/><stop offset="35%" stop-color="#e8c362"/><stop offset="55%" stop-color="#fff9db"/><stop offset="100%" stop-color="#6b4808"/>
+                </linearGradient>
+                <linearGradient id="v173PanRed" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#ef4444"/><stop offset="55%" stop-color="#991b1b"/><stop offset="100%" stop-color="#450a0a"/>
+                </linearGradient>
+                <linearGradient id="v173PanGreenDim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981"/><stop offset="60%" stop-color="#065f46"/><stop offset="100%" stop-color="#022c22"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="190" cy="196" rx="92" ry="7" fill="rgba(0,0,0,0.7)"/>
+              <rect x="122" y="182" width="136" height="12" rx="4" fill="#0b0f17" stroke="url(#v173GoldRed)" stroke-width="1.2"/>
+              <rect x="184" y="42" width="12" height="142" rx="3" fill="url(#v173GoldRed)"/>
+              <circle cx="190" cy="34" r="6" fill="url(#v173GoldRed)"/>
+              <!-- Fléau incliné à -12° (gauche plus bas = contrainte plus lourde) -->
+              <g transform="rotate(-12 190 46)">
+                <rect x="78" y="43" width="224" height="6" rx="3" fill="url(#v173GoldRed)"/>
+                <circle cx="84" cy="46" r="4" fill="#fff8d6" stroke="#7a530b" stroke-width="1"/>
+                <circle cx="296" cy="46" r="4" fill="#fff8d6" stroke="#7a530b" stroke-width="1"/>
+              </g>
+              <circle cx="190" cy="46" r="8.5" fill="url(#v173GoldRed)" stroke="#fff8d6" stroke-width="1"/>
+              <circle cx="190" cy="46" r="3" fill="#090c14"/>
+              <!-- Plateau GAUCHE (plus bas : Contrainte perçue) -->
+              <g transform="translate(0, 22)">
+                <line x1="86" y1="47" x2="46" y2="96" stroke="#e8c362" stroke-width="1.2"/>
+                <line x1="86" y1="47" x2="126" y2="96" stroke="#e8c362" stroke-width="1.2"/>
+                <rect x="38" y="68" width="96" height="28" rx="5" fill="url(#v173PanRed)" stroke="#fca5a5" stroke-width="1.1"/>
+                <text x="86" y="80" text-anchor="middle" fill="#fff1f2" font-family="Inter,sans-serif" font-size="8.6" font-weight="700">CONTRAINTES</text>
+                <text x="86" y="90" text-anchor="middle" fill="#fecaca" font-family="Inter,sans-serif" font-size="7.8" font-weight="600">PERÇUES</text>
+                <path d="M36,96 L136,96 Q86,120 36,96 Z" fill="url(#v173PanRed)" stroke="#fca5a5" stroke-width="1.1"/>
+                <text x="86" y="132" text-anchor="middle" fill="#fca5a5" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">LE DÉFI</text>
+              </g>
+              <!-- Plateau DROITE (plus haut : Ressources perçues) -->
+              <g transform="translate(0, -20)">
+                <line x1="294" y1="47" x2="256" y2="92" stroke="#e8c362" stroke-width="1.2"/>
+                <line x1="294" y1="47" x2="332" y2="92" stroke="#e8c362" stroke-width="1.2"/>
+                <rect x="248" y="64" width="92" height="28" rx="5" fill="url(#v173PanGreenDim)" stroke="#6ee7b7" stroke-width="1"/>
+                <text x="294" y="76" text-anchor="middle" fill="#ecfdf5" font-family="Inter,sans-serif" font-size="8.4" font-weight="700">RESSOURCES</text>
+                <text x="294" y="86" text-anchor="middle" fill="#a7f3d0" font-family="Inter,sans-serif" font-size="7.6" font-weight="600">PERÇUES</text>
+                <path d="M248,92 L340,92 Q294,112 248,92 Z" fill="url(#v173PanGreenDim)" stroke="#6ee7b7" stroke-width="1"/>
+                <text x="294" y="126" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="600">BATTERIES MEP</text>
+              </g>
+            </svg>
 
-            <div style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px;">
-              ${V66_GEDOSANA.map((x, idx) => {
-                const isOn = idx === window.v66SelHormIdx;
-                return `<button type="button" class="v66-horm-pill ${isOn?'is-on':''}" onclick="v66SelectHormone(${idx})" style="padding:5px 4px; border-radius:7px; border:1px solid ${isOn?'#f4d58d':'rgba(52,211,153,0.35)'}; background:${isOn?'rgba(180,138,40,0.26)':'rgba(2,6,16,0.86)'}; color:#f8fafc; font-size:8.5px; cursor:pointer; text-align:center;">
-                  <strong style="color:#f4d58d;">${x.code}</strong> · ${x.name}
-                </button>`;
-              }).join("")}
-            </div>
-
-            <div id="v66HormDetailBox" style="padding:10px 12px; border-radius:10px; background:rgba(2,6,16,0.9); border:1px solid rgba(244,213,141,0.4);">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-                <strong style="color:#f4d58d; font-size:14px;">[${h.code}] ${h.name}</strong>
-                <span style="font-size:9px; color:#6ee7b7; border:1px solid rgba(52,211,153,0.45); border-radius:999px; padding:2px 8px;">${h.role}</span>
-              </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;">
-                <div style="padding:8px 10px; border-radius:8px; background:rgba(127,29,29,0.22); border:1px solid rgba(248,113,113,0.35); font-size:10.5px; color:#fecaca; line-height:1.42;">
-                  <strong style="display:block; font-size:8.4px; text-transform:uppercase; letter-spacing:0.1em; color:#f87171; margin-bottom:2px;">Sans / en déficit</strong>
-                  ${h.low}
-                </div>
-                <div style="padding:8px 10px; border-radius:8px; background:rgba(6,78,59,0.24); border:1px solid rgba(52,211,153,0.4); font-size:10.5px; color:#d1fae5; line-height:1.42;">
-                  <strong style="display:block; font-size:8.4px; text-transform:uppercase; letter-spacing:0.1em; color:#34d399; margin-bottom:2px;">En zone haute GEDOSANA™</strong>
-                  ${h.high}
-                </div>
-              </div>
+            <div style="width:100%; padding:10px 14px; border-radius:10px; background:rgba(69,10,10,0.42); border:1px solid rgba(239,68,68,0.34); text-align:center; font-size:11.8px; color:#fef2f2; line-height:1.5;">
+              <strong>Contraintes perçues &gt; Ressources perçues</strong><br/>
+              <span style="color:#fca5a5;"><em>DANGERSTORY</em> → <strong>CORTISOL++™</strong> (chroniquement élevé) → <strong>POMPIER</strong></span>
             </div>
           </div>
 
-          <!-- DROITE : CORTISOL++™ (LES 6 FREINS À LA PERFORMANCE) -->
-          <div class="studio-digital-cavity" style="padding:16px; border-radius:14px; border:1px solid rgba(248,113,113,0.48); display:flex; flex-direction:column; gap:12px; justify-content:space-between;">
-            <div style="border-bottom:1px solid rgba(248,113,113,0.25); padding-bottom:8px;">
-              <div style="font-size:8.6px; color:#fca5a5; letter-spacing:0.16em; text-transform:uppercase; font-weight:700;">RÉGÉNÉRATION BASSE DU MEP</div>
-              <h3 style="font-size:18px; color:#fee2e2; font-weight:600; margin-top:2px;">CORTISOL++™</h3>
-              <div style="font-size:10px; color:#fecaca;">Le taux de cortisol chroniquement élevé = frein à la performance (biochimie de la survie).</div>
+          <!-- CARTE DROITE : EUSTRESS / GEDOSANA™ / ARCHITECTE & CHAMPION -->
+          <div class="v168-card" style="padding:18px 20px; border-color:rgba(163,230,53,0.42); background:linear-gradient(180deg, rgba(7,26,18,0.96), rgba(11,15,23,0.98)); display:flex; flex-direction:column; align-items:center; gap:12px;">
+            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:10px; border-bottom:1px solid rgba(16,185,129,0.25);">
+              <div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.14em; color:#bef264; font-weight:700;">Eustress · Stress stimulant</div>
+                <div style="font-family:'Cinzel',Georgia,serif; font-size:18px; font-weight:700; color:#fff; margin-top:2px;">GEDOSANA™ · <span style="color:#ebd28b;">Performance</span></div>
+              </div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; padding:4px 11px; border-radius:999px; background:linear-gradient(135deg,#065f46,#15803d); border:1px solid rgba(163,230,53,0.62); color:#ecfccb;">G4–G5 · V6</span>
             </div>
 
-            <div style="display:flex; flex-direction:column; gap:8px; flex:1; justify-content:center;">
-              ${V66_CORTISOL_BRAKES.map((cb, idx) => `
-                <div style="padding:10px 12px; border-radius:9px; background:rgba(127,29,29,0.18); border:1px solid rgba(248,113,113,0.34); display:flex; gap:10px; align-items:flex-start;">
-                  <span style="width:20px; height:20px; border-radius:50%; background:rgba(220,38,38,0.28); border:1px solid rgba(248,113,113,0.65); color:#fecaca; font-size:9.5px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${idx + 1}</span>
-                  <div>
-                    <strong style="color:#fecaca; font-size:12px; display:block;">${cb.title}</strong>
-                    <span style="color:#cbd5e1; font-size:10.5px; line-height:1.4;">${cb.desc}</span>
-                  </div>
+            <!-- Balance penchée vers le plateau VERT/OR (Ressources perçues ≥ Contrainte perçue) -->
+            <svg viewBox="0 0 380 210" style="width:100%; max-width:390px; display:block; filter:drop-shadow(0 10px 22px rgba(0,0,0,0.85));" aria-label="Balance Narrative en mode performance : Ressources perçues supérieures ou égales à la contrainte perçue">
+              <defs>
+                <linearGradient id="v173GoldGreen" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#5c410d"/><stop offset="35%" stop-color="#e8c362"/><stop offset="55%" stop-color="#fff9db"/><stop offset="100%" stop-color="#6b4808"/>
+                </linearGradient>
+                <linearGradient id="v173PanRedDim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#dc2626"/><stop offset="55%" stop-color="#7f1d1d"/><stop offset="100%" stop-color="#450a0a"/>
+                </linearGradient>
+                <linearGradient id="v173PanGold" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#84cc16"/><stop offset="55%" stop-color="#15803d"/><stop offset="100%" stop-color="#052e16"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="190" cy="196" rx="92" ry="7" fill="rgba(0,0,0,0.7)"/>
+              <rect x="122" y="182" width="136" height="12" rx="4" fill="#0b0f17" stroke="url(#v173GoldGreen)" stroke-width="1.2"/>
+              <rect x="184" y="42" width="12" height="142" rx="3" fill="url(#v173GoldGreen)"/>
+              <circle cx="190" cy="34" r="6" fill="url(#v173GoldGreen)"/>
+              <!-- Fléau incliné à +12° (droite plus bas = ressources dominantes) -->
+              <g transform="rotate(12 190 46)">
+                <rect x="78" y="43" width="224" height="6" rx="3" fill="url(#v173GoldGreen)"/>
+                <circle cx="84" cy="46" r="4" fill="#fff8d6" stroke="#7a530b" stroke-width="1"/>
+                <circle cx="296" cy="46" r="4" fill="#fff8d6" stroke="#7a530b" stroke-width="1"/>
+              </g>
+              <circle cx="190" cy="46" r="8.5" fill="url(#v173GoldGreen)" stroke="#fff8d6" stroke-width="1"/>
+              <circle cx="190" cy="46" r="3" fill="#090c14"/>
+              <!-- Plateau GAUCHE (plus haut : Contrainte perçue) -->
+              <g transform="translate(0, -20)">
+                <line x1="86" y1="47" x2="48" y2="92" stroke="#e8c362" stroke-width="1.2"/>
+                <line x1="86" y1="47" x2="124" y2="92" stroke="#e8c362" stroke-width="1.2"/>
+                <rect x="38" y="64" width="96" height="28" rx="5" fill="url(#v173PanRedDim)" stroke="#fca5a5" stroke-width="1"/>
+                <text x="86" y="76" text-anchor="middle" fill="#ffe4e6" font-family="Inter,sans-serif" font-size="8.4" font-weight="700">CONTRAINTES</text>
+                <text x="86" y="86" text-anchor="middle" fill="#fecaca" font-family="Inter,sans-serif" font-size="7.6" font-weight="600">PERÇUES</text>
+                <path d="M40,92 L132,92 Q86,112 40,92 Z" fill="url(#v173PanRedDim)" stroke="#fca5a5" stroke-width="1"/>
+                <text x="86" y="126" text-anchor="middle" fill="#94a3b8" font-family="JetBrains Mono,monospace" font-size="9.5" font-weight="600">LE DÉFI</text>
+              </g>
+              <!-- Plateau DROITE (plus bas : Ressources perçues) -->
+              <g transform="translate(0, 22)">
+                <line x1="294" y1="47" x2="254" y2="96" stroke="#e8c362" stroke-width="1.2"/>
+                <line x1="294" y1="47" x2="334" y2="96" stroke="#e8c362" stroke-width="1.2"/>
+                <rect x="248" y="68" width="92" height="28" rx="5" fill="url(#v173PanGold)" stroke="#ebd28b" stroke-width="1.2"/>
+                <text x="294" y="80" text-anchor="middle" fill="#fffdf0" font-family="Inter,sans-serif" font-size="8.6" font-weight="700">RESSOURCES</text>
+                <text x="294" y="90" text-anchor="middle" fill="#d9f99d" font-family="Inter,sans-serif" font-size="7.8" font-weight="600">PERÇUES</text>
+                <path d="M244,96 L344,96 Q294,120 244,96 Z" fill="url(#v173PanGold)" stroke="#ebd28b" stroke-width="1.15"/>
+                <text x="294" y="132" text-anchor="middle" fill="#bef264" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">BATTERIES MEP</text>
+              </g>
+            </svg>
+
+            <div style="width:100%; padding:10px 14px; border-radius:10px; background:rgba(6,78,59,0.42); border:1px solid rgba(163,230,53,0.34); text-align:center; font-size:11.8px; color:#ecfdf5; line-height:1.5;">
+              <strong>Ressources perçues ≥ Contraintes perçues</strong><br/>
+              <span style="color:#bef264;"><em>BUILDSTORY / CONQUESTSTORY</em> → <strong>GEDOSANA™</strong> → <strong>ARCHITECTE · CHAMPION</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PARTIE 2 : LES 2 DISQUES (P1 → V6) ==================== -->
+        <div style="display:flex; align-items:center; gap:10px; padding:6px 4px 0;">
+          <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:#ebd28b; padding:3px 9px; border-radius:6px; border:1px solid rgba(235,210,139,0.4); background:rgba(120,83,16,0.22);">Partie 2</span>
+          <span style="font-size:13px; font-weight:600; color:#f8fafc;">Comment la biochimie détermine l’altitude décisionnelle (P1 → V6)</span>
+        </div>
+
+        <!-- RANGÉE 1 (HAUT) : DISQUE CORTISOL++™ + SON PANNEAU D'AFFICHAGE FACE À FACE -->
+        <div class="v168-pair-row">
+          <div class="v168-card" style="padding:14px 16px; border-color:rgba(153,27,27,0.5); display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08);">
+              <div>
+                <div style="font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#fca5a5;">1. Disque CORTISOL++™ · Frein à la performance</div>
+                <div style="font-size:10.5px; color:#94a3b8;">Biochimie de la survie · Zones pertes P1 → P3</div>
+              </div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; padding:4px 11px; border-radius:999px; border:1px solid rgba(248,113,113,0.55); background:${cAlt.color}; color:${cAlt.textDark ? '#070a10' : '#ffffff'}; white-space:nowrap;">${cAlt.code} · ${cAlt.name}</span>
+            </div>
+            <div style="width:100%; max-width:560px; aspect-ratio:1/1;">${cSvg}</div>
+          </div>
+
+          <div class="v168-card" style="padding:20px 22px; border-color:rgba(239,68,68,0.42); background:linear-gradient(180deg, rgba(26,7,10,0.95), rgba(11,15,23,0.98)); display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:10px; border-bottom:1px solid rgba(239,68,68,0.24);">
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.14em; color:#fca5a5; font-weight:700;">Frein à la performance · Batterie ${cBat.code}</div>
+                  <div style="font-family:'Cinzel',Georgia,serif; font-size:19px; font-weight:700; color:#fff; margin-top:2px;">CORTISOL++™ sur <span style="color:#fca5a5;">${cBat.name}</span></div>
                 </div>
-              `).join("")}
+                <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; padding:4px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.28); background:${cAlt.color}; color:${cAlt.textDark ? '#070a10' : '#ffffff'};">${cAlt.code} · ${cAlt.name}</span>
+              </div>
+              <div style="padding:12px 14px; border-radius:10px; background:rgba(69,10,10,0.42); border:1px solid rgba(239,68,68,0.3);">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; color:#fca5a5; font-weight:700; margin-bottom:4px;">Effet du cortisol chronique</div>
+                <div style="font-size:12.5px; color:#fef2f2; line-height:1.48;">${cBat.cortisolEffect}</div>
+              </div>
+              <div style="padding:12px 14px; border-radius:10px; background:rgba(0,0,0,0.42); border:1px solid rgba(255,255,255,0.09);">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:4px;">Mécanique corps / cerveau</div>
+                <div style="font-size:12.2px; color:#e2e8f0; line-height:1.48;">${cBat.cortisolBody}</div>
+              </div>
+              <div style="padding:12px 14px; border-radius:10px; background:rgba(0,0,0,0.42); border:1px solid rgba(255,255,255,0.09);">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; color:#fdba74; font-weight:700; margin-bottom:4px;">Nature des décisions &amp; exemple concret</div>
+                <div style="font-size:12.2px; color:#e2e8f0; line-height:1.48;">${cBat.cortisolDecision}</div>
+              </div>
             </div>
+            <div style="padding:10px 14px; border-radius:10px; background:rgba(69,10,10,0.52); border:1px solid rgba(239,68,68,0.34); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:11.5px;">
+              <span style="color:#fecaca; font-weight:600;">Conséquence patrimoniale :</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-weight:700; color:#fee2e2;">Pertes secondaires (PICAM, JICAM, DICAM)</span>
+            </div>
+          </div>
+        </div>
 
-            <div style="padding:10px 12px; border-radius:10px; background:rgba(2,6,16,0.88); border:1px solid rgba(244,213,141,0.35); font-size:10.6px; color:#e2e8f0; line-height:1.48;">
-              <strong style="color:#f4d58d;">Impact direct sur la décision :</strong> lorsque la Balance Narrative penche vers la survie (<em>DANGERSTORY</em>), la biochimie <strong>CORTISOL++™</strong> active le modèle <strong>Pompier</strong> (priorité : réaction / se protéger), ce qui génère des <strong>pertes</strong>. Recharger les 6 Batteries MEP permet de basculer vers <strong>GEDOSANA™</strong>.
+        <!-- RANGÉE 2 (BAS) : DISQUE GEDOSANA™ + SON PANNEAU D'AFFICHAGE FACE À FACE -->
+        <div class="v168-pair-row">
+          <div class="v168-card" style="padding:14px 16px; border-color:rgba(16,185,129,0.45); display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <div style="width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08);">
+              <div>
+                <div style="font-size:13px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#bef264;">2. Disque GEDOSANA™ · Moteur de la performance</div>
+                <div style="font-size:10.5px; color:#94a3b8;">Biochimie globale · Gains G4–G5 &amp; Victoire V6</div>
+              </div>
+              <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; padding:4px 11px; border-radius:999px; border:1px solid rgba(255,244,204,0.7); background:${gBadgeBg}; color:${gAlt.textDark ? '#070a10' : '#ffffff'}; white-space:nowrap;">${gAlt.code} · ${gAlt.name}</span>
             </div>
+            <div style="width:100%; max-width:560px; aspect-ratio:1/1;">${gSvg}</div>
+            <div style="font-size:10.5px; color:#94a3b8; font-style:italic; text-align:center;">
+              Tout est <strong style="color:#ebd28b;">GEDOSANA™</strong> — le levier biochimique dominant est affiché sur chaque batterie.
+            </div>
+          </div>
+
+          <div class="v168-card" style="padding:20px 22px; border-color:rgba(163,230,53,0.36); background:linear-gradient(180deg, rgba(7,26,18,0.95), rgba(11,15,23,0.98)); display:flex; flex-direction:column; justify-content:space-between; gap:12px;">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:10px; border-bottom:1px solid rgba(16,185,129,0.24);">
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; letter-spacing:0.14em; color:#bef264; font-weight:700;">Moteur de la performance · Batterie ${gBat.code}</div>
+                  <div style="font-family:'Cinzel',Georgia,serif; font-size:19px; font-weight:700; color:#fff; margin-top:2px;">GEDOSANA™ sur <span style="color:#ebd28b;">${gBat.name}</span></div>
+                </div>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:700; padding:4px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.28); background:${gAlt.color}; color:${gAlt.textDark ? '#070a10' : '#ffffff'};">${gAlt.code} · ${gAlt.name}</span>
+              </div>
+              <div style="padding:10px 14px; border-radius:10px; background:rgba(6,78,59,0.4); border:1px solid rgba(235,210,139,0.34); font-size:12.2px; color:#f1f5f9;">
+                Réservoir global <strong style="color:#ebd28b;">GEDOSANA™</strong> · Levier biochimique dominant : <strong style="color:#bef264;">${gBat.gedosanaHormone}</strong>
+              </div>
+              <div style="padding:12px 14px; border-radius:10px; background:rgba(0,0,0,0.48); border:1px solid rgba(163,230,53,0.38);">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; color:#bef264; font-weight:700; margin-bottom:4px;">Règle exacte · SANS → PAS DE</div>
+                <div style="font-size:12.5px; font-weight:600; color:#fff3c4; line-height:1.48;">${gBat.sansRule}</div>
+              </div>
+              <div style="padding:12px 14px; border-radius:10px; background:rgba(0,0,0,0.42); border:1px solid rgba(255,255,255,0.09);">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; text-transform:uppercase; color:#94a3b8; font-weight:700; margin-bottom:4px;">Ce que cette batterie libère à ${gAlt.code} (${gAlt.name})</div>
+                <div style="font-size:12.2px; color:#e2e8f0; line-height:1.48; margin-bottom:5px;">${gBat.gedosanaEffect}</div>
+                <div style="font-size:12px; color:#d9f99d; line-height:1.48;"><strong>Exemple terrain :</strong> ${gBat.gedosanaDecision[gAlt.idx]}</div>
+              </div>
+            </div>
+            <div style="padding:10px 14px; border-radius:10px; background:rgba(6,78,59,0.5); border:1px solid rgba(163,230,53,0.34); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:11.5px;">
+              <span style="color:#d9f99d; font-weight:600;">Conséquence patrimoniale :</span>
+              <span style="font-family:'JetBrains Mono',monospace; font-weight:700; color:#fff3c4;">Faibles pertes d’écart → VICAM / Classe A</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLEAU DES 6 ATTITUDES / ALTITUDES DÉCISIONNELLES (P1 → V6) -->
+        <div class="v168-card" style="overflow:hidden;">
+          <div style="padding:12px 16px; border-bottom:1px solid rgba(255,255,255,0.09); background:rgba(0,0,0,0.32); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-family:'Cinzel',Georgia,serif; font-size:13.5px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:#ebd28b;">Les 6 Attitudes &amp; Altitudes décisionnelles (P1 → V6)</div>
+              <div style="font-size:10.5px; color:#94a3b8;">Cliquez sur une ligne pour positionner instantanément le disque correspondant.</div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#94a3b8; text-transform:uppercase; letter-spacing:0.08em;">Pertes · Gains · Victoire</span>
+          </div>
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; text-align:left; font-size:11.5px; min-width:720px;">
+              <thead>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.09); background:rgba(255,255,255,0.02); font-family:'JetBrains Mono',monospace; font-size:9px; text-transform:uppercase; color:#94a3b8;">
+                  <th style="padding:9px 14px;">Palier</th>
+                  <th style="padding:9px 14px;">Altitude décisionnelle</th>
+                  <th style="padding:9px 14px;">Biochimie</th>
+                  <th style="padding:9px 14px;">Nature de la décision</th>
+                  <th style="padding:9px 14px;">Conséquence patrimoniale</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${V168_ALTITUDES.map(a => {
+                  const isSel = a.idx === st.cortisolAlt || a.idx === st.gedosanaAlt;
+                  return `<tr class="v168-row ${isSel ? 'is-sel' : ''}" onclick="v168BioApplyAltitude(${a.idx})" style="border-bottom:1px solid rgba(255,255,255,0.05);">
+                    <td style="padding:9px 14px;"><span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.25); background:${a.color}; color:${a.textDark ? '#070a10' : '#ffffff'};">${a.code}</span></td>
+                    <td style="padding:9px 14px; font-weight:600; color:#fff; white-space:nowrap;">${a.name}</td>
+                    <td style="padding:9px 14px; font-family:'JetBrains Mono',monospace; font-size:10px; color:${a.side === 'cortisol' ? '#fca5a5' : (a.idx === 4 ? '#6ee7b7' : '#bef264')}; white-space:nowrap;">${a.bio}</td>
+                    <td style="padding:9px 14px; color:#cbd5e1;">${a.nature}</td>
+                    <td style="padding:9px 14px; color:#f1f5f9; font-weight:500;">${a.consequence}</td>
+                  </tr>`;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+
+  function buildAltitudePageHtml() {
+    const sel = V24_ALTITUDES[window.v24AltIdx] || V24_ALTITUDES[5];
+    const models = [
+      {
+        id: "pompier", title: "POMPIER", classes: "Classes F · E · D (Zones 1–3)",
+        bio: "CORTISOL++™", color: "#fca5a5", border: "rgba(248,113,113,0.48)", bg: "rgba(69,10,10,0.34)",
+        desc: "Priorité : réaction & protection. Décisions prises dans l’urgence, l’évitement ou la paralysie.",
+        res: "Classe de résultats : PERTES", altIdx: 1
+      },
+      {
+        id: "architecte", title: "ARCHITECTE", classes: "Classes C · B (Zone 4)",
+        bio: "TRANSITION · T / GEDOSANA™", color: "#6ee7b7", border: "rgba(52,211,153,0.48)", bg: "rgba(6,78,59,0.34)",
+        desc: "Priorité : plan & action. Structuration, arbitrage à froid et coordination progressive des acteurs.",
+        res: "Classe de résultats : GAINS", altIdx: 4
+      },
+      {
+        id: "champion", title: "CHAMPION", classes: "Classe A (Zones 5–6)",
+        bio: "GEDOSANA™ (optimale)", color: "#f4d58d", border: "rgba(244,213,141,0.58)", bg: "rgba(120,83,16,0.28)",
+        desc: "Priorité : identité & conquête. Décisions visionnaires, systémiques et à faibles pertes.",
+        res: "Classe de résultats : VICTOIRES", altIdx: 5
+      }
+    ];
+    return `
+      <div class="v24-section-wrap" style="gap:16px;">
+        <div class="v24-section-head" style="text-align:left; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2>04 · Altitude Décisionnelle — Classes de Décision (F → A)</h2>
+            <p>Visualisez comment votre biochimie positionne votre attitude décisionnelle, active un <strong>modèle de fonctionnement</strong> et produit votre <strong>classe de résultats</strong>.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="cockpit-lux-btn" style="padding:6px 12px; font-size:8.8px;" onclick="v154SetBioTab('batteries_page')">← 02 · Batteries MEP</button>
+            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:6px 12px; font-size:8.8px;" onclick="v154SetBioTab('classe_resultats')">05 · Classe de résultats →</button>
+          </div>
+        </div>
+
+        ${buildAltitudeHeroHtml()}
+
+        <div class="v24-grid-3" style="gap:14px;">
+          ${models.map(m => {
+            const isAct = sel.model === m.title;
+            return `
+              <div class="studio-digital-cavity v24-clickable" onclick="v24SelectAltitude(${m.altIdx})"
+                   style="padding:15px 16px; border-radius:13px; border:1px solid ${isAct ? m.color : m.border}; background:${m.bg}; box-shadow:${isAct ? '0 0 18px ' + m.color + '44' : 'none'}; display:flex; flex-direction:column; justify-content:space-between; gap:8px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <span style="font-family:'Cinzel',Georgia,serif; font-size:15px; font-weight:700; color:${m.color};">${m.title}</span>
+                    ${isAct ? `<span style="font-size:8px; font-weight:800; padding:2px 8px; border-radius:999px; background:${m.color}; color:#07090e;">ACTIF</span>` : ''}
+                  </div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:9px; color:#cbd5e1; margin-top:2px;">${m.classes} · ${m.bio}</div>
+                  <p style="font-size:11px; color:#e2e8f0; line-height:1.45; margin-top:6px;">${m.desc}</p>
+                </div>
+                <div style="padding-top:7px; border-top:1px solid rgba(255,255,255,0.09); font-family:'JetBrains Mono',monospace; font-size:9.8px; font-weight:700; color:${m.color};">
+                  ${m.res}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }
+
+
+  function buildClasseResultatsPageHtml() {
+    const sel = V24_ALTITUDES[window.v24AltIdx] || V24_ALTITUDES[5];
+    const ledger = (window.v78CamLedger && typeof window.v78CamLedger === "object") ? window.v78CamLedger : {};
+    const levels = getLevels();
+
+    let totP = 0, totD = 0, totG = 0, totV = 0;
+    const rows = (window.v71BatteryMeta || []).map(b => {
+      const ent = ledger["bat:" + b.key] || {};
+      const p = Math.max(0, Number(ent.picam) || 0);
+      const d = Math.max(0, Number(ent.dicam) || 0);
+      const g = Math.max(0, Number(ent.gicam) || 0);
+      const v = Math.max(0, Number(ent.vicam) || 0);
+      const net = (g + v) - (p + d);
+      totP += p; totD += d; totG += g; totV += v;
+      const lvl = Math.max(1, Math.min(6, Number(levels[b.key]) || 4));
+      return { ...b, lvl, p, d, g, v, net, hasData: (p + d + g + v) > 0 };
+    });
+
+    const totLoss = totP + totD;
+    const totGain = totG + totV;
+    const totNet = totGain - totLoss;
+    const fmt = n => Math.round(Number(n) || 0).toLocaleString("fr-FR") + " €";
+    const fmtSigned = n => (n >= 0 ? "+" : "") + fmt(n);
+
+    // Determine active class from model (mirror of 04 · Altitude)
+    const activeCls = sel.model === "POMPIER" ? "pertes" : (sel.model === "ARCHITECTE" ? "gains" : "victoires");
+
+    const classCards = [
+      {
+        id: "pertes", title: "PERTES", sub: "Zones 1–3 · F–D · Pompier",
+        feed: "Alimentée par PICAM + DICAM",
+        amount: fmt(totLoss),
+        amountSub: `PICAM ${fmt(totP)} · DICAM ${fmt(totD)}`,
+        color: "#fca5a5", border: "rgba(248,113,113,0.48)", bg: "rgba(69,10,10,0.34)",
+        desc: "Pertes actives et dormance générées par un état énergétique en déficit (CORTISOL++™)."
+      },
+      {
+        id: "gains", title: "GAINS", sub: "Zone 4 · C–B · Architecte",
+        feed: "Alimentée par GICAM",
+        amount: fmt(totG),
+        amountSub: "Gains récupérés sur les 6 batteries",
+        color: "#6ee7b7", border: "rgba(52,211,153,0.48)", bg: "rgba(6,78,59,0.34)",
+        desc: "Gains récupérés lorsque vos batteries se stabilisent et sortent de l’urgence (Transition · T)."
+      },
+      {
+        id: "victoires", title: "VICTOIRES", sub: "Zones 5–6 · Classe A · Champion",
+        feed: "Alimentée par VICAM",
+        amount: fmt(totV),
+        amountSub: "Victoires industrialisées (Classe A)",
+        color: "#f4d58d", border: "rgba(244,213,141,0.58)", bg: "rgba(120,83,16,0.28)",
+        desc: "Valeur durable créée lorsque vos 6 batteries opèrent en pleine disponibilité (GEDOSANA™)."
+      }
+    ];
+
+    const tableRowsHtml = rows.map(r => `
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+        <td style="padding:9px 12px; font-weight:600; color:#f8fafc; white-space:nowrap;">
+          ${r.name}
+          <span style="display:block; font-size:9px; color:#94a3b8; font-weight:400;">Niv. ${r.lvl}/6 · ${r.sub}</span>
+        </td>
+        <td class="elec-num" style="padding:9px 10px; text-align:right; color:#fca5a5;">${fmt(r.p)}</td>
+        <td class="elec-num" style="padding:9px 10px; text-align:right; color:#fdba74;">${fmt(r.d)}</td>
+        <td class="elec-num" style="padding:9px 10px; text-align:right; color:#6ee7b7;">${fmt(r.g)}</td>
+        <td class="elec-num" style="padding:9px 10px; text-align:right; color:#f4d58d;">${fmt(r.v)}</td>
+        <td class="elec-num" style="padding:9px 10px; text-align:right; font-weight:700; color:${r.net >= 0 ? '#6ee7b7' : '#f87171'};">${fmtSigned(r.net)}</td>
+        <td style="padding:9px 10px; text-align:right; white-space:nowrap;">
+          <button type="button" class="cockpit-lux-btn" style="padding:4px 9px; font-size:8.4px; border-color:rgba(244,213,141,0.5); color:#fde68a;" onclick="v71OpenBatModal('${r.key}')">
+            Modifier le calcul →
+          </button>
+        </td>
+      </tr>
+    `).join("");
+
+    return `
+      <div class="v24-section-wrap" style="gap:16px;">
+        <!-- EN-TÊTE -->
+        <div class="v24-section-head" style="text-align:left; display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div style="max-width:760px;">
+            <h2>05 · Classe de résultats — Bilan des 6 Batteries MEP</h2>
+            <p>Résultats générés par votre état énergétique (<strong>6 Batteries MEP</strong>) — croisez ensuite avec votre <strong>Classe Compétence</strong> pour voir votre zone finale sur le Quadrant.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="cockpit-lux-btn" style="padding:6px 12px; font-size:8.8px;" onclick="v154SetBioTab('altitude')">← 04 · Altitude Décisionnelle</button>
+          </div>
+        </div>
+
+        <!-- BLOC 1 : LES 3 CLASSES DE RÉSULTATS EN MIROIR DE 04 · ALTITUDE -->
+        <div class="v24-grid-3" style="gap:14px;">
+          ${classCards.map(c => {
+            const isAct = activeCls === c.id;
+            return `
+              <div class="studio-digital-cavity" style="padding:16px 18px; border-radius:14px; border:1px solid ${isAct ? c.color : c.border}; background:${c.bg}; box-shadow:${isAct ? '0 0 22px ' + c.color + '44' : 'none'}; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+                    <span style="font-family:'Cinzel',Georgia,serif; font-size:17px; font-weight:700; color:${c.color};">${c.title}</span>
+                    ${isAct ? `<span style="font-size:8px; font-weight:800; padding:2px 8px; border-radius:999px; background:${c.color}; color:#07090e;">ACTIF</span>` : ''}
+                  </div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:9px; color:#cbd5e1; margin-top:2px;">${c.sub}</div>
+                  <div style="font-size:10.5px; color:#e2e8f0; line-height:1.45; margin-top:7px;">${c.desc}</div>
+                </div>
+                <div style="padding-top:10px; border-top:1px solid rgba(255,255,255,0.1);">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:8.4px; color:${c.color}; text-transform:uppercase; letter-spacing:0.08em;">${c.feed}</div>
+                  <div class="elec-num" style="font-size:21px; font-weight:700; color:#ffffff; margin-top:2px;">${c.amount}</div>
+                  <div style="font-size:9.2px; color:#94a3b8; margin-top:1px;">${c.amountSub}</div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- BLOC 2 : COMPTEUR CONSOLIDÉ DES 6 BATTERIES (LECTURE SEULE) -->
+        <div class="studio-digital-cavity" style="padding:16px 18px; border-radius:14px; border:1px solid rgba(244,213,141,0.38); display:flex; flex-direction:column; gap:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:10px;">
+            <div>
+              <div style="font-size:8.8px; color:#f4d58d; letter-spacing:0.16em; text-transform:uppercase; font-weight:700;">Consolidation automatique · Lecture seule</div>
+              <div style="font-size:14px; color:#f8fafc; font-weight:600; margin-top:2px;">Détail PICAM · DICAM · GICAM · VICAM par batterie</div>
+            </div>
+            <div style="padding:8px 14px; border-radius:10px; background:rgba(2,6,16,0.92); border:1px solid ${totNet >= 0 ? 'rgba(52,211,153,0.55)' : 'rgba(248,113,113,0.55)'}; text-align:right;">
+              <div style="font-size:8px; color:#94a3b8; text-transform:uppercase; letter-spacing:0.1em;">Solde net (6 batteries)</div>
+              <div class="elec-num" style="font-size:17px; font-weight:700; color:${totNet >= 0 ? '#6ee7b7' : '#f87171'};">${fmtSigned(totNet)}</div>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:11.2px; text-align:left; min-width:680px;">
+              <thead>
+                <tr style="border-bottom:1px solid rgba(255,255,255,0.12); background:rgba(255,255,255,0.02); font-family:'JetBrains Mono',monospace; font-size:8.8px; text-transform:uppercase; color:#94a3b8;">
+                  <th style="padding:8px 12px;">Batterie MEP</th>
+                  <th style="padding:8px 10px; text-align:right; color:#fca5a5;">PICAM</th>
+                  <th style="padding:8px 10px; text-align:right; color:#fdba74;">DICAM</th>
+                  <th style="padding:8px 10px; text-align:right; color:#6ee7b7;">GICAM</th>
+                  <th style="padding:8px 10px; text-align:right; color:#f4d58d;">VICAM</th>
+                  <th style="padding:8px 10px; text-align:right;">Solde net</th>
+                  <th style="padding:8px 10px; text-align:right;">Calcul</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableRowsHtml}
+              </tbody>
+              <tfoot>
+                <tr style="border-top:1px solid rgba(244,213,141,0.42); background:rgba(120,83,16,0.16); font-weight:700;">
+                  <td style="padding:10px 12px; color:#f4d58d; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em;">Total consolidé</td>
+                  <td class="elec-num" style="padding:10px 10px; text-align:right; color:#fca5a5;">${fmt(totP)}</td>
+                  <td class="elec-num" style="padding:10px 10px; text-align:right; color:#fdba74;">${fmt(totD)}</td>
+                  <td class="elec-num" style="padding:10px 10px; text-align:right; color:#6ee7b7;">${fmt(totG)}</td>
+                  <td class="elec-num" style="padding:10px 10px; text-align:right; color:#f4d58d;">${fmt(totV)}</td>
+                  <td class="elec-num" style="padding:10px 10px; text-align:right; color:${totNet >= 0 ? '#6ee7b7' : '#f87171'};">${fmtSigned(totNet)}</td>
+                  <td style="padding:10px 10px;"></td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+
+          <div style="font-size:10.2px; color:#94a3b8; line-height:1.45;">
+            Aucun montant n’est ressaisi ici : cette page additionne automatiquement ce que vous enregistrez dans les calculateurs de vos <strong>6 Batteries MEP</strong>.
+          </div>
+        </div>
+
+        <!-- BLOC 3 : PONT VERS LA SUITE -->
+        <div class="studio-digital-cavity" style="padding:14px 18px; border-radius:14px; border:1px solid rgba(125,211,252,0.34); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div style="font-size:11.5px; color:#e2e8f0; max-width:560px; line-height:1.45;">
+            Pour obtenir votre <strong>zone finale de décision</strong>, croisez maintenant ces résultats énergétiques avec votre <strong>Classe Compétence</strong> sur le Quadrant 6×6.
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:8px 15px; font-size:9.2px; font-weight:700;" onclick="v154SetBioTab('competence')">
+              Passer à 03 · Classe Compétence →
+            </button>
+            <button type="button" class="cockpit-lux-btn" style="padding:8px 14px; font-size:9.2px; border-color:rgba(125,211,252,0.55); color:#bae6fd;" onclick="v154SetBioTab('carto')">
+              Voir le Quadrant 6×6 →
+            </button>
           </div>
         </div>
       </div>
@@ -4121,23 +4914,33 @@
 
   window.v71OpenCompPillar = function (key) {
     const MAP = {
-      deleguer: {
-        kicker: "PILIER 01 · DÉLÉGUER",
-        title: "Ne pas faire seul les 28 métiers",
-        body: "Personne ne maîtrise seul l'architecture, le PEB, l'énergie, la fiscalité, le droit et la banque. La compétence d'un propriétaire-investisseur consiste d'abord à identifier ce qu'il doit déléguer au bon acteur au bon moment."
+      situer: {
+        kicker: "COMPÉTENCE 01 · SITUER SON PATRIMOINE",
+        title: "Positionner son bien sur les trajectoires de création de valeur",
+        body: "Avant de décider ou de déléguer, il faut situer précisément son patrimoine sur ses différentes trajectoires de création de valeur (Brique, Énergie, PEB, Marché, Finance, Juridique). Sans cette carte, impossible de donner un bon cap."
       },
-      staff: {
-        kicker: "PILIER 02 · CHOISIR SON STAFF",
-        title: "Experts Brique, Énergie, PEB, Marché & Prix",
-        body: "Choisir son Staff inclut aussi la compréhension du marché et des prix : sélectionner les spécialistes alignés sur la trajectoire Classe A plutôt que de subir des devis isolés."
+      comprendre: {
+        kicker: "COMPÉTENCE 02 · COMPRENDRE LES MODÈLES",
+        title: "Comprendre les modèles de performance qui génèrent les pertes et les gains",
+        body: "Comprendre comment les modèles de performance génèrent les pertes et les gains permet de garder la maîtrise de ses choix — y compris pour les décisions qu’on ne délègue pas, comme signer un crédit ou arbitrer un budget."
+      },
+      sentourer: {
+        kicker: "COMPÉTENCE 03 · S’ENTOURER (STAFF 360°)",
+        title: "Un Staff à 360° pour décider à haute altitude",
+        body: "Un Staff partiel laisse toujours des angles morts et des pertes. S’entourer d’un Staff à 360° vous apporte la connaissance, le recul et l’équilibre nécessaires pour rester en capacité de décider à haute altitude."
+      },
+      deleguer: {
+        kicker: "COMPÉTENCE 04 · DÉLÉGUER L’EXÉCUTION",
+        title: "Confier l’exécution aux corps de métier compétents",
+        body: "Déléguer relève du « faire » : confier une tâche précise aux corps de métier compétents (installateur, architecte, entrepreneur) qui exécutent le travail pour vous, sur la base d’un brief clair."
       },
       coordonner: {
-        kicker: "PILIER 03 · COORDONNER À 360°",
-        title: "Croiser, arbitrer et piloter leurs avis",
-        body: "Coordonner à 360°, c'est faire dialoguer les recommandations (Brique × Énergie × PEB × Finance × Juridique) pour éviter que l'avis d'un expert en silo ne crée une perte ailleurs."
+        kicker: "COMPÉTENCE 05 · COORDONNER",
+        title: "Coordonner les actions et les décisions",
+        body: "Il ne s’agit pas de coordonner directement des métiers qui n’ont rien à voir (comme un banquier et un installateur), mais de coordonner les actions et les décisions entre elles pour éviter les contradictions et les pertes de silo."
       }
     };
-    const d = MAP[key] || MAP.deleguer;
+    const d = MAP[key] || MAP.situer;
     const modal = document.getElementById("infoModal");
     const content = document.getElementById("modalCardContent");
     if (!modal || !content) return;
@@ -4160,29 +4963,88 @@
     modal.classList.add("is-open");
   };
 
+  function buildCompetenceHeroHtml() {
+    const selN = Math.max(1, Math.min(6, Number(window.v71CompLevel) || 5));
+    const COMP_VISUAL = [
+      { n: 1, cls: "F", clsKey: "f", posture: "INACTION",           labelHtml: "COMPÉTENCES<br/>ABSENTES",     tier: "red",   chip1: "is-red",   chip2: "is-grey",  model: "POMPIER",    loss: "Pertes d’aveuglement & inaction" },
+      { n: 2, cls: "E", clsKey: "e", posture: "BRICOLAGE",          labelHtml: "COMPÉTENCES<br/>LIMITÉES",     tier: "red",   chip1: "is-red",   chip2: "is-grey",  model: "POMPIER",    loss: "Pertes de briefing & devis subis" },
+      { n: 3, cls: "D", clsKey: "d", posture: "RÉACTION",           labelHtml: "COMPÉTENCES<br/>RÉACTIVES",    tier: "red",   chip1: "is-red",   chip2: "is-grey",  model: "POMPIER",    loss: "Pertes d’urgence (au cas par cas)" },
+      { n: 4, cls: "C", clsKey: "c", posture: "SOLUTION EN SILO",   labelHtml: "COMPÉTENCES<br/>SPÉCIALISÉES", tier: "green", chip1: "is-grey",  chip2: "is-green", model: "ARCHITECTE", loss: "Pertes de silo (vision partielle)" },
+      { n: 5, cls: "B", clsKey: "b", posture: "SOLUTION GLOBALE",   labelHtml: "COMPÉTENCES<br/>SYSTÉMIQUES",  tier: "green", chip1: "is-grey",  chip2: "is-green", model: "ARCHITECTE", loss: "Pertes résiduelles d’arbitrage" },
+      { n: 6, cls: "A", clsKey: "a", posture: "SOLUTION INNOVANTE", labelHtml: "LEADERSHIP",                   tier: "gold",  chip1: "is-green", chip2: "is-gold",  model: "CHAMPION",   loss: "Faibles pertes · Staff aligné" }
+    ];
+    const sel = COMP_VISUAL[selN - 1] || COMP_VISUAL[4];
+    const selMeta = V71_COMP_CLASSES.find(c => c.n === selN) || V71_COMP_CLASSES[4];
+    const accentColor = sel.tier === "red" ? "#fca5a5" : sel.tier === "green" ? "#6ee7b7" : "#f4d58d";
+
+    const overlays = COMP_VISUAL.map((a, i) => {
+      const pos = V24_PLAQUE_POS[i];
+      const isSel = a.n === selN;
+      return `
+        <button type="button" class="v24-alt-hit ${isSel ? "is-sel" : ""}"
+                style="left:${pos.left - 0.6}%; top:${pos.hitTop}%; width:${pos.width + 1.2}%; height:${pos.hitH}%;"
+                onclick="v71SelectCompClass(${a.n})"
+                title="Classe ${a.cls} (C${a.n}) · ${a.posture} — ${a.labelHtml.replace(/<br\/>/g, ' ')}"
+                aria-label="Classe ${a.cls} ${a.posture}"></button>
+        <div class="v24-alt-plaque-txt v24-alt-plaque-txt--blk v24-cls-${a.clsKey}"
+             style="left:${pos.left}%; width:${pos.width}%; top:${pos.topBlk}%;">
+          <span class="v24-cls-big">CLASSE ${a.cls}</span>
+        </div>
+        <div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--att ${a.chip1} v31-clr-${a.clsKey}"
+             style="left:${pos.left}%; width:${pos.width}%; top:${pos.topC1}%; font-size:clamp(4.1px, 0.46vw, 6.8px); line-height:1.02; padding:0 2px; box-sizing:border-box; overflow:hidden;">${a.posture}</div>
+        <div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--res v29-bld-res ${a.chip2} v31-clr-${a.clsKey}"
+             style="left:${pos.left}%; width:${pos.width}%; top:${pos.topC2}%; font-size:clamp(3.8px, 0.41vw, 6.0px); line-height:1.08; padding:0 2px; box-sizing:border-box; overflow:hidden;">
+          <strong class="v24-res-val v29-bld-val" style="font-size:inherit; letter-spacing:0.01em; line-height:1.08;">${a.labelHtml}</strong>
+        </div>
+      `;
+    }).join("");
+
+    return `
+      <div class="studio-digital-cavity v24-hero-cavity" style="margin-bottom:2px;">
+        <div class="v24-hero-head">
+          <div>
+            <div class="v24-kicker">CLASSES DE COMPÉTENCES TEHA™ · DE C1 (ABSENTES · CLASSE F) À C6 (LEADERSHIP · CLASSE A)</div>
+            <div class="v24-title">Visualisez les pertes liées à votre classe de compétences et progressez vers la Zone 5–6</div>
+          </div>
+          <span class="v24-badge" style="color:${accentColor}; border-color:${accentColor};">
+            Classe ${sel.cls} · C${sel.n} · ${sel.model}
+          </span>
+        </div>
+
+        <div class="v24-alt-stage">
+          <img src="images/altitude_decideur_teha.webp" alt="Classes de compétences TEHA™" class="v24-alt-img" />
+          ${overlays}
+          <div class="v24-alt-bottom-bands v24-alt-bottom-bands--top">
+            <div class="v24-band v24-band--red"><em>Modèle de performance</em></div>
+            <div class="v24-band v24-band--green"><em>Modèle de performance</em></div>
+            <div class="v24-band v24-band--gold"><em>Modèle de performance</em></div>
+          </div>
+          <div class="v24-alt-gap-labels">
+            <div class="v24-gap-word v24-band--red" style="left:25.75%;"><strong>POMPIER</strong></div>
+            <div class="v24-gap-word v24-band--green" style="left:66.85%;"><strong>ARCHITECTE</strong></div>
+            <div class="v24-gap-word v24-band--gold" style="left:91.69%;"><strong>CHAMPION</strong></div>
+          </div>
+        </div>
+
+        <div class="v24-alt-diag">
+          <div>
+            <span class="v24-diag-label" style="color:${accentColor};">Classe ${sel.cls} · C${sel.n} — ${sel.posture} (${selMeta.label})</span>
+            <span class="v24-diag-meta">Pertes associées : <strong style="color:${accentColor};">${sel.loss}</strong></span>
+            <p class="v24-diag-text">${selMeta.posture}</p>
+          </div>
+          <div class="v24-diag-right">
+            <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="font-size:8.8px; padding:6px 12px;" onclick="v78OpenCompClassModal(${sel.n})">
+              Comprendre &amp; calculer (C${sel.n}) →
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function buildCompetenceSectionHtml() {
     const selN = Math.max(1, Math.min(6, Number(window.v71CompLevel) || 5));
     const sel = V71_COMP_CLASSES.find(c => c.n === selN) || V71_COMP_CLASSES[4];
-
-    const cardsHtml = V71_COMP_CLASSES.map(c => {
-      const isSel = c.n === selN;
-      const clsMap = { "rouge": "is-red", "orange": "is-orange", "vert": "is-green", "vert-or": "is-green-gold", "or": "is-gold" };
-      return `
-        <button type="button" class="v72c-card ${clsMap[c.zone]} ${isSel ? 'is-sel' : ''}" onclick="v71SelectCompClass(${c.n})">
-          <div class="v72c-card-bar"></div>
-          <div class="v72c-card-head">
-            <div class="v72c-ctitle">${c.title}</div>
-            <div class="v72c-clabel">${c.label}</div>
-          </div>
-          <div class="v72c-card-body">
-            <div class="v72c-cshort">${c.short}</div>
-            ${c.n === 6 ? `<span class="v72c-badge">OBJECTIF ZONE 5–6</span>` : ""}
-            <span class="v72c-detail-btn" onclick="event.stopPropagation(); v78OpenCompClassModal(${c.n});">Comprendre &amp; calculer →</span>
-          </div>
-          ${isSel ? `<span class="v72c-brk v72c-brk--tl"></span><span class="v72c-brk v72c-brk--tr"></span><span class="v72c-brk v72c-brk--bl"></span><span class="v72c-brk v72c-brk--br"></span>` : ""}
-        </button>
-      `;
-    }).join("");
 
     return `
       <style>
@@ -4216,11 +5078,6 @@
           border:1px solid rgba(148,163,184,0.36);
           box-shadow:inset 0 2px 16px rgba(0,0,0,0.88), inset 0 1px 0 rgba(186,230,253,0.18);
         }
-        .v72c-hero::before {
-          content:""; position:absolute; top:0; left:14%; right:14%; height:1.2px;
-          background:linear-gradient(90deg, transparent, rgba(125,211,252,0.7), transparent);
-          pointer-events:none;
-        }
         @media (max-width: 680px) { .v72c-hero { grid-template-columns:1fr; justify-items:center; text-align:center; } }
         .v72c-hero-title {
           font-family:'Cinzel',Georgia,serif; font-size:clamp(16px, 2.05vw, 23px); font-weight:700;
@@ -4230,10 +5087,9 @@
           filter:drop-shadow(0 2px 10px rgba(244,213,141,0.28));
         }
         .v72c-hero-sub { font-size:13px; color:#e2e8f0; line-height:1.45; margin-top:7px; max-width:740px; font-weight:300; }
-
-        /* 3 PILIERS : CARTES VITRÉES BLEU-NOIR AVEC BARRE LED BLEUE EN HAUT & RUBAN OR À GAUCHE */
-        .v72c-pillars { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:13px; }
-        @media (max-width: 820px) { .v72c-pillars { grid-template-columns:1fr; } }
+        .v72c-pillars { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:10px; }
+        @media (max-width: 1180px) { .v72c-pillars { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
+        @media (max-width: 720px) { .v72c-pillars { grid-template-columns:1fr; } }
         .v72c-pillar {
           position:relative; text-align:left; padding:14px 16px 14px 20px; border-radius:12px; cursor:pointer;
           background-color:#071222;
@@ -4250,153 +5106,25 @@
         .v72c-pillar::before {
           content:""; position:absolute; top:0; left:18%; right:18%; height:1.8px;
           background:linear-gradient(90deg, transparent, #7dd3fc, #e0f2fe, #7dd3fc, transparent);
-          box-shadow:0 1px 10px rgba(56,189,248,0.85);
-          pointer-events:none;
+          box-shadow:0 1px 10px rgba(56,189,248,0.85); pointer-events:none;
         }
         .v72c-pillar::after {
           content:""; position:absolute; left:0; top:14%; bottom:14%; width:3.5px; border-radius:0 4px 4px 0;
           background:linear-gradient(180deg, #fff5cc 0%, #e5be53 45%, #8c6414 100%);
-          box-shadow:0 0 8px rgba(244,213,141,0.55);
-          pointer-events:none;
+          box-shadow:0 0 8px rgba(244,213,141,0.55); pointer-events:none;
         }
         .v72c-pillar:hover {
-          transform:translateY(-2px);
-          border-color:rgba(244,213,141,0.72);
+          transform:translateY(-2px); border-color:rgba(244,213,141,0.72);
           box-shadow:inset 0 2px 12px rgba(0,0,0,0.85), 0 0 20px rgba(56,189,248,0.18), 0 12px 26px rgba(0,0,0,0.78);
         }
         .v72c-pillar-tag {
           display:inline-flex; align-items:center; padding:3px 11px; border-radius:5px;
-          font-family:'Cinzel',Georgia,serif; font-size:12.5px; font-weight:700; letter-spacing:0.05em;
+          font-family:'Cinzel',Georgia,serif; font-size:11.5px; font-weight:700; letter-spacing:0.04em;
           color:#f7df94;
           background:linear-gradient(180deg, rgba(120,83,16,0.34) 0%, rgba(56,38,8,0.68) 100%);
           border:1px solid rgba(244,213,141,0.48);
         }
-        .v72c-pillar-txt { font-size:11.8px; color:#e2e8f0; margin-top:8px; line-height:1.35; }
-
-        /* CAVITÉ INFÉRIEURE : LES 6 CLASSES DE COMPÉTENCES */
-        .v72c-ladder-box {
-          padding:15px 16px 14px; border-radius:14px;
-          background:linear-gradient(180deg, rgba(14,20,30,0.94) 0%, rgba(5,8,14,0.99) 100%);
-          border:1px solid rgba(148,163,184,0.32);
-          box-shadow:inset 0 3px 16px rgba(0,0,0,0.92);
-          display:flex; flex-direction:column; gap:12px;
-        }
-        .v72c-sec-title {
-          text-align:center; font-family:'Cinzel',Georgia,serif; font-size:15px; font-weight:700;
-          letter-spacing:0.09em;
-          background:linear-gradient(90deg, #c99a32 0%, #f7df94 35%, #fff8db 50%, #dfb448 75%, #c99a32 100%);
-          -webkit-background-clip:text; -webkit-text-fill-color:transparent;
-        }
-        .v72c-row { display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:10px; }
-        @media (max-width: 1120px) { .v72c-row { grid-template-columns:repeat(3, minmax(0, 1fr)); } }
-        @media (max-width: 600px)  { .v72c-row { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
-
-        .v72c-card {
-          position:relative; display:flex; flex-direction:column; align-items:stretch; justify-content:space-between;
-          padding:0; border-radius:10px; cursor:pointer; font-family:inherit; text-align:center;
-          border:1px solid rgba(255,255,255,0.16); overflow:hidden; min-height:142px;
-          transition:transform 0.15s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-        }
-        .v72c-card:hover { transform:translateY(-2px); }
-        .v72c-card-bar { height:2.5px; width:100%; }
-        .v72c-card-head {
-          padding:10px 8px 9px; display:flex; flex-direction:column; gap:2px;
-          border-bottom:1px solid rgba(255,255,255,0.12);
-        }
-        .v72c-card-body {
-          flex:1; padding:12px 9px 11px; display:flex; flex-direction:column;
-          align-items:center; justify-content:center; gap:8px;
-        }
-        .v72c-ctitle { font-family:'Oswald','Inter',sans-serif; font-size:14.5px; font-weight:700; letter-spacing:0.06em; line-height:1.1; }
-        .v72c-clabel { font-size:9.8px; font-weight:500; line-height:1.2; opacity:0.95; }
-        .v72c-cshort { font-size:10.6px; color:#f1f5f9; line-height:1.34; font-weight:400; }
-        .v72c-badge {
-          padding:3.5px 9px; border-radius:4px; font-size:7.6px; font-weight:800; letter-spacing:0.06em;
-          color:#fef3c7; background:rgba(12,10,6,0.9); border:1px solid rgba(244,213,141,0.62);
-          white-space:nowrap;
-        }
-        .v72c-detail-btn {
-          margin-top:auto; padding:4px 9px; border-radius:6px; font-size:8.2px; font-weight:700;
-          letter-spacing:0.04em; color:#f8fafc; background:rgba(2,8,22,0.82);
-          border:1px solid rgba(244,213,141,0.52); cursor:pointer; transition:all 0.15s ease;
-          white-space:nowrap;
-        }
-        .v72c-detail-btn:hover {
-          background:linear-gradient(180deg, #fff3c4 0%, #e5be53 100%);
-          color:#1a1102; border-color:#fffbeb;
-        }
-
-        /* COULEURS EXACTES DE LA MAQUETTE */
-        .v72c-card.is-red { background:linear-gradient(180deg, #3c1015 0%, #1c080b 100%); border-color:rgba(248,113,113,0.48); }
-        .v72c-card.is-red .v72c-card-bar { background:linear-gradient(90deg, transparent, #ef4444, transparent); box-shadow:0 2px 10px rgba(239,68,68,0.8); }
-        .v72c-card.is-red .v72c-card-head { background:rgba(127,29,29,0.28); color:#fecaca; }
-
-        .v72c-card.is-orange { background:linear-gradient(180deg, #42220d 0%, #1d1007 100%); border-color:rgba(251,146,60,0.48); }
-        .v72c-card.is-orange .v72c-card-bar { background:linear-gradient(90deg, transparent, #f97316, transparent); box-shadow:0 2px 10px rgba(249,115,22,0.8); }
-        .v72c-card.is-orange .v72c-card-head { background:rgba(154,52,18,0.28); color:#fed7aa; }
-
-        .v72c-card.is-green { background:linear-gradient(180deg, #0b3a2e 0%, #051c17 100%); border-color:rgba(52,211,153,0.5); }
-        .v72c-card.is-green .v72c-card-bar { background:linear-gradient(90deg, transparent, #10b981, transparent); box-shadow:0 2px 10px rgba(16,185,129,0.8); }
-        .v72c-card.is-green .v72c-card-head { background:rgba(6,95,70,0.34); color:#a7f3d0; }
-
-        .v72c-card.is-green-gold {
-          background-color:#0d2e20;
-          background-image:
-            linear-gradient(rgba(134,239,172,0.08) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(134,239,172,0.08) 1px, transparent 1px),
-            linear-gradient(180deg, #1b4d31 0%, #071f14 100%);
-          background-size:16px 16px, 16px 16px, 100% 100%;
-          border-color:rgba(163,230,53,0.72);
-        }
-        .v72c-card.is-green-gold .v72c-card-bar { background:linear-gradient(90deg, transparent, #86efac, #fde047, #86efac, transparent); box-shadow:0 2px 12px rgba(134,239,172,0.88); }
-        .v72c-card.is-green-gold .v72c-card-head { background:rgba(20,83,45,0.48); color:#ecfccb; }
-
-        .v72c-card.is-gold {
-          background:linear-gradient(180deg, #3c2e12 0%, #1c1507 100%);
-          border-color:#fde68a;
-          box-shadow:0 0 18px rgba(244,213,141,0.18);
-        }
-        .v72c-card.is-gold .v72c-card-bar { background:linear-gradient(90deg, #c99a32, #fff8d6, #c99a32); }
-        .v72c-card.is-gold .v72c-card-head {
-          background:linear-gradient(180deg, #fae39c 0%, #d8ac47 55%, #b58623 100%);
-          color:#1a1102; border-bottom-color:rgba(255,248,220,0.4);
-        }
-        .v72c-card.is-gold .v72c-clabel { color:#261903; font-weight:600; }
-
-        .v72c-card.is-sel {
-          box-shadow:0 0 0 1.5px #fff8d6, 0 0 24px rgba(134,239,172,0.34);
-          transform:translateY(-2px);
-        }
-        .v72c-brk { position:absolute; width:10px; height:10px; pointer-events:none; border-color:#fff8d6; border-style:solid; }
-        .v72c-brk--tl { top:5px; left:5px; border-width:2px 0 0 2px; }
-        .v72c-brk--tr { top:5px; right:5px; border-width:2px 2px 0 0; }
-        .v72c-brk--bl { bottom:5px; left:5px; border-width:0 0 2px 2px; }
-        .v72c-brk--br { bottom:5px; right:5px; border-width:0 2px 2px 0; }
-
-        /* FLÈCHES ZONE ROUGE -> ZONE VERTE */
-        .v72c-arrows { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:center; }
-        .v72c-arr-red {
-          height:18px; border-radius:99px; display:flex; align-items:center; justify-content:center;
-          font-family:'Inter',sans-serif; font-size:9px; font-weight:800; letter-spacing:0.12em; color:#fff;
-          background:linear-gradient(90deg, #6b1116 0%, #c82128 50%, #ef4444 100%);
-          border:1px solid rgba(254,202,202,0.38);
-          box-shadow:0 0 12px rgba(220,38,38,0.45);
-        }
-        .v72c-arr-green {
-          height:20px; display:flex; align-items:center; justify-content:center; padding-right:16px;
-          font-family:'Inter',sans-serif; font-size:9px; font-weight:800; letter-spacing:0.12em; color:#ecfdf5;
-          background:linear-gradient(90deg, #065f46 0%, #10b981 62%, #4ade80 100%);
-          clip-path:polygon(0 18%, 93% 18%, 93% 0%, 100% 50%, 93% 100%, 93% 82%, 0 82%);
-          filter:drop-shadow(0 0 8px rgba(52,211,153,0.52));
-        }
-
-        .v72c-detail {
-          padding:10px 14px; border-radius:9px; background:rgba(2,8,22,0.88);
-          border:1px solid rgba(125,211,252,0.28); font-size:11.5px; color:#e2e8f0; line-height:1.45;
-        }
-        .v72c-detail strong { color:#f4d58d; }
-
-        /* BARRE INFÉRIEURE OR BROSSÉ */
+        .v72c-pillar-txt { font-size:9.2px; color:#e2e8f0; margin-top:8px; line-height:1.38; }
         .v72c-footbar {
           display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px;
           padding:9px 14px; border-radius:9px;
@@ -4423,44 +5151,42 @@
       </style>
 
       <div class="v72c-chassis">
-        <div class="v72c-top-tab">PANNEAU 5 · 03 · CLASSE COMPÉTENCE</div>
+        <div class="v72c-top-tab">PANNEAU 5 · 03 · CLASSE COMPÉTENCE TEHA™</div>
 
         <div class="v72c-hero">
           <div class="v69-icon-cavity" style="width:124px; min-height:118px; padding:8px;">
             <img src="images/p5_classe_competence.webp" alt="Classe Compétence" class="v69-logo-img" style="max-height:98px;" />
           </div>
           <div>
-            <div class="v72c-hero-title">03 · CLASSE COMPÉTENCE — SAVOIR DÉLÉGUER &amp; COORDONNER À 360°</div>
-            <div class="v72c-hero-sub">La compétence d’un propriétaire-investisseur n’est pas technique : c’est savoir choisir son Staff, déléguer et coordonner les avis à 360°.</div>
+            <div class="v72c-hero-title">03 · CLASSE COMPÉTENCE TEHA™</div>
+            <div class="v72c-hero-sub">Avant de déléguer, il faut situer son patrimoine sur les trajectoires de création de valeur et comprendre les modèles de performance qui génèrent les pertes et les gains — même pour les décisions qu’on prend seul (comme un crédit).</div>
           </div>
         </div>
 
         <div class="v72c-pillars">
-          <button type="button" class="v72c-pillar" onclick="v71OpenCompPillar('deleguer')">
-            <span class="v72c-pillar-tag">01 · DÉLÉGUER</span>
-            <div class="v72c-pillar-txt">Ne pas faire seul les 28 métiers</div>
+          <button type="button" class="v72c-pillar" onclick="v71OpenCompPillar('situer')">
+            <span class="v72c-pillar-tag">01 · SITUER</span>
+            <div class="v72c-pillar-txt">Positionner son bien sur les trajectoires de création de valeur</div>
           </button>
-          <button type="button" class="v72c-pillar" onclick="v71OpenCompPillar('staff')">
-            <span class="v72c-pillar-tag">02 · CHOISIR SON STAFF</span>
-            <div class="v72c-pillar-txt">Experts Brique, Énergie, PEB, Marché &amp; Prix</div>
+          <button type="button" class="v72c-pillar" onclick="v71OpenCompPillar('comprendre')">
+            <span class="v72c-pillar-tag">02 · COMPRENDRE</span>
+            <div class="v72c-pillar-txt">Comprendre les modèles de performance qui génèrent les pertes et les gains</div>
+          </button>
+          <button type="button" class="v72c-pillar" onclick="v71OpenCompPillar('sentourer')">
+            <span class="v72c-pillar-tag">03 · S’ENTOURER</span>
+            <div class="v72c-pillar-txt">Un Staff à 360° pour décider à haute altitude</div>
+          </button>
+          <button type="button" class="v72c-pillar" onclick="v71OpenCompPillar('deleguer')">
+            <span class="v72c-pillar-tag">04 · DÉLÉGUER</span>
+            <div class="v72c-pillar-txt">Confier l’exécution aux corps de métier compétents</div>
           </button>
           <button type="button" class="v72c-pillar" onclick="v71OpenCompPillar('coordonner')">
-            <span class="v72c-pillar-tag">03 · COORDONNER À 360°</span>
-            <div class="v72c-pillar-txt">Croiser, arbitrer et piloter leurs avis</div>
+            <span class="v72c-pillar-tag">05 · COORDONNER</span>
+            <div class="v72c-pillar-txt">Coordonner les actions et les décisions</div>
           </button>
         </div>
 
-        <div class="v72c-ladder-box">
-          <div class="v72c-sec-title">LES 6 CLASSES DE COMPÉTENCES (C1 → C6)</div>
-          <div class="v72c-row">${cardsHtml}</div>
-          <div class="v72c-arrows">
-            <div class="v72c-arr-red">ZONE ROUGE (PERTES)</div>
-            <div class="v72c-arr-green">ZONE VERTE (GAINS · OBJECTIF 5–6)</div>
-          </div>
-          <div class="v72c-detail">
-            <strong>Posture face au Staff et aux Délégués (${sel.title} · ${sel.label}) :</strong> ${sel.posture}
-          </div>
-        </div>
+        ${buildCompetenceHeroHtml()}
 
         <div class="v72c-footbar">
           <div class="v72c-status">STATUT ACTUEL : ${sel.title} · ${sel.label.toUpperCase()}</div>
@@ -4473,71 +5199,637 @@
     `;
   }
 
+
+  /* ===== V166 · SOCLE ÉNERGÉTIQUE QUOTIDIEN — LES 7 R (ÉPINGLE "MA POSITION" + SÉLECTION UNIQUE + ALTITUDE & MODÈLE) ===== */
+  const V164_7R_LEVELS = [
+    {
+      idx: 1, code: "P1", family: "Pertes", name: "Épuisement critique",
+      model: "POMPIER", modelDesc: "Réaction & protection en urgence",
+      altitude: "Basse altitude · Zone survie",
+      bio: "CORTISOL++™ (critique)", side: "cortisol",
+      color: "#4d0208", gradStart: "#69040c", gradMid: "#4d0208", gradEnd: "#300105", glow: "#d91626", textDark: false, r: 162,
+      surcharge: "Surcharge maximale : le quotidien vide les batteries avant même le début de la journée.",
+      balance: "Même un très petit défi paraît insurmontable et déclenche le mode Pompier."
+    },
+    {
+      idx: 2, code: "P2", family: "Pertes", name: "Surcharge active",
+      model: "POMPIER", modelDesc: "Réaction & évitement sous tension",
+      altitude: "Basse altitude · Zone survie",
+      bio: "CORTISOL++™ (forte)", side: "cortisol",
+      color: "#9c0913", gradStart: "#bd0f1b", gradMid: "#9c0913", gradEnd: "#70040c", glow: "#ff3b49", textDark: false, r: 204,
+      surcharge: "Dette de récupération : fatigue, tensions et dispersion persistent.",
+      balance: "Le plateau Défi pèse beaucoup plus lourd que la normale."
+    },
+    {
+      idx: 3, code: "P3", family: "Pertes", name: "Instabilité",
+      model: "POMPIER", modelDesc: "Actions à chaud au coup par coup",
+      altitude: "Basse altitude · Zone alerte",
+      bio: "CORTISOL++™ (active)", side: "cortisol",
+      color: "#d95b0b", metallic: "orange", glow: "#ff9c54", textDark: true, r: 246,
+      surcharge: "Récupération incomplète : la moindre friction réactive le stress.",
+      balance: "Équilibre fragile, risque élevé de basculer en DANGERSTORY."
+    },
+    {
+      idx: 4, code: "G4", family: "Gains", name: "Stabilisation",
+      model: "ARCHITECTE", modelDesc: "Planification & reprise de contrôle",
+      altitude: "Altitude intermédiaire · Transition",
+      bio: "TRANSITION · T", side: "gedosana",
+      color: "#04361c", gradStart: "#074f2a", gradMid: "#04361c", gradEnd: "#022412", glow: "#17b566", textDark: false, r: 288,
+      surcharge: "La surcharge quotidienne est freinée et contenue.",
+      balance: "Point de bascule : le socle amortit les imprévus courants (BUILDSTORY)."
+    },
+    {
+      idx: 5, code: "G5", family: "Gains", name: "Régénération active",
+      model: "ARCHITECTE", modelDesc: "Coordination maîtrisée à 360°",
+      altitude: "Haute altitude · Croisière",
+      bio: "GEDOSANA™ (élevée)", side: "gedosana",
+      color: "#54ab1d", metallic: "appleGreen", glow: "#9cf257", textDark: true, r: 330,
+      surcharge: "Récupération + recharge continue : clarté mentale et calme installés.",
+      balance: "Les défis sont lus avec recul : les ressources prennent l’avantage."
+    },
+    {
+      idx: 6, code: "V6", family: "Victoire", name: "Pleine réserve",
+      model: "CHAMPION", modelDesc: "Identité & conquête durable",
+      altitude: "Haute altitude · Sommet Classe A",
+      bio: "GEDOSANA™ (optimale)", side: "gedosana",
+      color: "#c99626", metallic: "gold", glow: "#ffe680", textDark: true, r: 372,
+      surcharge: "Zéro dette quotidienne : le socle alimente la haute altitude décisionnelle.",
+      balance: "Position souveraine : prêt pour CONQUESTSTORY et les décisions Classe A."
+    }
+  ];
+
+  const V164_7R_LEVERS = [
+    {
+      code: "01", name: "REPAS", sub: "Régénération totale",
+      lossHint: "Baisse d’attention, fatigue post-repas et décisions précipitées liées aux pics glycémiques.",
+      info: "Le repas ne nourrit pas seulement le corps : il apporte les précurseurs biochimiques indispensables (dopamine, sérotonine, etc.) pour la clarté mentale, l’humeur et l’énergie physique. C’est une régénération globale, à la fois physiologique et neurochimique.",
+      batteries: "Vitalité · Lucidité · Sens",
+      lowText: "Repas déséquilibrés ou pris à la va-vite : pics glycémiques, manque de précurseurs, fatigue et irritabilité.",
+      highText: "Alimentation stable et riche en précurseurs : énergie durable, calme intérieur et concentration nette.",
+      howReduce: "Diminue la surcharge physiologique et neurochimique pour soutenir des décisions stables toute la journée."
+    },
+    {
+      code: "02", name: "REPOS", sub: "Régénération profonde",
+      lossHint: "Fatigue chronique, manque de recul et erreurs de jugement dues à la dette de sommeil.",
+      info: "Le repos (sommeil réparateur et vraies coupures) reconstruit en profondeur les réserves biologiques et mentales. Sans lui, le cortisol reste élevé dès le réveil.",
+      batteries: "Vitalité · Sérénité",
+      lowText: "Sommeil court ou fragmenté : dette de récupération, cortisol élevé dès le réveil.",
+      highText: "Sommeil réparateur et vraies coupures : réserves biologiques reconstruites chaque nuit.",
+      howReduce: "Efface la fatigue accumulée et empêche les réactions impulsives dès le matin."
+    },
+    {
+      code: "03", name: "RÉCONFORT", sub: "Régénération émotionnelle",
+      lossHint: "Décisions de protection, procrastination ou engagements compensatoires sous tension.",
+      info: "Le réconfort crée un espace de sécurité intérieure sain qui évite que la pression quotidienne ne bascule en anxiété ou en découragement.",
+      batteries: "Sérénité · Sens",
+      lowText: "Pression permanente sans soupape émotionnelle : anxiété, découragement et tension interne.",
+      highText: "Espaces de réconfort sains et sécurité intérieure : calme face aux imprévus.",
+      howReduce: "Diminue la charge émotionnelle et coupe le réflexe de protection / panique (CORTISOL++™)."
+    },
+    {
+      code: "04", name: "RELAXATION", sub: "Régénération nerveuse",
+      lossHint: "Hyper-réactivité, nervosité en négociation et usure nerveuse qui coûte cher en erreurs.",
+      info: "La relaxation agit directement sur le système nerveux autonome (respiration, calme, déconnexion ciblée) pour sortir du mode alerte permanent.",
+      batteries: "Sérénité · Lucidité",
+      lowText: "Système nerveux constamment en alerte : impossibilité de prendre du recul.",
+      highText: "Respiration, pauses calmes, déconnexion ciblée : système nerveux apaisé et disponible.",
+      howReduce: "Fait baisser la surcharge nerveuse et mentale pour décider à froid."
+    },
+    {
+      code: "05", name: "RANGEMENT", sub: "Régénération cognitive",
+      lossHint: "Dispersion, temps perdu à chercher les infos, dossiers oubliés et fatigue cognitive.",
+      info: "Un environnement physique et numérique ordonné libère immédiatement de la bande passante mentale et diminue la friction décisionnelle.",
+      batteries: "Lucidité · Vision",
+      lowText: "Désordre matériel, numérique ou documentaire : fatigue visuelle et dispersion mentale.",
+      highText: "Espace clair, dossiers classés, priorités lisibles : fluidité cognitive immédiate.",
+      howReduce: "Un bon rangement réduit fortement la surcharge mentale et émotionnelle au quotidien."
+    },
+    {
+      code: "06", name: "RELATIONS", sub: "Régénération affective",
+      lossHint: "Coût des conflits, malentendus, isolement décisionnel et mauvaise délégation.",
+      info: "La qualité des liens humains soutient la confiance, réduit la sensation d’isolement et apaise le mental face aux défis importants.",
+      batteries: "Relation · Sérénité",
+      lowText: "Tensions, isolement ou frictions relationnelles : perte d’énergie et méfiance constante.",
+      highText: "Relations soutenantes, claires et saines : confiance, soutien et sécurité affective.",
+      howReduce: "De bonnes relations diminuent la surcharge mentale et émotionnelle et stimulent l’ocytocine."
+    },
+    {
+      code: "07", name: "RESSOURCES", sub: "Régénération financière",
+      lossHint: "Manque de marge, urgences de trésorerie et décisions court-termistes subies.",
+      info: "Disposer d’une visibilité et d’une marge financière saine évite l’angoisse de manque et protège la liberté de décider sur le long terme.",
+      batteries: "Sens · Vision · Sérénité",
+      lowText: "Pression financière subie, visibilité floue sur la trésorerie : alerte permanente.",
+      highText: "Réserve de sécurité claire, flux maîtrisés et pilotage serein des dépenses.",
+      howReduce: "Réduit l’angoisse de manque et protège la liberté de décider hors urgence."
+    }
+  ];
+
+  window.v164_7rState = window.v164_7rState || (function () {
+    let scores = [5, 4, 4, 5, 4, 5, 4];
+    try {
+      const saved = JSON.parse(localStorage.getItem("teha_v164_7r_scores") || "null");
+      if (Array.isArray(saved) && saved.length === 7) scores = saved;
+    } catch (e) {}
+    return { activeIdx: 0, viewLevel: scores[0], scores, calcOpen: false };
+  })();
+  if (typeof window.v164_7rState.viewLevel !== "number") {
+    window.v164_7rState.viewLevel = window.v164_7rState.scores[window.v164_7rState.activeIdx] || 4;
+  }
+
+  window.v164_7rLedger = window.v164_7rLedger || (function () {
+    try {
+      const raw = JSON.parse(localStorage.getItem("teha_7r_cam_ledger_v1") || "{}");
+      if (raw && typeof raw === "object") return raw;
+    } catch (e) {}
+    return {};
+  })();
+
+  function v164Save7R() {
+    try {
+      localStorage.setItem("teha_v164_7r_scores", JSON.stringify(window.v164_7rState.scores));
+      localStorage.setItem("teha_7r_cam_ledger_v1", JSON.stringify(window.v164_7rLedger));
+    } catch (e) {}
+  }
+
+  window.v165ComputeMepFrom7R = function () {
+    const s = (window.v164_7rState && window.v164_7rState.scores) || [5, 4, 4, 5, 4, 5, 4];
+    const clamp = v => Math.max(1, Math.min(6, Math.round(v)));
+    return {
+      sens:     clamp((s[2] + s[6]) / 2),
+      vision:   clamp((s[4] + s[6]) / 2),
+      serenite: clamp((s[1] + s[2] + s[3] + s[5] + s[6]) / 5),
+      lucidite: clamp((s[0] + s[3] + s[4]) / 3),
+      cohesion: clamp(s[5]),
+      vitalite: clamp((s[0] + s[1]) / 2)
+    };
+  };
+
+  window.v165Sync7RToMep = function (goToBalance) {
+    const nextLevels = window.v165ComputeMepFrom7R();
+    if (typeof appState !== "undefined" && appState.mepLevels) {
+      appState.mepLevels = { ...nextLevels };
+    }
+    try {
+      localStorage.setItem("teha_v165_last_7r_sync", JSON.stringify(nextLevels));
+    } catch (e) {}
+    if (goToBalance && typeof window.v154SetBioTab === "function") {
+      window.v154SetBioTab("balance");
+      return;
+    }
+    const toast = document.getElementById("v165SyncToast");
+    if (toast) {
+      toast.innerHTML = `<span style="color:#bef264; font-weight:700;">✓ Ma position synchronisée avec vos 6 Batteries MEP</span> (Sens ${nextLevels.sens}/6 · Vision ${nextLevels.vision}/6 · Sérénité ${nextLevels.serenite}/6 · Lucidité ${nextLevels.lucidite}/6 · Relation ${nextLevels.cohesion}/6 · Vitalité ${nextLevels.vitalite}/6).`;
+      toast.style.display = "block";
+    }
+  };
+
+  function v164Polar(cx, cy, r, angleDeg) {
+    const rad = (angleDeg * Math.PI) / 180;
+    return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
+  }
+  function v164SectorPath(cx, cy, rIn, rOut, a0, a1) {
+    const p1 = v164Polar(cx, cy, rOut, a0), p2 = v164Polar(cx, cy, rOut, a1);
+    const p3 = v164Polar(cx, cy, rIn, a1),  p4 = v164Polar(cx, cy, rIn, a0);
+    return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${rOut} ${rOut} 0 0 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)} A ${rIn} ${rIn} 0 0 0 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)} Z`;
+  }
+  function v164TextArc(cx, cy, r, a0, a1, rev) {
+    const s = rev ? a1 : a0, e = rev ? a0 : a1;
+    const p1 = v164Polar(cx, cy, r, s), p2 = v164Polar(cx, cy, r, e);
+    return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 0 ${rev ? 0 : 1} ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+  }
+
+  // Cliquer un secteur change de trajectoire et affiche sa position fixée sans modifier aucune position
+  window.v164Select7RLever = function (idx) {
+    window.v164_7rState.activeIdx = idx;
+    window.v164_7rState.viewLevel = window.v164_7rState.scores[idx];
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "journee") window.renderBioPatrimonialFocus(screen);
+  };
+
+  // Cliquer un point explore/sélectionne CE point unique sur le panneau SANS écraser "Ma position" fixée
+  window.v164Select7RPoint = function (ev, idx, levelIdx) {
+    if (ev) ev.stopPropagation();
+    window.v164_7rState.activeIdx = idx;
+    window.v164_7rState.viewLevel = levelIdx;
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "journee") window.renderBioPatrimonialFocus(screen);
+  };
+
+  // Bouton explicite pour verrouiller le point exploré comme "Ma position" sur cette trajectoire
+  window.v166FixCurrent7RPosition = function () {
+    const st = window.v164_7rState;
+    st.scores[st.activeIdx] = st.viewLevel;
+    v164Save7R();
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "journee") window.renderBioPatrimonialFocus(screen);
+  };
+
+  // Clic sur une ligne du Tableau Global : affiche ce niveau en sélection unique
+  window.v164Apply7RLevel = function (levelIdx) {
+    window.v164_7rState.viewLevel = levelIdx;
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "journee") window.renderBioPatrimonialFocus(screen);
+  };
+
+  window.v164Toggle7RCalc = function () {
+    window.v164_7rState.calcOpen = !window.v164_7rState.calcOpen;
+    const screen = document.getElementById("oledScreen") || document.querySelector(".oled-screen");
+    if (screen && window.v154BioTab === "journee") window.renderBioPatrimonialFocus(screen);
+  };
+
+  window.v164Update7RCam = function (idx, field, val) {
+    if (!window.v164_7rLedger[idx]) window.v164_7rLedger[idx] = { picam: "", dicam: "", gicam: "", vicam: "" };
+    window.v164_7rLedger[idx][field] = val;
+    v164Save7R();
+    const it = window.v164_7rLedger[idx];
+    const net = ((Number(it.gicam) || 0) + (Number(it.vicam) || 0)) - ((Number(it.picam) || 0) + (Number(it.dicam) || 0));
+    const el = document.getElementById("v164CamNet");
+    if (el) {
+      el.textContent = (net >= 0 ? "+" : "") + Math.round(net).toLocaleString("fr-FR") + " €";
+      el.style.color = net >= 0 ? "#bef264" : "#fca5a5";
+    }
+  };
+
+  window.v164Open7RInfo = function (ev, idx) {
+    if (ev) ev.stopPropagation();
+    const lev = V164_7R_LEVERS[idx];
+    if (!lev) return;
+    const modal = document.getElementById("infoModal");
+    const content = document.getElementById("modalCardContent");
+    if (!modal || !content) return;
+    content.className = "modal-card";
+    content.style.maxWidth = "520px";
+    content.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid rgba(235,210,139,0.45); padding-bottom:10px;">
+        <div>
+          <div style="font-size:9px; color:#fb923c; letter-spacing:0.16em; text-transform:uppercase; font-weight:700;">LEVIER ${lev.code} · ${lev.sub}</div>
+          <h3 style="font-family:'Cinzel',Georgia,serif; font-size:20px; color:#ffffff; margin-top:3px; font-weight:700;">${lev.name}</h3>
+        </div>
+        <button type="button" class="cockpit-lux-btn" style="padding:4px 9px;" onclick="closeModal()">✕</button>
+      </div>
+      <p style="font-size:12.5px; color:#e2e8f0; line-height:1.58; margin-top:10px;">${lev.info}</p>
+      <div style="margin-top:10px; padding:10px 12px; border-radius:9px; background:rgba(2,6,16,0.88); border:1px solid rgba(235,210,139,0.3); font-size:11.5px; color:#cbd5e1;">
+        <strong style="color:#ebd28b;">Batteries MEP chargées :</strong> ${lev.batteries}
+      </div>
+      <div style="display:flex; justify-content:flex-end; margin-top:12px;">
+        <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">Fermer</button>
+      </div>
+    `;
+    modal.classList.add("is-open");
+  };
+
+  window.v164Position7RInfoIcons = function () {};
+
   function buildJourneeSectionHtml() {
-    const jp = window.v23JourPhase || "match";
-    const levels = getLevels();
+    const st = window.v164_7rState;
+    const lev = V164_7R_LEVERS[st.activeIdx];
+    const fixedScore = st.scores[st.activeIdx];
+    const viewScore = (typeof st.viewLevel === "number") ? st.viewLevel : fixedScore;
+    const isSameAsFixed = (viewScore === fixedScore);
+
+    const viewLvlObj = V164_7R_LEVELS.find(l => l.idx === viewScore) || V164_7R_LEVELS[3];
+    const fixedLvlObj = V164_7R_LEVELS.find(l => l.idx === fixedScore) || V164_7R_LEVELS[3];
+
+    const cam = window.v164_7rLedger[st.activeIdx] || { picam: "", dicam: "", gicam: "", vicam: "" };
+    const netVal = ((Number(cam.gicam) || 0) + (Number(cam.vicam) || 0)) - ((Number(cam.picam) || 0) + (Number(cam.dicam) || 0));
+    const isLow = viewScore <= 3;
+
+    const modelColor = viewLvlObj.model === "CHAMPION" ? "#f4d58d" : (viewLvlObj.model === "ARCHITECTE" ? "#6ee7b7" : "#fca5a5");
+    const modelBg = viewLvlObj.model === "CHAMPION" ? "rgba(180,138,40,0.2)" : (viewLvlObj.model === "ARCHITECTE" ? "rgba(6,78,59,0.28)" : "rgba(127,29,29,0.28)");
+
+    // SVG Disc — AUCUN polygone / nuage qui relie les points !
+    const cx = 500, cy = 500, rCore = 122, rOuter = 478, rBezel = 489;
+    const sectorAngle = 360 / 7;
+    const startOffset = -90 - sectorAngle / 2;
+    let defs = `<defs>
+      <pattern id="v164brushed" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <line x1="0" y1="0" x2="6" y2="0" stroke="rgba(255,255,255,0.045)" stroke-width="0.7"/>
+        <line x1="0" y1="3" x2="6" y2="3" stroke="rgba(0,0,0,0.28)" stroke-width="0.8"/>
+      </pattern>
+      <linearGradient id="v164sheen" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11"/><stop offset="40%" stop-color="#ffffff" stop-opacity="0.02"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.03"/>
+      </linearGradient>
+      <linearGradient id="v164rim" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#64748b"/><stop offset="50%" stop-color="#1e293b"/><stop offset="100%" stop-color="#94a3b8"/>
+      </linearGradient>
+      <linearGradient id="v164glass" x1="12%" y1="8%" x2="88%" y2="92%">
+        <stop offset="0%" stop-color="#111622"/><stop offset="50%" stop-color="#06080d"/><stop offset="100%" stop-color="#111622"/>
+      </linearGradient>
+      <linearGradient id="v166PinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#fff8d6"/>
+        <stop offset="55%" stop-color="#ebd28b"/>
+        <stop offset="100%" stop-color="#b38424"/>
+      </linearGradient>`;
+    V164_7R_LEVELS.forEach(rg => {
+      if (rg.metallic === "gold") {
+        defs += `<linearGradient id="v164rg_${rg.idx}" x1="8%" y1="6%" x2="92%" y2="94%">
+          <stop offset="0%" stop-color="#8c6414"/><stop offset="18%" stop-color="#e8c766"/><stop offset="30%" stop-color="#fff4cc"/>
+          <stop offset="44%" stop-color="#c99626"/><stop offset="65%" stop-color="#7a530b"/><stop offset="82%" stop-color="#e3be59"/><stop offset="100%" stop-color="#6b4808"/>
+        </linearGradient>`;
+      } else if (rg.metallic === "appleGreen") {
+        defs += `<linearGradient id="v164rg_${rg.idx}" x1="8%" y1="6%" x2="92%" y2="94%">
+          <stop offset="0%" stop-color="#295909"/><stop offset="18%" stop-color="#6cc72c"/><stop offset="30%" stop-color="#d4fcb3"/>
+          <stop offset="44%" stop-color="#4da116"/><stop offset="65%" stop-color="#224a07"/><stop offset="82%" stop-color="#65bd28"/><stop offset="100%" stop-color="#1b3d05"/>
+        </linearGradient>`;
+      } else if (rg.metallic === "orange") {
+        defs += `<linearGradient id="v164rg_${rg.idx}" x1="8%" y1="6%" x2="92%" y2="94%">
+          <stop offset="0%" stop-color="#7d2f04"/><stop offset="18%" stop-color="#eb7323"/><stop offset="30%" stop-color="#ffd5b3"/>
+          <stop offset="44%" stop-color="#c95308"/><stop offset="65%" stop-color="#6b2602"/><stop offset="82%" stop-color="#e36c1e"/><stop offset="100%" stop-color="#591f01"/>
+        </linearGradient>`;
+      } else {
+        defs += `<linearGradient id="v164rg_${rg.idx}" x1="15%" y1="10%" x2="85%" y2="90%">
+          <stop offset="0%" stop-color="${rg.gradStart}"/><stop offset="50%" stop-color="${rg.gradMid}"/><stop offset="100%" stop-color="${rg.gradEnd}"/>
+        </linearGradient>`;
+      }
+    });
+
+    let sectorsMarkup = "", spokesMarkup = "", pointsMarkup = "", infoMarkup = "", mapPinMarkup = "";
+    V164_7R_LEVERS.forEach((lv, idx) => {
+      const sAngle = startOffset + idx * sectorAngle;
+      const eAngle = sAngle + sectorAngle;
+      const midAngle = (sAngle + eAngle) / 2;
+      const normAngle = ((midAngle % 360) + 360) % 360;
+      const isBottom = normAngle > 22 && normAngle < 158;
+      const titleR = isBottom ? 448 : 434;
+      const subR = isBottom ? 415 : 404;
+
+      defs += `<path id="v164Sec_${idx}" d="${v164TextArc(cx, cy, titleR, sAngle + 1.4, eAngle - 1.4, isBottom)}" />`;
+      defs += `<path id="v164Sub_${idx}" d="${v164TextArc(cx, cy, subR, sAngle + 1.0, eAngle - 1.0, isBottom)}" />`;
+
+      const sp = v164SectorPath(cx, cy, rCore, rOuter, sAngle, eAngle);
+      const isSel = idx === st.activeIdx;
+      const lvFixed = st.scores[idx];
+
+      sectorsMarkup += `<g class="v164-7r-sec" onclick="v164Select7RLever(${idx})">
+        <path d="${sp}" fill="url(#v164glass)"/>
+        <path d="${sp}" fill="url(#v164brushed)"/>
+        <path class="v164-7r-hover" d="${sp}" fill="rgba(255,255,255,0.07)"/>
+        ${isSel ? `<path d="${sp}" fill="rgba(235,210,139,0.14)"/>` : ""}
+        <text id="v164Lbl_${idx}" fill="${isSel ? '#fff3c4' : '#f8fafc'}" font-family="Inter, sans-serif" font-size="21.5" font-weight="800" letter-spacing="1.0">
+          <textPath href="#v164Sec_${idx}" startOffset="50%" text-anchor="middle"><tspan fill="#fb923c" font-size="15.5">${lv.code} </tspan>${lv.name}</textPath>
+        </text>
+        <text fill="#fb923c" font-family="Inter, sans-serif" font-size="13.5" font-weight="600">
+          <textPath href="#v164Sub_${idx}" startOffset="50%" text-anchor="middle">${lv.sub}</textPath>
+        </text>
+      </g>`;
+
+      const pIn = v164Polar(cx, cy, rCore, sAngle), pOut = v164Polar(cx, cy, rOuter, sAngle);
+      spokesMarkup += `<line x1="${pIn.x.toFixed(2)}" y1="${pIn.y.toFixed(2)}" x2="${pOut.x.toFixed(2)}" y2="${pOut.y.toFixed(2)}" stroke="rgba(255,255,255,0.24)" stroke-width="1.1" pointer-events="none"/>`;
+
+      const normSpoke = ((sAngle % 360) + 360) % 360;
+      const rev = normSpoke > 38 && normSpoke < 142;
+
+      V164_7R_LEVELS.forEach(rg => {
+        const pos = v164Polar(cx, cy, rg.r, sAngle);
+        const dStart = (14 / rg.r) * (180 / Math.PI);
+        const dSpan = (70 / rg.r) * (180 / Math.PI);
+        const rLbl = rev ? rg.r - 3.5 : rg.r - 12.5;
+
+        const isFixed = (rg.idx === lvFixed);
+        const isViewed = (isSel && rg.idx === viewScore && !isFixed);
+        const isActiveFixed = (isSel && isFixed);
+
+        defs += `<path id="v164Pt_${idx}_${rg.idx}" d="${v164TextArc(cx, cy, rLbl, sAngle + dStart, sAngle + dStart + dSpan, rev)}" />`;
+
+        pointsMarkup += `<g class="v164-7r-pt" onclick="v164Select7RPoint(event, ${idx}, ${rg.idx})">
+          ${isFixed ? `<circle cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${isActiveFixed ? 14 : 12.5}" fill="none" stroke="#fff3c4" stroke-width="${isActiveFixed ? 2.6 : 1.8}"/>` : ""}
+          ${isViewed ? `<circle cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="15" fill="rgba(56,189,248,0.22)" stroke="#38bdf8" stroke-width="2.2" stroke-dasharray="3.5 2.5" class="v164-pulse"/>` : ""}
+          <circle class="v164-pt-halo" cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="12" fill="${rg.glow}" opacity="0"/>
+          <circle cx="${pos.x.toFixed(2)}" cy="${pos.y.toFixed(2)}" r="${isFixed ? 8.8 : (isViewed ? 8.2 : 6.2)}" fill="${isFixed ? '#ebd28b' : 'url(#v164rg_' + rg.idx + ')'}" stroke="${isFixed ? '#070a10' : (isViewed ? '#38bdf8' : 'rgba(255,255,255,0.75)')}" stroke-width="${isFixed ? 2 : (isViewed ? 2 : 1)}"/>
+          <text fill="${rg.textDark ? '#080a0f' : '#f8fafc'}" font-family="JetBrains Mono, sans-serif" font-size="11.2" font-weight="${(isFixed || isViewed) ? '800' : '600'}">
+            <textPath href="#v164Pt_${idx}_${rg.idx}" startOffset="${rev ? '100%' : '0%'}" text-anchor="${rev ? 'end' : 'start'}">${rg.code}</textPath>
+          </text>
+        </g>`;
+
+        // Épingle de carte (arrondie en haut, pointue en bas) pointant exactement sur "Ma position" fixée de la trajectoire active
+        if (isActiveFixed) {
+          const px = pos.x, py = pos.y;
+          mapPinMarkup = `<g transform="translate(${px.toFixed(1)}, ${py.toFixed(1)})" style="pointer-events:none; filter:drop-shadow(0 4px 10px rgba(0,0,0,0.9));">
+            <path d="M 0,0 C -4,-10 -15,-18 -15,-28 A 15,15 0 1,1 15,-28 C 15,-18 4,-10 0,0 Z" fill="url(#v166PinGrad)" stroke="#070a10" stroke-width="2"/>
+            <circle cx="0" cy="-28" r="6" fill="#070a10"/>
+            <circle cx="0" cy="-28" r="2.6" fill="#fff8d6"/>
+            <rect x="-46" y="-68" width="92" height="20" rx="10" fill="#070a10" stroke="#ebd28b" stroke-width="1.6"/>
+            <text x="0" y="-54.5" text-anchor="middle" fill="#fff3c4" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="800" letter-spacing="0.6">MA POSITION</text>
+          </g>`;
+        }
+      });
+    });
+    defs += `</defs>`;
+
+    let ringsMarkup = "";
+    for (let i = V164_7R_LEVELS.length - 1; i >= 0; i--) {
+      const rg = V164_7R_LEVELS[i];
+      const stroke = rg.metallic === "gold" ? ' stroke="rgba(255,243,196,0.65)" stroke-width="1.3"' : ' stroke="rgba(255,255,255,0.28)" stroke-width="1"';
+      ringsMarkup += `<circle cx="${cx}" cy="${cy}" r="${rg.r}" fill="url(#v164rg_${rg.idx})"${stroke} pointer-events="none"/>`;
+    }
+
+    const coreMarkup = `<circle cx="${cx}" cy="${cy}" r="${rCore}" fill="#05070b" stroke="#ebd28b" stroke-width="2.8" pointer-events="none"/>
+      <text x="${cx}" y="${cy - 10}" text-anchor="middle" fill="#fff3c4" font-family="Cinzel, Georgia, serif" font-size="22" font-weight="700" letter-spacing="1.6" pointer-events="none">SOCLE</text>
+      <text x="${cx}" y="${cy + 16}" text-anchor="middle" fill="#ebd28b" font-family="Cinzel, Georgia, serif" font-size="17" font-weight="700" letter-spacing="1.1" pointer-events="none">QUOTIDIEN</text>
+      <text x="${cx}" y="${cy + 39}" text-anchor="middle" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="12.5" font-weight="700" letter-spacing="1.4" pointer-events="none">LES 7 R</text>`;
+
+    // Sans polygone ni nuage : uniquement les points, le point exploré (cyan) et l'épingle "MA POSITION" (or)
+    const discSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" style="width:100%; height:100%; max-width:600px; display:block; margin:0 auto;">${defs}<circle cx="${cx}" cy="${cy}" r="${rBezel}" fill="#070a10" stroke="url(#v164rim)" stroke-width="2.5"/>${sectorsMarkup}${ringsMarkup}<circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="url(#v164sheen)" pointer-events="none"/>${coreMarkup}${spokesMarkup}${pointsMarkup}${mapPinMarkup}${infoMarkup}</svg>`;
+
+    const avg = st.scores.reduce((a, b) => a + b, 0) / st.scores.length;
+    const verdictTxt = avg < 3.5
+      ? `<strong style="color:#fca5a5;">Socle faible (${avg.toFixed(1)}/6) :</strong> même un petit défi paraît énorme dans la Balance Narrative. Priorité : récupérer sur les 7 R avant de trancher.`
+      : avg < 5.0
+      ? `<strong style="color:#6ee7b7;">Socle en stabilisation (${avg.toFixed(1)}/6) :</strong> vous encaissez les imprévus courants. Poursuivez la régénération pour viser G5–V6.`
+      : `<strong style="color:#fff3c4;">Socle fort (${avg.toFixed(1)}/6) :</strong> vos batteries disposent d’une réserve solide. Vous entrez dans la Balance Narrative en posture de Conquête.`;
+
     return `
-      <div class="v24-section-wrap">
-        ${buildJourneeHeroHtml()}
+      <style>
+        .v164-7r-wrap { display:flex; flex-direction:column; gap:14px; }
+        .v164-7r-grid { display:grid; grid-template-columns:minmax(0, 1.08fr) minmax(0, 0.92fr); gap:14px; align-items:stretch; }
+        @media (max-width: 1080px) { .v164-7r-grid { grid-template-columns:1fr; } }
+        .v164-7r-sec { cursor:pointer; }
+        .v164-7r-hover { opacity:0; transition:opacity 0.18s ease; }
+        .v164-7r-sec:hover .v164-7r-hover { opacity:1; }
+        .v164-7r-pt { cursor:pointer; }
+        .v164-pt-halo { transform-box:fill-box; transform-origin:center; transition:all 0.2s ease; }
+        .v164-7r-pt:hover .v164-pt-halo { opacity:0.95; transform:scale(1.45); }
+
+        @keyframes v164Pulse { 0%, 100% { transform:scale(1); opacity:0.95; } 50% { transform:scale(1.22); opacity:0.5; } }
+        .v164-pulse { transform-box:fill-box; transform-origin:center; animation:v164Pulse 1.8s infinite ease-in-out; }
+        .v164-7r-row { cursor:pointer; transition:background 0.15s ease; }
+        .v164-7r-row:hover { background:rgba(235,210,139,0.08); }
+        .v164-7r-row.is-sel { background:rgba(56,189,248,0.12); box-shadow:inset 3px 0 0 #38bdf8; }
+        .v164-7r-row.is-fixed { background:rgba(235,210,139,0.12); box-shadow:inset 3px 0 0 #ebd28b; }
+      </style>
+
+      <div class="v24-section-wrap v164-7r-wrap">
         <div class="v24-section-head">
-          <h2>Les Journées à faibles pertes de TEHA™</h2>
-          <p>C’est la classe de la journée qui crée la classe de la décision : Énergie 5–6 × Compétence 5–6 = Journée de Classe A → Décision de Classe A → Bâtiment de Classe A.</p>
-        </div>
-        <div class="v24-grid-3">
-          <div class="studio-digital-cavity v24-col">
-            <div class="v24-col-head is-green">Axe Énergie (Classe 5–6)</div>
-            <div class="v24-subbox is-green"><div class="v24-bt">6 Batteries MEP</div><div class="v24-bs">Sens · Vision · Sérénité · Lucidité · Relation · Vitalité</div></div>
-            <div class="v24-subbox is-green"><div class="v24-bt">Pilot &amp; Food · Storitaste™</div><div class="v24-bs">Régénération &amp; biochimie GEDOSANA™</div></div>
-            <div class="v24-foot is-green">Staff de la Régénération</div>
-          </div>
-
-          <div class="studio-digital-cavity v24-col">
-            <div class="v24-col-head is-gold">Le Pilotage du Jour (Zone 5–6)</div>
-            <div class="v24-subbox is-gold v24-clickable ${jp === "ouverture" ? "is-hl" : ""}" onclick="v23SelectJourPhase('ouverture')">
-              <div class="v24-bt">1. Ouverture (Matin)</div><div class="v24-bs">Balance Narrative &amp; charge des batteries</div>
-            </div>
-            <div class="v24-subbox is-gold v24-clickable ${jp === "match" ? "is-hl" : ""}" onclick="v23SelectJourPhase('match')">
-              <div class="v24-bt">2. Décision-Match (Journée)</div><div class="v24-bs">Arbitrage à froid &amp; Rituels Café</div>
-            </div>
-            <div class="v24-subbox is-gold v24-clickable ${jp === "recup" ? "is-hl" : ""}" onclick="v23SelectJourPhase('recup')">
-              <div class="v24-bt">3. Récupération (Soir)</div><div class="v24-bs">Décharger la charge mentale &amp; sommeil</div>
-            </div>
-            <div class="v24-foot is-gold">Énergie 5–6 × Compétence 5–6</div>
-          </div>
-
-          <div class="studio-digital-cavity v24-col">
-            <div class="v24-col-head is-gold">Axe Compétence (Classe 5–6)</div>
-            <div class="v24-subbox is-gold"><div class="v24-bt">Systémique &amp; Leadership</div><div class="v24-bs">Arbitrage coordonné à froid</div></div>
-            <div class="v24-subbox is-gold"><div class="v24-bt">Boucle pluridisciplinaire 360°</div><div class="v24-bs">Brique · Énergie · PEB · Finance / Lead</div></div>
-            <div class="v24-foot is-gold">Staff de la Compétence</div>
-          </div>
+          <h2>01 · Le Socle Énergétique Quotidien — Les 7 R</h2>
+          <p>Classez d’abord votre journée (F → A) puis explorez vos 7 R : <strong>Ma position</strong> reste fixée avec son épingle dorée tant que vous ne cliquez pas sur <strong>« Fixer ici »</strong>. Les niveaux de charge alimentent directement vos <strong>6 Batteries MEP</strong>.</p>
         </div>
 
-        <div class="studio-digital-cavity v24-bat-strip">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-            <span class="v24-kicker">Ajuster vos 6 Batteries MEP en direct</span>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="cockpit-lux-btn" style="padding:4px 9px; font-size:8.6px;" onclick="handleRitualSelection('pilot_food')">Pilot &amp; Food</button>
-              <button type="button" class="cockpit-lux-btn" style="padding:4px 9px; font-size:8.6px;" onclick="handleRitualSelection('pilot_coffee')">Pilot &amp; Coffee</button>
+        ${buildJourneeHeroHtml()}
+
+        <div class="v164-7r-grid">
+          <!-- PLATEAU 1 : DISQUE INTERACTIF SANS NUAGE -->
+          <div class="studio-digital-cavity" style="padding:14px 16px; border-radius:14px; border:1px solid rgba(235,210,139,0.34); display:flex; flex-direction:column; align-items:center; gap:10px;">
+            <div style="width:100%; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+              <div>
+                <div style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#ebd28b;">Disque du Socle Quotidien · Les 7 R</div>
+                <div style="font-size:10px; color:#94a3b8; margin-top:2px;">Épingle or = <strong style="color:#fff3c4;">Ma position fixée</strong> · Cercle bleu = <strong style="color:#7dd3fc;">Point exploré</strong></div>
+              </div>
             </div>
+            <div style="width:100%; display:flex; align-items:center; justify-content:center;">${discSvg}</div>
           </div>
-          <div class="v24-bat-grid">
-            ${V24_BATTERIES.map(bat => {
-              const v = Math.max(1, Math.min(6, Number(levels[bat.key]) || 4));
-              return `
-                <div class="v24-bat-mini">
-                  <div style="display:flex; justify-content:space-between; font-size:10px; color:#fff;">
-                    <strong>${bat.name}</strong><span style="color:#6ee7b7;">${v}/6</span>
+
+          <!-- PLATEAU 2 : EXPLICATIONS, ALTITUDE, MODÈLE DE PERFORMANCE, FIXATION & CALCULATEUR -->
+          <div style="display:flex; flex-direction:column; gap:12px; justify-content:space-between;">
+            <div class="studio-digital-cavity" style="padding:16px 18px; border-radius:14px; border:1px solid rgba(235,210,139,0.34); display:flex; flex-direction:column; gap:12px; flex:1; justify-content:space-between;">
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:10px;">
+                  <div>
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:9px; color:#fb923c; letter-spacing:0.14em; text-transform:uppercase; font-weight:700;">TRAJECTOIRE ${lev.code} · ${lev.sub}</div>
+                    <div style="display:flex; align-items:center; gap:8px; margin-top:2px;">
+                      <span style="font-family:'Cinzel',Georgia,serif; font-size:20px; font-weight:700; color:#fff;">${lev.name}</span>
+                      <button type="button" onclick="v164Open7RInfo(event, ${st.activeIdx})" class="v88-inline-i-btn" title="En savoir plus">i</button>
+                    </div>
                   </div>
-                  <input type="range" min="1" max="6" value="${v}" onchange="v154SetBatteryLevel('${bat.key}', this.value)" />
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; padding:4px 11px; border-radius:999px; border:1px solid rgba(255,255,255,0.35); background:${viewLvlObj.color}; color:${viewLvlObj.textDark ? '#070a10' : '#ffffff'};">${viewLvlObj.code} · ${viewLvlObj.name}</span>
                 </div>
-              `;
-            }).join("")}
+
+                <!-- STATUT MA POSITION VS POINT EXPLORÉ + BOUTON FIXER ICI -->
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:9px 12px; border-radius:10px; background:${isSameAsFixed ? 'rgba(180,138,40,0.16)' : 'rgba(14,116,144,0.22)'}; border:1px solid ${isSameAsFixed ? 'rgba(235,210,139,0.55)' : 'rgba(56,189,248,0.55)'};">
+                  <div style="font-size:11px; color:#e2e8f0;">
+                    ${isSameAsFixed
+                      ? `<strong style="color:#fff3c4;">● Ma position fixée ici :</strong> ${fixedLvlObj.code} (${fixedLvlObj.model})`
+                      : `Ma position fixée : <strong style="color:#fff3c4;">${fixedLvlObj.code}</strong> · Point exploré : <strong style="color:#7dd3fc;">${viewLvlObj.code}</strong>`
+                    }
+                  </div>
+                  ${isSameAsFixed
+                    ? `<span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:#ebd28b; font-weight:700;">✓ POSITION VERROUILLÉE</span>`
+                    : `<button type="button" onclick="v166FixCurrent7RPosition()" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:5px 12px; font-size:9px; font-weight:700;">Fixer ici (${viewLvlObj.code})</button>`
+                  }
+                </div>
+
+                <!-- ALTITUDE & MODÈLE DE PERFORMANCE ACTIF -->
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                  <div style="padding:9px 11px; border-radius:9px; background:rgba(2,6,16,0.78); border:1px solid rgba(255,255,255,0.1);">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:8.4px; color:#94a3b8; text-transform:uppercase; letter-spacing:0.1em;">Altitude d’opération</div>
+                    <div style="font-size:11.5px; color:#f8fafc; font-weight:600; margin-top:2px;">${viewLvlObj.altitude}</div>
+                  </div>
+                  <div style="padding:9px 11px; border-radius:9px; background:${modelBg}; border:1px solid ${modelColor}66;">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:8.4px; color:${modelColor}; text-transform:uppercase; letter-spacing:0.1em; font-weight:700;">Modèle de performance</div>
+                    <div style="font-size:12px; color:#ffffff; font-weight:700; margin-top:2px;">${viewLvlObj.model} <span style="font-size:9.5px; font-weight:400; color:#e2e8f0;">· ${viewLvlObj.modelDesc}</span></div>
+                  </div>
+                </div>
+
+                <div style="padding:11px 13px; border-radius:10px; background:${isLow ? 'rgba(127,29,29,0.28)' : 'rgba(6,78,59,0.28)'}; border:1px solid ${isLow ? 'rgba(248,113,113,0.4)' : 'rgba(52,211,153,0.4)'};">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:${isLow ? '#fca5a5' : '#bef264'}; margin-bottom:3px;">État à ${viewLvlObj.code} (${viewLvlObj.bio})</div>
+                  <div style="font-size:11.8px; color:#f1f5f9; line-height:1.45;">${isLow ? lev.lowText : lev.highText}</div>
+                </div>
+
+                <div style="padding:10px 13px; border-radius:10px; background:rgba(2,6,16,0.72); border:1px solid rgba(255,255,255,0.09);">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#fdba74; margin-bottom:3px;">Comment ce R diminue la surcharge</div>
+                  <div style="font-size:11.5px; color:#e2e8f0; line-height:1.45;">${lev.howReduce}</div>
+                </div>
+
+                <div style="padding:10px 13px; border-radius:10px; background:rgba(2,6,16,0.72); border:1px solid rgba(255,255,255,0.09);">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:9px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:#ebd28b; margin-bottom:3px;">Batteries MEP principalement chargées</div>
+                  <div style="font-size:12px; color:#fff; font-weight:600;">${lev.batteries}</div>
+                </div>
+              </div>
+
+              <!-- LIEN DIRECT VERS LES 6 BATTERIES MEP (CALCULATEUR UNIQUE) -->
+              <div style="border-top:1px solid rgba(255,255,255,0.08); padding-top:10px; display:flex; flex-direction:column; gap:7px;">
+                <div style="font-size:10px; color:#94a3b8; line-height:1.4;">
+                  Le chiffrage des pertes (<strong style="color:#cbd5e1;">PICAM · DICAM · GICAM · VICAM</strong>) s’effectue exclusivement sur les <strong style="color:#ebd28b;">6 Batteries MEP</strong> afin d’éviter tout double comptage.
+                </div>
+                <button type="button" onclick="v165Sync7RToMep(false); v154SetBioTab('batteries_page');" class="cockpit-lux-btn cockpit-lux-btn--gold" style="width:100%; padding:9px 12px; font-size:9.5px; font-weight:700; letter-spacing:0.06em;">
+                  Chiffrer les pertes sur mes 6 Batteries MEP →
+                </button>
+              </div>
+            </div>
+
+            <!-- MOYENNE DU SOCLE QUOTIDIEN -->
+            <div class="studio-digital-cavity" style="padding:13px 16px; border-radius:14px; border:1px solid rgba(235,210,139,0.34); display:flex; flex-direction:column; gap:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+                <div>
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:9px; color:#ebd28b; text-transform:uppercase; letter-spacing:0.12em; font-weight:700;">Moyenne de Ma position (7 R fixés)</div>
+                  <div style="font-size:10.5px; color:#cbd5e1;">Point de départ dans la <strong>Balance Narrative</strong> face au défi</div>
+                </div>
+                <strong style="font-family:'JetBrains Mono',monospace; font-size:16px; color:#bef264;">${avg.toFixed(1)} / 6</strong>
+              </div>
+              <div style="width:100%; height:10px; border-radius:999px; background:#02060f; border:1px solid rgba(255,255,255,0.14); overflow:hidden;">
+                <div style="height:100%; width:${Math.round((avg / 6) * 100)}%; border-radius:999px; background:linear-gradient(90deg,#9c0913,#d95b0b,#54ab1d,#ebd28b);"></div>
+              </div>
+              <div style="font-size:11px; color:#e2e8f0; background:rgba(2,6,16,0.72); border:1px solid rgba(255,255,255,0.08); border-radius:8px; padding:8px 10px;">${verdictTxt}</div>
+              ${(function () {
+                let minIdx = 0;
+                for (let i = 1; i < st.scores.length; i++) {
+                  if (st.scores[i] < st.scores[minIdx]) minIdx = i;
+                }
+                const wLev = V164_7R_LEVERS[minIdx];
+                const wLvl = V164_7R_LEVELS.find(l => l.idx === st.scores[minIdx]) || V164_7R_LEVELS[0];
+                return `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 10px; border-radius:8px; background:rgba(127,29,29,0.22); border:1px solid rgba(248,113,113,0.4);">
+                  <span style="font-size:10.5px; color:#fecaca;"><strong>Priorité n° 1 avant de décider :</strong> ${wLev.code} · ${wLev.name} (<strong style="color:#fff;">${wLvl.code}</strong> · ${wLvl.model})</span>
+                  <button type="button" onclick="v164Select7RLever(${minIdx})" class="cockpit-lux-btn" style="padding:4px 9px; font-size:8.6px; border-color:rgba(248,113,113,0.55); color:#fecaca;">Voir →</button>
+                </div>`;
+              })()}
+              <div style="display:flex; flex-wrap:wrap; gap:8px; padding-top:4px;">
+                <button type="button" onclick="v165Sync7RToMep(false)" class="cockpit-lux-btn" style="flex:1; padding:8px 10px; font-size:9px; border-color:rgba(110,231,183,0.55); color:#6ee7b7; font-weight:700;">
+                  Appliquer aux 6 Batteries MEP
+                </button>
+                <button type="button" onclick="v165Sync7RToMep(true)" class="cockpit-lux-btn cockpit-lux-btn--gold" style="flex:1; padding:8px 10px; font-size:9px; font-weight:700;">
+                  Ouvrir la Balance Narrative →
+                </button>
+              </div>
+              <div id="v165SyncToast" style="display:none; font-size:10px; color:#e2e8f0; padding:7px 10px; border-radius:7px; background:rgba(6,78,59,0.28); border:1px solid rgba(52,211,153,0.45);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TABLEAU GLOBAL P1 -> V6 EN COLONNES & CAVITÉS ALIGNÉES -->
+        <div class="studio-digital-cavity" style="padding:14px 16px 16px; border-radius:14px; border:1px solid rgba(235,210,139,0.34); display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding-bottom:8px; border-bottom:1px solid rgba(255,255,255,0.08);">
+            <div>
+              <div style="font-family:'Cinzel',Georgia,serif; font-size:13.5px; font-weight:700; color:#ebd28b; letter-spacing:0.08em; text-transform:uppercase;">Tableau Global · Altitudes &amp; Modèles (P1 → V6)</div>
+              <div style="font-size:10px; color:#94a3b8; margin-top:2px;">Cliquez sur une ligne pour explorer ce niveau (puis « Fixer ici » pour en faire Ma position).</div>
+            </div>
+            <span style="font-family:'JetBrains Mono',monospace; font-size:9px; color:#ebd28b; letter-spacing:0.08em; text-transform:uppercase;">Pompier · Architecte · Champion</span>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <div style="min-width:780px; display:flex; flex-direction:column; gap:7px;">
+              <!-- En-têtes de colonnes -->
+              <div style="display:grid; grid-template-columns:125px 190px 120px 155px minmax(0, 1fr); gap:8px; padding:0 2px;">
+                <div style="font-family:'JetBrains Mono',monospace; font-size:8.6px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#94a3b8; padding:4px 10px;">Code</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:8.6px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#94a3b8; padding:4px 10px;">Altitude &amp; État</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:8.6px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#94a3b8; padding:4px 10px;">Modèle</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:8.6px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#94a3b8; padding:4px 10px;">Biochimie</div>
+                <div style="font-family:'JetBrains Mono',monospace; font-size:8.6px; font-weight:700; text-transform:uppercase; letter-spacing:0.1em; color:#94a3b8; padding:4px 10px;">Impact sur la Balance Narrative</div>
+              </div>
+
+              <!-- Lignes en cavités individuelles alignées -->
+              ${V164_7R_LEVELS.map(l => {
+                const rowIsFixed = (l.idx === fixedScore);
+                const rowIsViewed = (l.idx === viewScore && !rowIsFixed);
+                const mCol = l.model === "CHAMPION" ? "#f4d58d" : (l.model === "ARCHITECTE" ? "#6ee7b7" : "#fca5a5");
+                const bCol = rowIsFixed ? "rgba(235,210,139,0.75)" : (rowIsViewed ? "rgba(56,189,248,0.68)" : "rgba(148,163,184,0.22)");
+                const cellStyle = `padding:9px 11px; border-radius:8px; background:rgba(3,8,20,0.88); border:1px solid ${bCol}; box-shadow:inset 0 2px 8px rgba(0,0,0,0.85); display:flex; align-items:center;`;
+                return `<div class="v164-7r-row" onclick="v164Apply7RLevel(${l.idx})" style="display:grid; grid-template-columns:125px 190px 120px 155px minmax(0, 1fr); gap:8px; align-items:stretch; border-radius:9px;">
+                  <div style="${cellStyle} gap:6px; justify-content:flex-start; white-space:nowrap;">
+                    <span style="font-family:'JetBrains Mono',monospace; font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:6px; border:1px solid rgba(255,255,255,0.25); background:${l.color}; color:${l.textDark ? '#070a10' : '#ffffff'};">${l.code}</span>
+                    ${rowIsFixed ? `<span style="font-size:7.6px; color:#ebd28b; font-weight:700; letter-spacing:0.04em;">POS.</span>` : (rowIsViewed ? `<span style="font-size:7.6px; color:#7dd3fc; font-weight:700; letter-spacing:0.04em;">VU</span>` : '')}
+                  </div>
+                  <div style="${cellStyle} font-weight:600; color:#f8fafc; font-size:11.2px;">${l.name}</div>
+                  <div style="${cellStyle} font-weight:700; font-size:10.4px; color:${mCol}; letter-spacing:0.04em; justify-content:center;">${l.model}</div>
+                  <div style="${cellStyle} font-family:'JetBrains Mono',monospace; font-size:9.8px; color:${l.side === 'cortisol' ? '#fca5a5' : (l.idx === 4 ? '#6ee7b7' : '#bef264')};">${l.bio}</div>
+                  <div style="${cellStyle} color:#e2e8f0; font-size:11px; line-height:1.35;">${l.balance}</div>
+                </div>`;
+              }).join("")}
+            </div>
           </div>
         </div>
       </div>
     `;
   }
+
 
   function buildStaffSectionHtml() {
     return `
@@ -4639,7 +5931,7 @@
               <div class="v24-bs">Quand la classe de la journée monte, la biochimie change et la qualité des arbitrages suit automatiquement.</div>
             </div>
             <div style="display:flex; flex-direction:column; gap:6px;">
-              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="width:100%; padding:9px 10px; font-size:9.2px; font-weight:600;" onclick="v154SetBioTab('resultats')">
+              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="width:100%; padding:9px 10px; font-size:9.2px; font-weight:600;" onclick="v154SetBioTab('biochimie')">
                 La Fabrique des Résultats →
               </button>
               <button type="button" class="cockpit-lux-btn" style="width:100%; padding:7px 10px; font-size:8.6px; border-color:rgba(125,211,252,0.5); color:#bae6fd;" onclick="v154SetBioTab('competence')">
@@ -5075,6 +6367,9 @@
   window.renderBioPatrimonialFocus = function (screen) {
     if (!screen) return;
     const tab = window.v154BioTab || "triple";
+    if (document.body) {
+      document.body.classList.toggle("is-p5-subpage-focus", tab !== "triple");
+    }
 
     let activeHtml = "";
     if (tab === "carto") {
@@ -5095,14 +6390,14 @@
       `;
     } else if (tab === "balance") {
       activeHtml = buildBalanceSectionHtml();
-    } else if (tab === "flammes") {
-      activeHtml = buildFlammesPageHtml();
     } else if (tab === "batteries_page") {
       activeHtml = buildBatteriesPageHtml();
     } else if (tab === "biochimie") {
       activeHtml = buildBiochimiePageHtml();
-    } else if (tab === "resultats") {
-      activeHtml = buildResultatsSectionHtml();
+    } else if (tab === "altitude") {
+      activeHtml = buildAltitudePageHtml();
+    } else if (tab === "classe_resultats") {
+      activeHtml = buildClasseResultatsPageHtml();
     } else if (tab === "competence") {
       activeHtml = buildCompetenceSectionHtml();
     } else if (tab === "journee") {
@@ -5113,23 +6408,68 @@
       activeHtml = v68BuildHubHtml();
     }
 
+    const V170_BREADCRUMBS = {
+      carto: [
+        { label: "Piloter ses décisions", tab: "triple" },
+        { label: "01 · Quadrant des Décisions", tab: null }
+      ],
+      batteries_page: [
+        { label: "Piloter ses décisions", tab: "triple" },
+        { label: "02 · Batteries MEP", tab: null }
+      ],
+      journee: [
+        { label: "Piloter ses décisions", tab: "triple" },
+        { label: "02 · Batteries MEP", tab: "batteries_page" },
+        { label: "01 · Socle 7 R", tab: null }
+      ],
+      balance: [
+        { label: "Piloter ses décisions", tab: "triple" },
+        { label: "02 · Batteries MEP", tab: "batteries_page" },
+        { label: "02 · Balance Narrative", tab: null }
+      ],
+      biochimie: [
+        { label: "Piloter ses décisions", tab: "triple" },
+        { label: "02 · Batteries MEP", tab: "batteries_page" },
+        { label: "03 · Biochimie", tab: null }
+      ],
+      altitude: [
+        { label: "Piloter ses décisions", tab: "triple" },
+        { label: "02 · Batteries MEP", tab: "batteries_page" },
+        { label: "04 · Altitude Décisionnelle", tab: null }
+      ],
+      classe_resultats: [
+        { label: "Piloter ses décisions", tab: "triple" },
+        { label: "02 · Batteries MEP", tab: "batteries_page" },
+        { label: "05 · Classe de résultats", tab: null }
+      ],
+      competence: [
+        { label: "Piloter ses décisions", tab: "triple" },
+        { label: "03 · Compétence", tab: null }
+      ],
+      staff: [
+        { label: "Piloter ses décisions", tab: "triple" },
+        { label: "04 · Double Staff", tab: null }
+      ]
+    };
+    const crumbTrail = V170_BREADCRUMBS[tab] || [{ label: "Piloter ses décisions", tab: "triple" }];
+    const parentCrumb = crumbTrail.length > 1 ? crumbTrail[crumbTrail.length - 2] : { label: "Piloter ses décisions", tab: "triple" };
+
     const backBarHtml = tab !== "triple" ? `
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:8px 12px; border-radius:10px; background:rgba(2,8,22,0.86); border:1px solid rgba(244,213,141,0.38);">
-        <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:7px 14px; font-size:9.2px; font-weight:600;" onclick="v154SetBioTab('triple')">
-          ← Retour à Piloter ses décisions
+      <nav aria-label="Fil d'Ariane" style="display:flex; align-items:center; justify-content:flex-start; flex-wrap:wrap; gap:10px; padding:8px 14px; border-radius:10px; background:rgba(2,8,22,0.88); border:1px solid rgba(244,213,141,0.34);">
+        <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:5px 11px; font-size:9px; font-weight:600; flex-shrink:0;" onclick="v154SetBioTab('${parentCrumb.tab || 'triple'}')">
+          ← Retour
         </button>
-        <div style="display:flex; flex-wrap:wrap; gap:6px;">
-          <button type="button" class="cockpit-lux-btn ${tab==='carto'?'is-active':''}" style="padding:5px 9px; font-size:8.4px;" onclick="v154SetBioTab('carto')">01 Quadrant</button>
-          <button type="button" class="cockpit-lux-btn ${tab==='batteries_page'?'is-active':''}" style="padding:5px 9px; font-size:8.4px;" onclick="v154SetBioTab('batteries_page')">02 Batteries MEP</button>
-          <button type="button" class="cockpit-lux-btn ${tab==='balance'?'is-active':''}" style="padding:5px 9px; font-size:8.4px;" onclick="v154SetBioTab('balance')">Balance Narrative</button>
-          <button type="button" class="cockpit-lux-btn ${tab==='flammes'?'is-active':''}" style="padding:5px 9px; font-size:8.4px;" onclick="v154SetBioTab('flammes')">9 Flammes</button>
-          <button type="button" class="cockpit-lux-btn ${tab==='biochimie'?'is-active':''}" style="padding:5px 9px; font-size:8.4px;" onclick="v154SetBioTab('biochimie')">Biochimie</button>
-          <button type="button" class="cockpit-lux-btn ${tab==='competence'?'is-active':''}" style="padding:5px 9px; font-size:8.4px;" onclick="v154SetBioTab('competence')">03 Compétence</button>
-          <button type="button" class="cockpit-lux-btn ${tab==='journee'?'is-active':''}" style="padding:5px 9px; font-size:8.4px;" onclick="v154SetBioTab('journee')">Journées</button>
-          <button type="button" class="cockpit-lux-btn ${tab==='resultats'?'is-active':''}" style="padding:5px 9px; font-size:8.4px;" onclick="v154SetBioTab('resultats')">Résultats</button>
-          <button type="button" class="cockpit-lux-btn ${tab==='staff'?'is-active':''}" style="padding:5px 9px; font-size:8.4px;" onclick="v154SetBioTab('staff')">04 Double Staff</button>
+        <div style="display:flex; align-items:center; flex-wrap:wrap; gap:7px; font-family:'Inter',sans-serif; font-size:11px; letter-spacing:0.03em;">
+          ${crumbTrail.map((c, i) => {
+            const isLast = i === crumbTrail.length - 1;
+            const sep = i > 0 ? `<span style="color:rgba(244,213,141,0.48); font-size:12px;">›</span>` : "";
+            if (isLast) {
+              return `${sep}<span style="color:#fff3c4; font-weight:700;">${c.label}</span>`;
+            }
+            return `${sep}<button type="button" onclick="v154SetBioTab('${c.tab}')" style="background:none; border:none; padding:0; color:#94a3b8; font:inherit; cursor:pointer; text-decoration:none; transition:color 0.15s ease;" onmouseover="this.style.color='#ebd28b'" onmouseout="this.style.color='#94a3b8'">${c.label}</button>`;
+          }).join("")}
         </div>
-      </div>
+      </nav>
     ` : "";
 
     screen.innerHTML = `
@@ -5140,6 +6480,7 @@
     `;
 
     if (typeof window.v59BindBalanceMep === "function") window.v59BindBalanceMep();
+    if (tab === "journee" && typeof window.v164Position7RInfoIcons === "function") { setTimeout(window.v164Position7RInfoIcons, 0); }
     const bStage72 = document.getElementById("v72BatPageStage");
     if (bStage72 && !bStage72.dataset.v72Bound) {
       bStage72.dataset.v72Bound = "1";
@@ -5233,3 +6574,24 @@ if (typeof window.v37OpenModelInfo !== "function") {
     modal.classList.add("is-open");
   };
 }
+
+/* ===== V169 · SORTIE PROPRE DU MODE FOCUS SOUS-PAGE PANNEAU 5 ===== */
+(function () {
+  function v169ClearP5Focus() {
+    if (document.body) document.body.classList.remove("is-p5-subpage-focus");
+  }
+  const origClose = window.v124ClosePanelMode;
+  if (typeof origClose === "function") {
+    window.v124ClosePanelMode = function () {
+      v169ClearP5Focus();
+      return origClose.apply(this, arguments);
+    };
+  }
+  const origOpen = window.v118OpenPanel;
+  if (typeof origOpen === "function") {
+    window.v118OpenPanel = function (panelId) {
+      if (panelId !== "biopat") v169ClearP5Focus();
+      return origOpen.apply(this, arguments);
+    };
+  }
+})();
