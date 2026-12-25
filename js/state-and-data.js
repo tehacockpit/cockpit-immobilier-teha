@@ -7,7 +7,7 @@
 
     const IMG_BABEL_BRIQUE_HD = "images/teha_img_05.webp";
     const IMG_BABEL_ENERGIE_HD = "images/teha_img_06.webp";
-    const IMG_MAISONNETTE = "images/teha_img_01.webp";
+    const IMG_MAISONNETTE = "images/cockpit_immobilier.webp";
     const IMG_PILOT_HEADSET = "images/teha_img_07.webp";
 
     const ALTITUDES_6 = [
@@ -224,7 +224,7 @@
           ]
         },
         energie: {
-          id: "energie", infoKey: "cam_energie", initial: "É", rest: "NERGIE", displayTitle: "TCV ÉNERGIE", navLabel: "TCV ÉNERGIE", entityMode: "building",
+          id: "energie", infoKey: "cam_energie", initial: "É", rest: "NERGIE", displayTitle: "TCV ÉNERGIE - TECHNIQUE", navLabel: "TCV ÉNERGIE - TECHNIQUE", entityMode: "building",
           subtitle: "enveloppe, chauffage, clim, ECS, éclairage, ventilation & auxiliaires", minDay: 38, maxDay: 84, cls: "E", altIdx: 1,
           tcvs: [
             "ENVELOPPE BÂTIMENT",
@@ -245,6 +245,20 @@
             "Pompes, circulateurs, ventilateurs et consommations de veille"
           ]
         },
+        facture: {
+          id: "facture", infoKey: "cam_energie", initial: "F", rest: "ACTURE", displayTitle: "TCV ÉNERGIE - FACTURE", navLabel: "TCV ÉNERGIE - FACTURE", entityMode: "building",
+          subtitle: "consommation réelle, tarifs, indexation & dérives de facture", minDay: 41, maxDay: 89, cls: "E", altIdx: 1,
+          tcvs: ["FACTURES", "TARIFS KWH", "INDEXATION", "ABONNEMENT", "POINTES", "COMPTAGE", "OPTIMISATION"],
+          tcvSubs: [
+            "Audit des lignes facturées et écarts avec la consommation utile",
+            "Comparaison des contrats fournisseurs et coûts au kWh réel",
+            "Impact des formules d'indexation et clauses de révision",
+            "Puissance souscrite, redevances fixes et taxes réseau",
+            "Appels de puissance et pénalités de dépassement horaire",
+            "Concordance entre index relevés, estimations et compteurs",
+            "Renégociation tarifaire et effacement des surcoûts récurrents"
+          ]
+        },
         peb: {
           id: "peb", infoKey: "cam_peb", initial: "P", rest: "EB", displayTitle: "DISQUE PEB", navLabel: "DISQUE PEB", entityMode: "building",
           subtitle: "classes régionales (Flandre, Bruxelles, Wallonie)", minDay: 42, maxDay: 92, cls: "F", altIdx: 0,
@@ -262,7 +276,7 @@
         lead: {
           id: "lead", infoKey: "cam_lead", initial: "L", rest: "EAD", displayTitle: "TCV LEAD", navLabel: "TCV LEAD", entityMode: "pilot",
           subtitle: "communication, réunion, projet, vente, finance & management", minDay: 55, maxDay: 115, cls: "E", altIdx: 1,
-          tcvs: ["COMMUNICATION", "RÉUNION", "PROJET", "VENTE", "FINANCE", "MANAGEMENT"],
+          tcvs: ["MANAGEMENT", "PROJET", "RÉUNION", "COMMUNICATION", "VENTE", "FINANCE"],
           tcvSubs: [
             "Clarté du message, écoute active et transmission sans perte",
             "Cadre, ordre du jour, décisions actées et suivi court",
@@ -349,6 +363,13 @@
     }
 
     function goHomeCockpit() {
+      const _ch = document.getElementById("tehaInnerChassis");
+      if (_ch) {
+        _ch.classList.remove("is-panels-hub-mode");
+        _ch.classList.remove("is-panel-only-mode");
+        _ch.classList.remove("is-focus-mode");
+        _ch.classList.remove("is-choice-mode");
+      }
       appState.navHistory = [];
       appState.modalReturnSnapshot = null;
       appState.activeBottomPanel = null;

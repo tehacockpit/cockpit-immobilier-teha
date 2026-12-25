@@ -1140,57 +1140,175 @@
               <div>
                 <div class="col-header">
                   <div>
-                    <h2 class="col-main-title" style="display:flex; align-items:center; gap:7px;">
-                      <span>LES COÛTS DU BÂTIMENT DE TOM</span>
-                      <button type="button" class="info-i-btn" onclick="showGlossary('trophy_building')" title="Qu'est-ce qu'un Bâtiment Trophée ?">i</button>
+                    <h2 class="col-main-title" style="display:flex; align-items:center; gap:7px; flex-wrap:wrap;">
+                      <span>LE BÂTIMENT TEHA™ DE TOM</span>
+                      <button type="button" class="info-i-btn" onclick="showGlossary('trophy_building')" title="Qu'est-ce que le Bâtiment TEHA™ ?">i</button>
                     </h2>
                     <div class="col-sub-title">
-                      <span>MODÉLISATION TEHA</span>
-                      <button type="button" class="info-i-btn" onclick="showGlossary('brique_model')" title="Comprendre la Modélisation TEHA">i</button>
+                      <span>MODÉLISATION VIVANTE · 5 CARTES</span>
+                      <button type="button" class="info-i-btn" onclick="showGlossary('brique_model')" title="Comprendre la Modélisation TEHA™">i</button>
                     </div>
-                    <div class="v206-tabs">
-                      <button type="button" class="v206-tab-btn ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? '' : 'is-active'}" onclick="v206SetMainTab('costs')">Modélisation des Coûts</button>
-                      <button type="button" class="v206-tab-btn ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? 'is-active' : ''}" onclick="v206SetMainTab('adn')">ADN du Bâtiment</button>
+                    <div class="v206-tabs" style="display:flex; flex-wrap:wrap; gap:5px; margin-top:8px;">
+                      ${[
+                        { id: "costs", label: "Carte Coûts" },
+                        { id: "brique", label: "Carte Brique" },
+                        { id: "technique", label: "Carte Technique" },
+                        { id: "facture", label: "Carte Facture" },
+                        { id: "peb", label: "Carte PEB" }
+                      ].map(t => {
+                        const curCard = (window.v273CardState && window.v273CardState.activeCard) ? window.v273CardState.activeCard : "costs";
+                        const active = (curCard === t.id) ? "is-active" : "";
+                        return `<button type="button" class="v206-tab-btn ${active}" style="padding:5px 9px; font-size:9.5px;" onclick="v273SetBuildingCard('${t.id}')">${t.label}</button>`;
+                      }).join("")}
                     </div>
                   </div>
                 </div>
 
-${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206BuildAdnHtml() : `                <div class="building-wrap" style="margin-top:12px;">
-                  <svg viewBox="0 0 440 54" style="width:100%; height:auto; display:block;" preserveAspectRatio="none">
+${(() => {
+  const curCard = (window.v273CardState && window.v273CardState.activeCard) ? window.v273CardState.activeCard : "costs";
+  const roofLabel = "BÂTIMENT BRASIER";
+  const roofSub = {
+    costs: "5 postes de coûts visibles",
+    brique: "6 trajectoires · Année · État · BRQ",
+    technique: "6 trajectoires · Année · État · TEC",
+    facture: "5 postes facture & kVA",
+    peb: "7 paliers certificat PEB"
+  }[curCard] || "Modélisation TEHA™";
+
+  const cardsData = {
+    brique: [
+      { num: "6", name: "TOITURE & ÉTANCHÉITÉ", cls: "D", idx: "BRQ", col: "#fb923c", year: "2004", state: "Détérioré", stateCol: "#fb923c", note: "Isolation partielle · ponts thermiques", cam: "brique" },
+      { num: "5", name: "FAÇADES & MURS", cls: "E", idx: "BRQ", col: "#f87171", year: "1986", state: "Usé", stateCol: "#facc15", note: "Déperdition paroi extérieure", cam: "brique" },
+      { num: "4", name: "CHÂSSIS & VITRAGES", cls: "D", idx: "BRQ", col: "#fb923c", year: "2011", state: "Bon état", stateCol: "#a3e635", note: "Double vitrage ancien", cam: "brique" },
+      { num: "3", name: "PLANCHERS & CAVES", cls: "F", idx: "BRQ", col: "#ef4444", year: "1974", state: "Vétuste", stateCol: "#ef4444", note: "Non isolé · besoin prioritaire", cam: "brique" },
+      { num: "2", name: "ÉTANCHÉITÉ À L’AIR", cls: "E", idx: "BRQ", col: "#f87171", year: "—", state: "Détérioré", stateCol: "#fb923c", note: "Infiltrations non traitées", cam: "brique" },
+      { num: "1", name: "STRUCTURE & HUMIDITÉ", cls: "C", idx: "BRQ", col: "#facc15", year: "1974", state: "Très bon", stateCol: "#4ade80", note: "Saine · suivi préventif", cam: "brique" }
+    ],
+    technique: [
+      { num: "6", name: "PRODUCTION CHALEUR / PAC", cls: "E", idx: "TEC", col: "#f87171", year: "2008", state: "Usé", stateCol: "#facc15", note: "Chaudière surdimensionnée", cam: "energie" },
+      { num: "5", name: "VENTILATION (TYPE C/D)", cls: "F", idx: "TEC", col: "#ef4444", year: "—", state: "Vétuste", stateCol: "#ef4444", note: "À prévoir avant étanchéité", cam: "energie" },
+      { num: "4", name: "ÉCLAIRAGE & PUISSANCES", cls: "C", idx: "TEC", col: "#facc15", year: "2023", state: "Neuf", stateCol: "#34d399", note: "Passage LED en cours", cam: "energie" },
+      { num: "3", name: "SOLAIRE / AUTOCONSO.", cls: "E", idx: "TEC", col: "#f87171", year: "—", state: "Non équipé", stateCol: "#94a3b8", note: "Non équipé", cam: "energie" },
+      { num: "2", name: "RÉGULATION & SONDES", cls: "D", idx: "TEC", col: "#fb923c", year: "2014", state: "Bon état", stateCol: "#a3e635", note: "Loi d’eau mal réglée", cam: "energie" },
+      { num: "1", name: "CONFORMITÉ RGIE / GAZ", cls: "OK", idx: "NORM", col: "#34d399", year: "2021", state: "Conforme", stateCol: "#34d399", note: "Dernier contrôle · à actualiser", cam: "energie" }
+    ],
+    facture: [
+      { num: "5", name: "PROFIL RACCORDEMENT (kVA)", cls: "E", idx: "FAC", col: "#f87171", note: "Tranche > 56/66 kVA à réajuster", cam: "facture" },
+      { num: "4", name: "TARIFS & CONTRAT KWH", cls: "D", idx: "FAC", col: "#fb923c", note: "Exposition heures de pointe", cam: "facture" },
+      { num: "3", name: "APPELS DE PUISSANCE", cls: "E", idx: "FAC", col: "#f87171", note: "Pénalités de dépassement", cam: "facture" },
+      { num: "2", name: "SOUS-COMPTAGE USAGES", cls: "F", idx: "FAC", col: "#ef4444", note: "25 % dérives invisibles", cam: "facture" },
+      { num: "1", name: "INDEXATION & TAXES RÉSEAU", cls: "C", idx: "FAC", col: "#facc15", note: "Révision contractuelle possible", cam: "facture" }
+    ],
+    peb: [
+      { num: "7", name: "SCORE GLOBAL CERTIFICAT", cls: "E", idx: "PEB", isOfficialPeb: true, col: "#f87171", note: "Score officiel · cible : Classe A PEB", cam: "energie" },
+      { num: "6", name: "BESOIN CHAUFFAGE BRUT", cls: "E", idx: "TEC", col: "#f87171", note: "Priorité enveloppe (Brique)", cam: "brique" },
+      { num: "5", name: "RENDEMENT SYSTÈMES", cls: "D", idx: "TEC", col: "#fb923c", note: "Régulation & émetteurs", cam: "energie" },
+      { num: "4", name: "VENTILATION & QUALITÉ AIR", cls: "F", idx: "TEC", col: "#ef4444", note: "Point bloquant technique", cam: "energie" },
+      { num: "3", name: "ÉNERGIES RENOUVELABLES", cls: "F", idx: "TEC", col: "#ef4444", note: "Potentiel solaire / PAC", cam: "energie" },
+      { num: "2", name: "PREUVES DOCUMENTAIRES", cls: "D", idx: "TEC", col: "#fb923c", note: "Factures & fiches techniques", cam: "brique" },
+      { num: "1", name: "ÉCHÉANCES & JALONS LÉGAUX", cls: "C", idx: "TEC", col: "#facc15", note: "Gel d’indexation / conformité", cam: "facture" }
+    ]
+  };
+
+  const has3Cols = (curCard === "brique" || curCard === "technique");
+  const idxLabel = curCard === "brique" ? "BRQ" : (curCard === "technique" ? "TEC" : (curCard === "facture" ? "FAC" : "PEB"));
+
+  const colHeaderHtml = has3Cols ? `
+    <div style="display:flex; align-items:center; justify-content:space-between; padding:4px 10px; background:rgba(15,23,42,0.88); border-bottom:1px solid rgba(244,213,141,0.22); font-family:'JetBrains Mono',monospace; font-size:7.6px; letter-spacing:0.09em; color:#94a3b8; text-transform:uppercase;">
+      <span>Trajectoire</span>
+      <div style="display:grid; grid-template-columns:36px 56px 46px; gap:4px; text-align:center;">
+        <span>Année</span>
+        <span>État</span>
+        <span style="color:#f4d58d;">Perf. ${idxLabel}</span>
+      </div>
+    </div>` : "";
+
+  const floorsHtml = (curCard === "costs")
+    ? envelopes.map(env => {
+        const scaledAmt = Math.round((env.amount / defaultModelYear) * bYear);
+        return `
+        <div class="building-floor-row" onclick="appState.selectedCamId='${env.camLink}'; setCockpitMode('cams');">
+          <div class="floor-left">
+            <div class="floor-icon-box">✉</div>
+            <div class="floor-label">
+              <span class="elec-num" style="color:#f3d078;">${env.num}</span>
+              <span>${env.name}</span>
+              <button type="button" class="info-i-btn" onclick="event.stopPropagation(); showGlossary('${env.infoKey}');">i</button>
+            </div>
+          </div>
+          <div class="luxury-led-cavity floor-amount-box elec-num" style="height:auto; min-height:36px; padding:3px 10px; flex-direction:column; align-items:flex-end; justify-content:center; gap:1px;"><span style="line-height:1.1;">${fmt(scaledAmt)} €/an</span><span style="font-size:8.2px; color:#7dd3fc; opacity:0.9; letter-spacing:0.03em; line-height:1.05;">${fmt(scaledAmt / 365)} €/jour</span></div>
+        </div>`;
+      }).join("")
+    : colHeaderHtml + (cardsData[curCard] || []).map(row => {
+        const isPebCard = (curCard === "peb");
+        const iconHtml = `<div class="floor-icon-box" style="color:${row.col}; border-color:${row.col}; font-weight:800; line-height:1; flex-direction:column; gap:0; min-width:30px;">
+          <span style="font-size:${row.cls === 'OK' ? '8.5px' : '10.5px'};">${row.cls}</span>
+          <span style="font-size:5.6px; letter-spacing:0.05em; opacity:0.9; color:#cbd5e1;">${row.idx}</span>
+        </div>`;
+
+        const rightHtml = has3Cols
+          ? `<div class="luxury-led-cavity floor-amount-box" style="height:auto; min-height:34px; padding:3px 6px; width:auto; flex-shrink:0;">
+              <div style="display:grid; grid-template-columns:36px 56px 46px; gap:4px; align-items:center; text-align:center;">
+                <span class="elec-num" style="font-size:8.1px; color:#e2e8f0; border-right:1px solid rgba(148,163,184,0.22); padding-right:3px;">${row.year}</span>
+                <span style="font-size:7.0px; font-weight:600; color:${row.stateCol}; border-right:1px solid rgba(148,163,184,0.22); padding-right:3px; white-space:nowrap;">${row.state}</span>
+                <span class="elec-num" style="display:flex; flex-direction:column; align-items:center; line-height:1.05;">
+                  <span style="font-size:8.6px; color:${row.col}; font-weight:800;">${row.cls}</span>
+                  <span style="font-size:5.5px; color:#94a3b8; letter-spacing:0.05em;">${row.idx}</span>
+                </span>
+              </div>
+            </div>`
+          : `<div class="luxury-led-cavity floor-amount-box" style="height:auto; min-height:32px; padding:3px 9px; flex-direction:column; align-items:flex-end; justify-content:center; gap:1px;">
+              <span class="elec-num" style="font-size:9.4px; color:${row.col}; font-weight:700;">${row.isOfficialPeb ? 'Classe ' : ''}${row.cls} <sub style="font-size:6.4px; color:#cbd5e1; letter-spacing:0.04em;">${row.idx}</sub></span>
+              <span style="font-size:7.2px; color:#94a3b8;">vs ${row.isOfficialPeb ? 'Classe ' : ''}A <sub style="font-size:5.8px;">${row.idx}</sub></span>
+            </div>`;
+
+        return `
+        <div class="building-floor-row" onclick="appState.p3Section='tcv'; appState.selectedCamId='${row.cam}'; setCockpitMode('cams');">
+          <div class="floor-left" style="min-width:0; flex:1;">
+            ${iconHtml}
+            <div class="floor-label" style="flex-direction:column; align-items:flex-start; gap:1px; min-width:0; font-size:9px; line-height:1.2;">
+              <span style="font-size:9px; line-height:1.18; white-space:normal; max-width:100%;"><span class="elec-num" style="color:#f3d078;">${row.num}</span> ${row.name}</span>
+              <span style="font-size:7.2px; color:#94a3b8; font-weight:400; line-height:1.18; white-space:normal; max-width:100%;">${row.note}</span>
+            </div>
+          </div>
+          ${rightHtml}
+        </div>`;
+      }).join("");
+
+  return `
+                <div class="building-wrap" style="margin-top:10px;">
+                  <svg viewBox="0 0 440 58" style="width:100%; height:auto; display:block;" preserveAspectRatio="none">
                     <rect x="78" y="3" width="16" height="14" fill="#080c15" stroke="#222b3d" stroke-width="0.9" />
-                    <rect x="50" y="9" width="340" height="2" rx="1" fill="#D4AF37" fill-opacity="0.65" />
-                    <polygon points="52,11 388,11 440,49 0,49" fill="#0b101b" stroke="#222b3d" stroke-width="1" />
-                    <rect x="0" y="49" width="440" height="4" fill="#121826" stroke="#273145" stroke-width="0.75" />
+                    <rect x="50" y="9" width="340" height="2" rx="1" fill="#D4AF37" fill-opacity="0.7" />
+                    <polygon points="52,11 388,11 440,53 0,53" fill="#0b101b" stroke="#222b3d" stroke-width="1" />
+                    <text x="220" y="31" text-anchor="middle" fill="#f87171" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="800" letter-spacing="2.2">${roofLabel}</text>
+                    <text x="220" y="45" text-anchor="middle" fill="#f4d58d" font-family="JetBrains Mono, monospace" font-size="8.2" letter-spacing="1">${roofSub.toUpperCase()}</text>
+                    <rect x="0" y="53" width="440" height="4" fill="#121826" stroke="#273145" stroke-width="0.75" />
                   </svg>
                   <div class="building-body">
-                    ${envelopes.map(env => {
-                      const scaledAmt = Math.round((env.amount / defaultModelYear) * bYear);
-                      return `
-                      <div class="building-floor-row" onclick="appState.selectedCamId='${env.camLink}'; setCockpitMode('cams');">
-                        <div class="floor-left">
-                          <div class="floor-icon-box">✉</div>
-                          <div class="floor-label">
-                            <span class="elec-num" style="color:#f3d078;">${env.num}</span>
-                            <span>${env.name}</span>
-                            <button type="button" class="info-i-btn" onclick="event.stopPropagation(); showGlossary('${env.infoKey}');">i</button>
-                          </div>
-                        </div>
-                        <div class="luxury-led-cavity floor-amount-box elec-num" style="height:auto; min-height:36px; padding:3px 10px; flex-direction:column; align-items:flex-end; justify-content:center; gap:1px;"><span style="line-height:1.1;">${fmt(scaledAmt)} €/an</span><span style="font-size:8.2px; color:#7dd3fc; opacity:0.9; letter-spacing:0.03em; line-height:1.05;">${fmt(scaledAmt / 365)} €/jour</span></div>
-                      </div>
-                    `;
-                    }).join("")}
+                    ${floorsHtml}
                   </div>
                   <div class="building-plinth">
                     <div class="plinth-step-1"></div>
                     <div class="plinth-step-2"></div>
                   </div>
-                </div>`}
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                  <button type="button" class="cockpit-lux-btn" style="flex:1; min-width:150px; justify-content:center; padding:8px 12px; font-size:9.8px;" onclick="v276OpenModifyCardModal('${curCard}')">
+                    ⚙ Modéliser / Modifier
+                  </button>
+                  <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="flex:1; min-width:170px; justify-content:center; padding:8px 12px; font-size:9.8px;" onclick="v274OpenDossierSelectorModal('${curCard}')">
+                    ✦ Générer un dossier / Ticket
+                  </button>
+                </div>`;
+})()}
               </div>
 
-              <div class="luxury-led-cavity saison-table-cavity" style="width:100%; max-width:440px; margin:0 auto;">
+              ${(((window.v273CardState && window.v273CardState.activeCard) ? window.v273CardState.activeCard : 'costs') === 'costs') ? `
+              <div class="luxury-led-cavity saison-table-cavity" style="width:100%; max-width:440px; margin:10px auto 0 auto;">
                 <div class="saison-table-header">
-                  <span class="saison-metal-title">L'OBJECTIF DE LA SAISON PATRIMONIALE</span>
-                  <button type="button" class="info-i-btn" onclick="showGlossary('objectif_saison')" title="Comprendre l'Objectif de la Saison Patrimoniale">i</button>
+                  <span class="saison-metal-title">COÛTS VISIBLES DU BÂTIMENT · CARTE COÛTS</span>
+                  <button type="button" class="info-i-btn" onclick="showGlossary('brique_model')" title="Coûts visibles du bâtiment">i</button>
                 </div>
                 <div class="right-bottom-3cols" style="grid-template-columns: repeat(2, 1fr);">
                   <div class="rb-col" style="justify-content:center; gap:4px;">
@@ -1202,7 +1320,7 @@ ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206Bu
                     <span class="elec-num" style="font-size:16px; color:#f3d078; text-shadow:0 0 12px rgba(243,208,120,0.45);">${fmt(bDay)} €/jour</span>
                   </div>
                 </div>
-              </div>
+              </div>` : ''}
             </section>
 
             <section class="cockpit-col v123-card" style="padding:16px 18px;">
@@ -1211,7 +1329,7 @@ ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206Bu
                   <div>
                     <h2 class="col-main-title">LES PERTES DES ANGLES MORTS DE TOM</h2>
                     <div class="col-sub-title">
-                      <span>Des pertes et des écarts invisibles en comptabilité, en Excel et en KPI</span>
+                      <span>Les 5 pertes des angles morts que l’on ne voit pas habituellement</span>
                       <button type="button" class="info-i-btn" onclick="showGlossary('cam_model')">i</button>
                     </div>
                   </div>
@@ -1219,26 +1337,26 @@ ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206Bu
 
                 <div style="display:flex; flex-direction:column; gap:5px; margin-top:8px;">
                   ${[
-                    { num: "1", title: "PERTES DE", accent: "LECTURE", sub: "Acheter, vendre ou exploiter sans situer sa zone de perte", panelId: "position", panelTag: "Panneau TEHA™ 2", range: "45 € à 95 €/jour" },
-                    { num: "2", title: "PERTES DE", accent: "MODÈLE DE PERFORMANCE", sub: "Écarts de trajectoire, surconsommations et primes oubliées (vs Classe A)", panelId: "cam", panelTag: "Panneau TEHA™ 3", range: "38 € à 84 €/jour" },
-                    { num: "3", title: "PERTES DE", accent: "JARGON & DE VEILLE", sub: "Modèle caché derrière le jargon, prix, technologies & normes", panelId: "connexion", panelTag: "Panneau TEHA™ 4", range: "55 € à 115 €/jour" },
-                    { num: "4", title: "PERTES DE", accent: "DÉCISION", sub: "Décider sous fatigue ou pression (mode Pompier)", panelId: "biopat", panelTag: "Panneau TEHA™ 5", range: "30 € à 68 €/jour" },
-                    { num: "5", title: "PERTES DE", accent: "CONVERSION", sub: "Travaux mal phasés et devis sans retour sur investissement", panelId: "reflexion", panelTag: "Panneau TEHA™ 6", range: "42 € à 92 €/jour" }
+                    { num: "1", title: "PERTES DE", accent: "POSITION PATRIMONIALE", sub: "Acheter, vendre ou exploiter sans situer sa position Brique × Énergie", panelId: "position", panelTag: "Panneau TEHA™ 2", range: "45 € à 95 €/jour" },
+                    { num: "2", title: "PERTES DES", accent: "MODÈLES DE PERFORMANCE", sub: "Écarts de trajectoire, surconsommations et primes oubliées (vs Classe A)", panelId: "cam", panelTag: "Panneau TEHA™ 3", range: "38 € à 84 €/jour" },
+                    { num: "3", title: "PERTES DE", accent: "LECTURE DU MARCHÉ", sub: "Modèle caché derrière le jargon, prix, technologies & normes", panelId: "connexion", panelTag: "Panneau TEHA™ 4", range: "55 € à 115 €/jour" },
+                    { num: "4", title: "PERTES DE", accent: "POSITION DÉCISIONNELLE", sub: "Décider depuis une mauvaise position Classe MEP × Classe CPP", panelId: "biopat", panelTag: "Panneau TEHA™ 5", range: "30 € à 68 €/jour" },
+                    { num: "5", title: "PERTES D’", accent: "INTERDÉPENDANCE DES TRAJECTOIRES", sub: "Effets croisés non anticipés entre Brique, Technique, Énergie & PEB", panelId: "cam", panelTag: "Panneau TEHA™ 3", range: "42 € à 92 €/jour" }
                   ].map(loss => `
                     <div class="cam-row-entry" onclick="if(typeof v118OpenPanel==='function'){v118OpenPanel('${loss.panelId}');}">
-                      <div style="min-width:0;">
-                        <div style="font-size:11px; color:#f8fafc; letter-spacing:0.06em; display:flex; align-items:center; gap:6px;">
-                          <span><span style="color:#d4af37;">${loss.num}. ${loss.title}</span> <strong style="color:#ffffff; font-weight:500;">${loss.accent}</strong></span>
+                      <div style="min-width:0; flex:1;">
+                        <div style="font-size:9.5px; color:#f8fafc; letter-spacing:0.03em; display:flex; align-items:center; gap:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                          <span style="white-space:nowrap;"><span style="color:#d4af37;">${loss.num}. ${loss.title}</span>${loss.title.endsWith("’") ? "" : " "}<strong style="color:#ffffff; font-weight:500;">${loss.accent}</strong></span>
                         </div>
-                        <div style="font-size:9px; color:#8b9bb4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                        <div style="font-size:8.5px; color:#8b9bb4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
                           ${loss.sub}
                         </div>
                       </div>
                       <div class="luxury-led-cavity cam-cavity-entry">
-                        <span class="elec-num" style="font-size:10.5px; color:#f8fafc; text-shadow:0 0 10px rgba(147,197,253,0.65);">
+                        <span class="elec-num" style="font-size:9.5px; color:#f8fafc; text-shadow:0 0 10px rgba(147,197,253,0.65); white-space:nowrap;">
                           ${loss.range}
                         </span>
-                        <span style="font-size:9px; color:#f4d58d; font-weight:500;">
+                        <span style="font-size:8.2px; color:#f4d58d; font-weight:500; white-space:nowrap;">
                           ${loss.panelTag} →
                         </span>
                       </div>
@@ -1247,69 +1365,111 @@ ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206Bu
                 </div>
               </div>
 
-              <div class="vicam-horiz-card">
-                <div style="display:flex; flex-direction:column; gap:2px;">
-                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:10px; flex-wrap:wrap;">
-                    <span style="color:#f3d078; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <span>SAISON PATRIMONIALE · OBJECTIF : <span class="elec-num" style="color:#fff3c4; font-weight:500; text-shadow:0 0 10px rgba(244,213,141,0.75);">${fmt(bYear)} €/an</span></span>
-                      <span style="color:#94a3b8;">|</span>
-                      <span>ÉVOLUTION : <span class="elec-num" style="color:#34d399; font-weight:500; text-shadow:0 0 10px rgba(52,211,153,0.65);">${appState.vicamStage}% (${fmt(vicamYear)} €/an)</span></span>
-                      <button type="button" class="info-i-btn" onclick="showGlossary('vicam')" title="Comprendre la Saison Patrimoniale">i</button>
-                    </span>
-                    <span class="elec-num" style="font-weight:200; letter-spacing:0.14em; background:linear-gradient(90deg, #b88928 0%, #f7df94 35%, #fff9db 52%, #dfb448 78%, #9e731c 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 8px rgba(244,213,141,0.55));">${appState.vicamStage >= 100 ? "BÂTIMENT TROPHÉE" : "VICAM " + appState.vicamStage}</span>
-                  </div>
-                  <div style="font-size:9.5px; font-weight:300; letter-spacing:0.05em; color:#cbd5e1;">
-                    La saison pour transformer ses pertes en valeur patrimoniale
-                  </div>
-                </div>
-
-                <div class="vicam-track-wrap">
-                  <div class="vicam-bar-container">
-                    <div class="vicam-gradient-bar">
-                      <div class="vicam-cursor" style="left:${appState.vicamStage}%;"></div>
-                    </div>
-                    <div class="vicam-ticks">
-                      ${[0, 25, 50, 75, 100].map(pct => `
-                        <button type="button" class="vicam-tick-btn ${appState.vicamStage===pct?'is-active':''}" onclick="appState.vicamStage=${pct}; renderCockpit();">
-                          ${pct}% · VICAM ${pct}
-                        </button>
-                      `).join("")}
-                    </div>
-                  </div>
-                  <div class="vicam-trophy-img-wrap" title="Trophée Patrimonial (VICAM 100)">
-                    <img src="images/teha_img_08.webp" alt="Trophée Patrimonial" />
-                  </div>
-                </div>
-              </div>
-
-              <div class="luxury-led-cavity saison-table-cavity">
-                <div class="saison-table-header">
-                  <span class="saison-metal-title">TABLEAU DE LA SAISON PATRIMONIALE</span>
-                  <button type="button" class="info-i-btn" onclick="showGlossary('tableau_saison')" title="Comprendre à quoi sert le Tableau de la Saison Patrimoniale">i</button>
-                </div>
-                <div class="right-bottom-3cols">
-                  <div class="rb-col">
-                    <span style="font-size:8.5px; color:#94a3b8; line-height:1.2;">Pertes invisibles démasquées</span>
-                    <span class="elec-num" style="font-size:11.5px; color:#f87171;">${minTotalDay} € à ${maxTotalDay} €/j</span>
-                    <span style="font-size:8.5px; color:#cbd5e1;">&gt; ${bDay} €/j bâtiment</span>
-                  </div>
-                  <div class="rb-col">
-                    <span style="font-size:8.5px; color:#94a3b8; line-height:1.2;">Coût du Cockpit TEHA™</span>
-                    <span class="elec-num" style="font-size:12.5px; color:#f3d078;">13,70 €/jour</span>
-                    <span style="font-size:8px; color:#34d399;">Récupéré dès la 1ʳᵉ bonne décision</span>
-                  </div>
-                  <div class="rb-col">
-                    <span style="font-size:8.5px; color:#94a3b8; line-height:1.2;">Pertes transformées en valeur patrimoniale</span>
-                    <span class="elec-num" style="font-size:11.5px; color:#34d399;">${fmt(minTotalDay*365)} € à ${fmt(maxTotalDay*365)} €/an</span>
-                    <span style="font-size:8.5px; color:#f3d078;">Évolution VICAM ${appState.vicamStage}%</span>
-                  </div>
-                </div>
-              </div>
             </section>
           </div>
           </div>
-          ${typeof window.v156BuildTcvHtml === "function" ? window.v156BuildTcvHtml() : ""}
-          ${typeof window.v150BuildSeasonDashboardHtml === "function" ? window.v150BuildSeasonDashboardHtml() : ""}
+
+          <div class="studio-digital-cavity v24-hero-cavity v123-season-shell" style="margin:0 12px 14px 12px; padding:16px 18px;">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px;">
+              <div style="font-size:10.5px; color:#f4d58d; letter-spacing:0.16em; text-transform:uppercase; font-weight:700;">
+                Tableau de bord de la Saison Patrimoniale de Tom
+              </div>
+              <span style="font-size:9px; color:#93c5fd; padding:3px 9px; border-radius:999px; border:1px solid rgba(125,211,252,0.35); background:rgba(2,8,22,0.75);">
+                Situation de Tom · Modélisation de référence
+              </span>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; align-items:stretch;">
+              <!-- GAUCHE : LA RÉVÉLATION TEHA™ (COÛTS VISIBLES VS PERTES INVISIBLES + RÉFLEXION + CONCLUSION) -->
+              <div class="v123-card" style="padding:16px 18px; display:flex; flex-direction:column; justify-content:center;">
+              <div style="padding:14px 15px; border-radius:11px; background:#030712; border:1px solid rgba(244,213,141,0.42); display:flex; flex-direction:column; gap:11px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <span style="font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; letter-spacing:0.12em; color:#f4d58d; text-transform:uppercase;">La Révélation TEHA™ · Les angles morts</span>
+                  <span style="font-size:8.8px; color:#f87171; font-family:'JetBrains Mono',monospace; padding:2px 7px; border-radius:999px; background:rgba(248,113,113,0.1); border:1px solid rgba(248,113,113,0.35);">5 angles morts cumulés</span>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:9px;">
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:9.4px; margin-bottom:3px; flex-wrap:wrap;">
+                      <span style="color:#cbd5e1;">Coûts visibles · <span style="color:#94a3b8;">Comptabilité, KPI &amp; tableaux Excel</span></span>
+                      <span class="elec-num" style="color:#f3d078; white-space:nowrap;">${fmt(bYear)} €/an (${fmt(bDay)} €/j)</span>
+                    </div>
+                    <div style="height:8px; border-radius:999px; background:rgba(148,163,184,0.16); overflow:hidden;">
+                      <div style="height:100%; width:${Math.min(100, Math.max(12, Math.round((bDay / Math.max(1, maxTotalDay)) * 100)))}%; background:linear-gradient(90deg, #b88928, #f4d58d); border-radius:999px;"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:9.4px; margin-bottom:3px; flex-wrap:wrap;">
+                      <span style="color:#f8fafc; font-weight:600;">Pertes invisibles · <span style="color:#7dd3fc; font-weight:500;">Cockpit Immobilier TEHA™</span></span>
+                      <span class="elec-num" style="color:#f87171; white-space:nowrap;">${fmt(minTotalDay)} € à ${fmt(maxTotalDay)} €/j (${fmt(minTotalDay*365)} € à ${fmt(maxTotalDay*365)} €/an)</span>
+                    </div>
+                    <div style="height:8px; border-radius:999px; background:rgba(148,163,184,0.16); overflow:hidden;">
+                      <div style="height:100%; width:100%; background:linear-gradient(90deg, #ef4444, #f87171, #fb923c); border-radius:999px;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div style="padding:11px 13px; border-radius:9px; background:linear-gradient(135deg, rgba(244,213,141,0.09) 0%, rgba(15,23,42,0.92) 55%, rgba(56,189,248,0.08) 100%); border:1px solid rgba(244,213,141,0.34); border-left:3px solid #f4d58d; display:flex; flex-direction:column; gap:6px;">
+                  <div style="font-family:'JetBrains Mono',monospace; font-size:8.6px; font-weight:800; letter-spacing:0.14em; color:#f4d58d; text-transform:uppercase;">La Réflexion TEHA™</div>
+                  <div style="font-size:11.6px; font-weight:700; color:#f8fafc; line-height:1.38;">
+                    « Pourquoi sortir de l’argent pour payer vos coûts visibles avant de récupérer celui qui s’évapore dans vos angles morts ? »
+                  </div>
+                  <div style="font-size:9.8px; color:#cbd5e1; line-height:1.48;">
+                    C’est exactement la mission du <strong style="color:#7dd3fc;">Cockpit Immobilier TEHA™</strong> : piloter les angles morts pour <strong style="color:#34d399;">transformer vos pertes en valeur patrimoniale</strong> et financer votre patrimoine.
+                  </div>
+                  <div class="luxury-led-cavity" style="margin-top:6px; padding:11px 14px; border-radius:9px; background:linear-gradient(135deg, rgba(2,6,16,0.98) 0%, rgba(11,18,32,0.96) 50%, rgba(2,6,16,0.98) 100%); border:1px solid rgba(244,213,141,0.62); box-shadow:inset 0 0 22px rgba(244,213,141,0.09), 0 0 16px rgba(244,213,141,0.14); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:4px;">
+                    <div style="font-family:'JetBrains Mono',monospace; font-size:8px; font-weight:800; letter-spacing:0.2em; text-transform:uppercase; color:#7dd3fc; opacity:0.95;">
+                      Conclusion TEHA™
+                    </div>
+                    <div style="font-size:clamp(12px, 1.18vw, 14.5px); font-weight:700; letter-spacing:0.02em; color:#f8fafc; line-height:1.32; text-shadow:0 0 14px rgba(244,213,141,0.28);">
+                      Votre bâtiment cesse d’être un coût :<br/><span style="display:inline-block; margin-top:2px;">il devient un <span style="background:linear-gradient(90deg, #d4af37 0%, #fff3c4 50%, #f4d58d 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 0 10px rgba(244,213,141,0.45));">Trophée patrimonial</span>.</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              </div>
+
+              <!-- DROITE : PALIERS VICAM (25 % → 100 %) DE TOM -->
+              <div class="v123-card" style="padding:16px 18px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+                <div class="v123-card-title">
+                  <span style="display:inline-flex; align-items:center; gap:6px;">
+                    <span>Paliers VICAM de Tom (25 % → 100 %)</span>
+                    <button type="button" class="info-i-btn" onclick="if(typeof v123OpenVicamInfoModal==='function'){v123OpenVicamInfoModal();}" title="Comprendre les paliers VICAM">i</button>
+                  </span>
+                  <span class="elec-num" style="color:#f4d58d; font-size:8.5px;">SAISON DE TOM</span>
+                </div>
+                <div class="v123-gauge-bezel">
+                  <svg viewBox="0 0 320 232" id="v127SeasonGaugeSvg" style="width:100%; max-width:305px; height:auto; display:block; margin:0 auto;">
+                    <path d="M 40 155 A 110 110 0 0 1 72.22 77.22" fill="none" stroke="#dc2626" stroke-width="18" style="cursor:pointer;" onclick="v127SetVicam(25)"/>
+                    <path d="M 72.22 77.22 A 110 110 0 0 1 150 45" fill="none" stroke="#ea580c" stroke-width="18" style="cursor:pointer;" onclick="v127SetVicam(50)"/>
+                    <path d="M 150 45 A 110 110 0 0 1 227.78 77.22" fill="none" stroke="#059669" stroke-width="18" style="cursor:pointer;" onclick="v127SetVicam(75)"/>
+                    <path d="M 227.78 77.22 A 110 110 0 0 1 260 155" fill="none" stroke="#d4a12a" stroke-width="18" style="cursor:pointer;" onclick="v127SetVicam(100)"/>
+                    <g style="cursor:pointer;" onclick="v127SetVicam(100)" title="Objectif 100 % : Conquérir le Trophée Patrimonial">
+                      <rect x="234" y="162" width="80" height="64" rx="10" fill="#000000" stroke="rgba(244,213,141,0.85)" stroke-width="1.6"/>
+                      <image href="images/teha_img_08.webp" x="239" y="166" width="70" height="56" preserveAspectRatio="xMidYMid meet"/>
+                    </g>
+                    <g id="v127NeedleGroup" transform="rotate(${-90 + (appState.vicamStage / 100) * 180} 150 155)" style="transition: transform 0.5s ease;">
+                      <polygon points="146,155 150,48 154,155" fill="#fffbeb" stroke="#0f172a" stroke-width="0.6"/>
+                    </g>
+                    <circle cx="150" cy="155" r="11" fill="#d4af37" stroke="#fff8d6" stroke-width="1.5"/>
+                  </svg>
+                  <div style="text-align:center; margin-top:-38px; padding-right:84px;">
+                    <span id="v127ReadoutLabel" class="elec-num" style="font-size:15.5px; color:#f4d58d;">VICAM ${appState.vicamStage}</span>
+                    <div id="v127ReadoutSub" class="elec-num" style="font-size:9.8px; color:#7dd3fc; margin-top:2px;">${fmt(vicamYear)} €/an (${fmt(Math.round(vicamYear / 365))} €/j)</div>
+                  </div>
+                </div>
+                <div style="font-size:8.8px; color:#94a3b8; text-align:center; line-height:1.35;">
+                  Simulation libre sur la situation de Tom : cliquez sur 25, 50, 75 ou 100 pour déplacer l’aiguille.
+                </div>
+                <div class="v140-vicam-row" style="display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:5px;">
+                  ${[25, 50, 75, 100].map(v => `<button type="button" class="v127-vicam-btn v127-vicam-btn--${v} ${appState.vicamStage === v ? "is-active" : ""}" style="padding:6px 2px; font-size:8.4px;" onclick="v127SetVicam(${v})">VICAM ${v}</button>`).join("")}
+                </div>
+                <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="width:100%; padding:9px 12px; font-size:9px; font-weight:700;" onclick="if(typeof v123OpenVicamInfoModal==='function'){v123OpenVicamInfoModal();}">
+                  Suivre la saison de Tom
+                </button>
+              </div>
+            </div>
+          </div>
         `;
         return;
       }
@@ -1350,6 +1510,26 @@ ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206Bu
 
         screen.innerHTML = `
           <div class="quadrants-mirror-wrap" style="grid-template-columns:1fr; max-width:920px; margin:0 auto;">
+            <!-- V210 · DISQUE PEB (3 RÉGIONS) AU-DESSUS DU QUADRANT DU PATRIMOINE -->
+            <div style="margin-bottom:18px; padding:14px 16px; border-radius:14px; background:linear-gradient(180deg, rgba(6,13,28,0.92) 0%, rgba(3,7,16,0.96) 100%); border:1px solid rgba(163,230,53,0.42); box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+                <div>
+                  <div style="font-family:'Inter',sans-serif; font-size:8.5px; font-weight:600; letter-spacing:0.24em; text-transform:uppercase; color:#a3e635;">DISQUE PEB · 3 RÉGIONS</div>
+                  <div style="font-family:'Cinzel',Georgia,serif; font-size:15px; color:#f8fafc; font-weight:700; letter-spacing:0.08em; margin-top:2px;">Position de votre patrimoine sur le marché (${appState.pebRegion === 'flandre' ? 'Flandre · F→A+' : appState.pebRegion === 'wallonie' ? 'Wallonie · G→A++' : 'Bruxelles · G→A'})</div>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='bruxelles'?'is-active':''}" style="padding:5px 12px; font-size:9.5px; ${appState.pebRegion==='bruxelles'?'border-color:#a3e635; color:#bef264;':''}" onclick="appState.pebRegion='bruxelles'; appState.selectedPatrimoineRow=0; renderCockpit();">Bruxelles (G→A)</button>
+                  <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='wallonie'?'is-active':''}" style="padding:5px 12px; font-size:9.5px; ${appState.pebRegion==='wallonie'?'border-color:#a3e635; color:#bef264;':''}" onclick="appState.pebRegion='wallonie'; appState.selectedPatrimoineRow=0; renderCockpit();">Wallonie (G→A++)</button>
+                  <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='flandre'?'is-active':''}" style="padding:5px 12px; font-size:9.5px; ${appState.pebRegion==='flandre'?'border-color:#a3e635; color:#bef264;':''}" onclick="appState.pebRegion='flandre'; appState.selectedPatrimoineRow=0; renderCockpit();">Flandre (F→A+)</button>
+                </div>
+              </div>
+              <div style="max-width:460px; margin:0 auto;">
+                <div class="disc-stage-wrap">
+                  ${appState.cams && appState.cams.peb ? buildConcentricDiscSVG(appState.cams.peb) : ''}
+                </div>
+              </div>
+            </div>
+
             <!-- MIROIR GAUCHE : QUADRANT DU PATRIMOINE (Classe Énergie × Classe Brique) -->
             <div>
               <div class="quadrant-centered-header">
@@ -1379,14 +1559,137 @@ ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206Bu
       // 3. CAM (CALCULATEURS D'ANGLES MORTS)
       // -------------------------------------------------------------------
       if (appState.cockpitMode === "cams") {
-        if (!appState.cams[appState.selectedCamId]) {
+        if (!appState.cams[appState.selectedCamId] || (appState.selectedCamId !== "brique" && appState.selectedCamId !== "energie" && appState.selectedCamId !== "facture")) {
           appState.selectedCamId = "energie";
         }
+        if (!appState.p3Section) appState.p3Section = "hub";
         const curCamSafe = appState.cams[appState.selectedCamId];
         if (appState.selectedTcvIdx >= curCamSafe.tcvs.length) {
           appState.selectedTcvIdx = 0;
         }
-        if (heading) heading.textContent = "3. TCV & DISQUES — 10 MODÈLES DE PERFORMANCE & CALCULATEURS";
+        if (heading) heading.textContent = "3. PANNEAU TEHA™ — TCV (MODÈLES DE PERFORMANCE) & INTERDÉPENDANCES DES TRAJECTOIRES";
+
+        // === VUE D'ENTRÉE (HUB) : DIVISION EN 2 PARTIES ===
+        if (appState.p3Section === "hub") {
+          screen.innerHTML = `
+            <div style="padding:18px 16px 22px 16px; display:flex; flex-direction:column; gap:16px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:10px 14px; border-radius:10px; background:rgba(244,213,141,0.08); border-left:3px solid #f4d58d;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:800; letter-spacing:0.15em; text-transform:uppercase; color:#f4d58d;">Panneau TEHA™ 3 · Choisissez votre espace</span>
+                <span style="font-size:10.5px; color:#cbd5e1;">Divisé en 2 parties : Trajectoires de Création de Valeur (TCV) &amp; Tableau d’interdépendances</span>
+              </div>
+
+              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:16px; align-items:stretch;">
+                <!-- PARTIE 1 : TCV & MODÈLES DE PERFORMANCE -->
+                <div onclick="appState.p3Section='tcv'; appState.camFocusActive=false; renderCockpit();" style="cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:14px; padding:20px; border-radius:14px; background:linear-gradient(160deg, rgba(15,23,42,0.96) 0%, rgba(5,10,20,0.98) 100%); border:1px solid rgba(244,213,141,0.45); box-shadow:0 10px 28px rgba(0,0,0,0.45); transition:transform 0.15s ease, border-color 0.15s ease;">
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                      <span style="font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#f4d58d; padding:4px 9px; border-radius:999px; background:rgba(244,213,141,0.12); border:1px solid rgba(244,213,141,0.38);">Partie 1 · TCV</span>
+                      <span style="font-size:10px; color:#94a3b8;">Pertes n° 2</span>
+                    </div>
+                    <div style="font-size:16px; font-weight:700; color:#f8fafc; line-height:1.3;">Trajectoires de Création de Valeur (TCV)</div>
+                    <div style="font-size:11.5px; color:#cbd5e1; line-height:1.5;">
+                      Retrouvez les <strong style="color:#f4d58d;">modèles de performance</strong> (disques concentriques &amp; écarts vs Classe A) pour chaque trajectoire : <strong>TCV Brique</strong>, <strong>TCV Énergie</strong> et <strong>TCV Facture</strong>.
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px solid rgba(244,213,141,0.18);">
+                    <span style="font-size:10px; color:#93c5fd;">3 disques TCV · 10 modèles par disque</span>
+                    <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" style="padding:7px 14px; font-size:10.5px;">Ouvrir les TCV →</button>
+                  </div>
+                </div>
+
+                <!-- PARTIE 2 : TABLEAU D'INTERDÉPENDANCE DES TRAJECTOIRES -->
+                <div onclick="appState.p3Section='interdep'; renderCockpit();" style="cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:14px; padding:20px; border-radius:14px; background:linear-gradient(160deg, rgba(12,24,42,0.96) 0%, rgba(4,9,18,0.98) 100%); border:1px solid rgba(56,189,248,0.45); box-shadow:0 10px 28px rgba(0,0,0,0.45); transition:transform 0.15s ease, border-color 0.15s ease;">
+                  <div style="display:flex; flex-direction:column; gap:10px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                      <span style="font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#7dd3fc; padding:4px 9px; border-radius:999px; background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.38);">Partie 2 · Interdépendances</span>
+                      <span style="font-size:10px; color:#94a3b8;">Pertes n° 5</span>
+                    </div>
+                    <div style="font-size:16px; font-weight:700; color:#f8fafc; line-height:1.3;">Interdépendances entre trajectoires</div>
+                    <div style="font-size:11.5px; color:#cbd5e1; line-height:1.5;">
+                      Visualisez dans un <strong style="color:#7dd3fc;">tableau d’interdépendance</strong> comment une action sur une trajectoire (Brique, Technique, Énergie / Facture, PEB) impacte les autres et peut créer des pertes cachées.
+                    </div>
+                  </div>
+                  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding-top:10px; border-top:1px solid rgba(56,189,248,0.2);">
+                    <span style="font-size:10px; color:#7dd3fc;">Matrice croisée 4 × 4</span>
+                    <button type="button" class="cockpit-lux-btn" style="padding:7px 14px; font-size:10.5px; border-color:rgba(56,189,248,0.65); color:#7dd3fc;">Ouvrir le tableau →</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // === PARTIE 2 : TABLEAU D'INTERDÉPENDANCE ENTRE TRAJECTOIRES ===
+        if (appState.p3Section === "interdep") {
+          screen.innerHTML = `
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 16px; background:#04060b; border-bottom:1px solid rgba(255,255,255,0.08);">
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button type="button" class="cockpit-lux-btn" style="border-color:rgba(148,163,184,0.45); color:#cbd5e1;" onclick="appState.p3Section='hub'; renderCockpit();">
+                  ← Panneau 3 : 2 parties
+                </button>
+                <span style="font-family:'JetBrains Mono',monospace; font-size:10px; font-weight:800; letter-spacing:0.12em; color:#7dd3fc; text-transform:uppercase;">Partie 2 · Tableau d’interdépendance</span>
+              </div>
+              <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="appState.p3Section='tcv'; appState.camFocusActive=false; renderCockpit();">
+                Voir Partie 1 : TCV &amp; Modèles →
+              </button>
+            </div>
+
+            <div style="padding:16px; display:flex; flex-direction:column; gap:14px;">
+              <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; padding:8px 12px; border-radius:8px; background:rgba(56,189,248,0.08); border-left:3px solid #38bdf8;">
+                <span style="font-family:'JetBrains Mono',monospace; font-size:9.5px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#7dd3fc;">Matrice d’interdépendance entre trajectoires</span>
+                <span style="font-size:10.5px; color:#cbd5e1;">Ligne = trajectoire modifiée · Colonne = trajectoire impactée</span>
+              </div>
+
+              <div style="overflow-x:auto; border-radius:12px; border:1px solid rgba(148,163,184,0.28); background:#040812;">
+                <table style="width:100%; border-collapse:collapse; min-width:680px; font-size:10.5px; color:#e2e8f0;">
+                  <thead>
+                    <tr style="background:rgba(15,23,42,0.95); border-bottom:1px solid rgba(244,213,141,0.32);">
+                      <th style="text-align:left; padding:11px 12px; color:#f4d58d; font-family:'JetBrains Mono',monospace; font-size:9.5px; letter-spacing:0.08em; text-transform:uppercase; border-right:1px solid rgba(148,163,184,0.18);">Modifiée ↓ / Impactée →</th>
+                      <th style="text-align:left; padding:11px 12px; color:#f4d58d; font-size:10.5px; border-right:1px solid rgba(148,163,184,0.18);">Brique (Enveloppe)</th>
+                      <th style="text-align:left; padding:11px 12px; color:#7dd3fc; font-size:10.5px; border-right:1px solid rgba(148,163,184,0.18);">Technique (Systèmes)</th>
+                      <th style="text-align:left; padding:11px 12px; color:#fbbf24; font-size:10.5px; border-right:1px solid rgba(148,163,184,0.18);">Énergie / Facture</th>
+                      <th style="text-align:left; padding:11px 12px; color:#34d399; font-size:10.5px;">PEB (Certificat)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr style="border-bottom:1px solid rgba(148,163,184,0.16);">
+                      <td style="padding:11px 12px; font-weight:700; color:#f4d58d; background:rgba(244,213,141,0.05); border-right:1px solid rgba(148,163,184,0.18);">Brique<br/><span style="font-size:9px; font-weight:400; color:#94a3b8;">Isolation, châssis, étanchéité</span></td>
+                      <td style="padding:11px 12px; color:#64748b; text-align:center; border-right:1px solid rgba(148,163,184,0.18);">—</td>
+                      <td style="padding:11px 12px; line-height:1.45; border-right:1px solid rgba(148,163,184,0.18);"><strong style="color:#f8fafc;">Ventilation obligatoire :</strong> étanchéifier coupe l’air naturel et impose un système de ventilation adapté (surcoût si non anticipé).</td>
+                      <td style="padding:11px 12px; line-height:1.45; border-right:1px solid rgba(148,163,184,0.18);">Baisse des déperditions, mais maintien d’un abonnement trop élevé si le contrat n’est pas réajusté.</td>
+                      <td style="padding:11px 12px; line-height:1.45;">Gain PEB validé uniquement si les preuves matériaux &amp; épaisseurs sont archivées.</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid rgba(148,163,184,0.16);">
+                      <td style="padding:11px 12px; font-weight:700; color:#7dd3fc; background:rgba(56,189,248,0.05); border-right:1px solid rgba(148,163,184,0.18);">Technique<br/><span style="font-size:9px; font-weight:400; color:#94a3b8;">Éclairage, PAC, puissance</span></td>
+                      <td style="padding:11px 12px; line-height:1.45; border-right:1px solid rgba(148,163,184,0.18);">Dimensionnement faussé si la machine est posée avant de traiter les pertes de l’enveloppe.</td>
+                      <td style="padding:11px 12px; color:#64748b; text-align:center; border-right:1px solid rgba(148,163,184,0.18);">—</td>
+                      <td style="padding:11px 12px; line-height:1.45; border-right:1px solid rgba(148,163,184,0.18);"><strong style="color:#f8fafc;">Profil kVA obsolète :</strong> réduire la puissance sans modifier le raccordement laisse la facture sur l’ancienne tranche (&gt; 56/66 kVA).</td>
+                      <td style="padding:11px 12px; line-height:1.45;">Rendement réel pris en compte seulement avec fiches techniques &amp; conformité.</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid rgba(148,163,184,0.16);">
+                      <td style="padding:11px 12px; font-weight:700; color:#fbbf24; background:rgba(251,191,36,0.05); border-right:1px solid rgba(148,163,184,0.18);">Énergie / Facture<br/><span style="font-size:9px; font-weight:400; color:#94a3b8;">Tarifs, kVA, comptage</span></td>
+                      <td style="padding:11px 12px; line-height:1.45; border-right:1px solid rgba(148,163,184,0.18);">Révèle les dérives d’enveloppe via les pics de chauffage en hiver.</td>
+                      <td style="padding:11px 12px; line-height:1.45; border-right:1px solid rgba(148,163,184,0.18);">Détecte les équipements mal réglés ou qui tournent en continu la nuit.</td>
+                      <td style="padding:11px 12px; color:#64748b; text-align:center; border-right:1px solid rgba(148,163,184,0.18);">—</td>
+                      <td style="padding:11px 12px; line-height:1.45;">Écart entre facture réelle et calcul théorique PEB : signal d’angle mort d’exploitation.</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:11px 12px; font-weight:700; color:#34d399; background:rgba(52,211,153,0.05); border-right:1px solid rgba(148,163,184,0.18);">PEB<br/><span style="font-size:9px; font-weight:400; color:#94a3b8;">Certificat &amp; jalons légaux</span></td>
+                      <td style="padding:11px 12px; line-height:1.45; border-right:1px solid rgba(148,163,184,0.18);">Impose un phasage prioritaire des travaux d’enveloppe avant les finitions.</td>
+                      <td style="padding:11px 12px; line-height:1.45; border-right:1px solid rgba(148,163,184,0.18);">Conditionne les seuils de performance des systèmes installés (ventilation, PAC).</td>
+                      <td style="padding:11px 12px; line-height:1.45; border-right:1px solid rgba(148,163,184,0.18);">Impacte la valorisation, les taux bancaires et le gel d’indexation des loyers.</td>
+                      <td style="padding:11px 12px; color:#64748b; text-align:center;">—</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        // === PARTIE 1 : TRAJECTOIRES DE CRÉATION DE VALEUR (TCV & MODÈLES DE PERFORMANCE) ===
         const effCam = getEffectiveCam(curCamSafe);
         const isPeb = effCam.id === "peb";
         const isEnergie = effCam.id === "energie";
@@ -1399,17 +1702,14 @@ ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206Bu
             <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='bruxelles'?'is-active':''}" onclick="appState.pebRegion='bruxelles'; renderCockpit();">Bruxelles (7 ann. G→A)</button>
             <button type="button" class="cockpit-lux-btn ${appState.pebRegion==='wallonie'?'is-active':''}" onclick="appState.pebRegion='wallonie'; renderCockpit();">Wallonie (9 ann. G→A++)</button>
           </div>
-        ` : (isEnergie ? `
-          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:7px 12px; border-radius:9px; background:#050914; border:1px solid rgba(244,213,141,0.3);">
-            <span style="font-size:10px; color:#f4d58d; margin-right:4px;">TCV Énergie :</span>
-            <button type="button" class="cockpit-lux-btn ${appState.energieSub==='installation'?'is-active':''}" onclick="appState.energieSub='installation'; renderCockpit();">TCV Installation</button>
-            <button type="button" class="cockpit-lux-btn ${appState.energieSub==='facture'?'is-active':''}" onclick="appState.energieSub='facture'; renderCockpit();">TCV Facture d'énergie</button>
-          </div>
-        ` : "");
+        ` : "";
 
         screen.innerHTML = `
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:10px 16px; background:#04060b; border-bottom:1px solid rgba(255,255,255,0.08);">
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+              <button type="button" class="cockpit-lux-btn" style="border-color:rgba(148,163,184,0.45); color:#cbd5e1;" onclick="appState.p3Section='hub'; appState.camFocusActive=false; renderCockpit();">
+                ← Panneau 3 : 2 parties
+              </button>
               ${appState.camFocusActive ? `
                 <button type="button" class="cockpit-lux-btn" style="border-color:rgba(148,163,184,0.45); color:#cbd5e1;" onclick="appState.camFocusActive=false; renderCockpit();">
                   ← Tous les TCV &amp; Disques
@@ -1417,13 +1717,16 @@ ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206Bu
                 <button type="button" class="cockpit-lux-btn is-active" style="cursor:default;">
                   ${curCamSafe.navLabel || camLedTitle}
                 </button>
-              ` : Object.values(appState.cams).map(c => `
+              ` : Object.values(appState.cams).filter(c => c.id === "brique" || c.id === "energie" || c.id === "facture").map(c => `
                 <button type="button" class="cockpit-lux-btn ${c.id===curCamSafe.id?'is-active':''}" onclick="appState.selectedCamId='${c.id}'; appState.selectedTcvIdx=0; appState.camFocusActive=true; renderCockpit();">
                   ${c.navLabel || c.displayTitle || ('TCV ' + c.initial + c.rest)}
                 </button>
               `).join("")}
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="cockpit-lux-btn" style="border-color:rgba(56,189,248,0.55); color:#7dd3fc;" onclick="appState.p3Section='interdep'; renderCockpit();">
+                Tableau d’interdépendance →
+              </button>
               <button type="button" class="cockpit-lux-btn" style="border-color:rgba(125,211,252,0.6); color:#7dd3fc;" onclick="openZoomDiscModal()">
                 ⤢ Agrandir le disque
               </button>
@@ -1634,7 +1937,7 @@ ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206Bu
       chip1Cls: "is-green", chip2Cls: "is-gold",
       why: "La Classe A devient un modèle de performance du quotidien. Chaque angle mort éliminé (charges, prêt, travaux, expansion) est converti en valeur patrimoniale.",
       gap: "Référence optimale : tout écart sous la Classe A révèle immédiatement une perte d'écart à récupérer.",
-      next: "Maintenir le Pilote dans sa Zone de Génie décisionnelle (Zone 5–6) à chaque Décision-Match."
+      next: "Maintenir le Pilote dans sa Zone de Génie décisionnelle (Zone A) à chaque Décision-Match."
     }
   ];
 
@@ -1771,7 +2074,7 @@ ${(window.v206AdnState && window.v206AdnState.activeTab==='adn') ? window.v206Bu
     `;
   };
 
-  function v156InjectTcvIfPanel1() {
+  function v156InjectTcvIfPanel1() { return; /* v37: Classes F->A uniquement sur la page d'accueil */
     try {
       const screen = document.getElementById("oledScreen");
       if (!screen) return;
@@ -1874,290 +2177,259 @@ if (typeof window.v37OpenModelInfo !== "function") {
 }
 
 
-/* ===== V206 · PANNEAU 1 — ADN DU BÂTIMENT (ENVELOPPE, MITOYENS, TECHNIQUES, DOCS & TICKET EXPERT) ===== */
-(function () {
-  const LS_KEY = "teha_v206_adn_state";
-  const DEFAULT_ADN = {
-    activeTab: "costs", // "costs" | "adn"
-    adnSub: "enveloppe", // "enveloppe" | "techniques" | "docs" | "couts"
-    ticketsSent: 0,
-    hoursSaved: 0,
-    identite: {
-      nom: "Immeuble de Tom",
-      type: "Maison mitoyenne / Immeuble",
-      surface: 180,
-      volume: 486,
-      annee: 1965
-    },
-    walls: [
-      { id: "toit", name: "Toiture", surface: 75, b: 1.0, u: 0.45 },
-      { id: "facade_av", name: "Façade avant", surface: 55, b: 1.0, u: 1.40 },
-      { id: "facade_ar", name: "Façade arrière", surface: 55, b: 1.0, u: 1.40 },
-      { id: "chassis", name: "Châssis / Vitrage", surface: 26, b: 1.0, u: 2.20 },
-      { id: "mitoyen", name: "Mur mitoyen", surface: 90, b: 0.0, u: 1.20 },
-      { id: "sol", name: "Sol / Cave", surface: 75, b: 0.5, u: 1.10 }
-    ],
-    techniques: {
-      chauffage: "Chaudière gaz condensation (2016) — 24 kW",
-      ecs: "Boiler électrique 200 L (résistance, COP 1)",
-      ventilation: "Naturelle (pas de VMC double flux)",
-      electricite: "Tableau conforme · éclairage LED partiel",
-      solaire: "Aucun panneau PV / thermique"
-    },
-    params: {
-      dj: 2396,
-      tInt: 20,
-      tExtBase: -8,
-      etaInstal: 0.85,
-      prixKwh: 0.12,
-      tauxAir: 0.6
-    },
-    docs: [
-      { name: "Certificat PEB actuel", status: "À joindre" },
-      { name: "Factures énergie (12 mois)", status: "À joindre" },
-      { name: "Photos plaques signalétiques", status: "À joindre" },
-      { name: "Carnet d'entretien PEB Bruxelles", status: "À joindre" }
-    ],
-    customDocName: "",
-    ticketRoom: "Salle 2 — Experts Énergie",
-    ticketQuestion: ""
-  };
+/* ===== V206 ADN SUPPRIMÉ EN v276 ===== */
+try { localStorage.removeItem("teha_v206_adn_state"); } catch (e) {}
 
-  function loadAdn() {
-    try {
-      const raw = localStorage.getItem(LS_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        return Object.assign({}, DEFAULT_ADN, parsed, {
-          identite: Object.assign({}, DEFAULT_ADN.identite, parsed.identite || {}),
-          techniques: Object.assign({}, DEFAULT_ADN.techniques, parsed.techniques || {}),
-          params: Object.assign({}, DEFAULT_ADN.params, parsed.params || {})
-        });
-      }
-    } catch (e) {}
-    return JSON.parse(JSON.stringify(DEFAULT_ADN));
+/* ===== v273 · LE BÂTIMENT TEHA™ (5 CARTES + TICKET EXPERT PRÉ-ENCODÉ) ===== */
+window.v273CardState = window.v273CardState || { activeCard: "costs" };
+
+window.v273SetBuildingCard = function (cardId) {
+  window.v273CardState.activeCard = cardId;
+  if (typeof renderCockpit === "function") renderCockpit();
+};
+
+window.v273OpenExpertTicketModal = function (cardId) {
+  const modal = document.getElementById("infoModal");
+  const card = document.getElementById("modalCardContent");
+  if (!modal || !card) return;
+  const map = {
+    costs: { label: "Carte Coûts", code: "TEHA-COU-EXP-01", expert: "Conseiller Patrimonial / Financier", scope: "5 postes de coûts annuels & quotidiens" },
+    brique: { label: "Carte Brique", code: "TEHA-BRQ-EXP-02", expert: "Expert Enveloppe & Stabilité", scope: "6 trajectoires Brique (toiture, façades, châssis, étanchéité)" },
+    technique: { label: "Carte Technique", code: "TEHA-TEC-EXP-03", expert: "Ingénieur Systèmes & CVC", scope: "6 trajectoires techniques (PAC, ventilation, LED, solaire, RGIE)" },
+    facture: { label: "Carte Facture", code: "TEHA-FAC-EXP-04", expert: "Auditeur Énergie & Contrats", scope: "5 postes facture (profil kVA, tarifs, pointes, sous-comptage)" },
+    peb: { label: "Carte PEB", code: "TEHA-PEB-EXP-05", expert: "Certificateur PEB agréé", scope: "7 paliers certificat PEB & échéances légales" }
+  };
+  const info = map[cardId] || map.costs;
+  card.className = "modal-card";
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid rgba(244,213,141,0.28); padding-bottom:10px; margin-bottom:12px;">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#f4d58d; letter-spacing:0.14em;">${info.code} · TICKET PRÉ-ENCODÉ</div>
+        <h3 style="margin:3px 0 0 0; font-size:16px; color:#f8fafc;">Ticket Expert — ${info.label}</h3>
+      </div>
+      <button type="button" class="cockpit-lux-btn" onclick="closeModal()">✕ Fermer</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; font-size:11.5px; color:#e2e8f0; line-height:1.5;">
+      <div style="padding:10px 12px; border-radius:9px; background:#050b16; border:1px solid rgba(244,213,141,0.3);">
+        <div><strong style="color:#f4d58d;">Bâtiment :</strong> Bâtiment TEHA™ de Tom (<span style="color:#f87171;">Bâtiment Brasier</span>)</div>
+        <div><strong style="color:#f4d58d;">Carte active :</strong> ${info.label} — ${info.scope}</div>
+        <div><strong style="color:#f4d58d;">Interlocuteur ciblé :</strong> ${info.expert}</div>
+      </div>
+      <div style="padding:10px 12px; border-radius:9px; background:#050b16; border:1px solid rgba(56,189,248,0.28); font-size:10.5px; color:#cbd5e1;">
+        Ce ticket pré-encodé transmet automatiquement votre position actuelle, les besoins détectés et vos pièces à préparer afin d’obtenir une réponse qualifiée sans perte de temps.
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+        <button type="button" class="cockpit-lux-btn" onclick="v274OpenDossierSelectorModal('${cardId}')">← Tous les dossiers</button>
+        <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal(); if(typeof v118OpenPanel==='function'){v118OpenPanel('connexion');}">Ouvrir Panneau 4 (Lecture du marché) →</button>
+      </div>
+    </div>
+  `;
+  modal.classList.add("is-open");
+};
+
+
+/* ===== v274 · SÉLECTEUR DE 6 DOSSIERS & EXPORT OUTLOOK ===== */
+window.v274Dossiers = {
+  ticket: {
+    id: "ticket",
+    badge: "TECHNIQUE",
+    code: "TEHA-TIC-01",
+    title: "Ticket expert pré-encodé",
+    target: "Expert Brique, Ingénieur CVC, Auditeur Énergie ou Certificateur PEB",
+    completion: "5 / 5 cartes",
+    color: "#f4d58d",
+    desc: "Fiche courte orientée technique pour obtenir un devis ou un avis qualifié sans perte de temps (position actuelle + pièces jointes).",
+    cards: ["Carte active prioritaire", "Coûts", "Brique", "Technique", "Facture", "PEB"],
+    subject: "TEHA™ — Ticket expert pré-encodé | Bâtiment de Tom",
+    body: "Bonjour,\n\nVeuillez trouver ci-dessous le ticket expert pré-encodé généré depuis le Cockpit Immobilier TEHA™ :\n\n- Bâtiment : Bâtiment TEHA™ de Tom (Statut : Bâtiment Brasier)\n- Position : 5 cartes modélisées (Coûts, Brique, Technique, Facture, PEB)\n- Besoin : Analyse ciblée, validation technique et estimation chiffrée\n\nMerci de votre retour.\nCordialement,"
+  },
+  banque: {
+    id: "banque",
+    badge: "FINANCEMENT",
+    code: "TEHA-BNQ-02",
+    title: "Dossier Banque",
+    target: "Banquier / Comité de crédit",
+    completion: "5 / 5 cartes",
+    color: "#38bdf8",
+    desc: "Synthèse avant/après (coûts actuels, travaux chiffrés, économies d’exploitation, saut PEB) pour négocier l’enveloppe travaux et le taux.",
+    cards: ["Carte Coûts", "Carte Brique", "Carte Technique", "Carte Facture", "Carte PEB"],
+    subject: "TEHA™ — Dossier Banque (Avant / Après Travaux) | Bâtiment de Tom",
+    body: "Bonjour,\n\nDans le cadre de la demande de financement / revalorisation, voici la synthèse du Dossier Banque généré via TEHA™ :\n\n- Bâtiment : Bâtiment TEHA™ de Tom (Actuel : Bâtiment Brasier -> Cible : Classe A)\n- Carte Coûts : Flux annuels & quotidiens identifiés\n- Carte Brique & Technique : Travaux structurés (interdépendances anticipées)\n- Carte Facture : Potentiel d’économie d’exploitation & ajustement kVA\n- Carte PEB : Trajectoire de saut énergétique et sécurisation de la valeur\n\nJe reste à votre disposition pour en échanger.\nCordialement,"
+  },
+  vendeur: {
+    id: "vendeur",
+    badge: "VENTE",
+    code: "TEHA-VND-03",
+    title: "Dossier Vendeur",
+    target: "Acheteurs qualifiés / Coach immobilier",
+    completion: "5 / 5 cartes",
+    color: "#a78bfa",
+    desc: "Présentation transparente et valorisante du bien : position actuelle, potentiel vers la Classe A et justification du prix demandé.",
+    cards: ["Carte Coûts", "Carte Brique", "Carte Technique", "Carte Facture", "Carte PEB"],
+    subject: "TEHA™ — Dossier de Transparence Vendeur | Bâtiment de Tom",
+    body: "Bonjour,\n\nVoici le Dossier Vendeur TEHA™ présentant de manière transparente la position actuelle et le potentiel de valorisation du bien :\n\n- Bâtiment : Bâtiment TEHA™ de Tom (Statut : Bâtiment Brasier)\n- Synthèse des 5 cartes : Coûts, Brique, Technique, Facture, PEB\n- Potentiel : Plan clair vers la Classe A sans mauvaise surprise cachée\n\nBien à vous,"
+  },
+  acheteur: {
+    id: "acheteur",
+    badge: "ACQUISITION",
+    code: "TEHA-ACH-04",
+    title: "Dossier Acheteur",
+    target: "Acquéreur / Conseiller patrimonial",
+    completion: "5 / 5 cartes",
+    color: "#34d399",
+    desc: "Lecture claire des risques, des coûts réels et des interdépendances à anticiper (ventilation, kVA) avant de déposer une offre.",
+    cards: ["Carte Coûts", "Carte Brique", "Carte Technique", "Carte Facture", "Carte PEB"],
+    subject: "TEHA™ — Dossier d’Analyse Acheteur | Bâtiment de Tom",
+    body: "Bonjour,\n\nCi-joint la synthèse du Dossier Acheteur TEHA™ avant remise d’offre :\n\n- Bâtiment : Bâtiment TEHA™ de Tom (Statut : Bâtiment Brasier)\n- Coûts réels et angles morts chiffrés sur les 5 cartes\n- Points de vigilance : interdépendances Brique x Technique x Facture x PEB\n\nCordialement,"
+  },
+  exploitation: {
+    id: "exploitation",
+    badge: "PILOTAGE",
+    code: "TEHA-EXP-05",
+    title: "Dossier d’Exploitation",
+    target: "Propriétaire / Gestionnaire technique",
+    completion: "4 / 5 cartes",
+    color: "#fbbf24",
+    desc: "Feuille de route annuelle de pilotage : suivi des dérives de facture, entretien préventif et échéances réglementaires.",
+    cards: ["Carte Coûts", "Carte Technique", "Carte Facture", "Carte PEB"],
+    subject: "TEHA™ — Dossier d’Exploitation & Pilotage | Bâtiment de Tom",
+    body: "Bonjour,\n\nVoici la feuille de route annuelle issue du Dossier d’Exploitation TEHA™ :\n\n- Suivi des charges et dérives de facture (profil kVA, sous-comptage)\n- Plan d’entretien préventif des systèmes techniques\n- Surveillance des échéances et jalons réglementaires PEB\n\nCordialement,"
+  },
+  peb: {
+    id: "peb",
+    badge: "CERTIFICAT",
+    code: "TEHA-PEB-06",
+    title: "Dossier Certificat PEB",
+    target: "Certificateur PEB agréé",
+    completion: "5 / 5 cartes",
+    color: "#f87171",
+    desc: "Check-list et compilation des preuves techniques, photos et factures prêtes avant le passage du certificateur (évite les valeurs par défaut pénalisantes).",
+    cards: ["Carte Brique", "Carte Technique", "Carte Facture", "Carte PEB"],
+    subject: "TEHA™ — Dossier Préparatoire Certificat PEB | Bâtiment de Tom",
+    body: "Bonjour,\n\nEn préparation de votre visite pour le certificat PEB, voici le Dossier Certificat PEB TEHA™ :\n\n- Bâtiment : Bâtiment TEHA™ de Tom\n- Compilation des preuves : isolation/enveloppe (Brique), systèmes (Technique), factures énergie (Facture)\n- Objectif : Éviter les valeurs par défaut pénalisantes et refléter la performance réelle\n\nMerci de confirmer votre créneau de visite.\nCordialement,"
   }
+};
 
-  window.v206AdnState = window.v206AdnState || loadAdn();
-  function saveAdn() {
-    try { localStorage.setItem(LS_KEY, JSON.stringify(window.v206AdnState)); } catch (e) {}
-  }
-
-  window.v206ComputeAdn = function () {
-    const st = window.v206AdnState;
-    const hT = st.walls.reduce((s, w) => s + (Number(w.u) || 0) * (Number(w.surface) || 0) * (Number(w.b) || 0), 0);
-    const vol = Math.max(20, Number(st.identite.volume) || 486);
-    const hV = 0.34 * vol * (Number(st.params.tauxAir) || 0.6);
-    const H = hT + hV; // W/K
-    const dj = Math.max(100, Number(st.params.dj) || 2396);
-    const eta = Math.max(0.3, Math.min(4.5, Number(st.params.etaInstal) || 0.85));
-    const prix = Math.max(0.01, Number(st.params.prixKwh) || 0.12);
-    const kwhAn = Math.round((H * dj * 24) / (1000 * eta));
-    const euroAn = Math.round(kwhAn * prix);
-    const deltaT = Math.max(5, (Number(st.params.tInt) || 20) - (Number(st.params.tExtBase) || -8));
-    const pKw = Math.round(((H * deltaT) / 1000) * 1.15 * 10) / 10;
-    return { hT: Math.round(hT), hV: Math.round(hV), H: Math.round(H), kwhAn, euroAn, pKw };
-  };
-
-  window.v206SetMainTab = function (tab) {
-    window.v206AdnState.activeTab = tab;
-    saveAdn();
-    if (typeof renderCockpit === "function") renderCockpit();
-  };
-  window.v206SetSubTab = function (sub) {
-    window.v206AdnState.adnSub = sub;
-    saveAdn();
-    if (typeof renderCockpit === "function") renderCockpit();
-  };
-  window.v206UpdateWall = function (idx, field, val) {
-    if (!window.v206AdnState.walls[idx]) return;
-    window.v206AdnState.walls[idx][field] = Number(val) || 0;
-    saveAdn();
-    if (typeof renderCockpit === "function") renderCockpit();
-  };
-  window.v206UpdateField = function (group, key, val, isNum) {
-    window.v206AdnState[group][key] = isNum ? (Number(val) || 0) : val;
-    saveAdn();
-    if (typeof renderCockpit === "function") renderCockpit();
-  };
-  window.v206ToggleDoc = function (idx) {
-    const d = window.v206AdnState.docs[idx];
-    if (!d) return;
-    d.status = d.status === "Prêt" ? "À joindre" : "Prêt";
-    saveAdn();
-    if (typeof renderCockpit === "function") renderCockpit();
-  };
-  window.v206AddDoc = function () {
-    const inp = document.getElementById("v206NewDocInput");
-    const name = inp ? inp.value.trim() : "";
-    if (!name) return;
-    window.v206AdnState.docs.push({ name, status: "Prêt" });
-    saveAdn();
-    if (typeof renderCockpit === "function") renderCockpit();
-  };
-  window.v206GenerateTicket = function () {
-    const st = window.v206AdnState;
-    const c = window.v206ComputeAdn();
-    const roomSel = document.getElementById("v206TicketRoom");
-    const qEl = document.getElementById("v206TicketQuestion");
-    const room = roomSel ? roomSel.value : st.ticketRoom;
-    const q = qEl ? qEl.value.trim() : "";
-    st.ticketRoom = room;
-    st.ticketQuestion = q;
-    st.ticketsSent += 1;
-    st.hoursSaved += 1.5; // ~1h30 économisée par dossier structuré envoyé
-    saveAdn();
-
-    const brief = [
-      `TICKET EXPERT PRÉREMPLI · TEHA™`,
-      `Salle : ${room}`,
-      `Bâtiment : ${st.identite.nom} (${st.identite.surface} m², ${st.identite.volume} m³, année ${st.identite.annee})`,
-      `Enveloppe : H=${c.H} W/K (Transmission ${c.hT} + Ventilation ${c.hV})`,
-      `Estimation chauffage : ${c.kwhAn} kWh/an (${c.euroAn} €/an à ${st.params.prixKwh} €/kWh) · Puissance base : ${c.pKw} kW`,
-      `Techniques : Chauffage [${st.techniques.chauffage}] | ECS [${st.techniques.ecs}] | Ventilation [${st.techniques.ventilation}]`,
-      `Question : ${q || "(À préciser)"}`
-    ].join("\n");
-
-    const card = document.getElementById("modalCardContent");
-    if (card) {
-      card.className = "modal-card modal-card--lg";
-      card.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:10.5px; color:#f4d58d; letter-spacing:0.12em;">TICKET EXPERT PRÉREMPLI · PRÊT À ENVOYER</span>
-          <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal()">✕ Fermer</button>
-        </div>
-        <div style="margin-top:8px; padding:10px 12px; border-radius:8px; background:#020611; border:1px solid rgba(56,189,248,0.4); font-family:'JetBrains Mono',monospace; font-size:10px; color:#e0f2fe; white-space:pre-wrap; line-height:1.5;">${brief}</div>
-        <div style="margin-top:8px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <span style="font-size:9.5px; color:#bef264;">Temps estimé économisé cumulé : <strong>${st.hoursSaved.toFixed(1)} h</strong> (${st.ticketsSent} ticket${st.ticketsSent>1?'s':''})</span>
-          <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="navigator.clipboard && navigator.clipboard.writeText(\`${brief.replace(/`/g, '')}\`); this.textContent='✓ Copié !';">Copier le brief</button>
-        </div>
-      `;
-      const ov = document.getElementById("modalOverlay");
-      if (ov) ov.classList.add("is-open");
-    }
-    if (typeof renderCockpit === "function") renderCockpit();
-  };
-
-  window.v206BuildAdnHtml = function () {
-    const st = window.v206AdnState;
-    const c = window.v206ComputeAdn();
-    const f = (n) => (typeof fmt === "function" ? fmt(n) : String(n));
-
-    let body = "";
-    if (st.adnSub === "enveloppe") {
-      body = `
-        <div class="v206-box">
-          <div class="v206-grid-3">
-            <label class="v206-field">Surface (m²)<input type="number" value="${st.identite.surface}" onchange="v206UpdateField('identite','surface',this.value,true)" /></label>
-            <label class="v206-field">Volume (m³)<input type="number" value="${st.identite.volume}" onchange="v206UpdateField('identite','volume',this.value,true)" /></label>
-            <label class="v206-field">Année<input type="number" value="${st.identite.annee}" onchange="v206UpdateField('identite','annee',this.value,true)" /></label>
-          </div>
-          <div style="font-size:7.6px; color:#94a3b8; display:grid; grid-template-columns:1.15fr 0.7fr 0.95fr 0.7fr; gap:5px; padding:0 6px; text-transform:uppercase;">
-            <span>Paroi</span><span>m²</span><span>Voisinage (bᵢ)</span><span>U (W/m²K)</span>
-          </div>
-          ${st.walls.map((w, i) => `
-            <div class="v206-wall-row">
-              <strong style="color:#e2e8f0;">${w.name}</strong>
-              <input type="number" step="1" value="${w.surface}" onchange="v206UpdateWall(${i},'surface',this.value)" />
-              <select onchange="v206UpdateWall(${i},'b',this.value)">
-                <option value="1" ${Number(w.b)===1?'selected':''}>Extérieur (1,0)</option>
-                <option value="0.5" ${Number(w.b)===0.5?'selected':''}>Non chauffé (0,5)</option>
-                <option value="0" ${Number(w.b)===0?'selected':''}>Mitoyen (0,0)</option>
-              </select>
-              <input type="number" step="0.05" value="${w.u}" onchange="v206UpdateWall(${i},'u',this.value)" />
+window.v274OpenDossierSelectorModal = function (cardId) {
+  const modal = document.getElementById("infoModal");
+  const card = document.getElementById("modalCardContent");
+  if (!modal || !card) return;
+  const activeCard = cardId || "costs";
+  const items = Object.values(window.v274Dossiers);
+  card.className = "modal-card";
+  card.style.maxWidth = "760px";
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:10px; border-bottom:1px solid rgba(244,213,141,0.28); padding-bottom:10px; margin-bottom:12px;">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#f4d58d; letter-spacing:0.14em;">BÂTIMENT TEHA™ · 5 CARTES → LIVRABLES PRÊTS</div>
+        <h3 style="margin:3px 0 0 0; font-size:16px; color:#f8fafc;">Générer un dossier ou un ticket</h3>
+        <div style="font-size:10.5px; color:#94a3b8; margin-top:2px;">Sélectionnez le livrable à préparer — chaque dossier inclut un export direct prêt pour <strong>Outlook</strong>.</div>
+      </div>
+      <button type="button" class="cockpit-lux-btn" onclick="closeModal()">✕ Fermer</button>
+    </div>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:10px;">
+      ${items.map(d => `
+        <div onclick="${d.id === 'ticket' ? `v273OpenExpertTicketModal('${activeCard}')` : `v274OpenDossierDetail('${d.id}', '${activeCard}')`}" style="cursor:pointer; display:flex; flex-direction:column; justify-content:space-between; gap:8px; padding:12px; border-radius:10px; background:#050b16; border:1px solid rgba(148,163,184,0.28); transition:border-color 0.15s ease;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px;">
+              <span style="font-family:'JetBrains Mono',monospace; font-size:8.5px; font-weight:800; letter-spacing:0.1em; color:${d.color}; padding:2px 6px; border-radius:999px; border:1px solid ${d.color}55; background:${d.color}18;">${d.badge}</span>
+              <span style="font-size:8.5px; color:#34d399; font-family:'JetBrains Mono',monospace;">✓ ${d.completion}</span>
             </div>
-          `).join("")}
-        </div>
-      `;
-    } else if (st.adnSub === "techniques") {
-      body = `
-        <div class="v206-box">
-          <label class="v206-field">Chauffage<input type="text" value="${st.techniques.chauffage}" onchange="v206UpdateField('techniques','chauffage',this.value,false)" /></label>
-          <label class="v206-field">Eau chaude sanitaire (ECS)<input type="text" value="${st.techniques.ecs}" onchange="v206UpdateField('techniques','ecs',this.value,false)" /></label>
-          <label class="v206-field">Ventilation<input type="text" value="${st.techniques.ventilation}" onchange="v206UpdateField('techniques','ventilation',this.value,false)" /></label>
-          <label class="v206-field">Électricité<input type="text" value="${st.techniques.electricite}" onchange="v206UpdateField('techniques','electricite',this.value,false)" /></label>
-          <label class="v206-field">Solaire / PV<input type="text" value="${st.techniques.solaire}" onchange="v206UpdateField('techniques','solaire',this.value,false)" /></label>
-        </div>
-      `;
-    } else if (st.adnSub === "docs") {
-      body = `
-        <div class="v206-box">
-          ${st.docs.map((d, i) => `
-            <div style="display:flex; justify-content:space-between; align-items:center; padding:4px 7px; border-radius:6px; background:rgba(15,23,42,0.55); font-size:8.6px;">
-              <span style="color:#e2e8f0;">${d.name}</span>
-              <button type="button" onclick="v206ToggleDoc(${i})" style="padding:2px 7px; border-radius:999px; font-family:'JetBrains Mono',monospace; font-size:7.6px; cursor:pointer; border:1px solid ${d.status==='Prêt'?'#84cc16':'#64748b'}; background:${d.status==='Prêt'?'rgba(132,204,22,0.2)':'rgba(15,23,42,0.9)'}; color:${d.status==='Prêt'?'#bef264':'#cbd5e1'};">${d.status}</button>
-            </div>
-          `).join("")}
-          <div style="display:flex; gap:5px; margin-top:2px;">
-            <input id="v206NewDocInput" type="text" placeholder="Ajouter photo / fiche technique..." style="flex:1; padding:4px 7px; border-radius:6px; background:#020611; border:1px solid rgba(147,197,253,0.28); color:#f8fafc; font-size:8.6px;" />
-            <button type="button" onclick="v206AddDoc()" style="padding:4px 10px; border-radius:6px; background:rgba(14,116,144,0.45); border:1px solid rgba(56,189,248,0.65); color:#e0f2fe; font-size:8.4px; font-weight:700; cursor:pointer;">+ Ajouter</button>
+            <div style="font-size:12.5px; font-weight:700; color:#f8fafc;">${d.title}</div>
+            <div style="font-size:9.8px; color:#cbd5e1; line-height:1.4; margin-top:4px;">${d.desc}</div>
           </div>
-          <div style="font-size:7.8px; color:#94a3b8;">Mode prototype local : les fiches et statuts sont sauvegardés dans votre navigateur.</div>
-        </div>
-      `;
-    } else {
-      body = `
-        <div class="v206-box">
-          <div class="v206-grid-3">
-            <label class="v206-field">Degrés-jours (DJ)<input type="number" value="${st.params.dj}" onchange="v206UpdateField('params','dj',this.value,true)" /></label>
-            <label class="v206-field">Prix kWh (€)<input type="number" step="0.01" value="${st.params.prixKwh}" onchange="v206UpdateField('params','prixKwh',this.value,true)" /></label>
-            <label class="v206-field">Rendement global<input type="number" step="0.05" value="${st.params.etaInstal}" onchange="v206UpdateField('params','etaInstal',this.value,true)" /></label>
-          </div>
-          <div class="v206-grid-3">
-            <label class="v206-field">T° intérieure (°C)<input type="number" value="${st.params.tInt}" onchange="v206UpdateField('params','tInt',this.value,true)" /></label>
-            <label class="v206-field">T° ext. base (°C)<input type="number" value="${st.params.tExtBase}" onchange="v206UpdateField('params','tExtBase',this.value,true)" /></label>
-            <label class="v206-field">Air (vol/h)<input type="number" step="0.1" value="${st.params.tauxAir}" onchange="v206UpdateField('params','tauxAir',this.value,true)" /></label>
-          </div>
-          <div style="font-size:7.7px; color:#94a3b8; line-height:1.35;">
-            Hypothèses affichées : H = ${c.hT} (transmission) + ${c.hV} (ventilation) = <strong>${c.H} W/K</strong>. Estimation d’aide à la décision — hors certificat PEB officiel et hors étude EN 12831 pièce par pièce.
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:7px; border-top:1px solid rgba(148,163,184,0.16); font-size:9px;">
+            <span style="color:#94a3b8;">${d.code}</span>
+            <span style="color:${d.color}; font-weight:600;">Ouvrir →</span>
           </div>
         </div>
-      `;
-    }
+      `).join("")}
+    </div>
+  `;
+  modal.classList.add("is-open");
+};
 
-    return `
-      <div class="v206-adn-wrap">
-        <div class="v206-kpis">
-          <div class="v206-kpi">
-            <div class="v206-kpi-l">Chauffage estimé</div>
-            <div class="v206-kpi-v" style="color:#fda4af;">${f(c.euroAn)} €/an</div>
-            <div style="font-size:7.5px; color:#94a3b8; font-family:'JetBrains Mono',monospace;">${f(c.kwhAn)} kWh/an</div>
-          </div>
-          <div class="v206-kpi">
-            <div class="v206-kpi-l">Puissance chaudière</div>
-            <div class="v206-kpi-v" style="color:#fde047;">${c.pKw} kW</div>
-            <div style="font-size:7.5px; color:#94a3b8; font-family:'JetBrains Mono',monospace;">H = ${c.H} W/K</div>
-          </div>
-          <div class="v206-kpi">
-            <div class="v206-kpi-l">Temps économisé</div>
-            <div class="v206-kpi-v" style="color:#bef264;">${st.hoursSaved.toFixed(1)} h</div>
-            <div style="font-size:7.5px; color:#94a3b8; font-family:'JetBrains Mono',monospace;">${st.ticketsSent} ticket${st.ticketsSent>1?'s':''}</div>
-          </div>
-        </div>
-
-        <div class="v206-subtabs">
-          <button type="button" class="v206-subtab ${st.adnSub==='enveloppe'?'is-active':''}" onclick="v206SetSubTab('enveloppe')">Enveloppe</button>
-          <button type="button" class="v206-subtab ${st.adnSub==='techniques'?'is-active':''}" onclick="v206SetSubTab('techniques')">Techniques</button>
-          <button type="button" class="v206-subtab ${st.adnSub==='docs'?'is-active':''}" onclick="v206SetSubTab('docs')">Docs & Photos</button>
-          <button type="button" class="v206-subtab ${st.adnSub==='couts'?'is-active':''}" onclick="v206SetSubTab('couts')">Hypothèses</button>
-        </div>
-
-        ${body}
-
-        <div class="v206-box" style="gap:5px;">
-          <div class="v206-grid-2">
-            <select id="v206TicketRoom" style="padding:4px 6px; border-radius:6px; background:#020611; border:1px solid rgba(244,213,141,0.35); color:#fde68a; font-size:8.4px;">
-              <option value="Salle 1 — Experts Brique">Salle 1 — Experts Brique</option>
-              <option value="Salle 2 — Experts Énergie" selected>Salle 2 — Experts Énergie</option>
-              <option value="Salle 3 — Experts PEB">Salle 3 — Experts PEB</option>
-            </select>
-            <input id="v206TicketQuestion" type="text" value="${st.ticketQuestion}" placeholder="Votre question à l'expert..." style="padding:4px 6px; border-radius:6px; background:#020611; border:1px solid rgba(147,197,253,0.28); color:#f8fafc; font-size:8.4px;" />
-          </div>
-          <button type="button" class="v206-ticket-btn" onclick="v206GenerateTicket()">
-            Générer le Ticket Expert prérempli (avec l'ADN du bâtiment) →
-          </button>
+window.v274OpenDossierDetail = function (dossierId, cardId) {
+  const modal = document.getElementById("infoModal");
+  const card = document.getElementById("modalCardContent");
+  const d = window.v274Dossiers[dossierId];
+  if (!modal || !card || !d) return;
+  const mailtoUrl = "mailto:?subject=" + encodeURIComponent(d.subject) + "&body=" + encodeURIComponent(d.body);
+  card.className = "modal-card";
+  card.style.maxWidth = "640px";
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid rgba(244,213,141,0.28); padding-bottom:10px; margin-bottom:12px;">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:${d.color}; letter-spacing:0.14em;">${d.code} · ${d.badge}</div>
+        <h3 style="margin:3px 0 0 0; font-size:16px; color:#f8fafc;">${d.title}</h3>
+      </div>
+      <button type="button" class="cockpit-lux-btn" onclick="closeModal()">✕ Fermer</button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:10px; font-size:11px; color:#e2e8f0; line-height:1.5;">
+      <div style="padding:10px 12px; border-radius:9px; background:#050b16; border:1px solid rgba(244,213,141,0.28);">
+        <div><strong style="color:#f4d58d;">Bâtiment :</strong> Bâtiment TEHA™ de Tom (<span style="color:#f87171;">Bâtiment Brasier</span>)</div>
+        <div><strong style="color:#f4d58d;">Destinataire :</strong> ${d.target}</div>
+        <div><strong style="color:#f4d58d;">Cartes incluses :</strong> ${d.cards.join(" · ")}</div>
+      </div>
+      <div style="padding:10px 12px; border-radius:9px; background:#030812; border:1px solid rgba(56,189,248,0.28); font-size:10.5px; color:#cbd5e1; white-space:pre-line;">${d.body}</div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:4px;">
+        <button type="button" class="cockpit-lux-btn" onclick="v274OpenDossierSelectorModal('${cardId || "costs"}')">← Tous les dossiers</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="cockpit-lux-btn" id="v274CopyBtn" onclick="v274CopyDossier('${d.id}')">📋 Copier le texte</button>
+          <a href="${mailtoUrl}" class="cockpit-lux-btn cockpit-lux-btn--gold" style="text-decoration:none;">✉ Ouvrir dans Outlook</a>
         </div>
       </div>
-    `;
+    </div>
+  `;
+  modal.classList.add("is-open");
+};
+
+window.v274CopyDossier = function (dossierId) {
+  const d = window.v274Dossiers[dossierId];
+  if (!d) return;
+  const full = d.subject + "\n\n" + d.body;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(full).catch(() => {});
+  }
+  const btn = document.getElementById("v274CopyBtn");
+  if (btn) {
+    const prev = btn.textContent;
+    btn.textContent = "✓ Copié !";
+    setTimeout(() => { btn.textContent = prev; }, 1600);
+  }
+};
+
+
+/* ===== v276 · MODIFIER LA CARTE ACTIVE (REMPLACE L'ANCIENNE PAGE ADN) ===== */
+window.v276OpenModifyCardModal = function (cardId) {
+  const modal = document.getElementById("infoModal");
+  const card = document.getElementById("modalCardContent");
+  if (!modal || !card) return;
+  const labels = {
+    costs: "Carte Coûts",
+    brique: "Carte Brique",
+    technique: "Carte Technique",
+    facture: "Carte Facture",
+    peb: "Carte PEB"
   };
-})();
+  const label = labels[cardId] || "Carte Coûts";
+  card.className = "modal-card";
+  card.style.maxWidth = "520px";
+  card.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid rgba(244,213,141,0.28); padding-bottom:10px; margin-bottom:12px;">
+      <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#f4d58d; letter-spacing:0.14em;">BÂTIMENT TEHA™ · PARAMÉTRAGE</div>
+        <h3 style="margin:3px 0 0 0; font-size:16px; color:#f8fafc;">Modéliser / Modifier — ${label}</h3>
+      </div>
+      <button type="button" class="cockpit-lux-btn" onclick="closeModal()">✕ Fermer</button>
+    </div>
+    <div style="font-size:11.5px; color:#cbd5e1; line-height:1.5; display:flex; flex-direction:column; gap:10px;">
+      <p style="margin:0;">L’ancienne page ADN du bâtiment a été définitivement supprimée. Vous pouvez désormais ajuster vos données directement depuis les <strong style="color:#f4d58d;">5 Cartes</strong> du Bâtiment TEHA™ ou lancer le calculateur ci-dessous.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:4px;">
+        <button type="button" class="cockpit-lux-btn" onclick="closeModal()">Fermer</button>
+        <button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold" onclick="closeModal(); if(typeof openCalculatorForPanel==='function'){openCalculatorForPanel('home');}">Ouvrir le calculateur →</button>
+      </div>
+    </div>
+  `;
+  modal.classList.add("is-open");
+};

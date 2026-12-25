@@ -62,8 +62,8 @@
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
-      padding: 8px 18px 6px;
-      gap: 10px;
+      padding: 10px 18px 8px;
+      gap: 12px;
     }
     .teha-custom-wordmark {
       display: inline-flex;
@@ -78,12 +78,14 @@
       gap: 9px;
     }
     .maisonnette-badge {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1px solid rgba(244, 213, 141, 0.65);
-      box-shadow: 0 0 10px rgba(212, 175, 55, 0.35);
+      width: 38px;
+      height: 38px;
+      border-radius: 0;
+      object-fit: contain;
+      border: none;
+      flex-shrink: 0;
+      display: block;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.35));
     }
     .engraved-text {
       font-size: 11px; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase;
@@ -451,7 +453,7 @@
       padding: 4px 6px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease;
     }
     .cam-row-entry:hover { background: rgba(15, 23, 42, 0.5); border-color: rgba(244, 213, 141, 0.35); }
-    .cam-cavity-entry { width: 310px; height: 30px; border-radius: 6px; padding: 0 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; }
+    .cam-cavity-entry { width: 215px; height: 30px; border-radius: 6px; padding: 0 8px; display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-shrink: 0; }
 
     .vicam-horiz-card { padding: 10px 12px; border-radius: 10px; background: #030712; border: 1px solid rgba(212, 175, 55, 0.35); display: flex; flex-direction: column; gap: 7px; }
     .vicam-track-wrap { display: flex; align-items: center; gap: 10px; }
@@ -2073,7 +2075,7 @@
       font-family: inherit; font-size: 11px; cursor: pointer;
     }
     .v118-panel-nav {
-      display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px; width: 100%;
     }
     @media (max-width: 1180px) { .v118-panel-nav { grid-template-columns: repeat(4, 1fr); } }
@@ -5403,4 +5405,1382 @@ body.is-p5-subpage-focus .v121-panel-inner {
   background: rgba(4, 10, 22, 0.94);
   border: 1px solid rgba(244, 213, 141, 0.65);
   box-shadow: 0 18px 42px rgba(0, 0, 0, 0.85), 0 0 28px rgba(244, 213, 141, 0.14);
+}
+
+
+/* ===== V229 · PANNEAU 7 (STUDIO TEHA™) : MODE FOCUS ÉPURÉ & CAVITÉS NOIRES LUXE ===== */
+body.is-studio-panel-active .teha-inner-chassis.is-panel-only-mode #v119WelcomeBar,
+body.is-studio-panel-active .teha-inner-chassis.is-panel-only-mode #v121PanelHeader,
+body.is-studio-panel-active .teha-inner-chassis.is-panel-only-mode #v137AutoStrip,
+body.is-studio-panel-active .teha-inner-chassis.is-panel-only-mode #v118ProBar {
+  display: none !important;
+}
+.v229-black-cavity {
+  background: #000000;
+  border: 1px solid rgba(244,213,141,0.38);
+  border-radius: 12px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.95), inset 0 8px 24px rgba(0,0,0,0.95), 0 0 22px rgba(244,213,141,0.08);
+  position: relative;
+  overflow: hidden;
+}
+.v229-black-cavity--green {
+  border-color: rgba(52,211,153,0.42);
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.95), inset 0 8px 24px rgba(0,0,0,0.95), 0 0 22px rgba(52,211,153,0.09);
+}
+.v229-black-cavity::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 16%; right: 16%; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244,213,141,0.65), transparent);
+  pointer-events: none;
+}
+.v229-black-cavity--green::before {
+  background: linear-gradient(90deg, transparent, rgba(110,231,183,0.7), transparent);
+}
+
+
+/* ===== V230 · STUDIO TEHA™ : CAVITÉS ÉLECTRONIQUES LUMINEUSES & SÉPARATION NETTE ===== */
+.v230-elec-cavity {
+  background: radial-gradient(120% 90% at 50% 0%, rgba(15, 29, 58, 0.96) 0%, #030816 55%, #000000 100%);
+  border: 1px solid rgba(125, 211, 252, 0.45);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.92), inset 0 8px 26px rgba(0,0,0,0.88), 0 0 26px rgba(56, 189, 248, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+.v230-elec-cavity::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 10%; right: 10%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(125,211,252,0.85), rgba(244,213,141,0.9), rgba(125,211,252,0.85), transparent);
+  pointer-events: none;
+}
+.v230-gold-cavity {
+  background: radial-gradient(120% 90% at 50% 0%, rgba(30, 24, 10, 0.92) 0%, #070604 58%, #000000 100%);
+  border: 1px solid rgba(244, 213, 141, 0.55);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.92), inset 0 8px 26px rgba(0,0,0,0.88), 0 0 26px rgba(244, 213, 141, 0.13);
+  position: relative;
+  overflow: hidden;
+}
+.v230-emerald-cavity {
+  background: radial-gradient(120% 90% at 50% 0%, rgba(6, 44, 34, 0.92) 0%, #020c09 58%, #000000 100%);
+  border: 1px solid rgba(52, 211, 153, 0.55);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.92), inset 0 8px 26px rgba(0,0,0,0.88), 0 0 26px rgba(52, 211, 153, 0.13);
+  position: relative;
+  overflow: hidden;
+}
+.v230-section-divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 6px 0;
+}
+.v230-section-divider::before,
+.v230-section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244,213,141,0.55), transparent);
+}
+
+
+/* ===== V232 · STUDIO TEHA™ : AMBIANCE STUDIO DE LUXE & CAVITÉ VITRÉE BLEU QUADRILLÉ ===== */
+.v232-studio-shell {
+  padding: 20px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: #f8fafc;
+  background:
+    radial-gradient(75% 40% at 50% 0%, rgba(56,189,248,0.11) 0%, rgba(244,213,141,0.04) 42%, transparent 72%),
+    radial-gradient(50% 45% at 15% 55%, rgba(244,213,141,0.05) 0%, transparent 70%),
+    radial-gradient(50% 45% at 85% 55%, rgba(52,211,153,0.05) 0%, transparent 70%),
+    linear-gradient(180deg, #030712 0%, #010308 55%, #000000 100%);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), inset 0 0 60px rgba(0,0,0,0.92);
+}
+
+.v232-glass-grid-cavity {
+  position: relative;
+  border-radius: 16px;
+  padding: 26px 28px;
+  text-align: center;
+  background-color: #040d1d;
+  background-image:
+    linear-gradient(180deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.01) 36%, transparent 37%),
+    radial-gradient(85% 80% at 50% 46%, rgba(56,189,248,0.24) 0%, rgba(14,70,115,0.14) 50%, rgba(2,6,15,0.97) 100%),
+    linear-gradient(rgba(100,175,235,0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100,175,235,0.14) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px, 22px 22px;
+  border: 1px solid rgba(125,211,252,0.52);
+  box-shadow:
+    inset 0 2px 0 rgba(255,255,255,0.16),
+    inset 0 0 32px rgba(56,189,248,0.14),
+    inset 0 -10px 26px rgba(0,0,0,0.88),
+    0 14px 36px rgba(0,0,0,0.92),
+    0 0 28px rgba(56,189,248,0.16);
+  overflow: hidden;
+}
+.v232-glass-grid-cavity::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 8%; right: 8%; height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(125,211,252,0.95), rgba(255,255,255,0.9), rgba(244,213,141,0.95), rgba(125,211,252,0.95), transparent);
+  pointer-events: none;
+}
+
+.v232-deep-cavity {
+  position: relative;
+  border-radius: 16px;
+  padding: 16px;
+  background: #010308;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow:
+    inset 0 12px 30px rgba(0,0,0,0.98),
+    inset 0 2px 6px rgba(0,0,0,0.98),
+    inset 0 -1px 0 rgba(255,255,255,0.08),
+    0 1px 0 rgba(255,255,255,0.06);
+}
+.v232-deep-cavity--gold {
+  border-color: rgba(244,213,141,0.34);
+  box-shadow:
+    inset 0 12px 30px rgba(0,0,0,0.98),
+    inset 0 0 24px rgba(244,213,141,0.08),
+    0 0 22px rgba(244,213,141,0.09);
+}
+.v232-deep-cavity--emerald {
+  border-color: rgba(52,211,153,0.34);
+  box-shadow:
+    inset 0 12px 30px rgba(0,0,0,0.98),
+    inset 0 0 24px rgba(52,211,153,0.08),
+    0 0 22px rgba(52,211,153,0.09);
+}
+
+
+/* ===== V233 · STUDIO TEHA™ : 3 PROGRAMMES & PANNEAUX JOUR EN 4 CAVITÉS CARRÉES ===== */
+.v233-blue-cavity {
+  background: radial-gradient(120% 90% at 50% 0%, rgba(12, 42, 74, 0.94) 0%, #030b18 58%, #000000 100%);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(0,0,0,0.92), inset 0 8px 26px rgba(0,0,0,0.88), 0 0 26px rgba(56, 189, 248, 0.14);
+  position: relative;
+  overflow: hidden;
+}
+.v233-deep-cavity--blue {
+  border-color: rgba(56, 189, 248, 0.36);
+  box-shadow:
+    inset 0 12px 30px rgba(0,0,0,0.98),
+    inset 0 0 24px rgba(56, 189, 248, 0.08),
+    0 0 22px rgba(56, 189, 248, 0.09);
+}
+.v233-day-panel {
+  position: relative;
+  border-radius: 16px;
+  padding: 20px 18px 18px;
+  background: radial-gradient(90% 60% at 50% 0%, rgba(15, 23, 42, 0.7) 0%, #02050c 60%, #000000 100%);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: inset 0 10px 28px rgba(0,0,0,0.95), 0 12px 30px rgba(0,0,0,0.82);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.v233-day-header-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+.v233-day-header-line::before,
+.v233-day-header-line::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(244,213,141,0.58), transparent);
+}
+.v233-quad-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 1024px) {
+  .v233-quad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.v233-sq-cavity {
+  position: relative;
+  min-height: 222px;
+  border-radius: 14px;
+  padding: 16px 14px;
+  background: linear-gradient(180deg, #070d18 0%, #02040a 55%, #000000 100%);
+  border: 1px solid rgba(255,255,255,0.09);
+  box-shadow:
+    inset 0 12px 28px rgba(0,0,0,0.96),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 6px 18px rgba(0,0,0,0.75);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+}
+.v233-zoom-fab {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(244,213,141,0.62);
+  background: rgba(244,213,141,0.12);
+  color: #fde68a;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 14px rgba(244,213,141,0.2);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.v233-zoom-fab:hover {
+  transform: scale(1.1);
+  background: rgba(244,213,141,0.26);
+}
+
+
+/* ===== V234 · VRAIES CAVITÉS PROFONDES COCKPIT & PANNEAU D'AFFICHAGE ===== */
+.v234-cockpit-cavity {
+  position: relative;
+  border-radius: 14px;
+  padding: 16px 14px;
+  min-height: 230px;
+  background-color: #01040a;
+  background-image:
+    radial-gradient(95% 80% at 50% 45%, rgba(14, 30, 56, 0.42) 0%, rgba(2, 6, 15, 0.94) 64%, #000000 100%),
+    linear-gradient(rgba(100, 175, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 175, 235, 0.05) 1px, transparent 1px);
+  background-size: auto, 20px 20px, 20px 20px;
+  border-top: 2px solid #000000;
+  border-left: 2px solid #000000;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 14px 28px rgba(0, 0, 0, 0.98),
+    inset 6px 0 18px rgba(0, 0, 0, 0.94),
+    inset -1px -1px 0 rgba(125, 211, 252, 0.10),
+    0 1px 0 rgba(255, 255, 255, 0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  overflow: hidden;
+}
+.v234-cockpit-cavity::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  pointer-events: none;
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.92);
+}
+.v234-zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 213, 141, 0.65);
+  background: linear-gradient(180deg, rgba(244, 213, 141, 0.2) 0%, rgba(244, 213, 141, 0.08) 100%);
+  color: #fde68a;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 8.4px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.v234-zoom-pill:hover {
+  transform: scale(1.06);
+  background: rgba(244, 213, 141, 0.3);
+  border-color: #fde68a;
+}
+.v234-zoom-pill--green {
+  border-color: rgba(52, 211, 153, 0.68);
+  background: linear-gradient(180deg, rgba(52, 211, 153, 0.2) 0%, rgba(52, 211, 153, 0.08) 100%);
+  color: #6ee7b7;
+}
+.v234-zoom-pill--green:hover {
+  background: rgba(52, 211, 153, 0.3);
+  border-color: #6ee7b7;
+}
+.v234-food-day-btn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 11px;
+  text-align: left;
+  background: #02060e;
+  border-top: 1.5px solid #000000;
+  border-left: 1.5px solid #000000;
+  border-right: 1px solid rgba(148, 163, 184, 0.22);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow: inset 0 6px 16px rgba(0, 0, 0, 0.92), 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.16s ease;
+}
+.v234-food-day-btn:hover {
+  border-right-color: rgba(110, 231, 183, 0.55);
+  border-bottom-color: rgba(110, 231, 183, 0.55);
+}
+.v234-screw {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #64748b 0%, #1e293b 65%, #020617 100%);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+.v234-zoom-sq {
+  aspect-ratio: 1 / 1;
+  min-height: 186px;
+  border-radius: 14px;
+  padding: 16px;
+  background-color: #01040a;
+  background-image:
+    radial-gradient(95% 80% at 50% 42%, rgba(16, 32, 60, 0.45) 0%, rgba(2, 6, 15, 0.94) 68%, #000000 100%),
+    linear-gradient(rgba(100, 175, 235, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(100, 175, 235, 0.05) 1px, transparent 1px);
+  background-size: auto, 18px 18px, 18px 18px;
+  border-top: 2px solid #000000;
+  border-left: 2px solid #000000;
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 12px 24px rgba(0, 0, 0, 0.96), 0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+@media (max-width: 780px) {
+  .v234-zoom-sq { aspect-ratio: auto; min-height: 140px; }
+}
+
+
+/* ===== V235 · ÉCLAIRAGE INDIRECT & DIRECT TRÈS LUXE DES CAVITÉS STUDIO TEHA™ ===== */
+.v232-studio-shell {
+  background:
+    radial-gradient(85% 45% at 50% 0%, rgba(56, 189, 248, 0.16) 0%, rgba(226, 232, 240, 0.05) 42%, transparent 74%),
+    radial-gradient(55% 45% at 15% 55%, rgba(244, 213, 141, 0.06) 0%, transparent 70%),
+    radial-gradient(55% 45% at 85% 55%, rgba(52, 211, 153, 0.07) 0%, transparent 70%),
+    linear-gradient(180deg, #0b1324 0%, #070d19 52%, #050a14 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 48px rgba(14, 30, 56, 0.45);
+}
+
+.v232-deep-cavity {
+  padding: 9px;
+  background: linear-gradient(180deg, #0d1628 0%, #070d19 100%);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 8px 20px rgba(0, 0, 0, 0.55),
+    0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.v232-deep-cavity--gold {
+  border-color: rgba(244, 213, 141, 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 248, 220, 0.14),
+    inset 0 0 26px rgba(244, 213, 141, 0.08),
+    0 0 22px rgba(244, 213, 141, 0.08);
+}
+.v232-deep-cavity--emerald {
+  border-color: rgba(52, 211, 153, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(167, 243, 208, 0.14),
+    inset 0 0 26px rgba(52, 211, 153, 0.09),
+    0 0 22px rgba(52, 211, 153, 0.09);
+}
+.v233-deep-cavity--blue {
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(186, 230, 253, 0.14),
+    inset 0 0 26px rgba(56, 189, 248, 0.09),
+    0 0 22px rgba(56, 189, 248, 0.09);
+}
+
+.v233-day-panel {
+  background:
+    radial-gradient(95% 70% at 50% 0%, rgba(30, 52, 88, 0.72) 0%, #0d1628 52%, #080f1d 100%);
+  border: 1px solid rgba(148, 163, 184, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 10px 28px rgba(0, 0, 0, 0.42),
+    0 12px 28px rgba(0, 0, 0, 0.52);
+}
+
+.v234-cockpit-cavity {
+  background-color: #0b1528;
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.01) 34%, transparent 35%),
+    radial-gradient(100% 85% at 50% 24%, rgba(56, 189, 248, 0.16) 0%, rgba(20, 42, 76, 0.42) 52%, #091223 100%),
+    linear-gradient(rgba(125, 211, 252, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.07) 1px, transparent 1px);
+  background-size: auto, auto, 22px 22px, 22px 22px;
+  border: 1px solid rgba(148, 163, 184, 0.30);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 28px rgba(56, 189, 248, 0.10),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.45),
+    0 8px 20px rgba(0, 0, 0, 0.45);
+}
+.v234-cockpit-cavity::before {
+  box-shadow: inset 0 0 18px rgba(125, 211, 252, 0.08);
+}
+
+.v235-title-inset-cavity {
+  border-radius: 10px;
+  padding: 10px 10px;
+  background:
+    radial-gradient(100% 90% at 50% 0%, rgba(255, 255, 255, 0.07) 0%, rgba(4, 12, 26, 0.88) 70%);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow:
+    inset 0 4px 14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.v235-calc-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(125, 211, 252, 0.65);
+  color: #bae6fd;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.v235-calc-pill:hover {
+  transform: scale(1.05);
+  background: rgba(56, 189, 248, 0.26);
+}
+
+
+/* ===== V237 · ÉCLAIRAGE LED INDIRECT UNIFORME SUR LES 4 CÔTÉS INTÉRIEURS (SANS OMBRES BIZARRES) ===== */
+.v234-cockpit-cavity {
+  background-color: #061124;
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.06) 1px, transparent 1px);
+  background-size: 22px 22px;
+  border: 1px solid rgba(125, 211, 252, 0.34);
+  box-shadow:
+    inset 0 0 0 1px rgba(186, 230, 253, 0.16),
+    inset 0 0 16px rgba(125, 211, 252, 0.22),
+    inset 0 0 38px rgba(56, 189, 248, 0.14);
+}
+.v234-cockpit-cavity::before,
+.v234-cockpit-cavity::after {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* ===== V238 · VERSION DÉFINITIVE : CHÂSSIS LUXE NOIR/BLEU FONCÉ + VRAIES CAVITÉS + ÉCRAN DIGITAL BLEU LUMINEUX UNIFORME ===== */
+.v232-studio-shell {
+  background:
+    radial-gradient(75% 40% at 50% 0%, rgba(56, 189, 248, 0.08) 0%, transparent 70%),
+    linear-gradient(180deg, #040914 0%, #02050c 55%, #010205 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 40px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Châssis luxe noir / bleu très foncé autour des panneaux de la semaine (Pilot & Coffee™) */
+.v233-day-panel {
+  background:
+    linear-gradient(180deg, #071020 0%, #030712 48%, #010308 100%) !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.10) !important;
+  border-right: 1px solid rgba(0, 0, 0, 0.95) !important;
+  border-bottom: 2px solid #000000 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -10px 24px rgba(0, 0, 0, 0.9),
+    0 14px 32px rgba(0, 0, 0, 0.92) !important;
+}
+
+/* Châssis profond luxe des blocs globaux (Pilot & Coffee, Pilot & Food, Guides, 4 semaines) */
+.v232-deep-cavity {
+  background: linear-gradient(180deg, #060d1b 0%, #02050c 100%) !important;
+  border-top: 1.5px solid #000000 !important;
+  border-left: 1.5px solid #000000 !important;
+  border-right: 1px solid rgba(148, 163, 184, 0.18) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.22) !important;
+  box-shadow:
+    inset 0 10px 24px rgba(0, 0, 0, 0.95),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 10px 26px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Vraie cavité creusée abritant l'écran digital bleu lumineux uniforme (sans ombres diagonales bizarres) */
+.v234-cockpit-cavity {
+  background-color: #061329 !important;
+  background-image:
+    linear-gradient(rgba(125, 211, 252, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125, 211, 252, 0.075) 1px, transparent 1px) !important;
+  background-size: 22px 22px !important;
+  border-top: 3px solid #000000 !important;
+  border-left: 3px solid #000000 !important;
+  border-right: 1px solid rgba(148, 163, 184, 0.28) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.34) !important;
+  box-shadow:
+    /* Profondeur de cavité creusée dans le châssis noir/bleu foncé */
+    inset 0 10px 22px rgba(0, 0, 0, 0.92),
+    inset 6px 0 16px rgba(0, 0, 0, 0.82),
+    /* Éclairage LED indirect bleu uniforme sur toute la circonférence intérieure */
+    inset 0 0 0 1px rgba(125, 211, 252, 0.22),
+    inset 0 0 22px rgba(56, 189, 248, 0.24),
+    /* Rebord inférieur/droit attrapant la lumière du châssis */
+    0 1px 0 rgba(255, 255, 255, 0.09) !important;
+}
+.v234-cockpit-cavity::before,
+.v234-cockpit-cavity::after {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* ===== V243 · PANNEAU 5 : ÉTAGE 1 (HAUTEUR UNIFORME + 1 LIGNE) & ÉTAGE 2 (GRILLE 3×2 BATTERIES) ===== */
+.v243-e1-cavity {
+  width: 100% !important;
+  height: 142px !important;
+  min-height: 142px !important;
+  max-height: 142px !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 10px 12px !important;
+  overflow: hidden !important;
+}
+.v243-e1-cavity img.v69-logo-img {
+  max-height: 126px !important;
+  width: auto !important;
+  object-fit: contain !important;
+}
+.v243-e1-top {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: nowrap !important;
+  gap: 5px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.v243-e1-top-left {
+  display: flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  flex-wrap: nowrap !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+}
+.v243-e1-top .v69-num-badge,
+.v243-e1-top .v69-info-btn {
+  flex-shrink: 0 !important;
+}
+.v243-e1-top .v187-chk-gng {
+  font-size: clamp(5.8px, 0.52vw, 7.2px) !important;
+  padding: 2px 5px !important;
+  letter-spacing: 0.02em !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+.v243-p5-bat-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+  width: 100% !important;
+}
+@media (max-width: 900px) {
+  .v243-p5-bat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+
+/* ===== V245 · PANNEAU 5 ÉTAGE 1 : TITRES SYNCHRONISÉS SUR 1 LIGNE (QUADRANT, MEP, CPP) ===== */
+.v245-e1-title {
+  font-size: clamp(7.8px, 0.68vw, 9.6px) !important;
+  line-height: 1.28 !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  letter-spacing: 0.015em !important;
+}
+.v245-e1-sub {
+  font-size: clamp(8.8px, 0.72vw, 10.4px) !important;
+  line-height: 1.32 !important;
+}
+.v245-cpp-def {
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(8, 24, 48, 0.72);
+  border: 1px solid rgba(125, 211, 252, 0.32);
+  border-left: 3px solid #38bdf8;
+  font-size: 11px;
+  color: #dbeafe;
+  line-height: 1.45;
+}
+
+
+/* ===== V250 · DIAGRAMME CLASSES CPP : CENTRAGE VERTICAL & HORIZONTAL PARFAIT + POLICE COMPÉTENCES -10% ===== */
+.v189-comp-att {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  white-space: normal !important;
+  overflow: hidden !important;
+  height: 4.1% !important;
+  padding: 0 2px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  font-size: clamp(4.0px, 0.45vw, 6.75px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.08 !important;
+  transform: none !important;
+}
+.v189-comp-res {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  overflow: hidden !important;
+  height: 4.1% !important;
+  padding: 0 2px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  transform: none !important;
+}
+.v189-comp-res .v24-res-val {
+  display: block !important;
+  width: 100% !important;
+  text-align: center !important;
+  white-space: normal !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: clamp(4.3px, 0.48vw, 7.2px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.08 !important;
+}
+
+
+/* ===== BOUTON DISCRET △ FONDATION TEHA™ (8 PANNEAUX) ===== */
+.teha-fondation-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  margin-top: 8px;
+  padding: 6px 13px;
+  border-radius: 9px;
+  border: 1px solid rgba(244, 213, 141, 0.52);
+  background: linear-gradient(180deg, rgba(24, 19, 8, 0.92) 0%, rgba(8, 10, 16, 0.96) 100%);
+  color: #f8fafc;
+  font-family: "Inter", sans-serif;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 248, 220, 0.16);
+  transition: all 0.16s ease;
+}
+.teha-fondation-btn:hover {
+  border-color: #fff3c4;
+  box-shadow: 0 0 16px rgba(244, 213, 141, 0.32);
+  transform: translateY(-1px);
+}
+.teha-fondation-btn-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #f4d58d;
+}
+.teha-fondation-btn-sub {
+  font-size: 8.4px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+  color: #cbd5e1;
+}
+.teha-tri-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+@media (max-width: 720px) {
+  .teha-tri-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ===== V17 · ENTRÉE COMPACTE ULTRA-WAOUH (TITRE 2 LIGNES + 1 LIGNE 3 VIDÉOS/CTA + VITRINE DES 8 PANNEAUX) ===== */
+.v17-title-screen {
+  padding: 15px 22px 14px !important;
+}
+.v17-top-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #f4d58d;
+  text-shadow: 0 0 14px rgba(244, 213, 141, 0.48);
+}
+.v17-top-main {
+  font-family: "Cinzel", "Inter", Georgia, serif !important;
+  font-size: clamp(16px, 1.55vw, 21px) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.12em !important;
+  line-height: 1.25 !important;
+  background: linear-gradient(90deg, #ffffff 0%, #fffbeb 48%, #f4d58d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(147, 197, 253, 0.42));
+}
+
+.v17-entry-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+@media (max-width: 1080px) {
+  .v17-entry-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .v17-entry-row { grid-template-columns: 1fr; }
+}
+
+.v17-action-tile {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: "Inter", sans-serif;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease, filter 0.18s ease;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.v17-action-tile::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 10%; right: 10%; height: 1.4px;
+  opacity: 0.9;
+  pointer-events: none;
+}
+.v17-action-tile:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+.v17-tile--gold {
+  background: linear-gradient(145deg, #1f1708 0%, #0b0803 100%);
+  border: 1px solid rgba(244, 213, 141, 0.62);
+}
+.v17-tile--gold::before { background: linear-gradient(90deg, transparent, #fde68a, transparent); }
+.v17-tile--gold:hover { box-shadow: 0 0 22px rgba(244, 213, 141, 0.30), 0 10px 24px rgba(0, 0, 0, 0.85); }
+
+.v17-tile--emerald {
+  background: linear-gradient(145deg, #072219 0%, #030e0a 100%);
+  border: 1px solid rgba(52, 211, 153, 0.58);
+}
+.v17-tile--emerald::before { background: linear-gradient(90deg, transparent, #6ee7b7, transparent); }
+.v17-tile--emerald:hover { box-shadow: 0 0 22px rgba(52, 211, 153, 0.28), 0 10px 24px rgba(0, 0, 0, 0.85); }
+
+.v17-tile--blue {
+  background: linear-gradient(145deg, #0a1b30 0%, #030914 100%);
+  border: 1px solid rgba(125, 211, 252, 0.58);
+}
+.v17-tile--blue::before { background: linear-gradient(90deg, transparent, #7dd3fc, transparent); }
+.v17-tile--blue:hover { box-shadow: 0 0 22px rgba(56, 189, 248, 0.28), 0 10px 24px rgba(0, 0, 0, 0.85); }
+
+.v17-tile--cta {
+  background: linear-gradient(135deg, #f6d57e 0%, #d4a12a 55%, #b38424 100%);
+  border: 1px solid #fff3c4;
+  box-shadow: 0 8px 24px rgba(212, 175, 55, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+.v17-tile--cta::before { background: linear-gradient(90deg, transparent, #ffffff, transparent); }
+.v17-tile--cta:hover { box-shadow: 0 0 28px rgba(244, 213, 141, 0.52), 0 10px 24px rgba(0, 0, 0, 0.85); }
+
+.v17-tile-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  font-weight: 800;
+}
+.v17-icon--gold { background: linear-gradient(180deg, #f6d57e 0%, #b88928 100%); color: #07090e; box-shadow: 0 0 12px rgba(244, 213, 141, 0.42); }
+.v17-icon--emerald { background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(52, 211, 153, 0.7); color: #6ee7b7; }
+.v17-icon--blue { background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color: #04101c; box-shadow: 0 0 12px rgba(56, 189, 248, 0.42); }
+.v17-icon--cta { background: rgba(7, 9, 14, 0.16); border: 1px solid rgba(7, 9, 14, 0.28); color: #07090e; font-size: 18px; line-height: 1; }
+
+.v17-tile-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.v17-tile-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 7.4px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v17-tile--gold .v17-tile-kicker { color: #fde68a; }
+.v17-tile--emerald .v17-tile-kicker { color: #6ee7b7; }
+.v17-tile--blue .v17-tile-kicker { color: #7dd3fc; }
+.v17-tile--cta .v17-tile-kicker { color: rgba(7, 9, 14, 0.78); }
+
+.v17-tile-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.v17-tile--gold .v17-tile-title { color: #fff8dc; }
+.v17-tile--emerald .v17-tile-title { color: #ecfdf5; }
+.v17-tile--blue .v17-tile-title { color: #e0f2fe; }
+.v17-tile--cta .v17-tile-title { color: #07090e; text-transform: uppercase; letter-spacing: 0.05em; font-size: 11px; }
+
+/* VITRINE DÉDIÉE DES 8 PANNEAUX */
+.v17-panels-showcase {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 13px 14px 12px;
+  background:
+    radial-gradient(80% 70% at 50% 0%, rgba(56, 189, 248, 0.12) 0%, rgba(244, 213, 141, 0.04) 48%, transparent 80%),
+    linear-gradient(180deg, #070e1d 0%, #03060e 100%);
+  border: 1.2px solid rgba(244, 213, 141, 0.42);
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.85),
+    inset 0 1px 0 rgba(255, 248, 220, 0.18),
+    inset 0 0 24px rgba(0, 0, 0, 0.72);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.v17-panels-showcase::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 10%; right: 10%; height: 1.5px;
+  background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.65), #f4d58d, rgba(125, 211, 252, 0.65), transparent);
+  pointer-events: none;
+}
+.v17-panels-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 0 2px 6px;
+  border-bottom: 1px solid rgba(244, 213, 141, 0.18);
+}
+.v17-panels-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #f4d58d;
+  text-transform: uppercase;
+}
+.v17-pulse-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #f4d58d;
+  box-shadow: 0 0 10px #f4d58d;
+  flex-shrink: 0;
+}
+.v17-panels-tagline {
+  font-size: 11.2px;
+  color: #dbeafe;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+}
+
+/* Masquer la vitrine en mode panneau seul / focus */
+.teha-inner-chassis.is-panel-only-mode #v17PanelsShowcase,
+.teha-inner-chassis.is-focus-mode #v17PanelsShowcase,
+body.is-p5-subpage-focus #v17PanelsShowcase {
+  display: none !important;
+}
+
+
+/* ===== V18 · ENTRÉE VISUEL D'ABORD (GRANDE IMAGE INTERACTIVE F → A + BANDEAU RÉVÉLATION) ===== */
+.v18-hero-classes {
+  position: relative;
+  border-radius: 16px;
+  padding: 14px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  border: 1.2px solid rgba(244, 213, 141, 0.48);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(255, 248, 220, 0.2),
+    inset 0 0 26px rgba(0, 0, 0, 0.65);
+}
+.v18-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.v18-hero-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f4d58d;
+}
+.v18-hero-question {
+  font-family: "Cinzel", "Inter", Georgia, serif;
+  font-size: clamp(14.5px, 1.35vw, 18.5px);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.05em;
+  margin-top: 2px;
+}
+.v18-hero-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 146, 60, 0.55);
+  background: rgba(2, 6, 16, 0.88);
+  color: #fdba74;
+  white-space: nowrap;
+}
+.v18-hero-stage {
+  border-radius: 11px;
+  border: 1px solid rgba(244, 213, 141, 0.28);
+}
+.v18-rev-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(4, 9, 22, 0.96) 0%, rgba(11, 18, 34, 0.94) 100%);
+  border: 1px solid rgba(251, 146, 60, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.v18-rev-left {
+  flex: 1;
+  min-width: 240px;
+}
+.v18-rev-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.v18-rev-sep {
+  opacity: 0.55;
+  margin: 0 4px;
+}
+.v18-rev-punch {
+  font-size: 12.2px;
+  color: #e2e8f0;
+  line-height: 1.45;
+  margin-top: 3px;
+}
+.v18-rev-cta {
+  padding: 10px 18px !important;
+  font-size: 10.2px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Masquer l'image d'accueil en mode panneau seul / focus */
+.teha-inner-chassis.is-panel-only-mode #v18HeroClasses,
+.teha-inner-chassis.is-focus-mode #v18HeroClasses,
+body.is-p5-subpage-focus #v18HeroClasses {
+  display: none !important;
+}
+
+
+/* ===== V19 · PAGE D'ACCUEIL ÉPURÉE (VIDÉOS → CLASSES F→A → 8 PANNEAUX) · PANNEAU ACTIF SUR SA PAGE À PART ===== */
+#v121PanelFrame {
+  display: none;
+}
+.teha-inner-chassis.is-panel-only-mode #v121PanelFrame,
+.teha-inner-chassis.is-focus-mode #v121PanelFrame,
+body.is-p5-subpage-focus #v121PanelFrame {
+  display: block;
+}
+
+
+/* ===== V20 · RESTAURATION DES DESCRIPTIONS COMPLÈTES SUR LES 3 VIDÉOS + CTA ===== */
+.v20-entry-row {
+  align-items: stretch;
+}
+.v20-action-tile {
+  align-items: flex-start;
+  padding: 13px 14px;
+}
+.v20-action-tile .v17-tile-icon {
+  margin-top: 2px;
+}
+.v20-tile-text {
+  white-space: normal;
+  gap: 3px;
+}
+.v20-tile-desc {
+  font-size: 9.8px;
+  line-height: 1.38;
+  color: #cbd5e1;
+  font-weight: 400;
+  margin-top: 2px;
+  white-space: normal;
+}
+.v20-tile-desc--cta {
+  color: rgba(7, 9, 14, 0.85);
+}
+
+
+/* ===== V21 · ACCUEIL AÉRÉ, TITRES MAJUSCULES, DESCRIPTIONS LÉGÈRES & CAVITÉS DISTINCTES ===== */
+.teha-lower-body {
+  padding: 22px 20px 26px !important;
+  gap: 24px !important;
+}
+.v20-entry-row {
+  margin-top: 2px;
+  gap: 12px !important;
+}
+.v20-action-tile {
+  padding: 15px 15px !important;
+}
+.v17-tile-title {
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  font-size: 11.4px !important;
+}
+.v20-tile-desc {
+  font-size: 8.9px !important;
+  font-weight: 300 !important;
+  line-height: 1.42 !important;
+  color: rgba(203, 213, 225, 0.86) !important;
+  margin-top: 4px !important;
+}
+.v20-tile-desc--cta {
+  color: rgba(7, 9, 14, 0.78) !important;
+  font-weight: 400 !important;
+}
+
+/* Cavité distincte pour le tableau Classes Patrimoniales (F → A) */
+.v18-hero-classes {
+  padding: 20px 20px 18px !important;
+  border-radius: 18px !important;
+  border: 1.4px solid rgba(244, 213, 141, 0.45) !important;
+  background-color: #020816 !important;
+  box-shadow:
+    inset 0 10px 26px rgba(0, 0, 0, 0.96),
+    inset 0 0 22px rgba(56, 189, 248, 0.14),
+    0 18px 40px rgba(0, 0, 0, 0.86) !important;
+}
+
+/* Entité distincte / cavité séparée pour la vitrine des 8 Panneaux du Cockpit */
+.v17-panels-showcase {
+  padding: 18px 18px 16px !important;
+  border-radius: 18px !important;
+  border: 1.4px solid rgba(125, 211, 252, 0.42) !important;
+  background:
+    radial-gradient(85% 60% at 50% 0%, rgba(56, 189, 248, 0.14) 0%, rgba(2, 8, 22, 0.96) 65%),
+    #02060f !important;
+  box-shadow:
+    inset 0 10px 24px rgba(0, 0, 0, 0.94),
+    inset 0 1px 0 rgba(186, 230, 253, 0.18),
+    0 18px 42px rgba(0, 0, 0, 0.88) !important;
+}
+
+
+/* ===== V22 · INTERFACE DÉDIÉE "LISTE DES 8 PANNEAUX" AU RETOUR D'UN PANNEAU ===== */
+.v22-hub-home-btn {
+  display: none !important;
+  padding: 7px 14px !important;
+  font-size: 9.8px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  border: 1.2px solid rgba(244, 213, 141, 0.72) !important;
+  background: linear-gradient(180deg, rgba(244, 213, 141, 0.16) 0%, rgba(12, 18, 32, 0.94) 100%) !important;
+  color: #fde68a !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+.v22-hub-home-btn:hover {
+  background: linear-gradient(180deg, #f6d57e 0%, #c99632 100%) !important;
+  color: #07090e !important;
+  border-color: #fff3c4 !important;
+}
+
+.teha-inner-chassis.is-panels-hub-mode #v119WelcomeBar,
+.teha-inner-chassis.is-panels-hub-mode #v18HeroClasses,
+.teha-inner-chassis.is-panels-hub-mode #v121PanelFrame,
+.teha-inner-chassis.is-panels-hub-mode #v118ProBar {
+  display: none !important;
+}
+.teha-inner-chassis.is-panels-hub-mode .v22-hub-home-btn {
+  display: inline-flex !important;
+}
+.teha-inner-chassis.is-panels-hub-mode #v17PanelsShowcase {
+  display: flex !important;
+  padding: 26px 24px 28px !important;
+  gap: 20px !important;
+}
+.teha-inner-chassis.is-panels-hub-mode .v118-panel-nav {
+  gap: 12px !important;
+}
+.teha-inner-chassis.is-panels-hub-mode .v118-pnav-btn {
+  padding: 16px 12px !important;
+  min-height: 92px !important;
+}
+.teha-inner-chassis.is-panels-hub-mode .teha-lower-body {
+  padding: 24px 20px 34px !important;
+}
+
+
+/* ===== V23 · PROGRAMME DES SOLUTIONS & RENDEZ-VOUS EXPERTS (COCKPIT LOUNGE) ===== */
+.v23-lounge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 14px;
+}
+.v23-lounge-window {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(8, 16, 30, 0.96) 0%, rgba(2, 6, 14, 0.99) 100%);
+  border: 1px solid rgba(244, 213, 141, 0.34);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.14), 0 14px 32px rgba(0, 0, 0, 0.72);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.v23-lounge-window:hover {
+  transform: translateY(-2px);
+  border-color: rgba(244, 213, 141, 0.78);
+  box-shadow: inset 0 1px 0 rgba(255, 248, 220, 0.24), 0 0 24px rgba(244, 213, 141, 0.16), 0 18px 36px rgba(0, 0, 0, 0.85);
+}
+.v23-lounge-winbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 13px;
+  background: rgba(15, 23, 42, 0.92);
+  border-bottom: 1px solid rgba(147, 197, 253, 0.22);
+}
+.v23-lounge-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.v23-lounge-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(148, 163, 184, 0.45);
+}
+.v23-lounge-body {
+  padding: 14px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+.v23-lounge-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(2, 8, 22, 0.88);
+  border: 1px solid rgba(147, 197, 253, 0.18);
+  font-size: 9.2px;
+}
+.v23-lounge-foot {
+  padding: 10px 14px;
+  background: rgba(4, 10, 22, 0.92);
+  border-top: 1px solid rgba(244, 213, 141, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+
+/* ===== V24 · RADAR D'INTÉRÊT (COCKPIT LOUNGE · 3 VOYANTS & 6 UNIVERS) ===== */
+.v24-radar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.v24-radar-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3.5px 9px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 7.9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.v24-radar-pill i {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  box-shadow: 0 0 8px currentColor;
+}
+.v24-radar-pill.is-vote {
+  color: #fde68a;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.55);
+}
+.v24-radar-pill.is-reached {
+  color: #a7f3d0;
+  background: rgba(16, 185, 129, 0.16);
+  border: 1px solid rgba(52, 211, 153, 0.58);
+}
+.v24-radar-pill.is-live {
+  color: #fecaca;
+  background: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.68);
+}
+.v24-radar-progress-box {
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: rgba(2, 8, 22, 0.78);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+.v24-radar-bar-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.18);
+  overflow: hidden;
+}
+.v24-radar-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.v24-radar-vote-btn {
+  padding: 5.5px 11px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 8.5px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(251, 191, 36, 0.58);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  transition: all 0.16s ease;
+}
+.v24-radar-vote-btn:hover {
+  background: rgba(245, 158, 11, 0.24);
+  color: #ffffff;
+}
+.v24-radar-vote-btn.is-voted {
+  border-color: rgba(52, 211, 153, 0.8);
+  background: rgba(16, 185, 129, 0.22);
+  color: #a7f3d0;
+}
+
+/* ===== V37 · STUDIO TEHA™ : VISUELS AGRANDIS (BATTERIE, CADRAN CPP, RADAR, CAPSULE) ===== */
+.v37-side-cavity {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  padding: 12px 10px !important;
+}
+.v37-side-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  text-align: left;
+  z-index: 1;
+}
+@media (max-width: 1180px) {
+  .v37-side-cavity {
+    flex-direction: column !important;
+  }
+  .v37-side-meta {
+    align-items: center;
+    text-align: center;
+  }
 }

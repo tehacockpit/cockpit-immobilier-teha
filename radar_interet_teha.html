@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Radar d’Intérêt — Cockpit Immobilier TEHA™</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@200;300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #02050c;
+      --gold-1: #fff6d6;
+      --gold-2: #e6c268;
+      --gold-3: #b38424;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #34d399;
+      --orange: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: transparent;
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+    .radar-app {
+      display: grid;
+      grid-template-columns: minmax(320px, 560px) minmax(280px, 1fr);
+      gap: 20px;
+      align-items: center;
+      padding: 14px;
+      background: radial-gradient(80% 70% at 30% 45%, rgba(14, 34, 62, 0.35) 0%, rgba(2, 5, 12, 0.96) 75%);
+      border: 1px solid rgba(230, 194, 104, 0.28);
+      border-radius: 16px;
+    }
+    @media (max-width: 920px) {
+      .radar-app { grid-template-columns: 1fr; }
+    }
+    .radar-stage {
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .radar-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 18px 38px rgba(0, 0, 0, 0.92));
+    }
+    .beacon-hit {
+      cursor: pointer;
+    }
+    .beacon-hit:hover .beacon-gem {
+      filter: brightness(1.35);
+    }
+    .beacon-halo {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: radarPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes radarPulse {
+      0%, 100% { opacity: 0.42; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.22); }
+    }
+    .radar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      background: rgba(6, 78, 59, 0.28);
+      color: #a7f3d0;
+    }
+    .status-pill.is-paused {
+      border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(120, 53, 15, 0.28);
+      color: #fde68a;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+    }
+    .status-pill.is-paused .status-dot {
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(230, 194, 104, 0.42);
+      background: linear-gradient(180deg, #111827 0%, #05080f 100%);
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn:hover {
+      border-color: #fff6d6;
+      box-shadow: 0 0 12px rgba(230, 194, 104, 0.25);
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, #f3d283 0%, #b88928 100%);
+      color: #07090e;
+      border-color: #fff6d6;
+      font-weight: 600;
+    }
+    .side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .panel-box {
+      padding: 13px 14px;
+      border-radius: 12px;
+      background: rgba(3, 8, 18, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .panel-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      margin-bottom: 8px;
+    }
+    .legend-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #e2e8f0;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+    .kpi {
+      padding: 8px 6px;
+      border-radius: 8px;
+      background: rgba(2, 6, 15, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: center;
+    }
+    .kpi strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 15px;
+      font-weight: 500;
+    }
+    .kpi span {
+      display: block;
+      font-size: 9px;
+      color: var(--muted);
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .sector-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+    .sector-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 9px;
+      border-radius: 7px;
+      background: rgba(10, 16, 28, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 11px;
+    }
+    .sector-badges {
+      display: inline-flex;
+      gap: 5px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+    }
+    .badge-c {
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(1, 3, 8, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-bg.is-open { display: flex; }
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 14px;
+      background: #050a14;
+      border: 1px solid rgba(230, 194, 104, 0.55);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.95);
+    }
+    .field label {
+      display: block;
+      font-size: 10px;
+      color: var(--gold-2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: #02060f;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 12px;
+    }
+    .history-list {
+      max-height: 110px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 10px;
+      color: #cbd5e1;
+    }
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 4px 7px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <div class="radar-app">
+    <div class="radar-stage">
+      <svg id="radarSvg" class="radar-svg" viewBox="0 0 700 700" role="img" aria-label="Radar d’Intérêt interactif Cockpit Immobilier TEHA"></svg>
+      <div class="radar-controls">
+        <span id="statusPill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="statusText">Balayage actif</span>
+        </span>
+        <button type="button" class="btn" id="toggleSweepBtn">Pause</button>
+        <button type="button" class="btn" id="exportCsvBtn">Export CSV</button>
+        <button type="button" class="btn" id="resetBtn">Réinitialiser</button>
+      </div>
+    </div>
+
+    <div class="side-panel">
+      <div class="panel-box">
+        <div class="panel-title">Signaler un intérêt · 3 niveaux</div>
+        <div class="legend-list">
+          <div class="legend-item"><span class="legend-dot" style="background:#34d399; box-shadow:0 0 8px #34d399;"></span><span><strong>Vert</strong> — Fort intérêt pour ce sujet</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#f59e0b; box-shadow:0 0 8px #f59e0b;"></span><span><strong>Orange</strong> — Urgence moyenne</span></div>
+          <div class="legend-item"><span class="legend-dot" style="background:#ef4444; box-shadow:0 0 8px #ef4444;"></span><span><strong>Rouge</strong> — Très urgent</span></div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">Compteurs en direct</div>
+        <div class="kpi-grid">
+          <div class="kpi"><strong id="kpiTotal" style="color:#f8fafc;">0</strong><span>Total</span></div>
+          <div class="kpi"><strong id="kpiGreen" style="color:#34d399;">0</strong><span>Vert</span></div>
+          <div class="kpi"><strong id="kpiOrange" style="color:#f59e0b;">0</strong><span>Orange</span></div>
+          <div class="kpi"><strong id="kpiRed" style="color:#ef4444;">0</strong><span>Rouge</span></div>
+        </div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">Synthèse par secteur (boucle fixe)</div>
+        <div id="sectorList" class="sector-list"></div>
+      </div>
+
+      <div class="panel-box">
+        <div class="panel-title">Derniers signalements</div>
+        <div id="historyList" class="history-list">
+          <div style="color:#64748b; font-style:italic;">Cliquez sur une balise lumineuse du radar pour signaler votre intérêt.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="voteModal" class="modal-bg">
+    <div class="modal-box">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+        <div>
+          <div id="modalSector" style="font-family:'JetBrains Mono',monospace; font-size:9.5px; color:#e6c268; letter-spacing:0.14em; text-transform:uppercase;"></div>
+          <h3 id="modalTitle" style="font-family:'Cinzel',Georgia,serif; font-size:17px; color:#fff; margin-top:2px; font-weight:500;"></h3>
+        </div>
+        <button type="button" class="btn" id="closeModalBtn" style="padding:3px 8px;">✕</button>
+      </div>
+      <form id="voteForm" style="display:flex; flex-direction:column; gap:10px;">
+        <div class="field">
+          <label for="voterEmail">Votre adresse e-mail</label>
+          <input id="voterEmail" type="email" required placeholder="prenom.nom@exemple.com" />
+        </div>
+        <div class="field">
+          <label for="voterNote">Précision / sujet (facultatif)</label>
+          <textarea id="voterNote" rows="2" placeholder="Ex. isolation toiture, régulation PAC, devis urgent..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:4px;">
+          <button type="button" class="btn" id="cancelModalBtn">Annuler</button>
+          <button type="submit" class="btn btn-gold">Signaler mon intérêt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="resetModal" class="modal-bg">
+    <div class="modal-box">
+      <h3 style="font-family:'Cinzel',Georgia,serif; font-size:16px; color:#fff;">Réinitialiser les compteurs ?</h3>
+      <p style="font-size:12px; color:#cbd5e1; line-height:1.5;">Tous les signalements enregistrés localement seront remis à zéro.</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn" id="cancelResetBtn">Annuler</button>
+        <button type="button" class="btn btn-gold" id="confirmResetBtn">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "teha_radar_interet_v35";
+      const CX = 350, CY = 350;
+      const SECTORS = [
+        { id: "brique",    label: "LUNDI • BRIQUE",      startDeg: -120, endDeg: -60 },
+        { id: "technique", label: "MARDI • TECHNIQUE",   startDeg: -60,  endDeg: 0 },
+        { id: "facture",   label: "MERCREDI • FACTURE",  startDeg: 0,    endDeg: 60 },
+        { id: "peb",       label: "JEUDI • PEB",         startDeg: 60,   endDeg: 120 },
+        { id: "lead",      label: "VENDREDI • LEAD",     startDeg: 120,  endDeg: 180 },
+        { id: "staff",     label: "WEEK-END • STAFF",    startDeg: 180,  endDeg: 240 }
+      ];
+      const LEVELS = [
+        { key: "green",  label: "Fort intérêt",    color: "#34d399", light: "#d1fae5", dark: "#065f46", r: 108, offset: -16 },
+        { key: "orange", label: "Urgence moyenne", color: "#f59e0b", light: "#fef3c7", dark: "#92400e", r: 162, offset: 0 },
+        { key: "red",    label: "Très urgent",     color: "#ef4444", light: "#fee2e2", dark: "#991b1b", r: 214, offset: 16 }
+      ];
+
+      function defaultState() {
+        const counts = {};
+        SECTORS.forEach(s => {
+          counts[s.id] = { green: 0, orange: 0, red: 0 };
+        });
+        return { counts, history: [] };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !parsed.counts) return defaultState();
+          return parsed;
+        } catch (e) {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      let pendingTarget = null;
+      let isPaused = false;
+      let sweepAngle = 42;
+      let lastTs = null;
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function polar(r, deg) {
+        const rad = (deg * Math.PI) / 180;
+        return { x: CX + r * Math.cos(rad), y: CY + r * Math.sin(rad) };
+      }
+
+      function arcPath(r, startDeg, endDeg, reverse) {
+        const a1 = reverse ? endDeg : startDeg;
+        const a2 = reverse ? startDeg : endDeg;
+        const p1 = polar(r, a1);
+        const p2 = polar(r, a2);
+        return `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A ${r} ${r} 0 0 ${reverse ? 0 : 1} ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`;
+      }
+
+      function renderRadar() {
+        const svg = document.getElementById("radarSvg");
+        if (!svg) return;
+
+        let defs = `<defs>
+          <linearGradient id="goldBezel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#8c6414"/>
+            <stop offset="22%" stop-color="#f3d283"/>
+            <stop offset="48%" stop-color="#fff8dc"/>
+            <stop offset="72%" stop-color="#d4a12a"/>
+            <stop offset="100%" stop-color="#6b4808"/>
+          </linearGradient>
+          <linearGradient id="obsidianGloss" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stop-color="#1e2430"/>
+            <stop offset="28%" stop-color="#05070b"/>
+            <stop offset="52%" stop-color="#141922"/>
+            <stop offset="78%" stop-color="#030407"/>
+            <stop offset="100%" stop-color="#1b212c"/>
+          </linearGradient>
+          <radialGradient id="oledScreenGrad" cx="50%" cy="46%" r="55%">
+            <stop offset="0%" stop-color="#0a2038"/>
+            <stop offset="58%" stop-color="#030c18"/>
+            <stop offset="100%" stop-color="#010409"/>
+          </radialGradient>
+          <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="rgba(230, 194, 104, 0.34)"/>
+            <stop offset="100%" stop-color="rgba(230, 194, 104, 0)"/>
+          </linearGradient>
+          <pattern id="oledGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+            <path d="M 16 0 L 0 0 0 16" fill="none" stroke="rgba(125,211,252,0.055)" stroke-width="0.6"/>
+          </pattern>
+          <clipPath id="screenClip"><circle cx="${CX}" cy="${CY}" r="276"/></clipPath>
+          <path id="topBezelText" d="${arcPath(307, -155, -25, false)}"/>
+          <path id="botBezelText" d="${arcPath(307, 25, 155, true)}"/>
+        `;
+
+        SECTORS.forEach((s, i) => {
+          const mid = (s.startDeg + s.endDeg) / 2;
+          const norm = ((mid % 360) + 360) % 360;
+          const isBottom = norm > 10 && norm < 170;
+          const rLbl = isBottom ? 259 : 254;
+          defs += `<path id="secLbl_${i}" d="${arcPath(rLbl, s.startDeg + 4, s.endDeg - 4, isBottom)}"/>`;
+        });
+        defs += `</defs>`;
+
+        let rings = "";
+        [54, 108, 162, 214, 246].forEach(r => {
+          rings += `<circle cx="${CX}" cy="${CY}" r="${r}" fill="none" stroke="rgba(230, 194, 104, 0.28)" stroke-width="0.9"/>`;
+        });
+
+        let ticks = "";
+        for (let a = 0; a < 360; a += 5) {
+          const p1 = polar(272, a);
+          const p2 = polar(a % 30 === 0 ? 264 : 268, a);
+          ticks += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="rgba(230,194,104,${a % 30 === 0 ? 0.52 : 0.2})" stroke-width="${a % 30 === 0 ? 1 : 0.6}"/>`;
+        }
+
+        let boundaries = "";
+        SECTORS.forEach(s => {
+          const pIn = polar(24, s.startDeg);
+          const pOut = polar(276, s.startDeg);
+          boundaries += `<line x1="${pIn.x.toFixed(1)}" y1="${pIn.y.toFixed(1)}" x2="${pOut.x.toFixed(1)}" y2="${pOut.y.toFixed(1)}" stroke="rgba(230, 194, 104, 0.58)" stroke-width="1.2"/>`;
+        });
+
+        let labels = "";
+        SECTORS.forEach((s, i) => {
+          labels += `<text fill="#e6c268" font-family="Inter, sans-serif" font-size="11.5" font-weight="300" letter-spacing="1.6">
+            <textPath href="#secLbl_${i}" startOffset="50%" text-anchor="middle">${s.label}</textPath>
+          </text>`;
+        });
+
+        let beacons = "";
+        SECTORS.forEach(s => {
+          const mid = (s.startDeg + s.endDeg) / 2;
+          LEVELS.forEach(lv => {
+            const pos = polar(lv.r, mid + lv.offset);
+            const cnt = (state.counts[s.id] && state.counts[s.id][lv.key]) || 0;
+            beacons += `
+              <g class="beacon-hit" data-sector="${s.id}" data-level="${lv.key}" role="button" aria-label="${s.label} — ${lv.label} (${cnt})">
+                <circle cx="${pos.x.toFixed(1)}" cy="${pos.y.toFixed(1)}" r="13.5" fill="transparent"/>
+                <circle class="beacon-halo" cx="${pos.x.toFixed(1)}" cy="${pos.y.toFixed(1)}" r="9.5" fill="${lv.color}" opacity="0.32"/>
+                <circle class="beacon-gem" cx="${pos.x.toFixed(1)}" cy="${pos.y.toFixed(1)}" r="5.3" fill="${lv.color}" stroke="${lv.light}" stroke-width="0.9"/>
+                <path d="M ${pos.x.toFixed(1)} ${(pos.y + 1.8).toFixed(1)} C ${(pos.x - 2.6).toFixed(1)} ${(pos.y + 0.1).toFixed(1)}, ${(pos.x - 2.7).toFixed(1)} ${(pos.y - 2.1).toFixed(1)}, ${(pos.x - 1.1).toFixed(1)} ${(pos.y - 2.1).toFixed(1)} C ${(pos.x - 0.3).toFixed(1)} ${(pos.y - 2.1).toFixed(1)}, ${pos.x.toFixed(1)} ${(pos.y - 1.2).toFixed(1)}, ${pos.x.toFixed(1)} ${(pos.y - 1.2).toFixed(1)} C ${pos.x.toFixed(1)} ${(pos.y - 1.2).toFixed(1)}, ${(pos.x + 0.3).toFixed(1)} ${(pos.y - 2.1).toFixed(1)}, ${(pos.x + 1.1).toFixed(1)} ${(pos.y - 2.1).toFixed(1)} C ${(pos.x + 2.7).toFixed(1)} ${(pos.y - 2.1).toFixed(1)}, ${(pos.x + 2.6).toFixed(1)} ${(pos.y + 0.1).toFixed(1)}, ${pos.x.toFixed(1)} ${(pos.y + 1.8).toFixed(1)} Z" fill="#ffffff" opacity="0.92"/>
+                <rect x="${(pos.x + 4.8).toFixed(1)}" y="${(pos.y - 11.2).toFixed(1)}" width="${cnt > 9 ? 15.5 : 12.5}" height="10.2" rx="5.1" fill="#040812" stroke="${lv.color}" stroke-width="0.85"/>
+                <text x="${(pos.x + (cnt > 9 ? 12.55 : 11.05)).toFixed(1)}" y="${(pos.y - 6.0).toFixed(1)}" text-anchor="middle" dominant-baseline="central" fill="#f8fafc" font-family="JetBrains Mono, monospace" font-size="6.8" font-weight="500">${cnt}</text>
+              </g>
+            `;
+          });
+        });
+
+        const sweepRad = (sweepAngle * Math.PI) / 180;
+        const pS1 = polar(276, 0);
+        const pS2 = polar(276, -34);
+        const sweepPath = `M ${CX} ${CY} L ${pS1.x.toFixed(1)} ${pS1.y.toFixed(1)} A 276 276 0 0 0 ${pS2.x.toFixed(1)} ${pS2.y.toFixed(1)} Z`;
+
+        svg.innerHTML = `${defs}
+          <circle cx="${CX}" cy="${CY}" r="338" fill="url(#goldBezel)"/>
+          <circle cx="${CX}" cy="${CY}" r="331" fill="url(#obsidianGloss)"/>
+          <circle cx="${CX}" cy="${CY}" r="283" fill="url(#goldBezel)"/>
+          <circle cx="${CX}" cy="${CY}" r="276" fill="url(#oledScreenGrad)"/>
+          <circle cx="${CX}" cy="${CY}" r="276" fill="url(#oledGrid)" clip-path="url(#screenClip)"/>
+          <g clip-path="url(#screenClip)">
+            ${rings}
+            ${ticks}
+            ${boundaries}
+            <g id="sweepGroup" transform="rotate(${sweepAngle.toFixed(2)} ${CX} ${CY})">
+              <path d="${sweepPath}" fill="url(#sweepGrad)"/>
+              <line x1="${CX}" y1="${CY}" x2="${pS1.x.toFixed(1)}" y2="${pS1.y.toFixed(1)}" stroke="#f3d283" stroke-width="1.4" opacity="0.82"/>
+            </g>
+            ${labels}
+            ${beacons}
+            <path d="M 90 150 Q 350 40 610 150 Q 350 105 90 150 Z" fill="rgba(255,255,255,0.035)" pointer-events="none"/>
+          </g>
+          <circle cx="${CX}" cy="${CY}" r="24" fill="#050911" stroke="url(#goldBezel)" stroke-width="1.6"/>
+          <circle cx="${CX}" cy="${CY}" r="7" fill="url(#goldBezel)"/>
+          <text fill="#e6c268" font-family="Inter, sans-serif" font-size="18.5" font-weight="300" letter-spacing="4.2" dominant-baseline="central">
+            <textPath href="#topBezelText" startOffset="50%" text-anchor="middle">RADAR D’INTÉRÊT</textPath>
+          </text>
+          <text fill="#e6c268" font-family="Inter, sans-serif" font-size="13.5" font-weight="300" letter-spacing="3.2" dominant-baseline="central">
+            <textPath href="#botBezelText" startOffset="50%" text-anchor="middle">COCKPIT IMMOBILIER TEHA</textPath>
+          </text>
+        `;
+
+        svg.querySelectorAll(".beacon-hit").forEach(el => {
+          el.addEventListener("click", () => {
+            openVoteModal(el.getAttribute("data-sector"), el.getAttribute("data-level"));
+          });
+        });
+      }
+
+      function renderSidebar() {
+        let totG = 0, totO = 0, totR = 0;
+        const listEl = document.getElementById("sectorList");
+        listEl.innerHTML = SECTORS.map(s => {
+          const c = state.counts[s.id] || { green: 0, orange: 0, red: 0 };
+          totG += c.green; totO += c.orange; totR += c.red;
+          return `<div class="sector-row">
+            <span style="color:#e2e8f0;">${s.label}</span>
+            <span class="sector-badges">
+              <span class="badge-c" style="color:#34d399; border-color:rgba(52,211,153,0.4);">${c.green}</span>
+              <span class="badge-c" style="color:#f59e0b; border-color:rgba(245,158,11,0.4);">${c.orange}</span>
+              <span class="badge-c" style="color:#ef4444; border-color:rgba(239,68,68,0.4);">${c.red}</span>
+            </span>
+          </div>`;
+        }).join("");
+
+        document.getElementById("kpiTotal").textContent = String(totG + totO + totR);
+        document.getElementById("kpiGreen").textContent = String(totG);
+        document.getElementById("kpiOrange").textContent = String(totO);
+        document.getElementById("kpiRed").textContent = String(totR);
+
+        const histEl = document.getElementById("historyList");
+        if (!state.history.length) {
+          histEl.innerHTML = `<div style="color:#64748b; font-style:italic;">Cliquez sur une balise lumineuse du radar pour signaler votre intérêt.</div>`;
+        } else {
+          histEl.innerHTML = state.history.slice(0, 6).map(h => {
+            const col = h.level === "green" ? "#34d399" : h.level === "orange" ? "#f59e0b" : "#ef4444";
+            return `<div class="history-item">
+              <span><strong style="color:${col};">●</strong> ${h.sectorLabel}</span>
+              <span style="color:#94a3b8;">${h.email}</span>
+            </div>`;
+          }).join("");
+        }
+      }
+
+      function openVoteModal(sectorId, levelKey) {
+        const s = SECTORS.find(x => x.id === sectorId);
+        const lv = LEVELS.find(x => x.key === levelKey);
+        if (!s || !lv) return;
+        pendingTarget = { sectorId, levelKey, sectorLabel: s.label, levelLabel: lv.label };
+        document.getElementById("modalSector").textContent = s.label;
+        document.getElementById("modalTitle").textContent = lv.label;
+        document.getElementById("modalTitle").style.color = lv.color;
+        document.getElementById("voterEmail").value = "";
+        document.getElementById("voterNote").value = "";
+        document.getElementById("voteModal").classList.add("is-open");
+      }
+
+      function closeVoteModal() {
+        document.getElementById("voteModal").classList.remove("is-open");
+        pendingTarget = null;
+      }
+
+      document.getElementById("closeModalBtn").addEventListener("click", closeVoteModal);
+      document.getElementById("cancelModalBtn").addEventListener("click", closeVoteModal);
+      document.getElementById("voteForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!pendingTarget) return;
+        const email = document.getElementById("voterEmail").value.trim();
+        const note = document.getElementById("voterNote").value.trim();
+        if (!email) return;
+        state.counts[pendingTarget.sectorId][pendingTarget.levelKey] += 1;
+        state.history.unshift({
+          sectorId: pendingTarget.sectorId,
+          sectorLabel: pendingTarget.sectorLabel,
+          level: pendingTarget.levelKey,
+          levelLabel: pendingTarget.levelLabel,
+          email,
+          note,
+          at: new Date().toISOString()
+        });
+        saveState();
+        renderRadar();
+        renderSidebar();
+        closeVoteModal();
+      });
+
+      document.getElementById("toggleSweepBtn").addEventListener("click", () => {
+        isPaused = !isPaused;
+        const pill = document.getElementById("statusPill");
+        pill.classList.toggle("is-paused", isPaused);
+        document.getElementById("statusText").textContent = isPaused ? "En pause" : "Balayage actif";
+        document.getElementById("toggleSweepBtn").textContent = isPaused ? "Reprendre" : "Pause";
+        if (!isPaused) lastTs = null;
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const rows = [["Date", "Secteur", "Niveau", "Email", "Note"]];
+        state.history.forEach(h => rows.push([h.at, h.sectorLabel, h.levelLabel, h.email, (h.note || "").replace(/"/g, '""')]));
+        const csv = rows.map(r => r.map(v => `"${v}"`).join(";")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "radar-interet-teha.csv";
+        a.click();
+        URL.revokeObjectURL(a.href);
+      });
+
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        document.getElementById("resetModal").classList.add("is-open");
+      });
+      document.getElementById("cancelResetBtn").addEventListener("click", () => {
+        document.getElementById("resetModal").classList.remove("is-open");
+      });
+      document.getElementById("confirmResetBtn").addEventListener("click", () => {
+        state = defaultState();
+        saveState();
+        renderRadar();
+        renderSidebar();
+        document.getElementById("resetModal").classList.remove("is-open");
+      });
+
+      function tick(ts) {
+        if (!isPaused) {
+          if (lastTs !== null) {
+            const dt = (ts - lastTs) / 1000;
+            sweepAngle = (sweepAngle + dt * 26) % 360;
+            const sg = document.getElementById("sweepGroup");
+            if (sg) sg.setAttribute("transform", `rotate(${sweepAngle.toFixed(2)} ${CX} ${CY})`);
+          }
+          lastTs = ts;
+        }
+        requestAnimationFrame(tick);
+      }
+
+      renderRadar();
+      renderSidebar();
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

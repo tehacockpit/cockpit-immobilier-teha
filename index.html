@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TEHA™ · Cockpit Immobilier — 7 Panneaux TEHA (v207 · Panneau 3 TCV & 10 Modèles)</title>
+  <title>TEHA™ · Cockpit Immobilier — 8 Panneaux TEHA (v40 · Pilot &amp; Food Assiettes Narratives)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400;1,500&family=Manrope:wght@500;700;800&family=Inter:wght@100;200;300;400;500;600;700&family=JetBrains+Mono:wght@200;300;400;500;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -44,7 +44,7 @@
           </div>
 
           <div class="center-cockpit-identity">
-            <img src="images/teha_img_01.webp" alt="Emblème TEHA" class="maisonnette-badge" />
+            <img src="images/cockpit_immobilier.webp" alt="Emblème TEHA" class="maisonnette-badge" />
             <span class="engraved-text">COCKPIT IMMOBILIER</span>
             
           </div>
@@ -73,73 +73,85 @@
         </div>
 
         <!-- CADRAN TITRE SUPÉRIEUR VITRÉ LED -->
-        <div class="luxury-led-cavity top-title-screen">
+        <div class="luxury-led-cavity top-title-screen v17-title-screen">
           <div class="v121-top-title-stack">
-            <h1 class="digital-main-title" id="v121FixedMainTitle">
-              VOTRE BÂTIMENT CESSE D'ÊTRE UN COÛT ET DEVIENT UN TROPHÉE PATRIMONIAL.
-            </h1>
-            <div class="v121-top-subtitle">
-              Le cockpit pour aligner vos Journées, vos Décisions et votre Bâtiment en Classe A.
+            <div class="v17-top-kicker">
+              PILOTEZ LES ANGLES MORTS DE VOTRE PATRIMOINE :
             </div>
+            <h1 class="digital-main-title v17-top-main" id="v121FixedMainTitle">
+              VOTRE BÂTIMENT CESSE D'ÊTRE UN COÛT ET DEVIENT UN TROPHÉE.
+            </h1>
           </div>
         </div>
 
         <div class="teha-lower-body">
 
-          <!-- V126 · ZONE D'INTRODUCTION HAUT DE GAMME TEHA™ -->
-          <div class="v125-hero-card" id="v119WelcomeBar">
-            <div style="display:flex; flex-direction:column; gap:2px; min-width:0;">
-              <div class="v125-hero-kicker">
-                <span style="width:6px; height:6px; transform:rotate(45deg); background:#f4d58d; box-shadow:0 0 8px #f4d58d; display:inline-block;"></span>
-                <span>PARCOURS D'INTRODUCTION · 3 VIDÉOS CLÉS</span>
-              </div>
-              <div class="v125-hero-headline">
-                Pilotez <strong>vos Journées, vos Décisions et vos Bâtiments en Classe A</strong>.
-              </div>
-              <div style="font-size:12px; color:#cbd5e1; line-height:1.5; max-width:540px; margin-top:4px;">
-                Avec le <strong style="color:#bae6fd;">Cockpit Immobilier TEHA™</strong>, votre bâtiment cesse d'être un coût et devient un <strong style="color:#fde68a;">Trophée Patrimonial</strong>. Trois vidéos courtes pour comprendre, vous projeter et agir.
-              </div>
-              <div class="v125-hero-steps" style="margin-top:8px;">
-                <span>Étapes :</span>
-                <span class="step-txt">1. Comprendre (PEB)</span><span class="step-dot">◆</span>
-                <span class="step-txt">2. Se projeter (Trophée)</span><span class="step-dot">◆</span>
-                <span class="step-txt">3. Agir (Cockpit)</span>
-              </div>
-            </div>
+          <!-- V20 · ENTRÉE 1 LIGNE : 3 VIDÉOS (AVEC EXPLICATIONS COMPLÈTES) + CRÉER MON COCKPIT -->
+          <div class="v17-entry-row v20-entry-row" id="v119WelcomeBar">
+            <button type="button" class="v17-action-tile v17-tile--gold v20-action-tile" onclick="handleRitualSelection('declic_series')" title="Regarder la vidéo Le Triangle TEHA™">
+              <span class="v17-tile-icon v17-icon--gold" aria-hidden="true">▶</span>
+              <span class="v17-tile-text v20-tile-text">
+                <span class="v17-tile-kicker">Vidéo 1 · Comprendre les lois</span>
+                <span class="v17-tile-title">LE TRIANGLE TEHA™</span>
+                <span class="v20-tile-desc">Les lois de la Fabrique des Résultats (PEB · Aéronautique · Football de haut niveau) : pourquoi le résultat se configure avant l’action.</span>
+              </span>
+            </button>
 
-            <div class="v125-hero-divider" aria-hidden="true"></div>
+            <button type="button" class="v17-action-tile v17-tile--emerald v20-action-tile" onclick="v156OpenTrophyVideoModal()" title="Regarder la vidéo Le Bâtiment Trophée">
+              <span class="v17-tile-icon v17-icon--emerald" aria-hidden="true">▶</span>
+              <span class="v17-tile-text v20-tile-text">
+                <span class="v17-tile-kicker">Vidéo 2 · Voir la destination</span>
+                <span class="v17-tile-title">LE BÂTIMENT TROPHÉE™</span>
+                <span class="v20-tile-desc">L’Intelligence Patrimoniale &amp; Énergétique™ : comment votre bien cesse d’être un coût en pilotant ses angles morts.</span>
+              </span>
+            </button>
 
-            <div class="v125-hero-actions" style="min-width:305px; max-width:390px; gap:8px;">
-              <button type="button" class="v128-video-card v128-video-card--gold" onclick="handleRitualSelection('declic_series')" title="Regarder la Série Déclic PEB">
-                <span class="v128-vid-thumb v128-vid-thumb--gold" aria-hidden="true">▶</span>
-                <span class="v128-vid-meta" style="display:flex; flex-direction:column; gap:2px;">
-                  <span class="v128-vid-kicker" style="color:#fde68a;">VIDÉO 1 · COMPRENDRE</span>
-                  <span class="v126-declic-gold-thin" style="font-size:11.5px; letter-spacing:0.06em;">Série Déclic PEB</span>
-                  <span style="font-size:9.3px; color:#cbd5e1; line-height:1.3; font-weight:400;">Au-delà de la réglementation, un modèle de performance pour ne plus perdre.</span>
-                </span>
-              </button>
-              <button type="button" class="v128-video-card" style="background:linear-gradient(135deg,#071f17 0%,#05100d 100%); border:1px solid rgba(52,211,153,0.58); box-shadow:0 5px 14px rgba(0,0,0,0.65), inset 0 1px 0 rgba(167,243,208,0.18);" onclick="v156OpenTrophyVideoModal()" title="Regarder la vidéo Le Bâtiment Trophée">
-                <span class="v128-vid-thumb" style="background:rgba(16,185,129,0.2); border:1px solid rgba(52,211,153,0.65); color:#6ee7b7;" aria-hidden="true">▶</span>
-                <span class="v128-vid-meta" style="display:flex; flex-direction:column; gap:2px;">
-                  <span class="v128-vid-kicker" style="color:#6ee7b7;">VIDÉO 2 · SE PROJETER</span>
-                  <span class="v128-vid-title" style="color:#ecfdf5; font-size:11.5px;">Le Bâtiment Trophée</span>
-                  <span style="font-size:9.3px; color:#cbd5e1; line-height:1.3; font-weight:400;">L'Intelligence Patrimoniale &amp; Énergétique.</span>
-                </span>
-              </button>
-              <button type="button" class="v128-video-card v128-video-card--blue" onclick="v118WatchIntroVideo()" title="Regarder la vidéo Comprendre le Cockpit TEHA™">
-                <span class="v128-vid-thumb v128-vid-thumb--blue" aria-hidden="true">▶</span>
-                <span class="v128-vid-meta" style="display:flex; flex-direction:column; gap:2px;">
-                  <span class="v128-vid-kicker" style="color:#7dd3fc;">VIDÉO 3 · AGIR</span>
-                  <span class="v128-vid-title" style="color:#e0f2fe; font-size:11.5px;">Comprendre le Cockpit TEHA™</span>
-                  <span style="font-size:9.3px; color:#cbd5e1; line-height:1.3; font-weight:400;">Modéliser, automatiser, connecter &amp; piloter vos 300 décisions.</span>
-                </span>
-              </button>
-              <button type="button" class="v125-btn-create" onclick="v121OpenCreateCockpitModal()">
-                <span>+</span>
-                <span>Créer mon cockpit TEHA™</span>
-              </button>
-            </div>
+            <button type="button" class="v17-action-tile v17-tile--blue v20-action-tile" onclick="v118WatchIntroVideo()" title="Regarder la vidéo Le Cockpit TEHA™">
+              <span class="v17-tile-icon v17-icon--blue" aria-hidden="true">▶</span>
+              <span class="v17-tile-text v20-tile-text">
+                <span class="v17-tile-kicker">Vidéo 3 · Utiliser l’outil</span>
+                <span class="v17-tile-title">LE COCKPIT TEHA™</span>
+                <span class="v20-tile-desc">Modéliser, automatiser, connecter et piloter vos 300 décisions au quotidien.</span>
+              </span>
+            </button>
+
+            <button type="button" class="v17-action-tile v17-tile--cta v20-action-tile" onclick="v121OpenCreateCockpitModal()" title="Créer mon cockpit TEHA™">
+              <span class="v17-tile-icon v17-icon--cta" aria-hidden="true">+</span>
+              <span class="v17-tile-text v20-tile-text">
+                <span class="v17-tile-kicker">Démarrer maintenant</span>
+                <span class="v17-tile-title">CRÉER MON COCKPIT TEHA™</span>
+                <span class="v20-tile-desc v20-tile-desc--cta">Ouvrir votre espace personnel et accéder aux 8 panneaux.</span>
+              </span>
+            </button>
           </div>
+
+          <!-- V18 · VISUEL D'ABORD : GRANDE IMAGE INTERACTIVE DES 6 CLASSES (F → A) -->
+          <section class="v18-hero-classes studio-digital-cavity v24-hero-cavity" id="v18HeroClasses" aria-label="Quel est le visage de votre bâtiment aujourd'hui ?">
+            <div class="v18-hero-top">
+              <div>
+                <div class="v18-hero-kicker">CLASSES PATRIMONIALES · DE L’EFFONDREMENT (F) À LA TRIPLE CONQUÊTE (A)</div>
+                <h2 class="v18-hero-question">Quel est le visage de votre bâtiment aujourd’hui ? Découvrez votre classe de pilotage patrimonial.</h2>
+              </div>
+              <span class="v18-hero-badge" id="v18HeroBadge">Classe D · Bâtiment Brasier · Pompier</span>
+            </div>
+
+            <div class="v24-alt-stage v18-hero-stage" id="v18HeroStage">
+              <img src="images/altitude_decideur_teha.webp" alt="Les 6 visages du patrimoine : du Bâtiment Gouffre (F) au Bâtiment Trophée (A)" class="v24-alt-img" />
+              <div id="v18HeroOverlays"></div>
+              <div class="v24-alt-bottom-bands v24-alt-bottom-bands--top">
+                <div class="v24-band v24-band--red"><em>Modèle de performance</em></div>
+                <div class="v24-band v24-band--green"><em>Modèle de performance</em></div>
+                <div class="v24-band v24-band--gold"><em>Modèle de performance</em></div>
+              </div>
+              <div class="v24-alt-gap-labels">
+                <div class="v24-gap-word v24-band--red" style="left:25.75%;"><strong>POMPIER</strong></div>
+                <div class="v24-gap-word v24-band--green" style="left:66.85%;"><strong>ARCHITECTE</strong></div>
+                <div class="v24-gap-word v24-band--gold" style="left:91.69%;"><strong>CHAMPION</strong></div>
+              </div>
+            </div>
+
+            <div class="v18-rev-banner" id="v18RevBanner"></div>
+          </section>
 
           <!-- V118 · BARRE ADMIN DISCRÈTE (MASQUÉE EN VUE BOUTIQUE) -->
           <div class="v118-pro-bar v120-admin-only" id="v118ProBar">
@@ -154,16 +166,30 @@
             </div>
           </div>
 
-          <!-- NAVIGATION RAPIDE DES 7 PANNEAUX-BOUTIQUES -->
-          <div class="v118-panel-nav" id="v118PanelNav"></div>
+          <!-- V17 · VITRINE DÉDIÉE DES 8 PANNEAUX DU COCKPIT TEHA™ -->
+          <section class="v17-panels-showcase" id="v17PanelsShowcase" aria-label="Les 8 Panneaux du Cockpit TEHA™">
+            <div class="v17-panels-head">
+              <div class="v17-panels-badge">
+                <span class="v17-pulse-dot" aria-hidden="true"></span>
+                <span>LES 8 PANNEAUX DU COCKPIT TEHA™</span>
+              </div>
+              <div class="v17-panels-tagline">
+                Chaque panneau révèle <strong style="color:#fda4af;">un angle mort &amp; ses pertes</strong> — et active <strong style="color:#fde68a;">la loi de la Fabrique des Résultats</strong> pour les supprimer.
+              </div>
+              <button type="button" class="cockpit-lux-btn v22-hub-home-btn" onclick="v22BackToHome()" title="Revenir à la page d’accueil complète (vidéos &amp; classes F→A)">
+                ← Revenir à l’accueil
+              </button>
+            </div>
+            <div class="v118-panel-nav" id="v118PanelNav"></div>
+          </section>
 
           <!-- V121 · CHÂSSIS MATÉRIEL ULTRA-LUXE DU PANNEAU ACTIF (EN-TÊTE + VIDÉO + PRIX + ÉCRAN OLED) -->
           <div class="v121-panel-frame" id="v121PanelFrame">
             <div class="v136-chassis-topbar">
               <span class="v136-engraved-brand">COCKPIT IMMOBILIER TEHA™</span>
-              <button type="button" class="v136-close-panel-btn" onclick="v124ClosePanelMode()" title="Fermer ce panneau et revenir à la vue d'ensemble">
+              <button type="button" class="v136-close-panel-btn" onclick="v124ClosePanelMode()" title="Fermer ce panneau et revenir à la liste des 8 panneaux">
                 <span class="v136-x">✕</span>
-                <span>Fermer ce panneau</span>
+                <span>Fermer · Liste des panneaux</span>
               </button>
             </div>
             <div class="v121-panel-inner">
@@ -178,88 +204,7 @@
             </div>
           </div>
 
-          <!-- BANDEAU INFÉRIEUR NOIR : PILOTAGE QUOTIDIEN BIO-PATRIMONIAL -->
-          <div class="recessed-cavity bottom-pilot-cavity" style="background: radial-gradient(85% 60% at 50% 0%, #0d121d 0%, #05070c 62%, #020306 100%); border-top: 2px solid #000000; border-left: 1.5px solid #000000; border-right: 1px solid rgba(244, 213, 141, 0.34); border-bottom: 1px solid rgba(244, 213, 141, 0.42); box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.98), 0 1px 0 rgba(255, 255, 255, 0.08); padding: 14px 22px 16px;">
-            
-            <!-- GRAND TITRE ARCHITECTURAL EN 3 NIVEAUX AU-DESSUS DES 4 ÉLÉMENTS -->
-            <div style="position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin-bottom: 14px; padding-bottom: 11px; border-bottom: 1px solid rgba(244, 213, 141, 0.16);">
-              
-              <!-- Niveau 1 : Grand Titre Principal avec ornements latéraux gauche/droite -->
-              <div style="display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 860px;">
-                <span style="height: 1px; flex: 1; background: linear-gradient(90deg, transparent 0%, rgba(244, 213, 141, 0.65) 100%);"></span>
-                <span style="width: 5px; height: 5px; transform: rotate(45deg); background: #f4d58d; box-shadow: 0 0 8px rgba(244, 213, 141, 0.85); flex-shrink: 0;"></span>
-                <h2 style="margin: 0; font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif; font-size: 16.5px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; background: linear-gradient(90deg, #c99a32 0%, #f7df94 28%, #fffdf2 50%, #e4b94e 74%, #b38424 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 10px rgba(244, 213, 141, 0.22));">
-                  PILOTER VOTRE BÂTIMENT LE TEMPS D'UN CAFÉ
-                </h2>
-                <span style="width: 5px; height: 5px; transform: rotate(45deg); background: #f4d58d; box-shadow: 0 0 8px rgba(244, 213, 141, 0.85); flex-shrink: 0;"></span>
-                <span style="height: 1px; flex: 1; background: linear-gradient(90deg, rgba(244, 213, 141, 0.65) 0%, transparent 100%);"></span>
-              </div>
-
-              <!-- Niveau 2 : Sous-titre Éditorial Italique Raffiné (Option 1) -->
-              <div style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: 15.5px; font-style: italic; font-weight: 500; letter-spacing: 0.08em; color: #f8fafc; margin-top: 5px; text-shadow: 0 0 12px rgba(244, 213, 141, 0.25);">
-                Une série hebdomadaire pour démasquer et chiffrer les pertes des angles morts de votre bâtiment et de vos décisions
-              </div>
-            </div>
-
-            <!-- RANGÉE CENTRÉE DES 4 ÉLÉMENTS RELIÉS PAR UNE TRACE LUMINEUSE FINE + POINT DORÉ -->
-            <div class="bottom-pilot-row" style="justify-content: center; align-items: center; gap: 20px; flex-wrap: wrap;">
-
-              <!-- 1. CAPSULE VIDÉO NOIRE & BORD DORÉ ASSORTI + "Déclic PEB" À L'INTÉRIEUR + "Série hebdomadaire" EN BAS -->
-              <button type="button" onclick="handleRitualSelection('declic_series')" title="Déclic PEB — Série hebdomadaire de capsules vidéo" style="background: transparent; border: none; cursor: pointer; padding: 0; display: flex; flex-direction: column; align-items: center; gap: 5px;">
-                <div style="position: relative; width: 82px; height: 82px; border-radius: 50%; background: radial-gradient(circle at 32% 26%, #181a1f 0%, #050507 78%, #000000 100%); border: 2px solid #e6be53; box-shadow: 0 8px 18px rgba(0, 0, 0, 0.96), inset 0 0 0 1px #8c6414, inset 0 2px 4px rgba(255, 248, 220, 0.45); display: flex; flex-direction: column; align-items: center; justify-content: center; transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="url(#goldPlayBtnGrad)" style="margin-left: 2px; margin-top: 2px;">
-                    <defs>
-                      <linearGradient id="goldPlayBtnGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#fff9db"/>
-                        <stop offset="48%" stop-color="#e5be53"/>
-                        <stop offset="100%" stop-color="#b38424"/>
-                      </linearGradient>
-                    </defs>
-                    <path d="M8 5.2v13.6l11.5-6.8L8 5.2z"/>
-                  </svg>
-                  <span style="font-family: 'Cormorant Garamond', 'Inter', serif; font-size: 11px; font-weight: 400; font-style: italic; letter-spacing: 0.03em; line-height: 1; margin-top: 2px; background: linear-gradient(90deg, #c99a32 0%, #fae39c 32%, #fffdf0 50%, #e4b94e 76%, #b38424 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
-                    Déclic PEB
-                  </span>
-                </div>
-                <span style="font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #f4d58d;">
-                  Série hebdomadaire
-                </span>
-              </button>
-
-              <!-- TRACE LUMINEUSE FINE + POINT DORÉ (2 -> 3) -->
-              <div style="display: flex; align-items: center; width: 54px; margin-bottom: 18px;">
-                <div style="height: 1px; flex: 1; background: linear-gradient(90deg, rgba(212, 175, 55, 0.06) 0%, rgba(244, 213, 141, 0.88) 100%);"></div>
-                <span style="width: 4.5px; height: 4.5px; border-radius: 50%; background: #fff9db; box-shadow: 0 0 7px #f4d58d;"></span>
-              </div>
-
-              <!-- 3. PILOT & COFFEE (TASSE DÉTOURÉE PILOT & COFFE ASSORTIE À L'ASSIETTE) -->
-              <div onclick="handleRitualSelection('pilot_coffee')" style="cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px;" title="Pilot &amp; Coffee — Le café du pilote patrimonial">
-                <div style="height: 82px; display: flex; align-items: center; justify-content: center;">
-                  <img src="images/teha_img_03.webp" alt="Pilot &amp; Coffee" class="coffee-cup-photo" style="height: 80px; width: auto; object-fit: contain; filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.96));" />
-                </div>
-                <span style="font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #f4d58d;">
-                  Pilot &amp; Coffee
-                </span>
-              </div>
-
-              <!-- TRACE LUMINEUSE FINE + POINT DORÉ (3 -> 4) -->
-              <div style="display: flex; align-items: center; width: 54px; margin-bottom: 18px;">
-                <div style="height: 1px; flex: 1; background: linear-gradient(90deg, rgba(212, 175, 55, 0.06) 0%, rgba(244, 213, 141, 0.88) 100%);"></div>
-                <span style="width: 4.5px; height: 4.5px; border-radius: 50%; background: #fff9db; box-shadow: 0 0 7px #f4d58d;"></span>
-              </div>
-
-              <!-- 4. PATRIMOINE (UNE SEULE BORDURE CIRCULAIRE PROPRE, SANS DOUBLE CERCLE) -->
-              <div onclick="handleRitualSelection('patrimoine_ritual')" style="cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px;" title="Patrimoine — Transformer chaque perte en valeur patrimoniale">
-                <div style="height: 82px; display: flex; align-items: center; justify-content: center;">
-                  <img src="images/teha_img_04.webp" alt="Patrimoine" style="height: 80px; width: 80px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.96)); transition: transform 0.2s ease;" onmouseover="this.style.transform='scale(1.04)'" onmouseout="this.style.transform='scale(1)'" />
-                </div>
-                <span style="font-family: 'Inter', sans-serif; font-size: 9px; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #f4d58d;">
-                  Patrimoine
-                </span>
-              </div>
-
-            </div>
-          </div>        </div>
+        </div>
       </article>
     </div>
   </main>
@@ -287,11 +232,126 @@
   <script src="js/mep-battery.js"></script>
   <script src="js/state-and-data.js"></script>
   <script src="js/panneau-1-revelation.js"></script>
-  <script src="js/panneau-2-quadrants.js"></script>
-  <script src="js/panneau-3-cam.js"></script>
-  <script src="js/panneau-4-trajectoires.js"></script>
-  <script src="js/panneau-5-radar.js"></script>
-  <script src="js/panneau-6-bio.js"></script>
-  <script src="js/panneau-7-saison.js"></script>
+  <script src="js/panneau-2-position-patrimoniale.js"></script>
+  <script src="js/panneau-3-modeles-performance.js"></script>
+  <script src="js/panneau-6-conversion-et-moteur.js"></script>
+  <script src="js/panneau-4-lecture-marche.js"></script>
+  <script src="js/panneau-5-position-decisionnelle.js"></script>
+  <script src="js/panneau-7-8-modales-et-saison.js"></script>
+
+  <script>
+    (function () {
+      var V18_CLASSES = [
+        {
+          code: "F", clsKey: "f", model: "POMPIER", tier: "red", band: "Basse altitude",
+          bandColor: "#fca5a5", border: "rgba(248,113,113,0.58)",
+          postureUp: "EFFONDREMENT", building: "Bâtiment gouffre", buildingUp: "BÂTIMENT GOUFFRE",
+          chip1Cls: "is-red", chip2Cls: "is-grey",
+          punch: "Les pertes invisibles des angles morts dépassent largement les coûts visibles de votre bâtiment : chaque mois sans pilotage creuse l’écart."
+        },
+        {
+          code: "E", clsKey: "e", model: "POMPIER", tier: "red", band: "Basse altitude",
+          bandColor: "#fca5a5", border: "rgba(248,113,113,0.52)",
+          postureUp: "DÉSENGAGEMENT", building: "Bâtiment fantôme", buildingUp: "BÂTIMENT FANTÔME",
+          chip1Cls: "is-red", chip2Cls: "is-grey",
+          punch: "En reportant les décisions par manque de visibilité, les pertes des angles morts s’accumulent plus vite que les factures visibles."
+        },
+        {
+          code: "D", clsKey: "d", model: "POMPIER", tier: "red", band: "Basse altitude",
+          bandColor: "#fdba74", border: "rgba(251,146,60,0.55)",
+          postureUp: "INSTABILITÉ", building: "Bâtiment brasier", buildingUp: "BÂTIMENT BRASIER",
+          chip1Cls: "is-red", chip2Cls: "is-grey",
+          punch: "Vous réparez à chaud en mode Pompier : les pertes des angles morts dépassent encore les coûts apparents de votre bâtiment."
+        },
+        {
+          code: "C", clsKey: "c", model: "ARCHITECTE", tier: "green", band: "Transition",
+          bandColor: "#6ee7b7", border: "rgba(74,222,128,0.52)",
+          postureUp: "STABILITÉ", building: "Bâtiment parasite", buildingUp: "BÂTIMENT PARASITE",
+          chip1Cls: "is-grey", chip2Cls: "is-green",
+          punch: "Tout semble fonctionner, mais le bien draine encore du temps et de la trésorerie : les pertes d’écart restent souvent supérieures à ses coûts visibles."
+        },
+        {
+          code: "B", clsKey: "b", model: "ARCHITECTE", tier: "green", band: "Transition",
+          bandColor: "#6ee7b7", border: "rgba(52,211,153,0.62)",
+          postureUp: "MAÎTRISE", building: "Bâtiment système", buildingUp: "BÂTIMENT SYSTÈME",
+          chip1Cls: "is-grey", chip2Cls: "is-green",
+          punch: "Votre bâtiment cesse d’être une pure dépense : il reste le dernier palier d’angles morts à convertir pour atteindre le statut Trophée."
+        },
+        {
+          code: "A", clsKey: "a", model: "CHAMPION", tier: "gold", band: "Haute altitude",
+          bandColor: "#f4d58d", border: "rgba(244,213,141,0.82)",
+          postureUp: "TRIPLE CONQUÊTE", building: "Bâtiment trophée", buildingUp: "BÂTIMENT TROPHÉE",
+          chip1Cls: "is-green", chip2Cls: "is-gold",
+          punch: "Destination atteinte : votre bâtiment cesse d’être un coût et devient un Trophée qui s’autofinance en maintenant ses pertes à zéro."
+        }
+      ];
+
+      var V18_POS = [
+        { left: 2.7,  width: 13.7, topBlk: 64.0, topC1: 68.8, topC2: 74.0, hitTop: 48, hitH: 34 },
+        { left: 19.5, width: 13.4, topBlk: 59.3, topC1: 64.0, topC2: 69.2, hitTop: 42, hitH: 35 },
+        { left: 36.2, width: 13.4, topBlk: 53.0, topC1: 57.7, topC2: 62.9, hitTop: 36, hitH: 35 },
+        { left: 52.6, width: 13.2, topBlk: 46.2, topC1: 51.0, topC2: 56.2, hitTop: 29, hitH: 35 },
+        { left: 68.8, width: 13.2, topBlk: 38.9, topC1: 43.7, topC2: 48.9, hitTop: 22, hitH: 35 },
+        { left: 85.4, width: 12.6, topBlk: 31.3, topC1: 36.1, topC2: 41.3, hitTop: 14, hitH: 36 }
+      ];
+
+      window.v18SelectedHeroClass = window.v18SelectedHeroClass || "D";
+
+      window.v18RenderHero = function (code) {
+        if (code) window.v18SelectedHeroClass = code;
+        var sel = V18_CLASSES.find(function (c) { return c.code === window.v18SelectedHeroClass; }) || V18_CLASSES[2];
+        var overlaysEl = document.getElementById("v18HeroOverlays");
+        var bannerEl = document.getElementById("v18RevBanner");
+        var badgeEl = document.getElementById("v18HeroBadge");
+
+        if (badgeEl) {
+          badgeEl.textContent = "Classe " + sel.code + " · " + sel.building + " · " + sel.model;
+          badgeEl.style.color = sel.bandColor;
+          badgeEl.style.borderColor = sel.border;
+        }
+
+        if (overlaysEl) {
+          overlaysEl.innerHTML = V18_CLASSES.map(function (a, i) {
+            var pos = V18_POS[i];
+            var isSel = a.code === sel.code;
+            return '<button type="button" class="v24-alt-hit ' + (isSel ? 'is-sel' : '') + '"'
+              + ' style="left:' + (pos.left - 0.6) + '%; top:' + pos.hitTop + '%; width:' + (pos.width + 1.2) + '%; height:' + pos.hitH + '%;"'
+              + ' onclick="v18RenderHero(\'' + a.code + '\')"'
+              + ' title="Classe ' + a.code + ' · ' + a.building + ' · ' + a.model + '"'
+              + ' aria-label="Classe ' + a.code + ' ' + a.building + '"></button>'
+              + '<div class="v24-alt-plaque-txt v24-alt-plaque-txt--blk v24-cls-' + a.clsKey + '"'
+              + ' style="left:' + pos.left + '%; width:' + pos.width + '%; top:' + pos.topBlk + '%;">'
+              + '<span class="v24-cls-big">CLASSE ' + a.code + '</span></div>'
+              + '<div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--att ' + a.chip1Cls + ' v31-clr-' + a.clsKey + '"'
+              + ' style="left:' + pos.left + '%; width:' + pos.width + '%; top:' + pos.topC1 + '%;">' + a.postureUp + '</div>'
+              + '<div class="v24-alt-plaque-txt v24-alt-plaque-txt--chip v24-alt-plaque-txt--res v29-bld-res ' + a.chip2Cls + ' v31-clr-' + a.clsKey + '"'
+              + ' style="left:' + pos.left + '%; width:' + pos.width + '%; top:' + pos.topC2 + '%;">'
+              + '<strong class="v24-res-val v29-bld-val">' + a.buildingUp + '</strong></div>';
+          }).join("");
+        }
+
+        if (bannerEl) {
+          bannerEl.style.borderColor = sel.border;
+          bannerEl.innerHTML =
+            '<div class="v18-rev-left">'
+              + '<div class="v18-rev-title" style="color:' + sel.bandColor + ';">'
+                + 'CLASSE ' + sel.code + ' · ' + sel.building.toUpperCase() + ' <span class="v18-rev-sep">—</span> MODE ' + sel.model
+              + '</div>'
+              + '<p class="v18-rev-punch">' + sel.punch + '</p>'
+            + '</div>'
+            + '<button type="button" class="cockpit-lux-btn cockpit-lux-btn--gold v18-rev-cta"'
+              + ' onclick="if(typeof v156SelectTcvClass===\'function\'){v156SelectTcvClass(\'' + sel.code + '\');} if(typeof v118OpenPanel===\'function\'){v118OpenPanel(\'revelation\');}">'
+              + 'Voir ce que je perds chaque jour →'
+            + '</button>';
+        }
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", function () { window.v18RenderHero("D"); });
+      } else {
+        window.v18RenderHero("D");
+      }
+    })();
+  </script>
 </body>
 </html>
